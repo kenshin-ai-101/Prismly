@@ -29,13 +29,29 @@
 | 登录/auth | token loader 拦截 | ❌ 跳过，直接进 workbench | N/A |
 | AI 生成 | /canvas/elements/* 等 30+ API | ❌ localStorage mock | N/A |
 
-## 复刻评分（自评 · v2 登录态对齐后）
+## 复刻评分（自评 · v3 web-clone 验证流水线）
 
-| 维度 | v1 | v2 |
+| 维度 | v2 | v3 |
 |------|----|----|
-| 结构保真 | 4/5 | **5/5**（促销条/侧栏/四区块对齐） |
-| 视觉保真 | 4/5 | **4/5**（品牌仍为 MartSkill） |
-| 数据保真 | mock | **SOURCE fixtures**（/api/canvas/* 登录态捕获） |
+| 结构保真（/workbench） | 5/5 | **4/5**（四区块+侧栏对齐；模板区高度差） |
+| 视觉保真（/workbench） | 4/5 | **4/5**（像素 diff 16.5%，见下） |
+| 数据保真 | SOURCE fixtures | **SOURCE fixtures + bundle 逆向** |
+| Landing `/` | 未实现 | **未实现**（headless 侦察均落 landing） |
+
+### v3 自动验证（2026-07-11）
+
+| 产物 | 路径 |
+|------|------|
+| 原站 landing 侦察 | `RECON/original-v3-recon.json` |
+| 原站 workbench 侦察* | `RECON/original-workbench-v3-recon.json` |
+| 克隆 workbench 侦察 | `RECON/clone-v3-recon.json` |
+| workbench 像素 diff | `RECON/visual-diff-workbench-v3.json`（diff 16.5%） |
+| 设计 DNA 骨架 | `RECON/design-dna.json` |
+| 网络捕获 | `RECON/network/original-network.json` |
+| 评估报告 | `CLONE_REPORT.md` |
+| 部署审计 | `CLONE_AUDIT.md` |
+
+\* Playwright 无 cookie 时访问 `/workbench` 会回退到 landing（scrollHeight≈9893）；浏览器登录态下 workbench 结构已与克隆对齐。
 
 ## 新增产物（v2）
 
@@ -47,7 +63,7 @@
 
 ```bash
 npm run dev
-# → http://localhost:5173/workbench
+# → http://localhost:5173/workbench（端口占用时自动递增，如 5176）
 ```
 
 ## 替换地图（Step 6 预留）

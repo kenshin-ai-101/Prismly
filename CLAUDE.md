@@ -1,6 +1,6 @@
 # MartSkill - Skild Art Workbench 视觉复刻
 
-React 19 + Vite 6 + TypeScript + Ant Design 5 + Tailwind CSS 4 + @xyflow/react + Zustand + Framer Motion
+React 19 + Vite 6 + TypeScript + Ant Design 6 + Tailwind CSS 4 + @xyflow/react + Zustand + Framer Motion
 
 <directory>
 src/ - 应用源码 (4子目录: components, pages, services, store)

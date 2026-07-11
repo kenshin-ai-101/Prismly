@@ -21,8 +21,8 @@ import {
 import '@xyflow/react/dist/style.css';
 import { Spin, message } from 'antd';
 import { mockApi } from '@/services/mockApi';
-import type { CanvasNodeData, CanvasTool } from '@/types';
 import { useCanvasStore } from '@/store/canvasStore';
+import type { CanvasNodeData, CanvasTool } from '@/types';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
@@ -58,7 +58,8 @@ function CanvasEditor({
   const [nodes, , onNodesChange] = useNodesState(storeNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(storeEdges);
   const [selectedTool, setSelectedTool] = useState<CanvasTool>('select');
-  const [showMinimap, setShowMinimap] = useState(true);
+  // SOURCE: [Ms,Vf]=useState(!1) — 小地图默认关闭
+  const [showMinimap, setShowMinimap] = useState(false);
   const [snapToGrid, setSnapToGrid] = useState(false);
 
   const addNode = useAddCanvasNode();
@@ -104,7 +105,7 @@ function CanvasEditor({
             onConnect={onConnect}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
-            fitView
+            defaultViewport={{ x: 0, y: 0, zoom: 0.4 }}
             snapToGrid={snapToGrid}
             snapGrid={[20, 20]}
             panOnDrag={panOnDrag}
@@ -114,8 +115,8 @@ function CanvasEditor({
             elementsSelectable={nodesDraggable}
             zoomOnScroll
             zoomOnPinch
-            minZoom={0.1}
-            maxZoom={2}
+            minZoom={0.02}
+            maxZoom={1}
             proOptions={{ hideAttribution: true }}
             defaultEdgeOptions={{ type: 'customEdge', animated: true }}
             className={selectedTool === 'annotation' ? 'annotation-mode' : undefined}
@@ -214,11 +215,37 @@ export default function CanvasPage() {
 
   useEffect(() => {
     if (!id) return;
-    mockApi.getProject(id).then((p) => {
-      if (!p) message.warning('项目不存在，使用演示画布');
-      setLoading(false);
-    });
-  }, [id]);
+    let cancelled = false;
+
+    const init = async () => {
+      const p = await mockApi.getProject(id);
+      if (!p && !cancelled) message.warning('项目不存在，使用演示画布');
+
+      const tmplId = searchParams.get('templateId');
+      if (tmplId && openEcommerce !== 'true') {
+        useCanvasStore.getState().resetCanvas();
+        try {
+          await mockApi.importTemplate(id, tmplId);
+          if (!cancelled) {
+            message.success('模板已克隆');
+            const next = new URLSearchParams(searchParams);
+            next.delete('templateId');
+            const qs = next.toString();
+            navigate({ pathname: location.pathname, search: qs ? `?${qs}` : '' }, { replace: true });
+          }
+        } catch {
+          if (!cancelled) message.error('克隆失败');
+        }
+      }
+
+      if (!cancelled) setLoading(false);
+    };
+
+    void init();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, openEcommerce, searchParams, navigate, location.pathname]);
 
   useEffect(() => {
     if (openEcommerce && seed) message.info(`已打开电商工具：${seed}`);

@@ -17,8 +17,8 @@ import {
 } from '@ant-design/icons';
 import { useReactFlow, useViewport } from '@xyflow/react';
 
-const MIN_ZOOM = 0.1;
-const MAX_ZOOM = 2;
+const MIN_ZOOM = 0.02;
+const MAX_ZOOM = 1;
 
 interface CanvasBottomControlsProps {
   showMinimap: boolean;

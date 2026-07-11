@@ -1,0 +1,2363 @@
+{
+  "label": "original",
+  "url": "https://www.skildart.cn/",
+  "capturedAt": "2026-07-11T12:38:30.778Z",
+  "requestCount": 103,
+  "responseCount": 94,
+  "fixtureCount": 7,
+  "requests": [
+    {
+      "url": "https://www.skildart.cn/",
+      "method": "GET",
+      "resourceType": "document",
+      "headers": {
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\""
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-antd-BJqnq-K7.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-reactflow-xoZgvPRl.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-utils-DSs40KZK.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-react-BFJ47zN8.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/index-C2owbcI1.css",
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://v1.cnzz.com/z.js?id=1281479275&async=1",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/images/logo-skildart.svg",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/canvas/templates/public?page=1&size=20&name=",
+      "method": "GET",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "lang": "zh-CN",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "application/json, text/plain, */*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/subscribe/package/client/list",
+      "method": "GET",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "lang": "zh-CN",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "application/json, text/plain, */*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/activities",
+      "method": "GET",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "lang": "zh-CN",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "application/json, text/plain, */*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/model",
+      "method": "GET",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "lang": "zh-CN",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "application/json, text/plain, */*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/version",
+      "method": "GET",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "lang": "zh-CN",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "application/json, text/plain, */*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/top.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=0-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/product.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=0-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/color.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=0-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/cloth.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=0-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://ei.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&ei=pricing%7Cview%7Cmonthly%7C0%7C&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "method": "POST",
+      "resourceType": "ping",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://z6.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&uuid=a4f82ca5d66198d36ac45176404dd1ea&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "method": "POST",
+      "resourceType": "ping",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cloudauth-device-dualstack.ap-southeast-1.aliyuncs.com/",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "AccessKeyId=LTAI5tGjnK9uu9GbT9GQw72p&Version=2020-10-15&SignatureMethod=HMAC-SHA1&SignatureVersion=1.0&Format=JSON&Action=Log1&Data=TEQYvgJq1LrMqFaBybfIzPxz2ygFyAct7X%2Fw%2BLacfXWd9rGSwE%2Fx6ZCONucD1fehrtHiD2ADpEIEuf3%2F3x5GPD7CjpPmWiEhFygXcrr3AbbuBpA6qNy5cXhwLDE7wNkA3cug6uw7vPU4JV4KrKq2bWHb0ahlFz2cV1upyPFaj7MPMaW%2BtOoIepvsiQeK7Gbq&SignatureNonce=7de0ab73-6981-48ed-bfa6-2c7a49816328&Signature=%2BBzXWF4bJoQCdmeMxOy96%2B%2BzfEU%3D"
+    },
+    {
+      "url": "https://skildart-test-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/674183567265370112/image/f_721552856515219456.png",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://ei.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&ei=login%7Cview%7Copen%7C0%7C&uuid=a4f82ca5d66198d36ac45176404dd1ea&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "method": "POST",
+      "resourceType": "ping",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4?ci-process=snapshot&time=0&format=jpg&width=500&mode=keyframe",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4?ci-process=snapshot&time=0&format=jpg&width=500&mode=keyframe",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "origin": "https://www.skildart.cn",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=0-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://open.weixin.qq.com/connect/qrconnect?appid=wxd2b1b00944d5ae71&scope=snsapi_login&redirect_uri=https%3A%2F%2Fwww.skildart.cn%2Fwechat-callback.html&state=2ec3555d-67a6-4ff4-b9df-9caa52825389&login_type=jssdk&self_redirect=true&styletype=&sizetype=&bgcolor=&rst=&ts=1783773502132&href=https%3A%2F%2Fwww.skildart.cn%2Fwechat-qrcode.css",
+      "method": "GET",
+      "resourceType": "document",
+      "headers": {
+        "referer": "https://www.skildart.cn/",
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\""
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/weui-source/res/2.6.21/weui.min.css",
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/mp/connect/res/static/css/d2996fda982777b296a54da0555285b9.css",
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://open.weixin.qq.com/connect/qrcode/071ti5v644uUll2j",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/connect/qrconnect?appid=wxd2b1b00944d5ae71&scope=snsapi_login&redirect_uri=https%3A%2F%2Fwww.skildart.cn%2Fwechat-callback.html&state=2ec3555d-67a6-4ff4-b9df-9caa52825389&login_type=jssdk&self_redirect=true&styletype=&sizetype=&bgcolor=&rst=&ts=1783773502132&href=https%3A%2F%2Fwww.skildart.cn%2Fwechat-qrcode.css",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/fed_upload/937b4aa0-2cc5-42ec-81d7-e641da427fff/avatar_default.svg",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/cdn_libs/res/jquery/1.11.3/jquery.min.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://www.skildart.cn/wechat-qrcode.css",
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:14013/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:14014/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:14015/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:13013/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:13014/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:13015/api/check-login",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "{\"apiname\":\"qrconnectchecklogin\",\"jsdata\":{\"appid\":\"wxd2b1b00944d5ae71\",\"scope\":\"snsapi_login\",\"redirect_uri\":\"https://www.skildart.cn/wechat-callback.html\",\"state\":\"2ec3555d-67a6-4ff4-b9df-9caa52825389\"}}"
+    },
+    {
+      "url": "https://support.weixin.qq.com/cgi-bin/mmsupportmeshnodelogicsvr-bin/cube?biz=3512&label=connect.qrconnect&action=connect_qrconnect_checkLogin_fail&msg=wxd2b1b00944d5ae71&idx1=snsapi_login&idx2=https%253A%252F%252Fwww.skildart.cn%252Fwechat-callback.html",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://lp.open.weixin.qq.com/connect/l/qrconnect?uuid=071ti5v644uUll2j",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://support.weixin.qq.com/cgi-bin/mmsupportmeshnodelogicsvr-bin/cube?biz=3512&label=connect.qrconnect&action=connect_qrconnect_checkLogin_succ&msg=wxd2b1b00944d5ae71&idx1=snsapi_login&idx2=https%253A%252F%252Fwww.skildart.cn%252Fwechat-callback.html",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://support.weixin.qq.com/cgi-bin/mmsupportmeshnodelogicsvr-bin/cube?biz=3512&label=connect.qrconnect&action=connect_qrconnect_fastLogin_show&msg=wxd2b1b00944d5ae71&idx1=snsapi_login&idx2=https%253A%252F%252Fwww.skildart.cn%252Fwechat-callback.html",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://thirdwx.qlogo.cn/mmopen/vi_32/uoPXcBWTSV1RB0U0oOIAs2P8Y07GIscTdJlINnibXAMVD2ws8b1PhYWw1Y1HPgDN7mJqo4IFQXdEaUNEmbRhZJXZkiamt1iaRWp4TNxKJicTiawc/132",
+      "method": "GET",
+      "resourceType": "image",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://open.weixin.qq.com/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js",
+      "method": "GET",
+      "resourceType": "script",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=6193152-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "method": "GET",
+      "resourceType": "media",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "accept-encoding": "identity;q=1, *;q=0",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "range": "bytes=262144-",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": ""
+    },
+    {
+      "url": "https://cloudauth-device-dualstack.ap-southeast-1.aliyuncs.com/",
+      "method": "POST",
+      "resourceType": "xhr",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "https://www.skildart.cn/",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "postData": "AccessKeyId=LTAI5tGjnK9uu9GbT9GQw72p&Version=2020-10-15&SignatureMethod=HMAC-SHA1&SignatureVersion=1.0&Format=JSON&Action=Log2&Data=Ej9GZkW5iOocEOE2%2FRNjAR5FTqi1WyfePFYI7HMi3QI%2BDYf83kEYvhrIw3GXXpjWx%2Fak6nqBVr%2FWYlROcYTFUIEGNyCQKFHPOgxynvhr0xBHh3EGyNM3FmQCKUFRq8Q%2BZp8Unrs50hj9kT8jQgyv3IRbimB7Rd3Yob9Pg99bERayDXKHidhg0zPeQiMk8Aqrt2yAOPl5Pu68RuCvlsvyYSBC8ebPJb3B087kqiLOhalAFj2%2BVCZmQvlq85vyBXsQCRSwvsUe5ZVbtoU8bkaeXHRJkNgJh404%2BOL1%2BUkc%2FCuMOCUiZwxabJRs6R7w4yNxuVQBurun05MDSDB20g4Vc14wGQSfr4qFDG5FmMZNhcFkfV644LJIroQzWcXe%2FOd6VBow8OkLfy54cytu8S55lxqgu1sd4caLoCSE3P5%2BMi2W0xCqiUOhSYiIkgngGTsVdFf%2BURj45scCQ6kjyUEimDUKPQuTKOmy3BBK5brAYlL%2Bgs8ztsJHyGzJpzQ59h%2FkelnKE312QCtxS5Nw2DV9dxBlEVr36nc5hhPOZnUON03r44BXZlbA%2ByNqFBf7ZPT%2F041YXo%2F%2BrZg2xCUO7jjymx46a7XIjzstrjzgtDvpz9YENpg1RORxwvU7c4nFUQ%2BSUI1oXZ07NGGBGZHwxPQ3mk5mXCcL2OrfHGh%2FZntWrH5OUlsZgIXBhyTtAYeIUqI08nC%2BTQGiNQq5tFGwiNgmTz6RRSzciXqW332sfopOkuRVJ3XN6UVI2%2FkhUIiMJGdVkYhyiDZqYoHpsKalsp7c%2Bf4jqQwNCsVRayRJi7FxtZSy9ZRtyJVBCX9MYmMx2lr5P2qFedeVjHUvOJtHuyO9vQ1X98v7%2Fc3NXq%2FTUN%2FH22tNlJ4zbClQt3gk7kCPOpbuLc4qB%2BZsV6ES950W6zoJdSRJekSSTUNkabnmwY%2BlLCy45HW6DydBEP0j0q4mAAJdBS2x6tImFUdWW5htpSrW0nznUCZAqjmEHpCWDJMhSE5f%2BDdNSGRnwcIeyAW7q3zmKw3wusFeySNfNE50VaUAv77Gc0Q8LteEO0r0IsfHbkNgE%2FHryVxyURIc6MuLMa511KvoIrpLFb2SXsQ1p3RQq8WKgBWCu%2FfYCpJYihoYGDkSrUtss2%2Fzu8pr0EkKkWwi0pNaTzrvruDnF6rWtMXtZ9j5LWomaLOOkthhCJfKtJoUVN5%2Bgpjm%2FaIswfzU4A7%2BbUjAuJkIdpAr1oNPcWqnHKozFuaK3rk9R5i0yxM2L6wCcmBQlnhG3JqUlj8DuaQ1hJ%2BOpdVGKKPGjDKP9VX3%2F6r2MKnDREaSARqaDcF%2B1VffFryiPW7XwMRk5Kvcl3DJKHSjHevBKyzzYsVGG8nl90qbvAtJzv3Zm29F14h0fnpqRt90GePUz%2FYhwQwOwObebHPYK%2BLL%2Fwa1ztxMzPO6XgVAxOs1FsVjusvdZFef4wK890sQbEC6UlJTpqh1%2FtWY5CWHfGR4PvyvxThaMzXDIA4rnlIDMCf5PS%2B5KPIltFw61dIkp2xaHZ6cbfxwLaylP2x5Wo6V6DZy8F%2B0dQG8ZtfEHYLrYSdZNEwrM%2FXEdueAARhX3vSfxYmW8fbcj9YT0moJpc%2B66LpvNpAZgNNTtQxh4BoXzsZ%2Fc%2B1NX2ZleKp5Jbiuy5bKiyAGvYMuQ8qvaqvN7ODI8SRq0MOdoDY56Yeu5tl6e3rhn4f5iPCkwPpTgRA40PjkkIWxAGjcHa4%2BAXQPqsx8dMtE%2BYjAIMQqQsDFtgHNMsU5nDBKiAYE4glUJ746jMV8kV8%2B9D9ZFCqAOHrT%2FnTOjMbTkwUuZbK2V3uAN6dp%2FlQnJsbSozHrlyEaxGk3Ks9xhw%2Fsd3LATGpLHKYQZBK9BGLZgywR9z0hrlWdmMN%2B1nGZTFabuvNccRz8c0o8%2BufmHEfRnxBz77jJWeUqiQIberJZYzAkdQ8eWXf17Su0i2kGmc9zrvOfiieKKn2rsRDccByTg%2BFKKRYk5OLBUf%2BaxZ4hoZC0oAJHmjfZvylarYex%2B43SxRq9Ff9SLQUL9k1aOfLLg4wKSeLhhYwrpwe%2FAwt8xZqTqBOzy2P8rSVs2BbJPoNG7rx2ipqTMlFWSuu0JrLTSgsO4UquZaHaOiAYn2Jb2B5ha3w%2FjrBVzr%2FWxg%2BONDnDHVLC7TbKNROXCUSBfpjaipunoZ8Fx3U8ORlbOXqRWegNhqY6KfMCPFL2o%2FreBn94vYczUhkqXKaJG1wGfbrLSESToqh3e%2FwDWH%2BeNkN4YZI1R9o7rTMlSXaSIFo5XV%2FtTErHkeW4x6V3Kt2sR06kvMrHnpkcYFGyjRDhPp7f1SgH0D%2B8J7xjwequSAXuFjAqjeX%2BPa55QsuOgspwFpyXOuvbAhG5M1RuBS%2BJGB2a46xoiazvvrCLbTUlPXbxTyWuaONrWyihAQhvsx0RBzekbT%2B0P8LjOQZgYdDM%2F8k2jf6OzDSPSsWDGMRHEmmv1MiwOGu6cxQpadTuYChepB56J%2BNO%2BC%2B%2Fb2jTnnZuyJDdoTlsRjPWk0XOVjsNdpd%2FuKHTON7bitmAGlKZ6MVAP0bw8XxsWL%2F%2Br51VIPO83oJS1QMpPbvSB8XH4qx1TRGVJac0LO6Uy8gXupPm1qHUHJ6J%2FYx%2B%2FfGVDhiNzPJDB3KkVvpRhYK3NejxeOm0rYhFFU74uyRZ4iU5yCqyxmLJMlSwg7WZfeSjG%2Bry75Spf9X%2BKXnFQu2ZFCGHYqYml%2FITjXg3%2FVhqBQzkf3QXf0mtzfgMrL245ZOrejaLNgkLhmnYhZQcu%2FHa36Q1GWvNWanBRq8xD9JA0CNsIvPShVzFXMnJMwHD4eo0ywGL7m5MV5WNKLjuE%2Fx8QNrM0vmU%2BBhP3KEb6xsANk7QdUHloQ9IgVtbc073UmnGf3iEZ8yPcWy8GkiEytFvapqhcvS9NC5xLPkJn0tarAPlFD228swedoTpTW%2B4NHXMvynAibIC%2B8vaxSJHi1pWoZ%2BF4Blr3NwuPcSvueycHD0q0i3qP%2F6tz46soRRoxVBKwiN2y14KT6qDXfQRQI7vjCAh%2BILYa3oP9ciwiylnS3BPwhrKHfZvryTmSWAZIUBecmPR0Q5ao07iJmXBclUVYEG%2FJ35%2FbOCsDiE%2BvqGrbBDKhwATkcNqabUdrvpsjv5TSsz3QC3%2BSoYSaREFTxOYJqCvgVwEekz8YGZOxwq0XJlYkgp3G9myWpeti7oqEUn6cJ%2BshLyTZcO9JRbdvzdUbQ%2Ftb2%2BY%2Bg1Puj98gkp%2BrlaPZQOrnUXYG7QkVL0rSpmOSRkVQzm8xssJOgzT33TxJmdCtL80GR0qsS0y4KahMBgh%2F%2FaKHcp0o8nS%2BexHhDbL2J8L8TJgZnhRZnxySWOA%2Feyfjrwixou8a8ZTKaluueH9M8uQsVlF0OCa0RomoBl6kY2G335CBQetf4kRbl%2B4jNuWd%2F%2B0%2FfFFzyNK3QwRE06sH%2BrkuLLRUeSe8qtyJwCXg6oXo1zT9ylikO1UEMhZvZptx1cvUqyND1Lwd8ToGAVHCvZ5AfzfRfdeM58TIwFaUSS%2BK6wdX33VGDwnCU1SjnhADYWn8rOLLtpRZQJz3ZPIECjuzJV4ZnSRhlZrZNEkS%2Fl%2Fu%2F0cEE1bG5eB6xnUKQfPFyYk8j6FYNbbRSOWAoc2shErSTLMu0HI%2BZePQfPMwPe2tO6I9T2%2Bl8N6oO66HGBatj3o29Mo2vjCC19a8AnD2VRKzrwKgl6BL7lIfsU2I2zSnmlOsnC5YF66lbXnp%2FtdJs3ytIzBBBzLqDQopdUBPGivYBiU70UWmj3wxsEVykvffu1lBoy1DSQLkNxxOUHcJiBTt8Ij79CrtMzy8sGzeG5Mb1QWBtSCQdJjX0LI5ZIg%2BADVhoUbZ37SjkN0FswC0JVZ%2BoWWzV1RcyUceD4PL3YneThrsh5s8%2BUhca0978rpuabKROzSkktsPUf%2FuF%2Biy7cDUexJYSeT%2FP0Yz%2BKpGOuiMvfTDDMq09CRUuWnW98tjdJWuS2nzDmZkfrloBmXJ6ZOc3j5DTgMCcmuLQGcQEaCQpKuml8%2FNbbX7OiDCGuxI%2B0CEkPPRIryWpsrXkadhImu9GIz0Epg%2FiNBbiO1ccMmrXgcfFwsJ8OjyKrWoVFcBmvcNoDAmMlx8zzAdWl1EZR3%2BpQ%2FY8qx9eWySEWpuXkxC%2FBY6IhBj0ECJWXKEGIvl9vgn0htUtr49yadzOwTAFHpJDJB6lhE2Bc79b%2FM4s479Rs%2Bd5xdp0TWjxcMOOFtudRRZksU%2BA1wMbEBk1BpU6RqLDFkkc%2F4dBepmcfGHmzVbO5BSNEunT8GxDjmQi46L13BL1Fz7PGA0B2y6HJfto2MPnsprLkaqY6fJLoYNRA1jyFx28jMxWm4TrY2OqYBq%2B0ZOToI07ezLouYOmPmvEmV4a6V9qKBgNJPoITcI9FHtyQG5Facr1Pb6IqhrLK4QQK7hW%2BfiFMtPxz94E3lm8o%2Bgv%2B%2FdiQ89kQCVgDXKR6cQV40Ipdp5dnqZblsPBJKF1RVxBkZ4mcSY5JGyDo9cIBFwdon%2BwswNZ6qVtblaykL%2FoeclqKEXnjb3i90rA4QD9fmg6RptzzhmLgB0dUhiWnrfNbTBWwgEdeks4POTzbPQbDyQ1%2BUuf5E9W3Kn2KoP7m2509kmONlhG%2FIubtQTaqQmPa506TZHH%2FNL4CBjU6fHj%2FwU6OwYIJuOjsHCisErDnWDuSLJy4Li7NiMgrMtiaSnDlyxyd%2BJV6MkGU%3D&SignatureNonce=4c63bf1c-d801-4768-a814-7967621aa836&Signature=03bLYTXEoY9SmnjLYjtY5WmA0Mo%3D"
+    }
+  ],
+  "responses": [
+    {
+      "url": "https://www.skildart.cn/",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "document",
+      "contentType": "text/html",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-utils-DSs40KZK.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-reactflow-xoZgvPRl.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/index-C2owbcI1.css",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "contentType": "text/css",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-react-BFJ47zN8.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/vendor-antd-BJqnq-K7.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://v1.cnzz.com/z.js?id=1281479275&async=1",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/images/logo-skildart.svg",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/svg+xml",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/svg+xml",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/top.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/product.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/color.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cdn-static.skildart.cn/homepage_showcase/cloth.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/model",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "fixture": "fixtures/api-model-6136197ca0.json",
+      "error": "",
+      "bytes": 17531
+    },
+    {
+      "url": "https://www.skildart.cn/api/activities",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "fixture": "fixtures/api-activities-96213f897c.json",
+      "error": "",
+      "bytes": 373
+    },
+    {
+      "url": "https://www.skildart.cn/api/subscribe/package/client/list",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "fixture": "fixtures/api-subscribe-package-client-list-0c27ac12ee.json",
+      "error": "",
+      "bytes": 11708
+    },
+    {
+      "url": "https://www.skildart.cn/api/version",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "fixture": "fixtures/api-version-412a5ae285.json",
+      "error": "",
+      "bytes": 84
+    },
+    {
+      "url": "https://z6.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&uuid=a4f82ca5d66198d36ac45176404dd1ea&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "ping",
+      "contentType": "text/html; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/api/canvas/templates/public?page=1&size=20&name=",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "fixture": "fixtures/api-canvas-templates-public-9190c7a61c.json",
+      "error": "",
+      "bytes": 18836
+    },
+    {
+      "url": "https://ei.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&ei=login%7Cview%7Copen%7C0%7C&uuid=a4f82ca5d66198d36ac45176404dd1ea&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "ping",
+      "contentType": "text/html; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://ei.cnzz.com/stat.htm?id=1281479275&r=&lg=en-us&ntime=none&cnzz_eid=1998985132-1783773501-&showp=1440x900&p=https%3A%2F%2Fwww.skildart.cn%2F&ei=pricing%7Cview%7Cmonthly%7C0%7C&t=Skild%20Art%20-%20%E5%85%A8%E7%90%83%E7%94%B5%E5%95%86%E5%95%86%E5%AE%B6%E7%9A%84AI%E8%A7%86%E8%A7%89%E5%A2%9E%E9%95%BF%E5%BC%95%E6%93%8E&umuuid=19f512f95abf56-0cb1b48b357aaa-31687622-13c680-19f512f95ac1bb2&h=1",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "ping",
+      "contentType": "text/html; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/x-javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/jpeg",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://open.weixin.qq.com/connect/qrconnect?appid=wxd2b1b00944d5ae71&scope=snsapi_login&redirect_uri=https%3A%2F%2Fwww.skildart.cn%2Fwechat-callback.html&state=2ec3555d-67a6-4ff4-b9df-9caa52825389&login_type=jssdk&self_redirect=true&styletype=&sizetype=&bgcolor=&rst=&ts=1783773502132&href=https%3A%2F%2Fwww.skildart.cn%2Fwechat-qrcode.css",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "document",
+      "contentType": "text/html; charset=utf-8",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/weui-source/res/2.6.21/weui.min.css",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "contentType": "text/css",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/mp/connect/res/static/css/d2996fda982777b296a54da0555285b9.css",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "contentType": "text/css",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/fed_upload/937b4aa0-2cc5-42ec-81d7-e641da427fff/avatar_default.svg",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/svg+xml",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://res.wx.qq.com/t/wx_fed/cdn_libs/res/jquery/1.11.3/jquery.min.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.skildart.cn/wechat-qrcode.css",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "stylesheet",
+      "contentType": "text/css",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://open.weixin.qq.com/connect/qrcode/071ti5v644uUll2j",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/jpeg",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4?ci-process=snapshot&time=0&format=jpg&width=500&mode=keyframe",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/jpeg",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-test-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/674183567265370112/image/f_721552856515219456.png",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/png",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4?ci-process=snapshot&time=0&format=jpg&width=500&mode=keyframe",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/jpeg",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://localhost.weixin.qq.com:14013/api/check-login",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "xhr",
+      "contentType": "",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cloudauth-device-dualstack.ap-southeast-1.aliyuncs.com/",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "xhr",
+      "contentType": "application/json;charset=utf-8",
+      "fixture": "fixtures/response-85445db147.json",
+      "error": "",
+      "bytes": 420
+    },
+    {
+      "url": "https://thirdwx.qlogo.cn/mmopen/vi_32/uoPXcBWTSV1RB0U0oOIAs2P8Y07GIscTdJlINnibXAMVD2ws8b1PhYWw1Y1HPgDN7mJqo4IFQXdEaUNEmbRhZJXZkiamt1iaRWp4TNxKJicTiawc/132",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/jpeg",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "image",
+      "contentType": "image/webp",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4",
+      "status": 206,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "media",
+      "contentType": "video/mp4",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js",
+      "status": 200,
+      "ok": true,
+      "method": "GET",
+      "resourceType": "script",
+      "contentType": "application/javascript",
+      "fixture": "",
+      "error": ""
+    },
+    {
+      "url": "https://cloudauth-device-dualstack.ap-southeast-1.aliyuncs.com/",
+      "status": 200,
+      "ok": true,
+      "method": "POST",
+      "resourceType": "xhr",
+      "contentType": "application/json;charset=utf-8",
+      "fixture": "fixtures/response-85445db147.json",
+      "error": "",
+      "bytes": 85
+    }
+  ]
+}

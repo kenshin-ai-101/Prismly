@@ -1,0 +1,42 @@
+{
+  "code": 200,
+  "msg": "ok",
+  "data": {
+    "data": [
+      {
+        "id": "719740195578187776",
+        "userId": "696553475743551488",
+        "sourceId": "717945371648724992",
+        "name": "任意照片变模特随拍",
+        "description": "任意照片变模特随拍",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/717944715688939520.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 0,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841045729218560",
+            "name": "创意",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-10T02:30:35Z",
+        "updatedAt": "2026-06-10T02:30:35Z",
+        "isDelete": 0
+      }
+    ],
+    "total": 101,
+    "page": 6,
+    "size": 20
+  }
+}

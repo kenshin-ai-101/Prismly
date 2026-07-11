@@ -107,8 +107,8 @@ function TemplatesPanel({ onApply }: { onApply: (name: string) => void }) {
   const [items, setItems] = useState<{ id: string; name: string; cover?: string }[]>([]);
 
   useEffect(() => {
-    mockApi.listTemplates().then((list) =>
-      setItems(list.slice(0, 4).map((t) => ({ id: t.id, name: t.name, cover: t.coverUrl }))),
+    mockApi.listTemplates().then((res) =>
+      setItems(res.data.slice(0, 4).map((t) => ({ id: t.id, name: t.name, cover: t.coverUrl }))),
     );
   }, []);
 

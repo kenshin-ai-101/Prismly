@@ -23,7 +23,7 @@ export function SubscribeModal() {
       destroyOnHidden
       width="min(1350px, calc(100vw - 32px))"
       className="subscribe-modal"
-      styles={{ content: { borderRadius: 24, padding: '16px 32px', background: 'var(--theme-bg-ui)' } }}
+      styles={{ container: { borderRadius: 24, padding: '16px 32px', background: 'var(--theme-bg-ui)' } }}
       title={<span className="text-2xl sm:text-[40px] font-bold">选择你的增长计划</span>}
       closeIcon={<CloseOutlined />}
     >

@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "name": "Skild Art",
+    "description": "",
+    "source_references": "https://www.skildart.cn/",
+    "created_at": ""
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "",
+      "primary": {
+        "hex": "",
+        "role": ""
+      },
+      "secondary": {
+        "hex": "",
+        "role": ""
+      },
+      "accent": {
+        "hex": "",
+        "role": ""
+      },
+      "neutral": {
+        "scale": "",
+        "usage": ""
+      },
+      "semantic": {
+        "success": "",
+        "warning": "",
+        "error": "",
+        "info": ""
+      },
+      "surface": {
+        "background": "rgb(248, 249, 250)",
+        "card": "",
+        "elevated": ""
+      },
+      "contrast_strategy": ""
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "heading_1": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "heading_2": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "heading_3": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "body": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "body_small": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "caption": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        },
+        "overline": {
+          "size": "",
+          "weight": "",
+          "line_height": "",
+          "tracking": ""
+        }
+      },
+      "font_families": {
+        "heading": "aliyun-captcha-iconfont",
+        "body": "-apple-system",
+        "mono": ""
+      },
+      "font_style_notes": ""
+    },
+    "spacing": {
+      "base_unit": "",
+      "scale": "",
+      "content_density": "",
+      "section_rhythm": ""
+    },
+    "layout": {
+      "grid_system": "",
+      "max_content_width": "",
+      "columns": "",
+      "gutter": "",
+      "breakpoints": "",
+      "alignment_tendency": ""
+    },
+    "shape": {
+      "border_radius": {
+        "small": "",
+        "medium": "",
+        "large": "",
+        "pill": ""
+      },
+      "border_usage": "",
+      "divider_style": ""
+    },
+    "elevation": {
+      "shadow_style": "",
+      "levels": {
+        "low": "",
+        "medium": "",
+        "high": ""
+      },
+      "depth_cues": ""
+    },
+    "iconography": {
+      "style": "",
+      "stroke_weight": "",
+      "size_scale": "",
+      "preferred_set": ""
+    },
+    "motion": {
+      "easing": "",
+      "duration_scale": {
+        "micro": "",
+        "normal": "",
+        "macro": ""
+      },
+      "entrance_pattern": "",
+      "exit_pattern": "",
+      "philosophy": ""
+    },
+    "components": {
+      "button_style": "",
+      "input_style": "",
+      "card_style": "",
+      "navigation_pattern": "",
+      "modal_style": "",
+      "list_style": "",
+      "component_notes": ""
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [],
+      "visual_metaphor": "",
+      "era_influence": "",
+      "genre": "",
+      "personality_traits": [],
+      "adjectives": []
+    },
+    "visual_language": {
+      "complexity": "",
+      "ornamentation": "",
+      "whitespace_usage": "",
+      "visual_weight_distribution": "",
+      "focal_strategy": "",
+      "contrast_level": "",
+      "texture_usage": ""
+    },
+    "composition": {
+      "hierarchy_method": "",
+      "balance_type": "",
+      "flow_direction": "",
+      "grouping_strategy": "",
+      "negative_space_role": ""
+    },
+    "imagery": {
+      "photo_treatment": "",
+      "illustration_style": "",
+      "graphic_elements": "",
+      "pattern_usage": "",
+      "image_shape": ""
+    },
+    "interaction_feel": {
+      "feedback_style": "",
+      "hover_behavior": "",
+      "transition_personality": "",
+      "loading_style": "",
+      "microinteraction_density": ""
+    },
+    "brand_voice_in_ui": {
+      "tone": "",
+      "formality": "",
+      "cta_style": "",
+      "empty_state_approach": "",
+      "error_tone": ""
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "",
+      "performance_tier": "",
+      "fallback_strategy": "",
+      "primary_technology": ""
+    },
+    "background_effects": {
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "color_palette": "",
+        "speed": "",
+        "density": "",
+        "opacity": "",
+        "blend_mode": ""
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "count": "",
+        "shape": "",
+        "size_range": "",
+        "movement_pattern": "",
+        "color_behavior": "",
+        "interaction": "",
+        "spawn_area": ""
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "renderer": "",
+        "lighting": "",
+        "camera": "",
+        "materials": "",
+        "geometry": "",
+        "post_processing": [],
+        "interaction_model": ""
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "uniforms": "",
+        "vertex_manipulation": "",
+        "fragment_output": "",
+        "noise_type": "",
+        "distortion": ""
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "",
+        "depth_range": "",
+        "speed_curve": ""
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": "",
+        "animation_type": "",
+        "scrub_behavior": ""
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": ""
+      }
+    },
+    "text_effects": {
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "split_strategy": "",
+        "animation_per_unit": "",
+        "stagger": "",
+        "effect_style": ""
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "params": {
+        "shape": "",
+        "size": "",
+        "blend_mode": "",
+        "trail": "",
+        "interaction_zone": ""
+      }
+    },
+    "image_effects": {
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "filter_pipeline": "",
+        "hover_transform": "",
+        "reveal_animation": "",
+        "distortion_type": ""
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "",
+      "params": {
+        "blur_radius": "",
+        "transparency": "",
+        "border_treatment": "",
+        "shadow_type": "",
+        "light_source_angle": ""
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "technology": "",
+      "params": {
+        "draw_method": "",
+        "animation_loop": "",
+        "color_scheme": "",
+        "responsiveness": "",
+        "interaction": ""
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "",
+      "description": "",
+      "params": {
+        "animation_method": "",
+        "path_morphing": "",
+        "stroke_animation": "",
+        "filter_effects": ""
+      }
+    },
+    "composite_notes": ""
+  },
+  "_recon_signals": {
+    "fonts": [
+      "aliyun-captcha-iconfont",
+      "-apple-system"
+    ],
+    "color_candidates": [
+      "#1677FF",
+      "#722ED1",
+      "#13C2C2",
+      "#52C41A",
+      "#EB2F96",
+      "#F5222D",
+      "#FA8C16",
+      "#FADB14",
+      "#FA541C",
+      "#2F54EB",
+      "#FAAD14",
+      "#A0D911",
+      "#32e296",
+      "#52c41a",
+      "#faad14",
+      "#ff7825",
+      "#1677ff",
+      "#000",
+      "#fff",
+      "#e6f4ff",
+      "#bae0ff",
+      "#91caff",
+      "#69b1ff",
+      "#4096ff"
+    ],
+    "frameworks": {
+      "react": false,
+      "next": false,
+      "vue": false,
+      "nuxt": false,
+      "svelte": false,
+      "astro": false,
+      "three": false,
+      "gsap": false,
+      "lenis": false
+    },
+    "canvas_count": 0,
+    "css_color_vars": [
+      "--ant-blue: #1677FF",
+      "--ant-purple: #722ED1",
+      "--ant-cyan: #13C2C2",
+      "--ant-green: #52C41A",
+      "--ant-magenta: #EB2F96",
+      "--ant-pink: #EB2F96",
+      "--ant-red: #F5222D",
+      "--ant-orange: #FA8C16",
+      "--ant-yellow: #FADB14",
+      "--ant-volcano: #FA541C",
+      "--ant-geekblue: #2F54EB",
+      "--ant-gold: #FAAD14",
+      "--ant-lime: #A0D911",
+      "--ant-color-primary: #32e296",
+      "--ant-color-success: #52c41a",
+      "--ant-color-warning: #faad14",
+      "--ant-color-error: #ff7825",
+      "--ant-color-info: #1677ff",
+      "--ant-color-link: #1677ff",
+      "--ant-color-text-base: #000",
+      "--ant-color-bg-base: #fff",
+      "--ant-blue-1: #e6f4ff",
+      "--ant-blue-2: #bae0ff",
+      "--ant-blue-3: #91caff",
+      "--ant-blue-4: #69b1ff",
+      "--ant-blue-5: #4096ff",
+      "--ant-blue-6: #1677ff",
+      "--ant-blue-7: #0958d9",
+      "--ant-blue-8: #003eb3",
+      "--ant-blue-9: #002c8c",
+      "--ant-blue-10: #001d66",
+      "--ant-purple-1: #f9f0ff",
+      "--ant-purple-2: #efdbff",
+      "--ant-purple-3: #d3adf7",
+      "--ant-purple-4: #b37feb",
+      "--ant-purple-5: #9254de",
+      "--ant-purple-6: #722ed1",
+      "--ant-purple-7: #531dab",
+      "--ant-purple-8: #391085",
+      "--ant-purple-9: #22075e",
+      "--ant-purple-10: #120338",
+      "--ant-cyan-1: #e6fffb",
+      "--ant-cyan-2: #b5f5ec",
+      "--ant-cyan-3: #87e8de",
+      "--ant-cyan-4: #5cdbd3",
+      "--ant-cyan-5: #36cfc9",
+      "--ant-cyan-6: #13c2c2",
+      "--ant-cyan-7: #08979c",
+      "--ant-cyan-8: #006d75",
+      "--ant-cyan-9: #00474f",
+      "--ant-cyan-10: #002329",
+      "--ant-green-1: #f6ffed",
+      "--ant-green-2: #d9f7be",
+      "--ant-green-3: #b7eb8f",
+      "--ant-green-4: #95de64",
+      "--ant-green-5: #73d13d",
+      "--ant-green-6: #52c41a",
+      "--ant-green-7: #389e0d",
+      "--ant-green-8: #237804",
+      "--ant-green-9: #135200",
+      "--ant-green-10: #092b00",
+      "--ant-magenta-1: #fff0f6",
+      "--ant-magenta-2: #ffd6e7",
+      "--ant-magenta-3: #ffadd2",
+      "--ant-magenta-4: #ff85c0",
+      "--ant-magenta-5: #f759ab",
+      "--ant-magenta-6: #eb2f96",
+      "--ant-magenta-7: #c41d7f",
+      "--ant-magenta-8: #9e1068",
+      "--ant-magenta-9: #780650",
+      "--ant-magenta-10: #520339",
+      "--ant-pink-1: #fff0f6",
+      "--ant-pink-2: #ffd6e7",
+      "--ant-pink-3: #ffadd2",
+      "--ant-pink-4: #ff85c0",
+      "--ant-pink-5: #f759ab",
+      "--ant-pink-6: #eb2f96",
+      "--ant-pink-7: #c41d7f",
+      "--ant-pink-8: #9e1068",
+      "--ant-pink-9: #780650",
+      "--ant-pink-10: #520339",
+      "--ant-red-1: #fff1f0",
+      "--ant-red-2: #ffccc7",
+      "--ant-red-3: #ffa39e",
+      "--ant-red-4: #ff7875",
+      "--ant-red-5: #ff4d4f",
+      "--ant-red-6: #f5222d",
+      "--ant-red-7: #cf1322",
+      "--ant-red-8: #a8071a",
+      "--ant-red-9: #820014",
+      "--ant-red-10: #5c0011",
+      "--ant-orange-1: #fff7e6",
+      "--ant-orange-2: #ffe7ba",
+      "--ant-orange-3: #ffd591",
+      "--ant-orange-4: #ffc069",
+      "--ant-orange-5: #ffa940",
+      "--ant-orange-6: #fa8c16",
+      "--ant-orange-7: #d46b08",
+      "--ant-orange-8: #ad4e00",
+      "--ant-orange-9: #873800",
+      "--ant-orange-10: #612500",
+      "--ant-yellow-1: #feffe6",
+      "--ant-yellow-2: #ffffb8",
+      "--ant-yellow-3: #fffb8f",
+      "--ant-yellow-4: #fff566",
+      "--ant-yellow-5: #ffec3d",
+      "--ant-yellow-6: #fadb14",
+      "--ant-yellow-7: #d4b106",
+      "--ant-yellow-8: #ad8b00",
+      "--ant-yellow-9: #876800",
+      "--ant-yellow-10: #614700",
+      "--ant-volcano-1: #fff2e8",
+      "--ant-volcano-2: #ffd8bf",
+      "--ant-volcano-3: #ffbb96",
+      "--ant-volcano-4: #ff9c6e",
+      "--ant-volcano-5: #ff7a45",
+      "--ant-volcano-6: #fa541c",
+      "--ant-volcano-7: #d4380d",
+      "--ant-volcano-8: #ad2102",
+      "--ant-volcano-9: #871400",
+      "--ant-volcano-10: #610b00",
+      "--ant-geekblue-1: #f0f5ff",
+      "--ant-geekblue-2: #d6e4ff",
+      "--ant-geekblue-3: #adc6ff",
+      "--ant-geekblue-4: #85a5ff",
+      "--ant-geekblue-5: #597ef7",
+      "--ant-geekblue-6: #2f54eb",
+      "--ant-geekblue-7: #1d39c4",
+      "--ant-geekblue-8: #10239e",
+      "--ant-geekblue-9: #061178",
+      "--ant-geekblue-10: #030852",
+      "--ant-gold-1: #fffbe6",
+      "--ant-gold-2: #fff1b8",
+      "--ant-gold-3: #ffe58f",
+      "--ant-gold-4: #ffd666",
+      "--ant-gold-5: #ffc53d",
+      "--ant-gold-6: #faad14",
+      "--ant-gold-7: #d48806",
+      "--ant-gold-8: #ad6800",
+      "--ant-gold-9: #874d00",
+      "--ant-gold-10: #613400",
+      "--ant-lime-1: #fcffe6",
+      "--ant-lime-2: #f4ffb8",
+      "--ant-lime-3: #eaff8f",
+      "--ant-lime-4: #d3f261",
+      "--ant-lime-5: #bae637",
+      "--ant-lime-6: #a0d911",
+      "--ant-lime-7: #7cb305",
+      "--ant-lime-8: #5b8c00",
+      "--ant-lime-9: #3f6600",
+      "--ant-lime-10: #254000",
+      "--ant-color-shadow: #000",
+      "--ant-color-text: rgba(0,0,0,0.88)",
+      "--ant-color-text-secondary: rgba(0,0,0,0.65)",
+      "--ant-color-text-tertiary: rgba(0,0,0,0.45)",
+      "--ant-color-text-quaternary: rgba(0,0,0,0.25)",
+      "--ant-color-fill: rgba(0,0,0,0.15)",
+      "--ant-color-fill-secondary: rgba(0,0,0,0.06)",
+      "--ant-color-fill-tertiary: rgba(0,0,0,0.04)",
+      "--ant-color-fill-quaternary: rgba(0,0,0,0.02)",
+      "--ant-color-bg-solid: rgb(0,0,0)",
+      "--ant-color-bg-solid-hover: rgba(0,0,0,0.75)",
+      "--ant-color-bg-solid-active: rgba(0,0,0,0.95)",
+      "--ant-color-bg-layout: #f5f5f5",
+      "--ant-color-bg-container: #ffffff",
+      "--ant-color-bg-elevated: #ffffff",
+      "--ant-color-bg-spotlight: rgba(0,0,0,0.85)",
+      "--ant-color-border: #d9d9d9",
+      "--ant-color-border-disabled: #d9d9d9",
+      "--ant-color-border-secondary: #f0f0f0",
+      "--ant-color-primary-bg: #f0fff6",
+      "--ant-color-primary-bg-hover: #dbffeb",
+      "--ant-color-primary-border: #b3ffd6",
+      "--ant-color-primary-border-hover: #88fcc2",
+      "--ant-color-primary-hover: #5bf0aa",
+      "--ant-color-primary-active: #20bd7e",
+      "--ant-color-primary-text-hover: #5bf0aa",
+      "--ant-color-primary-text: #32e296"
+    ]
+  },
+  "_scaffold_note": "best-effort 预填来自 recon。font_families/surface.background/visual_effects 已据真实信号填写；color 的 primary/secondary/accent 角色需人工从 _recon_signals.color_candidates 指派；所有 \"\" 字段需人工 Analyze 补全(见 references/design-dna.md)。确认无误后可删除 _recon_signals 与本说明。"
+}

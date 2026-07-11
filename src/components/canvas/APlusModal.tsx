@@ -146,7 +146,7 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
       footer={null}
       maskClosable={false}
       className="aplus-modal"
-      styles={{ content: { padding: 0, overflow: 'hidden', borderRadius: 24, background: 'var(--theme-bg-ui)' } }}
+      styles={{ container: { padding: 0, overflow: 'hidden', borderRadius: 24, background: 'var(--theme-bg-ui)' } }}
       destroyOnHidden
     >
       <div className="aplus-content aplus-main relative">

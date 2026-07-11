@@ -6,15 +6,26 @@
  */
 
 import type { CanvasProject, QuickStartItem, TemplateItem, TemplateTag } from '@/types';
+import type { TemplatePublicDetail } from '@/utils/templateFlow';
+import { elementsToFlow } from '@/utils/templateFlow';
+import { useCanvasStore } from '@/store/canvasStore';
+import projectsSeedFixture from '../../RECON/fixtures/canvas-projects-seed.json';
 import quickStartFixture from '../../RECON/fixtures/quick-start-public.json';
 import templateTagsFixture from '../../RECON/fixtures/template-tags-public.json';
 import templatesFixture from '../../RECON/fixtures/templates-public.json';
 
 const PROJECTS_KEY = 'martskill_projects';
+const PROJECTS_SEED_VERSION = 'v2-recent-projects';
+const SEED_VERSION_KEY = 'martskill_projects_seed_version';
 const delay = (ms = 300) => new Promise((r) => setTimeout(r, ms));
 
 function loadProjects(): CanvasProject[] {
   try {
+    const seedVersion = localStorage.getItem(SEED_VERSION_KEY);
+    if (seedVersion !== PROJECTS_SEED_VERSION) {
+      localStorage.setItem(SEED_VERSION_KEY, PROJECTS_SEED_VERSION);
+      return seedProjects();
+    }
     const raw = localStorage.getItem(PROJECTS_KEY);
     return raw ? (JSON.parse(raw) as CanvasProject[]) : seedProjects();
   } catch {
@@ -27,7 +38,7 @@ function saveProjects(list: CanvasProject[]) {
 }
 
 function seedProjects(): CanvasProject[] {
-  const list: CanvasProject[] = [];
+  const list: CanvasProject[] = projectsSeedFixture.projects.map((p) => ({ ...p }));
   saveProjects(list);
   return list;
 }
@@ -42,11 +53,30 @@ const TEMPLATES: TemplateItem[] = templatesFixture.templates.map((t) => ({
   name: t.name,
   description: t.description,
   coverUrl: t.coverUrl,
-  tagId: t.tagId,
-  tagName: TEMPLATE_TAGS.find((tag) => tag.id === t.tagId)?.name ?? '',
+  coverUrls: t.coverUrls ?? [t.coverUrl],
+  categoryTagIds: t.categoryTagIds ?? [],
+  userTags: t.userTags ?? [],
   tags: t.tags,
   importCount: t.importCount,
 }));
+
+const TEMPLATE_PAGE_SIZE = 20;
+
+const templateDetailCache = new Map<string, TemplatePublicDetail>();
+
+async function fetchTemplatePublicDetail(id: string): Promise<TemplatePublicDetail | null> {
+  if (templateDetailCache.has(id)) return templateDetailCache.get(id)!;
+  try {
+    const res = await fetch(`/skildart-api/canvas/templates/public/${id}`);
+    if (!res.ok) return null;
+    const json = (await res.json()) as { code?: number; data?: TemplatePublicDetail };
+    if (json.code !== 200 || !json.data) return null;
+    templateDetailCache.set(id, json.data);
+    return json.data;
+  } catch {
+    return null;
+  }
+}
 
 const QUICK_START: QuickStartItem[] = quickStartFixture.data.map((item) => ({
   id: String(item.id),
@@ -117,12 +147,49 @@ export const mockApi = {
     return TEMPLATE_TAGS;
   },
 
-  async listTemplates(tagId = 'all', search = '') {
+  async listTemplates(tagId = 'all', search = '', page = 1, pageSize = TEMPLATE_PAGE_SIZE) {
     await delay(200);
     let list = [...TEMPLATES];
-    if (tagId !== 'all') list = list.filter((t) => t.tagId === tagId);
+    if (tagId !== 'all') {
+      list = list.filter((t) => t.categoryTagIds.includes(tagId));
+    }
     const q = search.trim().toLowerCase();
     if (q) list = list.filter((t) => t.name.toLowerCase().includes(q));
-    return list;
+    const start = (page - 1) * pageSize;
+    const data = list.slice(start, start + pageSize);
+    return {
+      data,
+      total: list.length,
+      hasMore: start + pageSize < list.length,
+    };
+  },
+
+  async getTemplatePublicDetail(id: string): Promise<TemplatePublicDetail | null> {
+    await delay(150);
+    const remote = await fetchTemplatePublicDetail(id);
+    if (remote) return remote;
+
+    const fallback = TEMPLATES.find((t) => t.id === id);
+    if (!fallback) return null;
+    return {
+      info: {
+        id: fallback.id,
+        name: fallback.name,
+        description: fallback.description,
+      },
+      elements: [],
+    };
+  },
+
+  async importTemplate(canvasId: string, tmplId: string) {
+    await delay(300);
+    const detail = await fetchTemplatePublicDetail(tmplId);
+    if (!detail?.elements?.length) {
+      throw new Error('模板数据不可用');
+    }
+    const { nodes, edges } = elementsToFlow(detail.elements, { interactive: true });
+    useCanvasStore.getState().setNodes(nodes);
+    useCanvasStore.getState().setEdges(edges);
+    return { canvasId, tmplId, nodeCount: nodes.length };
   },
 };

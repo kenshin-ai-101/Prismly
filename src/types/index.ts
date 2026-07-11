@@ -15,13 +15,19 @@ export interface CanvasProject {
   createdAt: string;
 }
 
+export interface TemplateUserTag {
+  id: string;
+  name: string;
+}
+
 export interface TemplateItem {
   id: string;
   name: string;
   description: string;
   coverUrl: string;
-  tagId: string;
-  tagName: string;
+  coverUrls: string[];
+  categoryTagIds: string[];
+  userTags: TemplateUserTag[];
   tags?: string[];
   importCount?: number;
   ownerName?: string;

@@ -1,14 +1,14 @@
 /**
  * [INPUT]: 依赖 mockApi、workbench 子组件、RegisterWorkbenchHandlers
  * [OUTPUT]: 对外提供 WorkbenchPage 默认导出
- * [POS]: pages/workbench 核心页，对齐 Cfe 布局与 B1e 电商引导弹窗
+ * [POS]: pages/workbench 核心页，对齐 Cfe 布局；灵感广场对齐 Vx+cne（真 API 素材 + 悬停展开卡片）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Drawer, Empty, Modal, Spin, message } from 'antd';
-import { QuestionCircleOutlined, RightOutlined, SearchOutlined } from '@ant-design/icons';
+import { CloseOutlined, RightOutlined, SearchOutlined } from '@ant-design/icons';
 import { AnimatePresence, motion } from 'framer-motion';
 import { mockApi } from '@/services/mockApi';
 import type { CanvasProject, TemplateItem } from '@/types';
@@ -25,6 +25,9 @@ import { ProjectCard } from '@/components/workbench/ProjectCard';
 import { ProjectsPanel } from '@/components/workbench/ProjectsPanel';
 import { QuickStartCard } from '@/components/workbench/QuickStartCard';
 import { TemplateCard } from '@/components/workbench/TemplateCard';
+import { TemplateGuideTrigger } from '@/components/workbench/TemplateGuideTrigger';
+import { TemplateMasonry } from '@/components/workbench/TemplateMasonry';
+import { TemplatePreviewModal } from '@/components/workbench/TemplatePreviewModal';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useQuickStart } from '@/hooks/useQuickStart';
 
@@ -40,17 +43,52 @@ export default function WorkbenchPage() {
   const [sending, setSending] = useState(false);
   const [templates, setTemplates] = useState<TemplateItem[]>([]);
   const [loadingTemplates, setLoadingTemplates] = useState(true);
+  const [loadingMoreTemplates, setLoadingMoreTemplates] = useState(false);
+  const [hasMoreTemplates, setHasMoreTemplates] = useState(false);
+  const [templatePage, setTemplatePage] = useState(1);
+  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(null);
+  const [applyingTemplateId, setApplyingTemplateId] = useState<string | null>(null);
+  const [previewTemplate, setPreviewTemplate] = useState<TemplateItem | null>(null);
   const [activeTag, setActiveTag] = useState('all');
   const [templateSearch, setTemplateSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
+  const templateSearchRef = useRef<HTMLInputElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerView, setDrawerView] = useState<'project' | 'assets'>('project');
   const [faqOpen, setFaqOpen] = useState(false);
-  const [templateGuideOpen, setTemplateGuideOpen] = useState(false);
   const [ecomGuideOpen, setEcomGuideOpen] = useState(false);
   const [guideTarget, setGuideTarget] = useState<EcommerceGuideTarget | null>(null);
-  const [visibleTemplateCount, setVisibleTemplateCount] = useState(8);
   const tags = mockApi.getTemplateTags();
+
+  const loadTemplates = useCallback(async () => {
+    setLoadingTemplates(true);
+    setTemplatePage(1);
+    setActiveTemplateId(null);
+    try {
+      const res = await mockApi.listTemplates(activeTag, templateSearch, 1);
+      setTemplates(res.data);
+      setHasMoreTemplates(res.hasMore);
+    } finally {
+      setLoadingTemplates(false);
+    }
+  }, [activeTag, templateSearch]);
+
+  const loadMoreTemplates = useCallback(async () => {
+    if (loadingMoreTemplates || !hasMoreTemplates) return;
+    setLoadingMoreTemplates(true);
+    try {
+      const nextPage = templatePage + 1;
+      const res = await mockApi.listTemplates(activeTag, templateSearch, nextPage);
+      setTemplates((prev) => {
+        const seen = new Set(prev.map((item) => item.id));
+        return [...prev, ...res.data.filter((item) => !seen.has(item.id))];
+      });
+      setTemplatePage(nextPage);
+      setHasMoreTemplates(res.hasMore);
+    } finally {
+      setLoadingMoreTemplates(false);
+    }
+  }, [activeTag, hasMoreTemplates, loadingMoreTemplates, templatePage, templateSearch]);
 
   const loadRecent = useCallback(async () => {
     setLoadingRecent(true);
@@ -62,16 +100,6 @@ export default function WorkbenchPage() {
     }
   }, []);
 
-  const loadTemplates = useCallback(async () => {
-    setLoadingTemplates(true);
-    try {
-      setTemplates(await mockApi.listTemplates(activeTag, templateSearch));
-      setVisibleTemplateCount(8);
-    } finally {
-      setLoadingTemplates(false);
-    }
-  }, [activeTag, templateSearch]);
-
   useEffect(() => {
     loadRecent();
   }, [loadRecent]);
@@ -81,10 +109,10 @@ export default function WorkbenchPage() {
     return () => clearTimeout(t);
   }, [loadTemplates]);
 
-  const createAndGo = async (name = '未命名', extra = '') => {
+  const createAndGo = async (name = '未命名', extra = '', description = '') => {
     setCreating(true);
     try {
-      const p = await mockApi.createProject(name);
+      const p = await mockApi.createProject(name, description);
       navigate(`/canvas/${p.id}?openCanvas=true${extra}`);
     } catch {
       message.error('创建画布失败');
@@ -177,7 +205,73 @@ export default function WorkbenchPage() {
     [],
   );
 
-  const visibleTemplates = templates.slice(0, visibleTemplateCount);
+  const applyTemplate = useCallback(
+    async (template: TemplateItem) => {
+      if (isMobile) {
+        showPcTip();
+        return;
+      }
+      setApplyingTemplateId(template.id);
+      try {
+        await createAndGo(
+          template.name,
+          `&templateId=${template.id}`,
+          template.description,
+        );
+        setPreviewTemplate(null);
+      } finally {
+        setApplyingTemplateId(null);
+      }
+    },
+    [createAndGo, isMobile, showPcTip],
+  );
+
+  const handleTemplateView = useCallback(
+    (template: TemplateItem) => {
+      if (isMobile) {
+        showPcTip();
+        return;
+      }
+      setPreviewTemplate(template);
+    },
+    [isMobile, showPcTip],
+  );
+
+  const handleTemplateApply = applyTemplate;
+
+  const tagButtons = (
+    <>
+      <Button
+        size="small"
+        type="text"
+        className={`rounded-full h-9 px-4 shrink-0 ${
+          activeTag === 'all'
+            ? 'bg-[var(--theme-bg-gray)] font-medium text-[var(--theme-text-color)]'
+            : 'text-[var(--theme-text-color-2)]'
+        }`}
+        onClick={() => setActiveTag('all')}
+      >
+        全部
+      </Button>
+      {tags
+        .filter((tag) => tag.id !== 'all')
+        .map((tag) => (
+          <Button
+            key={tag.id}
+            size="small"
+            type="text"
+            className={`rounded-full h-9 px-4 shrink-0 ${
+              activeTag === tag.id
+                ? 'bg-[var(--theme-bg-gray)] font-medium text-[var(--theme-text-color)]'
+                : 'text-[var(--theme-text-color-2)]'
+            }`}
+            onClick={() => setActiveTag(tag.id)}
+          >
+            {tag.name}
+          </Button>
+        ))}
+    </>
+  );
 
   return (
     <>
@@ -255,104 +349,134 @@ export default function WorkbenchPage() {
         )}
 
         <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-medium text-[18px] text-[var(--theme-text-color)]">最近项目</h2>
-            <Button type="text" className="hidden sm:flex items-center text-sm text-[var(--theme-text-color-2)]" onClick={() => openDrawer('project')}>
-              全部记录 <RightOutlined />
+          <div className="flex items-center justify-between text-[var(--theme-text-color)] text-base">
+            <h2 className="font-medium text-[18px]">最近项目</h2>
+            <Button
+              type="text"
+              className="hidden sm:flex items-center text-sm text-[var(--theme-text-color-2)] bg-transparent"
+              disabled={loadingRecent}
+              onClick={() => openDrawer('project')}
+            >
+              全部记录 <RightOutlined className="block text-base" />
             </Button>
           </div>
-          <div className="overflow-x-auto scrollbar-hide flex gap-3 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-            <div className="w-[140px] sm:w-auto aspect-square shrink-0 sm:shrink rounded-[20px] overflow-hidden">
+          <div className="overflow-x-auto [&::-webkit-scrollbar]:hidden sm:overflow-hidden flex gap-3 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 sm:gap-x-3.5 sm:gap-y-0 sm:mb-7 sm:grid-rows-[auto] sm:auto-rows-[minmax(0,0px)] sm:*:min-h-0">
+            <div className="w-32 h-32 sm:w-auto sm:h-auto aspect-square shrink-0 sm:shrink rounded-[20px] overflow-hidden">
               <CreateProjectCard onClick={() => createAndGo()} loading={creating} />
             </div>
-            {loadingRecent
-              ? Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="w-[140px] sm:w-auto shrink-0 animate-pulse aspect-square rounded-[20px] bg-[var(--theme-bg-base)]" />
-                ))
-              : recentProjects.map((p) => (
-                  <ProjectCard
-                    key={p.id}
-                    id={p.id}
-                    title={p.name}
-                    coverUrls={p.coverUrls}
-                    updateAt={p.updatedAt}
-                    compact
-                    onClick={() => navigate(`/canvas/${p.id}?openCanvas=true`)}
-                    onNameChange={(id, name) => mockApi.renameProject(id, name).then(loadRecent)}
-                  />
-                ))}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {loadingRecent
+                ? Array.from({ length: 5 }).map((_, i) => (
+                    <motion.div
+                      key={`skeleton-${i}`}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                      transition={{ duration: 0.25, delay: i * 0.05 }}
+                      className="w-32 sm:w-auto shrink-0 sm:shrink flex flex-col gap-2"
+                    >
+                      <div className="w-full aspect-square rounded-[20px] bg-[var(--theme-bg-base)] animate-pulse" />
+                      <div className="h-4 w-2/3 mx-2.5 rounded bg-[var(--theme-bg-base)] animate-pulse" />
+                      <div className="h-3 w-1/3 mx-2.5 rounded bg-[var(--theme-bg-base)] animate-pulse" />
+                    </motion.div>
+                  ))
+                : recentProjects.map((p, i) => (
+                    <motion.div
+                      key={p.id}
+                      layout
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                      transition={{ duration: 0.25, delay: Math.min(i * 0.04, 0.24) }}
+                      className="w-32 sm:w-auto shrink-0 sm:shrink"
+                    >
+                      <ProjectCard
+                        id={p.id}
+                        title={p.name}
+                        coverUrls={p.coverUrls}
+                        coverType={p.coverType}
+                        updateAt={p.updatedAt}
+                        variant="recent"
+                        onClick={() => navigate(`/canvas/${p.id}?openCanvas=true`)}
+                        onNameChange={(id, name) => mockApi.renameProject(id, name).then(loadRecent)}
+                      />
+                    </motion.div>
+                  ))}
+            </AnimatePresence>
           </div>
         </section>
 
-        <section id="inspiration" className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-2">
-              <h2 className="font-medium text-[18px] text-[var(--theme-text-color)]">灵感广场</h2>
-              <button type="button" className="text-[var(--theme-text-color-3)] hover:text-[var(--theme-text-color)]" onClick={() => setTemplateGuideOpen(true)} aria-label="如何使用模板">
-                <QuestionCircleOutlined />
-              </button>
+        <section id="inspiration" className="inspiration-templates flex flex-col gap-3 relative">
+          <div className="flex items-center justify-between text-[var(--theme-text-color)] text-base">
+            <div className="flex items-center gap-1.5">
+              <h2 className="font-medium text-[18px]">灵感广场</h2>
+              <TemplateGuideTrigger />
             </div>
-            <div className="flex items-center gap-1 min-w-0 flex-1 justify-end">
+            <div className="flex items-center gap-1 min-w-0 overflow-hidden">
               {showSearch ? (
-                <div className="flex items-center h-9 rounded-full bg-[var(--theme-bg-gray)] px-3 gap-2 w-52">
-                  <SearchOutlined className="text-[var(--theme-text-color-3)]" />
+                <div className="flex items-center h-9 rounded-full bg-[var(--theme-bg-gray)] px-3 gap-2 w-52 shrink-0">
                   <input
-                    autoFocus
+                    ref={templateSearchRef}
                     value={templateSearch}
                     onChange={(e) => setTemplateSearch(e.target.value)}
-                    onBlur={() => !templateSearch && setShowSearch(false)}
+                    onBlur={() => {
+                      if (!templateSearch) setShowSearch(false);
+                    }}
                     placeholder="搜索模板标题"
-                    className="flex-1 min-w-0 bg-transparent outline-none text-sm"
+                    className="flex-1 min-w-0 bg-transparent outline-none text-sm text-[var(--theme-text-color)] placeholder:text-[var(--theme-text-color-2)]"
+                  />
+                  <CloseOutlined
+                    className={`w-4 h-4 shrink-0 cursor-pointer ${
+                      showSearch ? 'text-[var(--theme-text-base)]' : 'text-[var(--theme-text-color-2)]'
+                    }`}
+                    onClick={() => {
+                      setTemplateSearch('');
+                      setShowSearch(false);
+                    }}
                   />
                 </div>
               ) : (
-                <button type="button" className="w-8 h-8 rounded-full hover:bg-[var(--theme-bg-gray)] flex items-center justify-center text-[var(--theme-text-color-2)]" onClick={() => setShowSearch(true)}>
-                  <SearchOutlined />
+                <button
+                  type="button"
+                  className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-[var(--theme-bg-gray)] text-[var(--theme-text-color-2)] hover:text-[var(--theme-text-color)] transition-colors cursor-pointer shrink-0"
+                  onClick={() => {
+                    setShowSearch(true);
+                    setTimeout(() => templateSearchRef.current?.focus(), 50);
+                  }}
+                >
+                  <SearchOutlined className="w-4 h-4" />
                 </button>
               )}
-              <div className="hidden sm:flex gap-1 overflow-x-auto scrollbar-hide max-w-[520px]">
-                {tags.map((tag) => (
-                  <Button
-                    key={tag.id}
-                    size="small"
-                    type="text"
-                    className={`rounded-full h-9 px-4 shrink-0 ${activeTag === tag.id ? 'bg-[var(--theme-bg-gray)] font-medium' : 'text-[var(--theme-text-color-2)]'}`}
-                    onClick={() => setActiveTag(tag.id)}
-                  >
-                    {tag.name}
-                  </Button>
-                ))}
-              </div>
+              <div className="hidden sm:flex gap-1 overflow-x-auto scrollbar-hide">{tagButtons}</div>
             </div>
           </div>
-          <div className="flex sm:hidden gap-1 overflow-x-auto scrollbar-hide">
-            {tags.map((tag) => (
-              <Button key={tag.id} size="small" type="text" className={`rounded-full h-9 px-4 shrink-0 ${activeTag === tag.id ? 'bg-[var(--theme-bg-gray)] font-medium' : ''}`} onClick={() => setActiveTag(tag.id)}>
-                {tag.name}
-              </Button>
-            ))}
-          </div>
-          <Spin spinning={loadingTemplates}>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-              {visibleTemplates.length === 0 ? (
-                <div className="col-span-full py-12"><Empty description="暂无模板" /></div>
+          <div className="flex sm:hidden gap-1 overflow-x-auto scrollbar-hide">{tagButtons}</div>
+          <Spin spinning={loadingTemplates} wrapperClassName="inspiration-templates">
+            <div className="min-h-[150px]">
+              {templates.length === 0 ? (
+                <div className="py-12">
+                  <Empty description="暂无模板" />
+                </div>
               ) : (
-                visibleTemplates.map((tpl) => (
-                  <TemplateCard
-                    key={tpl.id}
-                    name={tpl.name}
-                    coverUrl={tpl.coverUrl}
-                    tags={tpl.tags}
-                    importCount={tpl.importCount}
-                    onPreview={() => Modal.info({ title: tpl.name, content: tpl.description, centered: true, width: 480 })}
-                    onApply={() => createAndGo(tpl.name, `&templateId=${tpl.id}`)}
-                  />
-                ))
+                <TemplateMasonry
+                  templates={templates}
+                  renderItem={(tpl) => (
+                    <TemplateCard
+                      template={tpl}
+                      isMobile={isMobile}
+                      activeItemId={activeTemplateId}
+                      applyingId={applyingTemplateId}
+                      onToggleActive={(id) => setActiveTemplateId((prev) => (prev === id ? null : id))}
+                      onView={handleTemplateView}
+                      onApply={handleTemplateApply}
+                    />
+                  )}
+                />
               )}
             </div>
-            {templates.length > visibleTemplateCount && (
-              <div className="flex justify-center pt-4">
-                <Button type="text" className="text-[var(--theme-text-color-2)]" onClick={() => setVisibleTemplateCount((n) => n + 8)}>
+            {hasMoreTemplates && (
+              <div className="flex justify-center mt-4">
+                <Button loading={loadingMoreTemplates} onClick={loadMoreTemplates}>
                   加载更多
                 </Button>
               </div>
@@ -380,13 +504,15 @@ export default function WorkbenchPage() {
         onCancel={handleGuideCancel}
       />
 
-      <Modal title="如何使用模板" open={templateGuideOpen} onCancel={() => setTemplateGuideOpen(false)} footer={null} centered>
-        <ol className="list-decimal pl-5 space-y-2 text-sm text-[var(--theme-text-color-2)]">
-          <li>在灵感广场浏览模板，点击「查看」了解详情</li>
-          <li>点击「应用」自动创建项目并导入模板节点</li>
-          <li>在画布中调整参数后点击「立即生成」</li>
-        </ol>
-      </Modal>
+      <TemplatePreviewModal
+        open={!!previewTemplate}
+        tmplId={previewTemplate?.id ?? null}
+        applyLoading={applyingTemplateId === previewTemplate?.id}
+        onClose={() => setPreviewTemplate(null)}
+        onApply={() => {
+          if (previewTemplate) void applyTemplate(previewTemplate);
+        }}
+      />
     </>
   );
 }

@@ -1,0 +1,74 @@
+{
+  "source": "/Users/kenshin/Projects/MartSkill/RECON/original-v3-recon.json",
+  "url": "https://www.skildart.cn/",
+  "allExternal": false,
+  "total": 7,
+  "ok": 7,
+  "error": 0,
+  "assets": [
+    {
+      "type": "script",
+      "url": "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+      "status": "ok",
+      "bytes": 2023143,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/index-DrnHKJO4-982d2e62d7.js"
+    },
+    {
+      "type": "stylesheet",
+      "url": "https://www.skildart.cn/assets/index-C2owbcI1.css",
+      "status": "ok",
+      "bytes": 267023,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/index-C2owbcI1-f344d94ee5.css"
+    },
+    {
+      "type": "image",
+      "url": "https://www.skildart.cn/images/logo-skildart.svg",
+      "alt": "SkilArt-logo",
+      "width": 50,
+      "height": 14,
+      "status": "ok",
+      "bytes": 2081,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/logo-skildart-3321dbbd39.svg"
+    },
+    {
+      "type": "image",
+      "url": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+      "alt": "",
+      "width": 90,
+      "height": 90,
+      "status": "ok",
+      "bytes": 19311,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/hero_other-LJb2yCJU-b455782b16.png"
+    },
+    {
+      "type": "image",
+      "url": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+      "alt": "",
+      "width": 90,
+      "height": 90,
+      "status": "ok",
+      "bytes": 17736,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/hero_other1-DeDgvbvO-5a064f1e9c.png"
+    },
+    {
+      "type": "image",
+      "url": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+      "alt": "",
+      "width": 90,
+      "height": 90,
+      "status": "ok",
+      "bytes": 14378,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/hero_other2-BsYI6ZJR-425e878722.png"
+    },
+    {
+      "type": "image",
+      "url": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+      "alt": "",
+      "width": 90,
+      "height": 90,
+      "status": "ok",
+      "bytes": 16769,
+      "file": "/Users/kenshin/Projects/MartSkill/RECON/assets/original/www.skildart.cn/hero_other3-BKcQpBT9-6da7684b6f.png"
+    }
+  ]
+}

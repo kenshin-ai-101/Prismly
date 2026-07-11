@@ -78,7 +78,7 @@ const defaultSessionId = 'session-default';
 export const useCanvasStore = create<CanvasStore>((set, get) => ({
   nodes: defaultNodes,
   edges: defaultEdges,
-  sessions: [{ id: defaultSessionId, name: '默认会话', createdAt: Date.now() }],
+  sessions: [{ id: defaultSessionId, name: '未命名会话', createdAt: Date.now() }],
   selectedSessionId: defaultSessionId,
   messages: [],
   setNodes: (nodes) => set({ nodes }),
@@ -110,7 +110,7 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       nodes: defaultNodes,
       edges: defaultEdges,
       messages: [],
-      sessions: [{ id: defaultSessionId, name: '默认会话', createdAt: Date.now() }],
+      sessions: [{ id: defaultSessionId, name: '未命名会话', createdAt: Date.now() }],
       selectedSessionId: defaultSessionId,
     }),
 }));

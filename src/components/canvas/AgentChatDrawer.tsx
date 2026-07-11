@@ -58,7 +58,8 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
     selectSession,
   } = useCanvasStore();
 
-  const [open, setOpen] = useState(!fullscreen);
+  // SOURCE: e1e defaultOpen=false；fullscreen 时自动展开
+  const [open, setOpen] = useState(false);
   const [width, setWidth] = useState(DEFAULT_DRAWER_WIDTH);
   const [resizing, setResizing] = useState(false);
   const [input, setInput] = useState('');
@@ -80,7 +81,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   }, [open, width, fullscreen]);
 
   useEffect(() => {
-    if (fullscreen) setOpen(true);
+    setOpen(fullscreen);
   }, [fullscreen]);
 
   useEffect(() => {

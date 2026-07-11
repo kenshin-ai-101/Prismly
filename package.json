@@ -11,8 +11,9 @@
   "dependencies": {
     "@ant-design/icons": "^6.0.0",
     "@xyflow/react": "^12.6.0",
-    "antd": "^5.25.0",
+    "antd": "^6.5.0",
     "dayjs": "^1.11.13",
+    "fast-average-color": "^9.5.2",
     "framer-motion": "^12.9.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

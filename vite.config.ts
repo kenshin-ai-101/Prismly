@@ -12,5 +12,12 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    proxy: {
+      '/skildart-api': {
+        target: 'https://www.skildart.cn',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/skildart-api/, '/api'),
+      },
+    },
   },
 });

@@ -1,0 +1,223 @@
+# Clone Audit
+
+- Project: /Users/kenshin/Projects/MartSkill
+- Scanned files: 61
+- Findings: 299
+
+## 追踪脚本 / 统计像素
+- 未发现
+
+## 原站品牌残留
+- CLAUDE.md:1 · brand residue: Skild Art · `Skild Art`
+
+## 日文残留
+- 未发现
+
+## TODO / 占位内容
+- 未发现
+
+## 外部依赖 / 外链风险
+- CLAUDE.md:28 · external URL · `http://127.0.0.1:5173/workbench`
+- package-lock.json:33 · external URL · `https://registry.npmmirror.com/@ant-design/colors/-/colors-8.0.1.tgz`
+- package-lock.json:42 · external URL · `https://registry.npmmirror.com/@ant-design/cssinjs/-/cssinjs-1.24.0.tgz`
+- package-lock.json:61 · external URL · `https://registry.npmmirror.com/@ant-design/cssinjs-utils/-/cssinjs-utils-1.1.3.tgz`
+- package-lock.json:76 · external URL · `https://registry.npmmirror.com/@ant-design/fast-color/-/fast-color-3.0.1.tgz`
+- package-lock.json:85 · external URL · `https://registry.npmmirror.com/@ant-design/icons/-/icons-6.3.2.tgz`
+- package-lock.json:104 · external URL · `https://registry.npmmirror.com/@ant-design/icons-svg/-/icons-svg-4.5.0.tgz`
+- package-lock.json:110 · external URL · `https://registry.npmmirror.com/@ant-design/react-slick/-/react-slick-1.1.2.tgz`
+- package-lock.json:126 · external URL · `https://registry.npmmirror.com/@babel/code-frame/-/code-frame-7.29.7.tgz`
+- package-lock.json:141 · external URL · `https://registry.npmmirror.com/@babel/compat-data/-/compat-data-7.29.7.tgz`
+- package-lock.json:151 · external URL · `https://registry.npmmirror.com/@babel/core/-/core-7.29.7.tgz`
+- package-lock.json:178 · external URL · `https://opencollective.com/babel`
+- package-lock.json:183 · external URL · `https://registry.npmmirror.com/@babel/generator/-/generator-7.29.7.tgz`
+- package-lock.json:200 · external URL · `https://registry.npmmirror.com/@babel/helper-compilation-targets/-/helper-compilation-targets-7.29.7.tgz`
+- package-lock.json:217 · external URL · `https://registry.npmmirror.com/@babel/helper-globals/-/helper-globals-7.29.7.tgz`
+- package-lock.json:227 · external URL · `https://registry.npmmirror.com/@babel/helper-module-imports/-/helper-module-imports-7.29.7.tgz`
+- package-lock.json:241 · external URL · `https://registry.npmmirror.com/@babel/helper-module-transforms/-/helper-module-transforms-7.29.7.tgz`
+- package-lock.json:259 · external URL · `https://registry.npmmirror.com/@babel/helper-plugin-utils/-/helper-plugin-utils-7.29.7.tgz`
+- package-lock.json:269 · external URL · `https://registry.npmmirror.com/@babel/helper-string-parser/-/helper-string-parser-7.29.7.tgz`
+- package-lock.json:279 · external URL · `https://registry.npmmirror.com/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.7.tgz`
+- package-lock.json:289 · external URL · `https://registry.npmmirror.com/@babel/helper-validator-option/-/helper-validator-option-7.29.7.tgz`
+- package-lock.json:299 · external URL · `https://registry.npmmirror.com/@babel/helpers/-/helpers-7.29.7.tgz`
+- package-lock.json:313 · external URL · `https://registry.npmmirror.com/@babel/parser/-/parser-7.29.7.tgz`
+- package-lock.json:329 · external URL · `https://registry.npmmirror.com/@babel/plugin-transform-react-jsx-self/-/plugin-transform-react-jsx-self-7.29.7.tgz`
+- package-lock.json:345 · external URL · `https://registry.npmmirror.com/@babel/plugin-transform-react-jsx-source/-/plugin-transform-react-jsx-source-7.29.7.tgz`
+- package-lock.json:361 · external URL · `https://registry.npmmirror.com/@babel/runtime/-/runtime-7.29.7.tgz`
+- package-lock.json:370 · external URL · `https://registry.npmmirror.com/@babel/template/-/template-7.29.7.tgz`
+- package-lock.json:385 · external URL · `https://registry.npmmirror.com/@babel/traverse/-/traverse-7.29.7.tgz`
+- package-lock.json:404 · external URL · `https://registry.npmmirror.com/@babel/types/-/types-7.29.7.tgz`
+- package-lock.json:418 · external URL · `https://registry.npmmirror.com/@emotion/hash/-/hash-0.8.0.tgz`
+- package-lock.json:424 · external URL · `https://registry.npmmirror.com/@emotion/unitless/-/unitless-0.7.5.tgz`
+- package-lock.json:430 · external URL · `https://registry.npmmirror.com/@esbuild/aix-ppc64/-/aix-ppc64-0.25.12.tgz`
+- package-lock.json:447 · external URL · `https://registry.npmmirror.com/@esbuild/android-arm/-/android-arm-0.25.12.tgz`
+- package-lock.json:464 · external URL · `https://registry.npmmirror.com/@esbuild/android-arm64/-/android-arm64-0.25.12.tgz`
+- package-lock.json:481 · external URL · `https://registry.npmmirror.com/@esbuild/android-x64/-/android-x64-0.25.12.tgz`
+- package-lock.json:498 · external URL · `https://registry.npmmirror.com/@esbuild/darwin-arm64/-/darwin-arm64-0.25.12.tgz`
+- package-lock.json:515 · external URL · `https://registry.npmmirror.com/@esbuild/darwin-x64/-/darwin-x64-0.25.12.tgz`
+- package-lock.json:532 · external URL · `https://registry.npmmirror.com/@esbuild/freebsd-arm64/-/freebsd-arm64-0.25.12.tgz`
+- package-lock.json:549 · external URL · `https://registry.npmmirror.com/@esbuild/freebsd-x64/-/freebsd-x64-0.25.12.tgz`
+- package-lock.json:566 · external URL · `https://registry.npmmirror.com/@esbuild/linux-arm/-/linux-arm-0.25.12.tgz`
+- package-lock.json:583 · external URL · `https://registry.npmmirror.com/@esbuild/linux-arm64/-/linux-arm64-0.25.12.tgz`
+- package-lock.json:600 · external URL · `https://registry.npmmirror.com/@esbuild/linux-ia32/-/linux-ia32-0.25.12.tgz`
+- package-lock.json:617 · external URL · `https://registry.npmmirror.com/@esbuild/linux-loong64/-/linux-loong64-0.25.12.tgz`
+- package-lock.json:634 · external URL · `https://registry.npmmirror.com/@esbuild/linux-mips64el/-/linux-mips64el-0.25.12.tgz`
+- package-lock.json:651 · external URL · `https://registry.npmmirror.com/@esbuild/linux-ppc64/-/linux-ppc64-0.25.12.tgz`
+- package-lock.json:668 · external URL · `https://registry.npmmirror.com/@esbuild/linux-riscv64/-/linux-riscv64-0.25.12.tgz`
+- package-lock.json:685 · external URL · `https://registry.npmmirror.com/@esbuild/linux-s390x/-/linux-s390x-0.25.12.tgz`
+- package-lock.json:702 · external URL · `https://registry.npmmirror.com/@esbuild/linux-x64/-/linux-x64-0.25.12.tgz`
+- package-lock.json:719 · external URL · `https://registry.npmmirror.com/@esbuild/netbsd-arm64/-/netbsd-arm64-0.25.12.tgz`
+- package-lock.json:736 · external URL · `https://registry.npmmirror.com/@esbuild/netbsd-x64/-/netbsd-x64-0.25.12.tgz`
+- package-lock.json:753 · external URL · `https://registry.npmmirror.com/@esbuild/openbsd-arm64/-/openbsd-arm64-0.25.12.tgz`
+- package-lock.json:770 · external URL · `https://registry.npmmirror.com/@esbuild/openbsd-x64/-/openbsd-x64-0.25.12.tgz`
+- package-lock.json:787 · external URL · `https://registry.npmmirror.com/@esbuild/openharmony-arm64/-/openharmony-arm64-0.25.12.tgz`
+- package-lock.json:804 · external URL · `https://registry.npmmirror.com/@esbuild/sunos-x64/-/sunos-x64-0.25.12.tgz`
+- package-lock.json:821 · external URL · `https://registry.npmmirror.com/@esbuild/win32-arm64/-/win32-arm64-0.25.12.tgz`
+- package-lock.json:838 · external URL · `https://registry.npmmirror.com/@esbuild/win32-ia32/-/win32-ia32-0.25.12.tgz`
+- package-lock.json:855 · external URL · `https://registry.npmmirror.com/@esbuild/win32-x64/-/win32-x64-0.25.12.tgz`
+- package-lock.json:872 · external URL · `https://registry.npmmirror.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz`
+- package-lock.json:883 · external URL · `https://registry.npmmirror.com/@jridgewell/remapping/-/remapping-2.3.5.tgz`
+- package-lock.json:894 · external URL · `https://registry.npmmirror.com/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz`
+- package-lock.json:904 · external URL · `https://registry.npmmirror.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz`
+- package-lock.json:911 · external URL · `https://registry.npmmirror.com/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz`
+- package-lock.json:922 · external URL · `https://registry.npmmirror.com/@rc-component/async-validator/-/async-validator-5.1.2.tgz`
+- package-lock.json:934 · external URL · `https://registry.npmmirror.com/@rc-component/color-picker/-/color-picker-2.0.1.tgz`
+- package-lock.json:950 · external URL · `https://registry.npmmirror.com/@ant-design/fast-color/-/fast-color-2.0.6.tgz`
+- package-lock.json:962 · external URL · `https://registry.npmmirror.com/@rc-component/context/-/context-1.4.0.tgz`
+- package-lock.json:976 · external URL · `https://registry.npmmirror.com/@rc-component/mini-decimal/-/mini-decimal-1.1.4.tgz`
+- package-lock.json:988 · external URL · `https://registry.npmmirror.com/@rc-component/mutate-observer/-/mutate-observer-1.1.0.tgz`
+- package-lock.json:1006 · external URL · `https://registry.npmmirror.com/@rc-component/portal/-/portal-1.1.2.tgz`
+- package-lock.json:1024 · external URL · `https://registry.npmmirror.com/@rc-component/qrcode/-/qrcode-1.1.3.tgz`
+- package-lock.json:1040 · external URL · `https://registry.npmmirror.com/@rc-component/tour/-/tour-1.15.1.tgz`
+- package-lock.json:1060 · external URL · `https://registry.npmmirror.com/@rc-component/trigger/-/trigger-2.3.1.tgz`
+- package-lock.json:1081 · external URL · `https://registry.npmmirror.com/@rc-component/util/-/util-1.11.1.tgz`
+- package-lock.json:1095 · external URL · `https://registry.npmmirror.com/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.27.tgz`
+- package-lock.json:1102 · external URL · `https://registry.npmmirror.com/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.62.2.tgz`
+- package-lock.json:1116 · external URL · `https://registry.npmmirror.com/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.62.2.tgz`
+- package-lock.json:1130 · external URL · `https://registry.npmmirror.com/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.62.2.tgz`
+- package-lock.json:1144 · external URL · `https://registry.npmmirror.com/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.62.2.tgz`
+- package-lock.json:1158 · external URL · `https://registry.npmmirror.com/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.62.2.tgz`
+- package-lock.json:1172 · external URL · `https://registry.npmmirror.com/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.62.2.tgz`
+- package-lock.json:1186 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.62.2.tgz`
+- package-lock.json:1200 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.62.2.tgz`
+- package-lock.json:1214 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.62.2.tgz`
+- package-lock.json:1228 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.62.2.tgz`
+- package-lock.json:1242 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.62.2.tgz`
+- package-lock.json:1256 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.62.2.tgz`
+- package-lock.json:1270 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.62.2.tgz`
+- package-lock.json:1284 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.62.2.tgz`
+- package-lock.json:1298 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.62.2.tgz`
+- package-lock.json:1312 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.62.2.tgz`
+- package-lock.json:1326 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.62.2.tgz`
+- package-lock.json:1340 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.62.2.tgz`
+- package-lock.json:1354 · external URL · `https://registry.npmmirror.com/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.62.2.tgz`
+- package-lock.json:1368 · external URL · `https://registry.npmmirror.com/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.62.2.tgz`
+- package-lock.json:1382 · external URL · `https://registry.npmmirror.com/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.62.2.tgz`
+- package-lock.json:1396 · external URL · `https://registry.npmmirror.com/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.62.2.tgz`
+- package-lock.json:1410 · external URL · `https://registry.npmmirror.com/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.62.2.tgz`
+- package-lock.json:1424 · external URL · `https://registry.npmmirror.com/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.62.2.tgz`
+- package-lock.json:1438 · external URL · `https://registry.npmmirror.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.62.2.tgz`
+- package-lock.json:1452 · external URL · `https://registry.npmmirror.com/@tailwindcss/node/-/node-4.3.2.tgz`
+- package-lock.json:1468 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide/-/oxide-4.3.2.tgz`
+- package-lock.json:1492 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-android-arm64/-/oxide-android-arm64-4.3.2.tgz`
+- package-lock.json:1509 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-darwin-arm64/-/oxide-darwin-arm64-4.3.2.tgz`
+- package-lock.json:1526 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-darwin-x64/-/oxide-darwin-x64-4.3.2.tgz`
+- package-lock.json:1543 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-freebsd-x64/-/oxide-freebsd-x64-4.3.2.tgz`
+- package-lock.json:1560 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-linux-arm-gnueabihf/-/oxide-linux-arm-gnueabihf-4.3.2.tgz`
+- package-lock.json:1577 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-linux-arm64-gnu/-/oxide-linux-arm64-gnu-4.3.2.tgz`
+- package-lock.json:1594 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-linux-arm64-musl/-/oxide-linux-arm64-musl-4.3.2.tgz`
+- package-lock.json:1611 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-linux-x64-gnu/-/oxide-linux-x64-gnu-4.3.2.tgz`
+- package-lock.json:1628 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-linux-x64-musl/-/oxide-linux-x64-musl-4.3.2.tgz`
+- package-lock.json:1645 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-wasm32-wasi/-/oxide-wasm32-wasi-4.3.2.tgz`
+- package-lock.json:1675 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-win32-arm64-msvc/-/oxide-win32-arm64-msvc-4.3.2.tgz`
+- package-lock.json:1692 · external URL · `https://registry.npmmirror.com/@tailwindcss/oxide-win32-x64-msvc/-/oxide-win32-x64-msvc-4.3.2.tgz`
+- package-lock.json:1709 · external URL · `https://registry.npmmirror.com/@tailwindcss/vite/-/vite-4.3.2.tgz`
+- package-lock.json:1724 · external URL · `https://registry.npmmirror.com/@types/babel__core/-/babel__core-7.20.5.tgz`
+- package-lock.json:1738 · external URL · `https://registry.npmmirror.com/@types/babel__generator/-/babel__generator-7.27.0.tgz`
+- package-lock.json:1748 · external URL · `https://registry.npmmirror.com/@types/babel__template/-/babel__template-7.4.4.tgz`
+- package-lock.json:1759 · external URL · `https://registry.npmmirror.com/@types/babel__traverse/-/babel__traverse-7.28.0.tgz`
+- package-lock.json:1769 · external URL · `https://registry.npmmirror.com/@types/d3-color/-/d3-color-3.1.3.tgz`
+- package-lock.json:1775 · external URL · `https://registry.npmmirror.com/@types/d3-drag/-/d3-drag-3.0.7.tgz`
+- package-lock.json:1784 · external URL · `https://registry.npmmirror.com/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz`
+- package-lock.json:1793 · external URL · `https://registry.npmmirror.com/@types/d3-selection/-/d3-selection-3.0.11.tgz`
+- package-lock.json:1799 · external URL · `https://registry.npmmirror.com/@types/d3-transition/-/d3-transition-3.0.9.tgz`
+- package-lock.json:1808 · external URL · `https://registry.npmmirror.com/@types/d3-zoom/-/d3-zoom-3.0.8.tgz`
+- package-lock.json:1818 · external URL · `https://registry.npmmirror.com/@types/estree/-/estree-1.0.9.tgz`
+- package-lock.json:1825 · external URL · `https://registry.npmmirror.com/@types/react/-/react-19.2.17.tgz`
+- package-lock.json:1836 · external URL · `https://registry.npmmirror.com/@types/react-dom/-/react-dom-19.2.3.tgz`
+- package-lock.json:1847 · external URL · `https://registry.npmmirror.com/@vitejs/plugin-react/-/plugin-react-4.7.0.tgz`
+- package-lock.json:1868 · external URL · `https://registry.npmmirror.com/@xyflow/react/-/react-12.11.2.tgz`
+- package-lock.json:1893 · external URL · `https://registry.npmmirror.com/zustand/-/zustand-4.5.7.tgz`
+- package-lock.json:1921 · external URL · `https://registry.npmmirror.com/@xyflow/system/-/system-0.0.79.tgz`
+- package-lock.json:1938 · external URL · `https://registry.npmmirror.com/antd/-/antd-5.29.3.tgz`
+- package-lock.json:1994 · external URL · `https://opencollective.com/ant-design`
+- package-lock.json:2003 · external URL · `https://registry.npmmirror.com/@ant-design/colors/-/colors-7.2.1.tgz`
+- package-lock.json:2012 · external URL · `https://registry.npmmirror.com/@ant-design/fast-color/-/fast-color-2.0.6.tgz`
+- package-lock.json:2024 · external URL · `https://registry.npmmirror.com/@ant-design/icons/-/icons-5.6.1.tgz`
+- package-lock.json:2044 · external URL · `https://registry.npmmirror.com/baseline-browser-mapping/-/baseline-browser-mapping-2.10.42.tgz`
+- package-lock.json:2057 · external URL · `https://registry.npmmirror.com/browserslist/-/browserslist-4.28.5.tgz`
+- package-lock.json:2063 · external URL · `https://opencollective.com/browserslist`
+- package-lock.json:2067 · external URL · `https://tidelift.com/funding/github/npm/browserslist`
+- package-lock.json:2071 · external URL · `https://github.com/sponsors/ai`
+- package-lock.json:2092 · external URL · `https://registry.npmmirror.com/caniuse-lite/-/caniuse-lite-1.0.30001803.tgz`
+- package-lock.json:2098 · external URL · `https://opencollective.com/browserslist`
+- package-lock.json:2102 · external URL · `https://tidelift.com/funding/github/npm/caniuse-lite`
+- package-lock.json:2106 · external URL · `https://github.com/sponsors/ai`
+- package-lock.json:2113 · external URL · `https://registry.npmmirror.com/classcat/-/classcat-5.0.5.tgz`
+- package-lock.json:2119 · external URL · `https://registry.npmmirror.com/classnames/-/classnames-2.5.1.tgz`
+- package-lock.json:2125 · external URL · `https://registry.npmmirror.com/clsx/-/clsx-2.1.1.tgz`
+- package-lock.json:2134 · external URL · `https://registry.npmmirror.com/compute-scroll-into-view/-/compute-scroll-into-view-3.1.1.tgz`
+- package-lock.json:2140 · external URL · `https://registry.npmmirror.com/convert-source-map/-/convert-source-map-2.0.0.tgz`
+- package-lock.json:2147 · external URL · `https://registry.npmmirror.com/cookie/-/cookie-1.1.1.tgz`
+- package-lock.json:2155 · external URL · `https://opencollective.com/express`
+- package-lock.json:2160 · external URL · `https://registry.npmmirror.com/copy-to-clipboard/-/copy-to-clipboard-3.3.3.tgz`
+- package-lock.json:2169 · external URL · `https://registry.npmmirror.com/csstype/-/csstype-3.2.3.tgz`
+- package-lock.json:2175 · external URL · `https://registry.npmmirror.com/d3-color/-/d3-color-3.1.0.tgz`
+- package-lock.json:2184 · external URL · `https://registry.npmmirror.com/d3-dispatch/-/d3-dispatch-3.0.1.tgz`
+- package-lock.json:2193 · external URL · `https://registry.npmmirror.com/d3-drag/-/d3-drag-3.0.0.tgz`
+- package-lock.json:2206 · external URL · `https://registry.npmmirror.com/d3-ease/-/d3-ease-3.0.1.tgz`
+- package-lock.json:2215 · external URL · `https://registry.npmmirror.com/d3-interpolate/-/d3-interpolate-3.0.1.tgz`
+- package-lock.json:2227 · external URL · `https://registry.npmmirror.com/d3-selection/-/d3-selection-3.0.0.tgz`
+- package-lock.json:2237 · external URL · `https://registry.npmmirror.com/d3-timer/-/d3-timer-3.0.1.tgz`
+- package-lock.json:2246 · external URL · `https://registry.npmmirror.com/d3-transition/-/d3-transition-3.0.1.tgz`
+- package-lock.json:2265 · external URL · `https://registry.npmmirror.com/d3-zoom/-/d3-zoom-3.0.0.tgz`
+- package-lock.json:2281 · external URL · `https://registry.npmmirror.com/dayjs/-/dayjs-1.11.21.tgz`
+- package-lock.json:2288 · external URL · `https://registry.npmmirror.com/debug/-/debug-4.4.3.tgz`
+- package-lock.json:2306 · external URL · `https://registry.npmmirror.com/detect-libc/-/detect-libc-2.1.2.tgz`
+- package-lock.json:2316 · external URL · `https://registry.npmmirror.com/electron-to-chromium/-/electron-to-chromium-1.5.389.tgz`
+- package-lock.json:2323 · external URL · `https://registry.npmmirror.com/enhanced-resolve/-/enhanced-resolve-5.21.6.tgz`
+- package-lock.json:2337 · external URL · `https://registry.npmmirror.com/esbuild/-/esbuild-0.25.12.tgz`
+- package-lock.json:2379 · external URL · `https://registry.npmmirror.com/escalade/-/escalade-3.2.0.tgz`
+- package-lock.json:2389 · external URL · `https://registry.npmmirror.com/fdir/-/fdir-6.5.0.tgz`
+- package-lock.json:2407 · external URL · `https://registry.npmmirror.com/framer-motion/-/framer-motion-12.42.2.tgz`
+- package-lock.json:2434 · external URL · `https://registry.npmmirror.com/fsevents/-/fsevents-2.3.3.tgz`
+- package-lock.json:2449 · external URL · `https://registry.npmmirror.com/gensync/-/gensync-1.0.0-beta.2.tgz`
+- package-lock.json:2459 · external URL · `https://registry.npmmirror.com/graceful-fs/-/graceful-fs-4.2.11.tgz`
+- package-lock.json:2466 · external URL · `https://registry.npmmirror.com/is-mobile/-/is-mobile-5.0.0.tgz`
+- package-lock.json:2472 · external URL · `https://registry.npmmirror.com/jiti/-/jiti-2.7.0.tgz`
+- package-lock.json:2482 · external URL · `https://registry.npmmirror.com/js-tokens/-/js-tokens-4.0.0.tgz`
+- package-lock.json:2489 · external URL · `https://registry.npmmirror.com/jsesc/-/jsesc-3.1.0.tgz`
+- package-lock.json:2502 · external URL · `https://registry.npmmirror.com/json2mq/-/json2mq-0.2.0.tgz`
+- package-lock.json:2511 · external URL · `https://registry.npmmirror.com/json5/-/json5-2.2.3.tgz`
+- package-lock.json:2524 · external URL · `https://registry.npmmirror.com/lightningcss/-/lightningcss-1.32.0.tgz`
+- package-lock.json:2536 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2554 · external URL · `https://registry.npmmirror.com/lightningcss-android-arm64/-/lightningcss-android-arm64-1.32.0.tgz`
+- package-lock.json:2570 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2575 · external URL · `https://registry.npmmirror.com/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.32.0.tgz`
+- package-lock.json:2591 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2596 · external URL · `https://registry.npmmirror.com/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.32.0.tgz`
+- package-lock.json:2612 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2617 · external URL · `https://registry.npmmirror.com/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.32.0.tgz`
+- package-lock.json:2633 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2638 · external URL · `https://registry.npmmirror.com/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.32.0.tgz`
+- package-lock.json:2654 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2659 · external URL · `https://registry.npmmirror.com/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.32.0.tgz`
+- package-lock.json:2675 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2680 · external URL · `https://registry.npmmirror.com/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.32.0.tgz`
+- package-lock.json:2696 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2701 · external URL · `https://registry.npmmirror.com/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.32.0.tgz`
+- package-lock.json:2717 · external URL · `https://opencollective.com/parcel`
+- package-lock.json:2722 · external URL · `https://registry.npmmirror.com/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.32.0.tgz`
+- 还有 98 条未展开
+
+## 结论
+- 需要处理上面的残留项后再声明可部署。

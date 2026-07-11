@@ -1,0 +1,827 @@
+{
+  "code": 200,
+  "msg": "ok",
+  "data": {
+    "data": [
+      {
+        "id": "712844738688061440",
+        "userId": "684697961791361024",
+        "sourceId": "707848879294517248",
+        "name": "亚马逊A+套图模板 - 多类目通用",
+        "description": "亚马逊品牌注册卖家专用，用于产品详情页的高级 A+ 内容模块。本模板上传产品图 + 产品信息，AI 自动产出 7 个亚马逊 A+ 模块的完整策划和配图。AI会根据品类自动匹配字体调性，21 种版式变体智能组合，跨模块视觉一致。模板会规避亚马逊审核违规元素（价格、排名、保修等）。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 167,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730721759820648448",
+            "name": "跨境电商",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T01:50:33Z",
+        "updatedAt": "2026-07-10T10:08:09Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712844819902369792",
+        "userId": "684697961791361024",
+        "sourceId": "707874234797527040",
+        "name": "电商主副套图模板 - 多平台多类目通用",
+        "description": "跨境电商卖家通用的产品主副套图生成工具，适配 Amazon、Walmart、Temu、TikTok Shop、Shopify等多个销售平台。本模板只需要上传产品图以及商品信息，AI 自动判断品类、推测核心卖点和用户画像，输出 1 张严格符合主图规范的纯白底产品图 + 6 张承载完整营销信息的副图。AI 自动决定 7 张图的认知递进路径，从最强卖点到次要卖点、从感性吸引到理性说服，有效提高转化效率。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 113,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730721759820648448",
+            "name": "跨境电商",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T01:50:52Z",
+        "updatedAt": "2026-07-10T10:07:56Z",
+        "isDelete": 0
+      },
+      {
+        "id": "719739167948541952",
+        "userId": "717380997783621632",
+        "sourceId": "719596980728369152",
+        "name": "夏日多巴胺换妆",
+        "description": "热门夏日多巴胺换妆视频",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 91,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128458326675456",
+            "name": "服饰鞋包",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712841045729218560",
+            "name": "创意",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-10T02:26:34Z",
+        "updatedAt": "2026-06-10T02:26:34Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712855276407099392",
+        "userId": "684697961791361024",
+        "sourceId": "709611242708406272",
+        "name": "真人口播带货视频模板",
+        "description": "适合需要在 TikTok / Reels / Shorts 投放种草视频但没有真人出镜的跨境电商卖家。\n上传一张商品图加一段简单的商品信息(品类、卖点、目标市场),AI 会自动生成一支 10-15 秒的博主口播视频。视频里 AI 模特用手机自拍视角推荐你的产品,有真实的皮肤纹理、自然的口播语气、不完美的手持感——像一个真实博主在分享好物,不像广告片。\n文案语言会根据目标市场自动适配,博主形象会根据产品调性自动调整。适用于美妆、家居、小数码、玩具、服饰、香薰等各类生活类产品。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 50,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730721759820648448",
+            "name": "跨境电商",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:32:25Z",
+        "updatedAt": "2026-07-10T10:06:56Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712855507366449152",
+        "userId": "684697961791361024",
+        "sourceId": "710368255965007872",
+        "name": "一衣四穿模板",
+        "description": "上传任意一件服装单品(上装、下装、外套、连衣裙、配饰均可),AI 自动围绕该单品策划 4 套风格各异的完整穿搭方案,并生成模特上身大片图。\n适用场景:商品详情页\"搭配建议\"模块、Lookbook 制作、社媒种草内容、新品上市推广。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 42,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128458326675456",
+            "name": "服饰鞋包",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:33:20Z",
+        "updatedAt": "2026-07-10T10:06:01Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712912004624551936",
+        "userId": "696553475743551488",
+        "sourceId": "708251444293275648",
+        "name": "ins出圈图",
+        "description": "ins出圈，酷炫社媒素材",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 40,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712841045729218560",
+            "name": "创意",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T06:17:48Z",
+        "updatedAt": "2026-07-10T10:22:59Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712857121540149248",
+        "userId": "696553475743551488",
+        "sourceId": "709952533010976768",
+        "name": "科技出圈手机海报",
+        "description": "极简主义风格，未来科技美学，杂志级商业摄影，电影级质感海报",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 36,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128536470753280",
+            "name": "3C电子",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:39:43Z",
+        "updatedAt": "2026-07-10T10:24:04Z",
+        "isDelete": 0
+      },
+      {
+        "id": "724831264049336320",
+        "userId": "714662311213797376",
+        "sourceId": "724830187434414080",
+        "name": "古装短剧广告模板",
+        "description": "把商品自然插入到短剧之中",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/videos/1/724513088698716160.mp4"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 35,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841045729218560",
+            "name": "创意",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-24T03:40:41Z",
+        "updatedAt": "2026-07-10T10:10:54Z",
+        "isDelete": 0
+      },
+      {
+        "id": "720454708753469440",
+        "userId": "717380997783621632",
+        "sourceId": "720313200553365504",
+        "name": "顶级电商视觉引擎全平台通用套图",
+        "description": "上传参考图一键生成全平台通用套图12张",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 31,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "730721759820648448",
+            "name": "跨境电商",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "722024247786082304",
+            "name": "淘宝",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-12T01:49:53Z",
+        "updatedAt": "2026-07-10T10:18:16Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712912908476092416",
+        "userId": "696553475743551488",
+        "sourceId": "712112989137932288",
+        "name": "二次元双重人格漫画",
+        "description": "二次元双重人格漫画",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 31,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841078914551808",
+            "name": "其它",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T06:21:23Z",
+        "updatedAt": "2026-05-22T06:21:23Z",
+        "isDelete": 0
+      },
+      {
+        "id": "713937702252318720",
+        "userId": "696553475743551488",
+        "sourceId": "713932099446509568",
+        "name": "饰品模特穿搭视频大片",
+        "description": "输入首饰图片，生成模特的穿戴图及视频多角度展示",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 29,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-25T02:13:36Z",
+        "updatedAt": "2026-05-25T02:13:36Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712846101471956992",
+        "userId": "686042978216710144",
+        "sourceId": "707130457661247488",
+        "name": "苹果风海报模板",
+        "description": "适用于独立站商品海报与社媒发帖素材。上传产品图,即可生成深色背景、聚光打光的剧场感画面,突出产品质感与科技氛围。适合 3C类目，尤其需要塑造高端调性的,无需专业摄影即可获得统一风格的成片。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 28,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128536470753280",
+            "name": "3C电子",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128671380541440",
+            "name": "专业摄影",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T01:55:56Z",
+        "updatedAt": "2026-07-10T10:24:50Z",
+        "isDelete": 0
+      },
+      {
+        "id": "714315990489501696",
+        "userId": "684697961791361024",
+        "sourceId": "714315711647977472",
+        "name": "参考排版（高级A+）",
+        "description": "看到喜欢的竞品图、灵感图，想做一张\"同款风格\"的产品图？只需上传参考图和你的商品，AI 自动参考它的排版、字体、配色、标注手法和使用场景套路，套用到你的商品和卖点上——出图比例、文案位置、徽章数量都和参考图保持一致，所有文案换成你自己的卖点。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 23,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730721759820648448",
+            "name": "跨境电商",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-26T03:16:45Z",
+        "updatedAt": "2026-07-10T10:05:46Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712854786424311808",
+        "userId": "684697961791361024",
+        "sourceId": "707829392264531968",
+        "name": "服装搭配套图模板 - 一品多搭",
+        "description": "服装电商卖家专用，特别适合以下场景：① 独立站 Shop the Look 板块需要\"一品多搭\"视觉素材；② Instagram 4 图轮播展示一件单品的多种穿搭可能；③ 邮件营销和 lookbook 邮件素材。使用方式：上传一件主产品图（如阔腿裤、连衣裙、卫衣），AI 自动决策 4 套互补 look 的风格定位 + 色彩主题 + 搭配清单，输出 4 张 flat lay 平铺图。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 22,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128458326675456",
+            "name": "服饰鞋包",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:30:27Z",
+        "updatedAt": "2026-05-22T02:30:27Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712855341402034176",
+        "userId": "684697961791361024",
+        "sourceId": "709668250253922304",
+        "name": "珠宝首饰展示视频模板",
+        "description": "上传一张珠宝商品图和商品信息（可选）,一键生成10秒高奢质感展示短视频。AI 根据商品品类、材质和调性自动匹配背景、光线与运镜方案,产出由定场、特写、收尾三镜头组成的 9:16 竖版视频,适用于商品详情页、社媒种草、广告投放等场景。支持项链、戒指、手镯、耳饰、胸针等全品类首饰。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 21,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128392606126080",
+            "name": "独立站",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128423442649088",
+            "name": "社媒",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730721926791696384",
+            "name": "首饰",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:32:41Z",
+        "updatedAt": "2026-07-10T10:06:27Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712862973965766656",
+        "userId": "696553475743551488",
+        "sourceId": "708263572093931520",
+        "name": "颜值分析",
+        "description": "输入一张图片对颜值进行分析，并给出优势项、可改善项目以及改善建议。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 20,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841078914551808",
+            "name": "其它",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T03:02:58Z",
+        "updatedAt": "2026-05-22T03:02:58Z",
+        "isDelete": 0
+      },
+      {
+        "id": "721910130618273792",
+        "userId": "684697961791361024",
+        "sourceId": "721908735013949440",
+        "name": "宠物类目-亚马逊A+模板",
+        "description": "这是一套面向宠物用品类电商卖家的亚马逊 Premium A+ 详情页模板。上传产品图与基础信息后，模板会自动生成完整的 7 模块详情页高级A+图。适用于宠物床、玩具、牵引用品、喂食器、饮水器、护理清洁用品等商品，可帮助卖家清晰展示宠物体型适配、真实互动场景、材质触感、结构细节、清洁维护、家庭使用环境与品牌收尾内容，让详情页更有信任感和购买说服力。",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 18,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "730722185739636736",
+            "name": "宠物",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-16T02:13:09Z",
+        "updatedAt": "2026-07-10T10:04:44Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712863846611685376",
+        "userId": "696553475743551488",
+        "sourceId": "712489647967703040",
+        "name": "音乐播放器模板",
+        "description": "建议在下面更改歌名，画面最好留一些空余，否则播放器会太拥挤",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 18,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841045729218560",
+            "name": "创意",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T03:06:26Z",
+        "updatedAt": "2026-05-22T03:06:26Z",
+        "isDelete": 0
+      },
+      {
+        "id": "712854978624098304",
+        "userId": "696553475743551488",
+        "sourceId": "709232926797205504",
+        "name": "滑雪vlog",
+        "description": "适合男女生的滑雪vlog，支持自己更换雪服，滑板，如需要更换bgm需要在视频里的提示词里做说明",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 17,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712841078914551808",
+            "name": "其它",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-05-22T02:31:19Z",
+        "updatedAt": "2026-07-10T10:24:37Z",
+        "isDelete": 0
+      },
+      {
+        "id": "717269385865203712",
+        "userId": "714662311213797376",
+        "sourceId": "716927928423813120",
+        "name": "售卖到法国的沙发 亚马逊套图",
+        "description": "售卖到法国的沙发 亚马逊套图",
+        "coverUrls": [
+          "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png"
+        ],
+        "readOnly": false,
+        "status": 3,
+        "type": 1,
+        "sort": 0,
+        "importCount": 16,
+        "feeRate": 0,
+        "userTags": [
+          {
+            "id": "712128499099504640",
+            "name": "家具",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          },
+          {
+            "id": "712128367536771072",
+            "name": "亚马逊",
+            "createdAt": "",
+            "updatedAt": "",
+            "isDelete": 0
+          }
+        ],
+        "username": "",
+        "userType": 0,
+        "hasDraft": false,
+        "createdAt": "2026-06-03T06:52:29Z",
+        "updatedAt": "2026-06-03T06:52:29Z",
+        "isDelete": 0
+      }
+    ],
+    "total": 101,
+    "page": 1,
+    "size": 20
+  }
+}

@@ -1,0 +1,4185 @@
+{
+  "label": "original-workbench-v3",
+  "url": "https://www.skildart.cn/workbench",
+  "capturedAt": "2026-07-11T12:44:25.416Z",
+  "console": {
+    "errors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 1440
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 1440
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 1440
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 1440
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 1440
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 768
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 768
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 768
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 768
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "viewport": 768
+      }
+    ],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x104001d8c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "viewport": 1440
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x104001d8c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "viewport": 1440
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x134001ea000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "viewport": 768
+      }
+    ],
+    "pageErrors": []
+  },
+  "captures": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshot": "screenshots/original-workbench-v3-1440.png",
+      "signals": {
+        "href": "https://www.skildart.cn/?redirect=%2Fworkbench",
+        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "lang": "zh-CN",
+        "bodyTextChars": 4399,
+        "scrollHeight": 9893,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "h1": [
+          "一站式 AI 设计平台，为电商而生"
+        ],
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "登录每天领积分 +20"
+          },
+          {
+            "tag": "h1",
+            "text": "一站式 AI 设计平台，为电商而生"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感与精准并存，双模式随心切换"
+          },
+          {
+            "tag": "h2",
+            "text": "双模式核心"
+          },
+          {
+            "tag": "h3",
+            "text": "海量商业场景， 1 秒完成虚拟实拍"
+          },
+          {
+            "tag": "h3",
+            "text": "全自动批量生产， 多 SKU 极速上架"
+          },
+          {
+            "tag": "h3",
+            "text": "一键成套出图， 构图美感整齐划一"
+          },
+          {
+            "tag": "h3",
+            "text": "智能局部重绘， 细节处见真章"
+          },
+          {
+            "tag": "h3",
+            "text": "快速生成商品 TVC， 让转化率翻倍"
+          },
+          {
+            "tag": "h2",
+            "text": "海量模板，一键套用"
+          },
+          {
+            "tag": "h3",
+            "text": "Starter 尝鲜体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Basic 新手体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Pro 高性价比包"
+          },
+          {
+            "tag": "h3",
+            "text": "Ultimate 专业创作包"
+          }
+        ],
+        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "counts": {
+          "links": 13,
+          "images": 37,
+          "video": 5,
+          "canvas": 0,
+          "sections": 11,
+          "forms": 0,
+          "buttons": 65,
+          "inputs": 2,
+          "interactive": 86,
+          "scripts": 6,
+          "stylesheets": 1
+        },
+        "frameworks": {
+          "react": false,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
+          "https://v1.cnzz.com/z.js?id=1281479275&async=1",
+          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
+          "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
+        ],
+        "stylesheets": [
+          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+        ],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "app-header",
+            "text": "首页定价登 录登录每天领积分 +20开启您的AI创意之路注册即送20积分，每日登录还送20积分/天（9天新手期）最新热门图片/视频模型随心用AI 生图/视频无压力（约生图50张或视频2个）订阅会员专享GG-香蕉2和OG-Image2免费无限生成海量多场景模板一键应用立即登录领取",
+            "rect": {
+              "x": 0,
+              "y": 48,
+              "width": 1440,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "fixed",
+              "backgroundColor": "rgb(248, 249, 250)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-header-nav-pill absolute left-1/2 -translate-x-1/2",
+            "text": "首页定价",
+            "rect": {
+              "x": 642,
+              "y": 57,
+              "width": 156,
+              "height": 46
+            },
+            "style": {
+              "display": "flex",
+              "position": "absolute",
+              "backgroundColor": "rgb(241, 241, 241)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content app-layout-content flex flex-col flex-1 min-h-screen pt-16 css-1pi45l5 css-var-_r_0_",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 9604
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-hero",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓",
+            "rect": {
+              "x": 0,
+              "y": 242,
+              "width": 1440,
+              "height": 739
+            },
+            "style": {
+              "display": "flex",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-iteration",
+            "text": "灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。",
+            "rect": {
+              "x": 0,
+              "y": 981,
+              "width": 1440,
+              "height": 919
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-features",
+            "text": "双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传商品图，AI 不仅是单张生成。支持 1:1 主图、3:4 详情页等多 比例套图同步生成，视觉风格高度统一。试一试智能局部重绘， 细节处见真章指哪改哪，支持局部消除、元素添加、光影 调整。让 AI 真正听命于你",
+            "rect": {
+              "x": 0,
+              "y": 1900,
+              "width": 1440,
+              "height": 4595
+            },
+            "style": {
+              "display": "block",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-templates",
+            "text": "海量模板，一键套用亚马逊A+套图模板 - 多类目通用亚马逊跨境电商应用：167亚马逊品牌注册卖家专用，用于产品详情页的高级 A+ 内容模块。本模板上传产品图 + 产品信息，AI 自动产出 7 个亚马逊 A+ 模块的完整策划和配图。AI会根据品类自动匹配字体调性，21 种版式变体智能组合，跨模块视觉一致。模板会规避亚马逊审核违规元素（价格、排名、保修等）。查 看应 用电商主副套图模板 - 多平台多类目通用亚马逊独立站应用：113跨境电商卖家通用的产品主副套图生成工具，适配 Am",
+            "rect": {
+              "x": 0,
+              "y": 6495,
+              "width": 1440,
+              "height": 1670
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "hm-pricing",
+            "className": "hm-pricing",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 0,
+              "y": 8165,
+              "width": 1440,
+              "height": 1438
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "psn-section",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 70,
+              "y": 8257,
+              "width": 1300,
+              "height": 1206
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "footer",
+            "id": "",
+            "className": "app-footer",
+            "text": "一站式 AI 设计平台，为电商而生。帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音© 2026 深圳思故得科技有限公司 版权所有 |粤ICP备2026054995号-1|粤公网安备44030002013777号",
+            "rect": {
+              "x": 0,
+              "y": 9604,
+              "width": 1440,
+              "height": 289
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-footer-nav",
+            "text": "帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音",
+            "rect": {
+              "x": 740,
+              "y": 9668,
+              "width": 580,
+              "height": 118
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--ant-blue",
+            "#1677FF"
+          ],
+          [
+            "--ant-purple",
+            "#722ED1"
+          ],
+          [
+            "--ant-cyan",
+            "#13C2C2"
+          ],
+          [
+            "--ant-green",
+            "#52C41A"
+          ],
+          [
+            "--ant-magenta",
+            "#EB2F96"
+          ],
+          [
+            "--ant-pink",
+            "#EB2F96"
+          ],
+          [
+            "--ant-red",
+            "#F5222D"
+          ],
+          [
+            "--ant-orange",
+            "#FA8C16"
+          ],
+          [
+            "--ant-yellow",
+            "#FADB14"
+          ],
+          [
+            "--ant-volcano",
+            "#FA541C"
+          ],
+          [
+            "--ant-geekblue",
+            "#2F54EB"
+          ],
+          [
+            "--ant-gold",
+            "#FAAD14"
+          ],
+          [
+            "--ant-lime",
+            "#A0D911"
+          ],
+          [
+            "--ant-color-primary",
+            "#32e296"
+          ],
+          [
+            "--ant-color-success",
+            "#52c41a"
+          ],
+          [
+            "--ant-color-warning",
+            "#faad14"
+          ],
+          [
+            "--ant-color-error",
+            "#ff7825"
+          ],
+          [
+            "--ant-color-info",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-link",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-text-base",
+            "#000"
+          ],
+          [
+            "--ant-color-bg-base",
+            "#fff"
+          ],
+          [
+            "--ant-font-family",
+            "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'"
+          ],
+          [
+            "--ant-font-family-code",
+            "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
+          ],
+          [
+            "--ant-font-size",
+            "14px"
+          ],
+          [
+            "--ant-line-width",
+            "1px"
+          ],
+          [
+            "--ant-line-type",
+            "solid"
+          ],
+          [
+            "--ant-motion-ease-out-circ",
+            "cubic-bezier(0.08, 0.82, 0.17, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out-circ",
+            "cubic-bezier(0.78, 0.14, 0.15, 0.86)"
+          ],
+          [
+            "--ant-motion-ease-out",
+            "cubic-bezier(0.215, 0.61, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out",
+            "cubic-bezier(0.645, 0.045, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-out-back",
+            "cubic-bezier(0.12, 0.4, 0.29, 1.46)"
+          ],
+          [
+            "--ant-motion-ease-in-back",
+            "cubic-bezier(0.71, -0.46, 0.88, 0.6)"
+          ],
+          [
+            "--ant-motion-ease-in-quint",
+            "cubic-bezier(0.755, 0.05, 0.855, 0.06)"
+          ],
+          [
+            "--ant-motion-ease-out-quint",
+            "cubic-bezier(0.23, 1, 0.32, 1)"
+          ],
+          [
+            "--ant-border-radius",
+            "6px"
+          ],
+          [
+            "--ant-size-unit",
+            "4px"
+          ],
+          [
+            "--ant-size-step",
+            "4px"
+          ],
+          [
+            "--ant-size-popup-arrow",
+            "16px"
+          ],
+          [
+            "--ant-control-height",
+            "32px"
+          ],
+          [
+            "--ant-z-index-base",
+            "0"
+          ],
+          [
+            "--ant-z-index-popup-base",
+            "1000"
+          ],
+          [
+            "--ant-opacity-image",
+            "1"
+          ],
+          [
+            "--ant-blue-1",
+            "#e6f4ff"
+          ],
+          [
+            "--ant-blue-2",
+            "#bae0ff"
+          ],
+          [
+            "--ant-blue-3",
+            "#91caff"
+          ],
+          [
+            "--ant-blue-4",
+            "#69b1ff"
+          ],
+          [
+            "--ant-blue-5",
+            "#4096ff"
+          ],
+          [
+            "--ant-blue-6",
+            "#1677ff"
+          ],
+          [
+            "--ant-blue-7",
+            "#0958d9"
+          ],
+          [
+            "--ant-blue-8",
+            "#003eb3"
+          ],
+          [
+            "--ant-blue-9",
+            "#002c8c"
+          ],
+          [
+            "--ant-blue-10",
+            "#001d66"
+          ],
+          [
+            "--ant-purple-1",
+            "#f9f0ff"
+          ],
+          [
+            "--ant-purple-2",
+            "#efdbff"
+          ],
+          [
+            "--ant-purple-3",
+            "#d3adf7"
+          ],
+          [
+            "--ant-purple-4",
+            "#b37feb"
+          ],
+          [
+            "--ant-purple-5",
+            "#9254de"
+          ],
+          [
+            "--ant-purple-6",
+            "#722ed1"
+          ],
+          [
+            "--ant-purple-7",
+            "#531dab"
+          ],
+          [
+            "--ant-purple-8",
+            "#391085"
+          ],
+          [
+            "--ant-purple-9",
+            "#22075e"
+          ],
+          [
+            "--ant-purple-10",
+            "#120338"
+          ],
+          [
+            "--ant-cyan-1",
+            "#e6fffb"
+          ],
+          [
+            "--ant-cyan-2",
+            "#b5f5ec"
+          ],
+          [
+            "--ant-cyan-3",
+            "#87e8de"
+          ],
+          [
+            "--ant-cyan-4",
+            "#5cdbd3"
+          ],
+          [
+            "--ant-cyan-5",
+            "#36cfc9"
+          ],
+          [
+            "--ant-cyan-6",
+            "#13c2c2"
+          ],
+          [
+            "--ant-cyan-7",
+            "#08979c"
+          ],
+          [
+            "--ant-cyan-8",
+            "#006d75"
+          ],
+          [
+            "--ant-cyan-9",
+            "#00474f"
+          ],
+          [
+            "--ant-cyan-10",
+            "#002329"
+          ],
+          [
+            "--ant-green-1",
+            "#f6ffed"
+          ],
+          [
+            "--ant-green-2",
+            "#d9f7be"
+          ],
+          [
+            "--ant-green-3",
+            "#b7eb8f"
+          ],
+          [
+            "--ant-green-4",
+            "#95de64"
+          ],
+          [
+            "--ant-green-5",
+            "#73d13d"
+          ],
+          [
+            "--ant-green-6",
+            "#52c41a"
+          ],
+          [
+            "--ant-green-7",
+            "#389e0d"
+          ],
+          [
+            "--ant-green-8",
+            "#237804"
+          ],
+          [
+            "--ant-green-9",
+            "#135200"
+          ],
+          [
+            "--ant-green-10",
+            "#092b00"
+          ],
+          [
+            "--ant-magenta-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-magenta-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-magenta-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-magenta-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-magenta-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-magenta-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-magenta-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-magenta-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-magenta-9",
+            "#780650"
+          ],
+          [
+            "--ant-magenta-10",
+            "#520339"
+          ],
+          [
+            "--ant-pink-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-pink-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-pink-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-pink-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-pink-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-pink-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-pink-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-pink-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-pink-9",
+            "#780650"
+          ],
+          [
+            "--ant-pink-10",
+            "#520339"
+          ],
+          [
+            "--ant-red-1",
+            "#fff1f0"
+          ],
+          [
+            "--ant-red-2",
+            "#ffccc7"
+          ],
+          [
+            "--ant-red-3",
+            "#ffa39e"
+          ],
+          [
+            "--ant-red-4",
+            "#ff7875"
+          ],
+          [
+            "--ant-red-5",
+            "#ff4d4f"
+          ],
+          [
+            "--ant-red-6",
+            "#f5222d"
+          ],
+          [
+            "--ant-red-7",
+            "#cf1322"
+          ],
+          [
+            "--ant-red-8",
+            "#a8071a"
+          ],
+          [
+            "--ant-red-9",
+            "#820014"
+          ],
+          [
+            "--ant-red-10",
+            "#5c0011"
+          ],
+          [
+            "--ant-orange-1",
+            "#fff7e6"
+          ],
+          [
+            "--ant-orange-2",
+            "#ffe7ba"
+          ],
+          [
+            "--ant-orange-3",
+            "#ffd591"
+          ],
+          [
+            "--ant-orange-4",
+            "#ffc069"
+          ],
+          [
+            "--ant-orange-5",
+            "#ffa940"
+          ],
+          [
+            "--ant-orange-6",
+            "#fa8c16"
+          ],
+          [
+            "--ant-orange-7",
+            "#d46b08"
+          ],
+          [
+            "--ant-orange-8",
+            "#ad4e00"
+          ],
+          [
+            "--ant-orange-9",
+            "#873800"
+          ],
+          [
+            "--ant-orange-10",
+            "#612500"
+          ],
+          [
+            "--ant-yellow-1",
+            "#feffe6"
+          ],
+          [
+            "--ant-yellow-2",
+            "#ffffb8"
+          ],
+          [
+            "--ant-yellow-3",
+            "#fffb8f"
+          ],
+          [
+            "--ant-yellow-4",
+            "#fff566"
+          ],
+          [
+            "--ant-yellow-5",
+            "#ffec3d"
+          ],
+          [
+            "--ant-yellow-6",
+            "#fadb14"
+          ],
+          [
+            "--ant-yellow-7",
+            "#d4b106"
+          ],
+          [
+            "--ant-yellow-8",
+            "#ad8b00"
+          ],
+          [
+            "--ant-yellow-9",
+            "#876800"
+          ],
+          [
+            "--ant-yellow-10",
+            "#614700"
+          ],
+          [
+            "--ant-volcano-1",
+            "#fff2e8"
+          ],
+          [
+            "--ant-volcano-2",
+            "#ffd8bf"
+          ],
+          [
+            "--ant-volcano-3",
+            "#ffbb96"
+          ],
+          [
+            "--ant-volcano-4",
+            "#ff9c6e"
+          ],
+          [
+            "--ant-volcano-5",
+            "#ff7a45"
+          ],
+          [
+            "--ant-volcano-6",
+            "#fa541c"
+          ],
+          [
+            "--ant-volcano-7",
+            "#d4380d"
+          ],
+          [
+            "--ant-volcano-8",
+            "#ad2102"
+          ],
+          [
+            "--ant-volcano-9",
+            "#871400"
+          ],
+          [
+            "--ant-volcano-10",
+            "#610b00"
+          ],
+          [
+            "--ant-geekblue-1",
+            "#f0f5ff"
+          ],
+          [
+            "--ant-geekblue-2",
+            "#d6e4ff"
+          ],
+          [
+            "--ant-geekblue-3",
+            "#adc6ff"
+          ],
+          [
+            "--ant-geekblue-4",
+            "#85a5ff"
+          ],
+          [
+            "--ant-geekblue-5",
+            "#597ef7"
+          ],
+          [
+            "--ant-geekblue-6",
+            "#2f54eb"
+          ],
+          [
+            "--ant-geekblue-7",
+            "#1d39c4"
+          ],
+          [
+            "--ant-geekblue-8",
+            "#10239e"
+          ],
+          [
+            "--ant-geekblue-9",
+            "#061178"
+          ],
+          [
+            "--ant-geekblue-10",
+            "#030852"
+          ],
+          [
+            "--ant-gold-1",
+            "#fffbe6"
+          ],
+          [
+            "--ant-gold-2",
+            "#fff1b8"
+          ],
+          [
+            "--ant-gold-3",
+            "#ffe58f"
+          ],
+          [
+            "--ant-gold-4",
+            "#ffd666"
+          ],
+          [
+            "--ant-gold-5",
+            "#ffc53d"
+          ],
+          [
+            "--ant-gold-6",
+            "#faad14"
+          ],
+          [
+            "--ant-gold-7",
+            "#d48806"
+          ],
+          [
+            "--ant-gold-8",
+            "#ad6800"
+          ],
+          [
+            "--ant-gold-9",
+            "#874d00"
+          ],
+          [
+            "--ant-gold-10",
+            "#613400"
+          ],
+          [
+            "--ant-lime-1",
+            "#fcffe6"
+          ],
+          [
+            "--ant-lime-2",
+            "#f4ffb8"
+          ],
+          [
+            "--ant-lime-3",
+            "#eaff8f"
+          ],
+          [
+            "--ant-lime-4",
+            "#d3f261"
+          ],
+          [
+            "--ant-lime-5",
+            "#bae637"
+          ],
+          [
+            "--ant-lime-6",
+            "#a0d911"
+          ],
+          [
+            "--ant-lime-7",
+            "#7cb305"
+          ],
+          [
+            "--ant-lime-8",
+            "#5b8c00"
+          ],
+          [
+            "--ant-lime-9",
+            "#3f6600"
+          ],
+          [
+            "--ant-lime-10",
+            "#254000"
+          ],
+          [
+            "--ant-color-shadow",
+            "#000"
+          ],
+          [
+            "--ant-color-text",
+            "rgba(0,0,0,0.88)"
+          ],
+          [
+            "--ant-color-text-secondary",
+            "rgba(0,0,0,0.65)"
+          ],
+          [
+            "--ant-color-text-tertiary",
+            "rgba(0,0,0,0.45)"
+          ],
+          [
+            "--ant-color-text-quaternary",
+            "rgba(0,0,0,0.25)"
+          ],
+          [
+            "--ant-color-fill",
+            "rgba(0,0,0,0.15)"
+          ],
+          [
+            "--ant-color-fill-secondary",
+            "rgba(0,0,0,0.06)"
+          ],
+          [
+            "--ant-color-fill-tertiary",
+            "rgba(0,0,0,0.04)"
+          ],
+          [
+            "--ant-color-fill-quaternary",
+            "rgba(0,0,0,0.02)"
+          ],
+          [
+            "--ant-color-bg-solid",
+            "rgb(0,0,0)"
+          ],
+          [
+            "--ant-color-bg-solid-hover",
+            "rgba(0,0,0,0.75)"
+          ],
+          [
+            "--ant-color-bg-solid-active",
+            "rgba(0,0,0,0.95)"
+          ],
+          [
+            "--ant-color-bg-layout",
+            "#f5f5f5"
+          ],
+          [
+            "--ant-color-bg-container",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-elevated",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-spotlight",
+            "rgba(0,0,0,0.85)"
+          ],
+          [
+            "--ant-color-bg-blur",
+            "transparent"
+          ],
+          [
+            "--ant-color-border",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-disabled",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-secondary",
+            "#f0f0f0"
+          ],
+          [
+            "--ant-color-primary-bg",
+            "#f0fff6"
+          ],
+          [
+            "--ant-color-primary-bg-hover",
+            "#dbffeb"
+          ],
+          [
+            "--ant-color-primary-border",
+            "#b3ffd6"
+          ],
+          [
+            "--ant-color-primary-border-hover",
+            "#88fcc2"
+          ],
+          [
+            "--ant-color-primary-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-active",
+            "#20bd7e"
+          ],
+          [
+            "--ant-color-primary-text-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-text",
+            "#32e296"
+          ]
+        ],
+        "fonts": [
+          "aliyun-captcha-iconfont"
+        ],
+        "images": [
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4%2012H20'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%2020V4'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e",
+            "alt": "",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "alt": "商品图原图",
+            "width": 178,
+            "height": 221
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "alt": "颜色 Gadget",
+            "width": 101,
+            "height": 93
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "亚马逊A+套图模板 - 多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "电商主副套图模板 - 多平台多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "夏日多巴胺换妆",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "真人口播带货视频模板",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "一衣四穿模板",
+            "width": 768,
+            "height": 1376
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "ins出圈图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "科技出圈手机海报",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "顶级电商视觉引擎全平台通用套图",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "二次元双重人格漫画",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "饰品模特穿搭视频大片",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "苹果风海报模板",
+            "width": 896,
+            "height": 1200
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "参考排版（高级A+）",
+            "width": 768,
+            "height": 1024
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "服装搭配套图模板 - 一品多搭",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "珠宝首饰展示视频模板",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "颜值分析",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "宠物类目-亚马逊A+模板",
+            "width": 1000,
+            "height": 2869
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "音乐播放器模板",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "滑雪vlog",
+            "width": 1000,
+            "height": 1430
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "售卖到法国的沙发 亚马逊套图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/jpeg;base64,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",
+            "alt": "",
+            "width": 62,
+            "height": 67
+          },
+          {
+            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "alt": "",
+            "width": 2160,
+            "height": 2880
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "screenshot": "screenshots/original-workbench-v3-768.png",
+      "signals": {
+        "href": "https://www.skildart.cn/?redirect=%2Fworkbench",
+        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "lang": "zh-CN",
+        "bodyTextChars": 4393,
+        "scrollHeight": 11121,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "h1": [
+          "一站式 AI 设计平台，为电商而生"
+        ],
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "登录每天领积分 +20"
+          },
+          {
+            "tag": "h1",
+            "text": "一站式 AI 设计平台，为电商而生"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感与精准并存，双模式随心切换"
+          },
+          {
+            "tag": "h2",
+            "text": "双模式核心"
+          },
+          {
+            "tag": "h3",
+            "text": "海量商业场景， 1 秒完成虚拟实拍"
+          },
+          {
+            "tag": "h3",
+            "text": "全自动批量生产， 多 SKU 极速上架"
+          },
+          {
+            "tag": "h3",
+            "text": "一键成套出图， 构图美感整齐划一"
+          },
+          {
+            "tag": "h3",
+            "text": "智能局部重绘， 细节处见真章"
+          },
+          {
+            "tag": "h3",
+            "text": "快速生成商品 TVC， 让转化率翻倍"
+          },
+          {
+            "tag": "h2",
+            "text": "海量模板，一键套用"
+          },
+          {
+            "tag": "h3",
+            "text": "Starter 尝鲜体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Basic 新手体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Pro 高性价比包"
+          },
+          {
+            "tag": "h3",
+            "text": "Ultimate 专业创作包"
+          }
+        ],
+        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "counts": {
+          "links": 13,
+          "images": 37,
+          "video": 5,
+          "canvas": 0,
+          "sections": 11,
+          "forms": 0,
+          "buttons": 65,
+          "inputs": 2,
+          "interactive": 86,
+          "scripts": 6,
+          "stylesheets": 1
+        },
+        "frameworks": {
+          "react": false,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
+          "https://v1.cnzz.com/z.js?id=1281479275&async=1",
+          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
+          "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
+        ],
+        "stylesheets": [
+          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+        ],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "app-header",
+            "text": "首页定价登 录登录每天领积分 +20开启您的AI创意之路注册即送20积分，每日登录还送20积分/天（9天新手期）最新热门图片/视频模型随心用AI 生图/视频无压力（约生图50张或视频2个）订阅会员专享GG-香蕉2和OG-Image2免费无限生成海量多场景模板一键应用立即登录领取",
+            "rect": {
+              "x": 0,
+              "y": 56,
+              "width": 768,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "fixed",
+              "backgroundColor": "rgb(248, 249, 250)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-header-nav-pill absolute left-1/2 -translate-x-1/2",
+            "text": "首页定价",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "style": {
+              "display": "none",
+              "position": "absolute",
+              "backgroundColor": "rgb(241, 241, 241)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content app-layout-content flex flex-col flex-1 min-h-screen pt-16 css-1pi45l5 css-var-_r_0_",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 768,
+              "height": 10784
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-hero",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓",
+            "rect": {
+              "x": 0,
+              "y": 184,
+              "width": 768,
+              "height": 430
+            },
+            "style": {
+              "display": "flex",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-iteration",
+            "text": "灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。",
+            "rect": {
+              "x": 0,
+              "y": 614,
+              "width": 768,
+              "height": 416
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-features",
+            "text": "双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传商品图，AI 不仅是单张生成。支持 1:1 主图、3:4 详情页等多 比例套图同步生成，视觉风格高度统一。试一试智能局部重绘， 细节处见真章指哪改哪，支持局部消除、元素添加、光影 调整。让 AI 真正听命于你",
+            "rect": {
+              "x": 0,
+              "y": 1030,
+              "width": 768,
+              "height": 3847
+            },
+            "style": {
+              "display": "block",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-templates",
+            "text": "海量模板，一键套用亚马逊A+套图模板 - 多类目通用亚马逊跨境电商应用：167亚马逊品牌注册卖家专用，用于产品详情页的高级 A+ 内容模块。本模板上传产品图 + 产品信息，AI 自动产出 7 个亚马逊 A+ 模块的完整策划和配图。AI会根据品类自动匹配字体调性，21 种版式变体智能组合，跨模块视觉一致。模板会规避亚马逊审核违规元素（价格、排名、保修等）。查 看应 用电商主副套图模板 - 多平台多类目通用亚马逊独立站应用：113跨境电商卖家通用的产品主副套图生成工具，适配 Am",
+            "rect": {
+              "x": 0,
+              "y": 4877,
+              "width": 768,
+              "height": 1773
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "hm-pricing",
+            "className": "hm-pricing",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 0,
+              "y": 6650,
+              "width": 768,
+              "height": 4134
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "psn-section",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 0,
+              "y": 6710,
+              "width": 768,
+              "height": 3994
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "footer",
+            "id": "",
+            "className": "app-footer",
+            "text": "一站式 AI 设计平台，为电商而生。帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音© 2026 深圳思故得科技有限公司 版权所有 |粤ICP备2026054995号-1|粤公网安备44030002013777号",
+            "rect": {
+              "x": 0,
+              "y": 10784,
+              "width": 768,
+              "height": 337
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-footer-nav",
+            "text": "帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音",
+            "rect": {
+              "x": 20,
+              "y": 10940,
+              "width": 728,
+              "height": 98
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--ant-blue",
+            "#1677FF"
+          ],
+          [
+            "--ant-purple",
+            "#722ED1"
+          ],
+          [
+            "--ant-cyan",
+            "#13C2C2"
+          ],
+          [
+            "--ant-green",
+            "#52C41A"
+          ],
+          [
+            "--ant-magenta",
+            "#EB2F96"
+          ],
+          [
+            "--ant-pink",
+            "#EB2F96"
+          ],
+          [
+            "--ant-red",
+            "#F5222D"
+          ],
+          [
+            "--ant-orange",
+            "#FA8C16"
+          ],
+          [
+            "--ant-yellow",
+            "#FADB14"
+          ],
+          [
+            "--ant-volcano",
+            "#FA541C"
+          ],
+          [
+            "--ant-geekblue",
+            "#2F54EB"
+          ],
+          [
+            "--ant-gold",
+            "#FAAD14"
+          ],
+          [
+            "--ant-lime",
+            "#A0D911"
+          ],
+          [
+            "--ant-color-primary",
+            "#32e296"
+          ],
+          [
+            "--ant-color-success",
+            "#52c41a"
+          ],
+          [
+            "--ant-color-warning",
+            "#faad14"
+          ],
+          [
+            "--ant-color-error",
+            "#ff7825"
+          ],
+          [
+            "--ant-color-info",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-link",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-text-base",
+            "#000"
+          ],
+          [
+            "--ant-color-bg-base",
+            "#fff"
+          ],
+          [
+            "--ant-font-family",
+            "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'"
+          ],
+          [
+            "--ant-font-family-code",
+            "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
+          ],
+          [
+            "--ant-font-size",
+            "14px"
+          ],
+          [
+            "--ant-line-width",
+            "1px"
+          ],
+          [
+            "--ant-line-type",
+            "solid"
+          ],
+          [
+            "--ant-motion-ease-out-circ",
+            "cubic-bezier(0.08, 0.82, 0.17, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out-circ",
+            "cubic-bezier(0.78, 0.14, 0.15, 0.86)"
+          ],
+          [
+            "--ant-motion-ease-out",
+            "cubic-bezier(0.215, 0.61, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out",
+            "cubic-bezier(0.645, 0.045, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-out-back",
+            "cubic-bezier(0.12, 0.4, 0.29, 1.46)"
+          ],
+          [
+            "--ant-motion-ease-in-back",
+            "cubic-bezier(0.71, -0.46, 0.88, 0.6)"
+          ],
+          [
+            "--ant-motion-ease-in-quint",
+            "cubic-bezier(0.755, 0.05, 0.855, 0.06)"
+          ],
+          [
+            "--ant-motion-ease-out-quint",
+            "cubic-bezier(0.23, 1, 0.32, 1)"
+          ],
+          [
+            "--ant-border-radius",
+            "6px"
+          ],
+          [
+            "--ant-size-unit",
+            "4px"
+          ],
+          [
+            "--ant-size-step",
+            "4px"
+          ],
+          [
+            "--ant-size-popup-arrow",
+            "16px"
+          ],
+          [
+            "--ant-control-height",
+            "32px"
+          ],
+          [
+            "--ant-z-index-base",
+            "0"
+          ],
+          [
+            "--ant-z-index-popup-base",
+            "1000"
+          ],
+          [
+            "--ant-opacity-image",
+            "1"
+          ],
+          [
+            "--ant-blue-1",
+            "#e6f4ff"
+          ],
+          [
+            "--ant-blue-2",
+            "#bae0ff"
+          ],
+          [
+            "--ant-blue-3",
+            "#91caff"
+          ],
+          [
+            "--ant-blue-4",
+            "#69b1ff"
+          ],
+          [
+            "--ant-blue-5",
+            "#4096ff"
+          ],
+          [
+            "--ant-blue-6",
+            "#1677ff"
+          ],
+          [
+            "--ant-blue-7",
+            "#0958d9"
+          ],
+          [
+            "--ant-blue-8",
+            "#003eb3"
+          ],
+          [
+            "--ant-blue-9",
+            "#002c8c"
+          ],
+          [
+            "--ant-blue-10",
+            "#001d66"
+          ],
+          [
+            "--ant-purple-1",
+            "#f9f0ff"
+          ],
+          [
+            "--ant-purple-2",
+            "#efdbff"
+          ],
+          [
+            "--ant-purple-3",
+            "#d3adf7"
+          ],
+          [
+            "--ant-purple-4",
+            "#b37feb"
+          ],
+          [
+            "--ant-purple-5",
+            "#9254de"
+          ],
+          [
+            "--ant-purple-6",
+            "#722ed1"
+          ],
+          [
+            "--ant-purple-7",
+            "#531dab"
+          ],
+          [
+            "--ant-purple-8",
+            "#391085"
+          ],
+          [
+            "--ant-purple-9",
+            "#22075e"
+          ],
+          [
+            "--ant-purple-10",
+            "#120338"
+          ],
+          [
+            "--ant-cyan-1",
+            "#e6fffb"
+          ],
+          [
+            "--ant-cyan-2",
+            "#b5f5ec"
+          ],
+          [
+            "--ant-cyan-3",
+            "#87e8de"
+          ],
+          [
+            "--ant-cyan-4",
+            "#5cdbd3"
+          ],
+          [
+            "--ant-cyan-5",
+            "#36cfc9"
+          ],
+          [
+            "--ant-cyan-6",
+            "#13c2c2"
+          ],
+          [
+            "--ant-cyan-7",
+            "#08979c"
+          ],
+          [
+            "--ant-cyan-8",
+            "#006d75"
+          ],
+          [
+            "--ant-cyan-9",
+            "#00474f"
+          ],
+          [
+            "--ant-cyan-10",
+            "#002329"
+          ],
+          [
+            "--ant-green-1",
+            "#f6ffed"
+          ],
+          [
+            "--ant-green-2",
+            "#d9f7be"
+          ],
+          [
+            "--ant-green-3",
+            "#b7eb8f"
+          ],
+          [
+            "--ant-green-4",
+            "#95de64"
+          ],
+          [
+            "--ant-green-5",
+            "#73d13d"
+          ],
+          [
+            "--ant-green-6",
+            "#52c41a"
+          ],
+          [
+            "--ant-green-7",
+            "#389e0d"
+          ],
+          [
+            "--ant-green-8",
+            "#237804"
+          ],
+          [
+            "--ant-green-9",
+            "#135200"
+          ],
+          [
+            "--ant-green-10",
+            "#092b00"
+          ],
+          [
+            "--ant-magenta-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-magenta-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-magenta-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-magenta-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-magenta-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-magenta-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-magenta-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-magenta-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-magenta-9",
+            "#780650"
+          ],
+          [
+            "--ant-magenta-10",
+            "#520339"
+          ],
+          [
+            "--ant-pink-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-pink-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-pink-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-pink-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-pink-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-pink-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-pink-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-pink-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-pink-9",
+            "#780650"
+          ],
+          [
+            "--ant-pink-10",
+            "#520339"
+          ],
+          [
+            "--ant-red-1",
+            "#fff1f0"
+          ],
+          [
+            "--ant-red-2",
+            "#ffccc7"
+          ],
+          [
+            "--ant-red-3",
+            "#ffa39e"
+          ],
+          [
+            "--ant-red-4",
+            "#ff7875"
+          ],
+          [
+            "--ant-red-5",
+            "#ff4d4f"
+          ],
+          [
+            "--ant-red-6",
+            "#f5222d"
+          ],
+          [
+            "--ant-red-7",
+            "#cf1322"
+          ],
+          [
+            "--ant-red-8",
+            "#a8071a"
+          ],
+          [
+            "--ant-red-9",
+            "#820014"
+          ],
+          [
+            "--ant-red-10",
+            "#5c0011"
+          ],
+          [
+            "--ant-orange-1",
+            "#fff7e6"
+          ],
+          [
+            "--ant-orange-2",
+            "#ffe7ba"
+          ],
+          [
+            "--ant-orange-3",
+            "#ffd591"
+          ],
+          [
+            "--ant-orange-4",
+            "#ffc069"
+          ],
+          [
+            "--ant-orange-5",
+            "#ffa940"
+          ],
+          [
+            "--ant-orange-6",
+            "#fa8c16"
+          ],
+          [
+            "--ant-orange-7",
+            "#d46b08"
+          ],
+          [
+            "--ant-orange-8",
+            "#ad4e00"
+          ],
+          [
+            "--ant-orange-9",
+            "#873800"
+          ],
+          [
+            "--ant-orange-10",
+            "#612500"
+          ],
+          [
+            "--ant-yellow-1",
+            "#feffe6"
+          ],
+          [
+            "--ant-yellow-2",
+            "#ffffb8"
+          ],
+          [
+            "--ant-yellow-3",
+            "#fffb8f"
+          ],
+          [
+            "--ant-yellow-4",
+            "#fff566"
+          ],
+          [
+            "--ant-yellow-5",
+            "#ffec3d"
+          ],
+          [
+            "--ant-yellow-6",
+            "#fadb14"
+          ],
+          [
+            "--ant-yellow-7",
+            "#d4b106"
+          ],
+          [
+            "--ant-yellow-8",
+            "#ad8b00"
+          ],
+          [
+            "--ant-yellow-9",
+            "#876800"
+          ],
+          [
+            "--ant-yellow-10",
+            "#614700"
+          ],
+          [
+            "--ant-volcano-1",
+            "#fff2e8"
+          ],
+          [
+            "--ant-volcano-2",
+            "#ffd8bf"
+          ],
+          [
+            "--ant-volcano-3",
+            "#ffbb96"
+          ],
+          [
+            "--ant-volcano-4",
+            "#ff9c6e"
+          ],
+          [
+            "--ant-volcano-5",
+            "#ff7a45"
+          ],
+          [
+            "--ant-volcano-6",
+            "#fa541c"
+          ],
+          [
+            "--ant-volcano-7",
+            "#d4380d"
+          ],
+          [
+            "--ant-volcano-8",
+            "#ad2102"
+          ],
+          [
+            "--ant-volcano-9",
+            "#871400"
+          ],
+          [
+            "--ant-volcano-10",
+            "#610b00"
+          ],
+          [
+            "--ant-geekblue-1",
+            "#f0f5ff"
+          ],
+          [
+            "--ant-geekblue-2",
+            "#d6e4ff"
+          ],
+          [
+            "--ant-geekblue-3",
+            "#adc6ff"
+          ],
+          [
+            "--ant-geekblue-4",
+            "#85a5ff"
+          ],
+          [
+            "--ant-geekblue-5",
+            "#597ef7"
+          ],
+          [
+            "--ant-geekblue-6",
+            "#2f54eb"
+          ],
+          [
+            "--ant-geekblue-7",
+            "#1d39c4"
+          ],
+          [
+            "--ant-geekblue-8",
+            "#10239e"
+          ],
+          [
+            "--ant-geekblue-9",
+            "#061178"
+          ],
+          [
+            "--ant-geekblue-10",
+            "#030852"
+          ],
+          [
+            "--ant-gold-1",
+            "#fffbe6"
+          ],
+          [
+            "--ant-gold-2",
+            "#fff1b8"
+          ],
+          [
+            "--ant-gold-3",
+            "#ffe58f"
+          ],
+          [
+            "--ant-gold-4",
+            "#ffd666"
+          ],
+          [
+            "--ant-gold-5",
+            "#ffc53d"
+          ],
+          [
+            "--ant-gold-6",
+            "#faad14"
+          ],
+          [
+            "--ant-gold-7",
+            "#d48806"
+          ],
+          [
+            "--ant-gold-8",
+            "#ad6800"
+          ],
+          [
+            "--ant-gold-9",
+            "#874d00"
+          ],
+          [
+            "--ant-gold-10",
+            "#613400"
+          ],
+          [
+            "--ant-lime-1",
+            "#fcffe6"
+          ],
+          [
+            "--ant-lime-2",
+            "#f4ffb8"
+          ],
+          [
+            "--ant-lime-3",
+            "#eaff8f"
+          ],
+          [
+            "--ant-lime-4",
+            "#d3f261"
+          ],
+          [
+            "--ant-lime-5",
+            "#bae637"
+          ],
+          [
+            "--ant-lime-6",
+            "#a0d911"
+          ],
+          [
+            "--ant-lime-7",
+            "#7cb305"
+          ],
+          [
+            "--ant-lime-8",
+            "#5b8c00"
+          ],
+          [
+            "--ant-lime-9",
+            "#3f6600"
+          ],
+          [
+            "--ant-lime-10",
+            "#254000"
+          ],
+          [
+            "--ant-color-shadow",
+            "#000"
+          ],
+          [
+            "--ant-color-text",
+            "rgba(0,0,0,0.88)"
+          ],
+          [
+            "--ant-color-text-secondary",
+            "rgba(0,0,0,0.65)"
+          ],
+          [
+            "--ant-color-text-tertiary",
+            "rgba(0,0,0,0.45)"
+          ],
+          [
+            "--ant-color-text-quaternary",
+            "rgba(0,0,0,0.25)"
+          ],
+          [
+            "--ant-color-fill",
+            "rgba(0,0,0,0.15)"
+          ],
+          [
+            "--ant-color-fill-secondary",
+            "rgba(0,0,0,0.06)"
+          ],
+          [
+            "--ant-color-fill-tertiary",
+            "rgba(0,0,0,0.04)"
+          ],
+          [
+            "--ant-color-fill-quaternary",
+            "rgba(0,0,0,0.02)"
+          ],
+          [
+            "--ant-color-bg-solid",
+            "rgb(0,0,0)"
+          ],
+          [
+            "--ant-color-bg-solid-hover",
+            "rgba(0,0,0,0.75)"
+          ],
+          [
+            "--ant-color-bg-solid-active",
+            "rgba(0,0,0,0.95)"
+          ],
+          [
+            "--ant-color-bg-layout",
+            "#f5f5f5"
+          ],
+          [
+            "--ant-color-bg-container",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-elevated",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-spotlight",
+            "rgba(0,0,0,0.85)"
+          ],
+          [
+            "--ant-color-bg-blur",
+            "transparent"
+          ],
+          [
+            "--ant-color-border",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-disabled",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-secondary",
+            "#f0f0f0"
+          ],
+          [
+            "--ant-color-primary-bg",
+            "#f0fff6"
+          ],
+          [
+            "--ant-color-primary-bg-hover",
+            "#dbffeb"
+          ],
+          [
+            "--ant-color-primary-border",
+            "#b3ffd6"
+          ],
+          [
+            "--ant-color-primary-border-hover",
+            "#88fcc2"
+          ],
+          [
+            "--ant-color-primary-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-active",
+            "#20bd7e"
+          ],
+          [
+            "--ant-color-primary-text-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-text",
+            "#32e296"
+          ]
+        ],
+        "fonts": [
+          "aliyun-captcha-iconfont"
+        ],
+        "images": [
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4%2012H20'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%2020V4'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e",
+            "alt": "",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "alt": "商品图原图",
+            "width": 178,
+            "height": 221
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "alt": "颜色 Gadget",
+            "width": 101,
+            "height": 93
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "亚马逊A+套图模板 - 多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "电商主副套图模板 - 多平台多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "夏日多巴胺换妆",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "真人口播带货视频模板",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "一衣四穿模板",
+            "width": 768,
+            "height": 1376
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "ins出圈图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "科技出圈手机海报",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "顶级电商视觉引擎全平台通用套图",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "二次元双重人格漫画",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "饰品模特穿搭视频大片",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "苹果风海报模板",
+            "width": 896,
+            "height": 1200
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "参考排版（高级A+）",
+            "width": 768,
+            "height": 1024
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "服装搭配套图模板 - 一品多搭",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "珠宝首饰展示视频模板",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "颜值分析",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "宠物类目-亚马逊A+模板",
+            "width": 1000,
+            "height": 2869
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "音乐播放器模板",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "滑雪vlog",
+            "width": 1000,
+            "height": 1430
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "售卖到法国的沙发 亚马逊套图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/jpeg;base64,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",
+            "alt": "",
+            "width": 62,
+            "height": 67
+          },
+          {
+            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "alt": "",
+            "width": 2160,
+            "height": 2880
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "screenshot": "screenshots/original-workbench-v3-390.png",
+      "signals": {
+        "href": "https://www.skildart.cn/?redirect=%2Fworkbench",
+        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "lang": "zh-CN",
+        "bodyTextChars": 4414,
+        "scrollHeight": 12253,
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "h1": [
+          "一站式 AI 设计平台，为电商而生"
+        ],
+        "headings": [
+          {
+            "tag": "h2",
+            "text": "登录每天领积分 +20"
+          },
+          {
+            "tag": "h1",
+            "text": "一站式 AI 设计平台，为电商而生"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感与精准并存，双模式随心切换"
+          },
+          {
+            "tag": "h2",
+            "text": "双模式核心"
+          },
+          {
+            "tag": "h3",
+            "text": "海量商业场景， 1 秒完成虚拟实拍"
+          },
+          {
+            "tag": "h3",
+            "text": "全自动批量生产， 多 SKU 极速上架"
+          },
+          {
+            "tag": "h3",
+            "text": "一键成套出图， 构图美感整齐划一"
+          },
+          {
+            "tag": "h3",
+            "text": "智能局部重绘， 细节处见真章"
+          },
+          {
+            "tag": "h3",
+            "text": "快速生成商品 TVC， 让转化率翻倍"
+          },
+          {
+            "tag": "h2",
+            "text": "海量模板，一键套用"
+          },
+          {
+            "tag": "h3",
+            "text": "Starter 尝鲜体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Basic 新手体验包"
+          },
+          {
+            "tag": "h3",
+            "text": "Pro 高性价比包"
+          },
+          {
+            "tag": "h3",
+            "text": "Ultimate 专业创作包"
+          }
+        ],
+        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "counts": {
+          "links": 13,
+          "images": 38,
+          "video": 5,
+          "canvas": 0,
+          "sections": 11,
+          "forms": 0,
+          "buttons": 66,
+          "inputs": 2,
+          "interactive": 87,
+          "scripts": 5,
+          "stylesheets": 1
+        },
+        "frameworks": {
+          "react": false,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
+          "https://v1.cnzz.com/z.js?id=1281479275&async=1",
+          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
+        ],
+        "stylesheets": [
+          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+        ],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "app-header",
+            "text": "首页定价登 录登录每天领积分 +20开启您的AI创意之路注册即送20积分，每日登录还送20积分/天（9天新手期）最新热门图片/视频模型随心用AI 生图/视频无压力（约生图50张或视频2个）订阅会员专享GG-香蕉2和OG-Image2免费无限生成海量多场景模板一键应用立即登录领取",
+            "rect": {
+              "x": 0,
+              "y": 56,
+              "width": 390,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "fixed",
+              "backgroundColor": "rgb(248, 249, 250)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-header-nav-pill absolute left-1/2 -translate-x-1/2",
+            "text": "首页定价",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "style": {
+              "display": "none",
+              "position": "absolute",
+              "backgroundColor": "rgb(241, 241, 241)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content app-layout-content flex flex-col flex-1 min-h-screen pt-16 css-1pi45l5 css-var-_r_0_",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 11878
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-hero",
+            "text": "一站式 AI 设计平台，为电商而生画布 + Agent 双模式，零设计基础也能秒出专业电商图上传图片还可以试试以下功能 ↓",
+            "rect": {
+              "x": 0,
+              "y": 176,
+              "width": 390,
+              "height": 358
+            },
+            "style": {
+              "display": "flex",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-iteration",
+            "text": "灵感与精准并存，双模式随心切换画布模式负责工作流程掌控，Agent 模式负责爆发创意。",
+            "rect": {
+              "x": 0,
+              "y": 534,
+              "width": 390,
+              "height": 460
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-features",
+            "text": "双模式核心五大核心功能展示海量商业场景， 1 秒完成虚拟实拍无需搭建摄影棚。内置上千款跨境热门风格，产品 一键融入高质感环境。试一试全自动批量生产， 多 SKU 极速上架一键提取主体、智能批量换色。将数天 的美工周期缩短至分钟级。试一试一键成套出图， 构图美感整齐划一上传商品图，AI 不仅是单张生成。支持 1:1 主图、3:4 详情页等多 比例套图同步生成，视觉风格高度统一。试一试智能局部重绘， 细节处见真章指哪改哪，支持局部消除、元素添加、光影 调整。让 AI 真正听命于你",
+            "rect": {
+              "x": 0,
+              "y": 994,
+              "width": 390,
+              "height": 3659
+            },
+            "style": {
+              "display": "block",
+              "position": "relative",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "hm-templates",
+            "text": "海量模板，一键套用亚马逊A+套图模板 - 多类目通用亚马逊跨境电商应用：167亚马逊品牌注册卖家专用，用于产品详情页的高级 A+ 内容模块。本模板上传产品图 + 产品信息，AI 自动产出 7 个亚马逊 A+ 模块的完整策划和配图。AI会根据品类自动匹配字体调性，21 种版式变体智能组合，跨模块视觉一致。模板会规避亚马逊审核违规元素（价格、排名、保修等）。查 看应 用电商主副套图模板 - 多平台多类目通用亚马逊独立站应用：113跨境电商卖家通用的产品主副套图生成工具，适配 Am",
+            "rect": {
+              "x": 0,
+              "y": 4654,
+              "width": 390,
+              "height": 3090
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "hm-pricing",
+            "className": "hm-pricing",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 0,
+              "y": 7744,
+              "width": 390,
+              "height": 4134
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "psn-section",
+            "text": "选择你的增长计划按月付费按年付费团队版Starter 尝鲜体验包提前体验会员功能￥9.9397天2.5折订阅150 积分/月（7天有效期）约可生成 150 张图片解锁高级模型标准生成速度1 个并发任务无限免费生成（精选模型）包含 GG-香蕉2、OG-Image2图片模型GG-香蕉proDoubao-seedream-5-liteGG-香蕉2OG-Image2视频模型OS-2.0Seedance-2.0Seedance-2.0-FastKling-3.0Kling-3.0-Om",
+            "rect": {
+              "x": 0,
+              "y": 7804,
+              "width": 390,
+              "height": 3994
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "footer",
+            "id": "",
+            "className": "app-footer",
+            "text": "一站式 AI 设计平台，为电商而生。帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音© 2026 深圳思故得科技有限公司 版权所有 |粤ICP备2026054995号-1|粤公网安备44030002013777号",
+            "rect": {
+              "x": 0,
+              "y": 11878,
+              "width": 390,
+              "height": 375
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "app-footer-nav",
+            "text": "帮助与支持新手指南公司使用条款隐私政策社交媒体小红书抖音",
+            "rect": {
+              "x": 20,
+              "y": 12034,
+              "width": 350,
+              "height": 98
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(15, 20, 25)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--ant-blue",
+            "#1677FF"
+          ],
+          [
+            "--ant-purple",
+            "#722ED1"
+          ],
+          [
+            "--ant-cyan",
+            "#13C2C2"
+          ],
+          [
+            "--ant-green",
+            "#52C41A"
+          ],
+          [
+            "--ant-magenta",
+            "#EB2F96"
+          ],
+          [
+            "--ant-pink",
+            "#EB2F96"
+          ],
+          [
+            "--ant-red",
+            "#F5222D"
+          ],
+          [
+            "--ant-orange",
+            "#FA8C16"
+          ],
+          [
+            "--ant-yellow",
+            "#FADB14"
+          ],
+          [
+            "--ant-volcano",
+            "#FA541C"
+          ],
+          [
+            "--ant-geekblue",
+            "#2F54EB"
+          ],
+          [
+            "--ant-gold",
+            "#FAAD14"
+          ],
+          [
+            "--ant-lime",
+            "#A0D911"
+          ],
+          [
+            "--ant-color-primary",
+            "#32e296"
+          ],
+          [
+            "--ant-color-success",
+            "#52c41a"
+          ],
+          [
+            "--ant-color-warning",
+            "#faad14"
+          ],
+          [
+            "--ant-color-error",
+            "#ff7825"
+          ],
+          [
+            "--ant-color-info",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-link",
+            "#1677ff"
+          ],
+          [
+            "--ant-color-text-base",
+            "#000"
+          ],
+          [
+            "--ant-color-bg-base",
+            "#fff"
+          ],
+          [
+            "--ant-font-family",
+            "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'"
+          ],
+          [
+            "--ant-font-family-code",
+            "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
+          ],
+          [
+            "--ant-font-size",
+            "14px"
+          ],
+          [
+            "--ant-line-width",
+            "1px"
+          ],
+          [
+            "--ant-line-type",
+            "solid"
+          ],
+          [
+            "--ant-motion-ease-out-circ",
+            "cubic-bezier(0.08, 0.82, 0.17, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out-circ",
+            "cubic-bezier(0.78, 0.14, 0.15, 0.86)"
+          ],
+          [
+            "--ant-motion-ease-out",
+            "cubic-bezier(0.215, 0.61, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-in-out",
+            "cubic-bezier(0.645, 0.045, 0.355, 1)"
+          ],
+          [
+            "--ant-motion-ease-out-back",
+            "cubic-bezier(0.12, 0.4, 0.29, 1.46)"
+          ],
+          [
+            "--ant-motion-ease-in-back",
+            "cubic-bezier(0.71, -0.46, 0.88, 0.6)"
+          ],
+          [
+            "--ant-motion-ease-in-quint",
+            "cubic-bezier(0.755, 0.05, 0.855, 0.06)"
+          ],
+          [
+            "--ant-motion-ease-out-quint",
+            "cubic-bezier(0.23, 1, 0.32, 1)"
+          ],
+          [
+            "--ant-border-radius",
+            "6px"
+          ],
+          [
+            "--ant-size-unit",
+            "4px"
+          ],
+          [
+            "--ant-size-step",
+            "4px"
+          ],
+          [
+            "--ant-size-popup-arrow",
+            "16px"
+          ],
+          [
+            "--ant-control-height",
+            "32px"
+          ],
+          [
+            "--ant-z-index-base",
+            "0"
+          ],
+          [
+            "--ant-z-index-popup-base",
+            "1000"
+          ],
+          [
+            "--ant-opacity-image",
+            "1"
+          ],
+          [
+            "--ant-blue-1",
+            "#e6f4ff"
+          ],
+          [
+            "--ant-blue-2",
+            "#bae0ff"
+          ],
+          [
+            "--ant-blue-3",
+            "#91caff"
+          ],
+          [
+            "--ant-blue-4",
+            "#69b1ff"
+          ],
+          [
+            "--ant-blue-5",
+            "#4096ff"
+          ],
+          [
+            "--ant-blue-6",
+            "#1677ff"
+          ],
+          [
+            "--ant-blue-7",
+            "#0958d9"
+          ],
+          [
+            "--ant-blue-8",
+            "#003eb3"
+          ],
+          [
+            "--ant-blue-9",
+            "#002c8c"
+          ],
+          [
+            "--ant-blue-10",
+            "#001d66"
+          ],
+          [
+            "--ant-purple-1",
+            "#f9f0ff"
+          ],
+          [
+            "--ant-purple-2",
+            "#efdbff"
+          ],
+          [
+            "--ant-purple-3",
+            "#d3adf7"
+          ],
+          [
+            "--ant-purple-4",
+            "#b37feb"
+          ],
+          [
+            "--ant-purple-5",
+            "#9254de"
+          ],
+          [
+            "--ant-purple-6",
+            "#722ed1"
+          ],
+          [
+            "--ant-purple-7",
+            "#531dab"
+          ],
+          [
+            "--ant-purple-8",
+            "#391085"
+          ],
+          [
+            "--ant-purple-9",
+            "#22075e"
+          ],
+          [
+            "--ant-purple-10",
+            "#120338"
+          ],
+          [
+            "--ant-cyan-1",
+            "#e6fffb"
+          ],
+          [
+            "--ant-cyan-2",
+            "#b5f5ec"
+          ],
+          [
+            "--ant-cyan-3",
+            "#87e8de"
+          ],
+          [
+            "--ant-cyan-4",
+            "#5cdbd3"
+          ],
+          [
+            "--ant-cyan-5",
+            "#36cfc9"
+          ],
+          [
+            "--ant-cyan-6",
+            "#13c2c2"
+          ],
+          [
+            "--ant-cyan-7",
+            "#08979c"
+          ],
+          [
+            "--ant-cyan-8",
+            "#006d75"
+          ],
+          [
+            "--ant-cyan-9",
+            "#00474f"
+          ],
+          [
+            "--ant-cyan-10",
+            "#002329"
+          ],
+          [
+            "--ant-green-1",
+            "#f6ffed"
+          ],
+          [
+            "--ant-green-2",
+            "#d9f7be"
+          ],
+          [
+            "--ant-green-3",
+            "#b7eb8f"
+          ],
+          [
+            "--ant-green-4",
+            "#95de64"
+          ],
+          [
+            "--ant-green-5",
+            "#73d13d"
+          ],
+          [
+            "--ant-green-6",
+            "#52c41a"
+          ],
+          [
+            "--ant-green-7",
+            "#389e0d"
+          ],
+          [
+            "--ant-green-8",
+            "#237804"
+          ],
+          [
+            "--ant-green-9",
+            "#135200"
+          ],
+          [
+            "--ant-green-10",
+            "#092b00"
+          ],
+          [
+            "--ant-magenta-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-magenta-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-magenta-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-magenta-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-magenta-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-magenta-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-magenta-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-magenta-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-magenta-9",
+            "#780650"
+          ],
+          [
+            "--ant-magenta-10",
+            "#520339"
+          ],
+          [
+            "--ant-pink-1",
+            "#fff0f6"
+          ],
+          [
+            "--ant-pink-2",
+            "#ffd6e7"
+          ],
+          [
+            "--ant-pink-3",
+            "#ffadd2"
+          ],
+          [
+            "--ant-pink-4",
+            "#ff85c0"
+          ],
+          [
+            "--ant-pink-5",
+            "#f759ab"
+          ],
+          [
+            "--ant-pink-6",
+            "#eb2f96"
+          ],
+          [
+            "--ant-pink-7",
+            "#c41d7f"
+          ],
+          [
+            "--ant-pink-8",
+            "#9e1068"
+          ],
+          [
+            "--ant-pink-9",
+            "#780650"
+          ],
+          [
+            "--ant-pink-10",
+            "#520339"
+          ],
+          [
+            "--ant-red-1",
+            "#fff1f0"
+          ],
+          [
+            "--ant-red-2",
+            "#ffccc7"
+          ],
+          [
+            "--ant-red-3",
+            "#ffa39e"
+          ],
+          [
+            "--ant-red-4",
+            "#ff7875"
+          ],
+          [
+            "--ant-red-5",
+            "#ff4d4f"
+          ],
+          [
+            "--ant-red-6",
+            "#f5222d"
+          ],
+          [
+            "--ant-red-7",
+            "#cf1322"
+          ],
+          [
+            "--ant-red-8",
+            "#a8071a"
+          ],
+          [
+            "--ant-red-9",
+            "#820014"
+          ],
+          [
+            "--ant-red-10",
+            "#5c0011"
+          ],
+          [
+            "--ant-orange-1",
+            "#fff7e6"
+          ],
+          [
+            "--ant-orange-2",
+            "#ffe7ba"
+          ],
+          [
+            "--ant-orange-3",
+            "#ffd591"
+          ],
+          [
+            "--ant-orange-4",
+            "#ffc069"
+          ],
+          [
+            "--ant-orange-5",
+            "#ffa940"
+          ],
+          [
+            "--ant-orange-6",
+            "#fa8c16"
+          ],
+          [
+            "--ant-orange-7",
+            "#d46b08"
+          ],
+          [
+            "--ant-orange-8",
+            "#ad4e00"
+          ],
+          [
+            "--ant-orange-9",
+            "#873800"
+          ],
+          [
+            "--ant-orange-10",
+            "#612500"
+          ],
+          [
+            "--ant-yellow-1",
+            "#feffe6"
+          ],
+          [
+            "--ant-yellow-2",
+            "#ffffb8"
+          ],
+          [
+            "--ant-yellow-3",
+            "#fffb8f"
+          ],
+          [
+            "--ant-yellow-4",
+            "#fff566"
+          ],
+          [
+            "--ant-yellow-5",
+            "#ffec3d"
+          ],
+          [
+            "--ant-yellow-6",
+            "#fadb14"
+          ],
+          [
+            "--ant-yellow-7",
+            "#d4b106"
+          ],
+          [
+            "--ant-yellow-8",
+            "#ad8b00"
+          ],
+          [
+            "--ant-yellow-9",
+            "#876800"
+          ],
+          [
+            "--ant-yellow-10",
+            "#614700"
+          ],
+          [
+            "--ant-volcano-1",
+            "#fff2e8"
+          ],
+          [
+            "--ant-volcano-2",
+            "#ffd8bf"
+          ],
+          [
+            "--ant-volcano-3",
+            "#ffbb96"
+          ],
+          [
+            "--ant-volcano-4",
+            "#ff9c6e"
+          ],
+          [
+            "--ant-volcano-5",
+            "#ff7a45"
+          ],
+          [
+            "--ant-volcano-6",
+            "#fa541c"
+          ],
+          [
+            "--ant-volcano-7",
+            "#d4380d"
+          ],
+          [
+            "--ant-volcano-8",
+            "#ad2102"
+          ],
+          [
+            "--ant-volcano-9",
+            "#871400"
+          ],
+          [
+            "--ant-volcano-10",
+            "#610b00"
+          ],
+          [
+            "--ant-geekblue-1",
+            "#f0f5ff"
+          ],
+          [
+            "--ant-geekblue-2",
+            "#d6e4ff"
+          ],
+          [
+            "--ant-geekblue-3",
+            "#adc6ff"
+          ],
+          [
+            "--ant-geekblue-4",
+            "#85a5ff"
+          ],
+          [
+            "--ant-geekblue-5",
+            "#597ef7"
+          ],
+          [
+            "--ant-geekblue-6",
+            "#2f54eb"
+          ],
+          [
+            "--ant-geekblue-7",
+            "#1d39c4"
+          ],
+          [
+            "--ant-geekblue-8",
+            "#10239e"
+          ],
+          [
+            "--ant-geekblue-9",
+            "#061178"
+          ],
+          [
+            "--ant-geekblue-10",
+            "#030852"
+          ],
+          [
+            "--ant-gold-1",
+            "#fffbe6"
+          ],
+          [
+            "--ant-gold-2",
+            "#fff1b8"
+          ],
+          [
+            "--ant-gold-3",
+            "#ffe58f"
+          ],
+          [
+            "--ant-gold-4",
+            "#ffd666"
+          ],
+          [
+            "--ant-gold-5",
+            "#ffc53d"
+          ],
+          [
+            "--ant-gold-6",
+            "#faad14"
+          ],
+          [
+            "--ant-gold-7",
+            "#d48806"
+          ],
+          [
+            "--ant-gold-8",
+            "#ad6800"
+          ],
+          [
+            "--ant-gold-9",
+            "#874d00"
+          ],
+          [
+            "--ant-gold-10",
+            "#613400"
+          ],
+          [
+            "--ant-lime-1",
+            "#fcffe6"
+          ],
+          [
+            "--ant-lime-2",
+            "#f4ffb8"
+          ],
+          [
+            "--ant-lime-3",
+            "#eaff8f"
+          ],
+          [
+            "--ant-lime-4",
+            "#d3f261"
+          ],
+          [
+            "--ant-lime-5",
+            "#bae637"
+          ],
+          [
+            "--ant-lime-6",
+            "#a0d911"
+          ],
+          [
+            "--ant-lime-7",
+            "#7cb305"
+          ],
+          [
+            "--ant-lime-8",
+            "#5b8c00"
+          ],
+          [
+            "--ant-lime-9",
+            "#3f6600"
+          ],
+          [
+            "--ant-lime-10",
+            "#254000"
+          ],
+          [
+            "--ant-color-shadow",
+            "#000"
+          ],
+          [
+            "--ant-color-text",
+            "rgba(0,0,0,0.88)"
+          ],
+          [
+            "--ant-color-text-secondary",
+            "rgba(0,0,0,0.65)"
+          ],
+          [
+            "--ant-color-text-tertiary",
+            "rgba(0,0,0,0.45)"
+          ],
+          [
+            "--ant-color-text-quaternary",
+            "rgba(0,0,0,0.25)"
+          ],
+          [
+            "--ant-color-fill",
+            "rgba(0,0,0,0.15)"
+          ],
+          [
+            "--ant-color-fill-secondary",
+            "rgba(0,0,0,0.06)"
+          ],
+          [
+            "--ant-color-fill-tertiary",
+            "rgba(0,0,0,0.04)"
+          ],
+          [
+            "--ant-color-fill-quaternary",
+            "rgba(0,0,0,0.02)"
+          ],
+          [
+            "--ant-color-bg-solid",
+            "rgb(0,0,0)"
+          ],
+          [
+            "--ant-color-bg-solid-hover",
+            "rgba(0,0,0,0.75)"
+          ],
+          [
+            "--ant-color-bg-solid-active",
+            "rgba(0,0,0,0.95)"
+          ],
+          [
+            "--ant-color-bg-layout",
+            "#f5f5f5"
+          ],
+          [
+            "--ant-color-bg-container",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-elevated",
+            "#ffffff"
+          ],
+          [
+            "--ant-color-bg-spotlight",
+            "rgba(0,0,0,0.85)"
+          ],
+          [
+            "--ant-color-bg-blur",
+            "transparent"
+          ],
+          [
+            "--ant-color-border",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-disabled",
+            "#d9d9d9"
+          ],
+          [
+            "--ant-color-border-secondary",
+            "#f0f0f0"
+          ],
+          [
+            "--ant-color-primary-bg",
+            "#f0fff6"
+          ],
+          [
+            "--ant-color-primary-bg-hover",
+            "#dbffeb"
+          ],
+          [
+            "--ant-color-primary-border",
+            "#b3ffd6"
+          ],
+          [
+            "--ant-color-primary-border-hover",
+            "#88fcc2"
+          ],
+          [
+            "--ant-color-primary-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-active",
+            "#20bd7e"
+          ],
+          [
+            "--ant-color-primary-text-hover",
+            "#5bf0aa"
+          ],
+          [
+            "--ant-color-primary-text",
+            "#32e296"
+          ]
+        ],
+        "fonts": [
+          "aliyun-captcha-iconfont"
+        ],
+        "images": [
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4%2012H20'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%2020V4'%20stroke='%230F1419'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e",
+            "alt": "",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "alt": "",
+            "width": 90,
+            "height": 90
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "alt": "商品图原图",
+            "width": 178,
+            "height": 221
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "alt": "颜色 Gadget",
+            "width": 101,
+            "height": 93
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "alt": "",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "亚马逊A+套图模板 - 多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "电商主副套图模板 - 多平台多类目通用",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "夏日多巴胺换妆",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "真人口播带货视频模板",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "一衣四穿模板",
+            "width": 768,
+            "height": 1376
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "ins出圈图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "科技出圈手机海报",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "顶级电商视觉引擎全平台通用套图",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "二次元双重人格漫画",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "饰品模特穿搭视频大片",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "苹果风海报模板",
+            "width": 896,
+            "height": 1200
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "参考排版（高级A+）",
+            "width": 768,
+            "height": 1024
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "服装搭配套图模板 - 一品多搭",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "珠宝首饰展示视频模板",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "颜值分析",
+            "width": 1000,
+            "height": 1766
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "宠物类目-亚马逊A+模板",
+            "width": 1000,
+            "height": 2869
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "音乐播放器模板",
+            "width": 941,
+            "height": 1672
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "滑雪vlog",
+            "width": 1000,
+            "height": 1430
+          },
+          {
+            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "alt": "售卖到法国的沙发 亚马逊套图",
+            "width": 1000,
+            "height": 1500
+          },
+          {
+            "src": "https://www.skildart.cn/images/logo-skildart.svg",
+            "alt": "SkilArt-logo",
+            "width": 50,
+            "height": 14
+          },
+          {
+            "src": "data:image/jpeg;base64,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",
+            "alt": "",
+            "width": 62,
+            "height": 67
+          },
+          {
+            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "alt": "",
+            "width": 2160,
+            "height": 2880
+          },
+          {
+            "src": "data:image/svg+xml,%3csvg%20width='1em'%20height='1em'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9.7472%206.79695C10.2881%206.79695%2010.6408%206.43246%2010.6408%205.90336C10.6408%205.37426%2010.2763%205.00977%209.7472%205.00977C9.22986%205.00977%208.67725%205.35074%208.67725%205.90336C8.67725%206.44422%209.22986%206.79695%209.7472%206.79695Z'%20fill='currentColor'/%3e%3cpath%20d='M5.85515%205.88969C5.85515%205.36059%205.49066%204.99609%204.96156%204.99609C4.44422%204.99609%203.8916%205.33707%203.8916%205.88969C3.8916%206.4423%204.44422%206.78328%204.96156%206.78328C5.50242%206.79504%205.85515%206.43054%205.85515%205.88969Z'%20fill='currentColor'/%3e%3cpath%20d='M20%2012.2163C20%2010.8994%2019.4121%209.62956%2018.3539%208.6419C17.3075%207.666%2015.9083%207.06636%2014.4268%206.93702C14.4268%206.91351%2014.4268%206.88999%2014.4268%206.86647C13.8036%203.97406%2010.6996%201.78711%207.19577%201.78711C3.22163%201.78711%200%204.55019%200%207.94819C0%209.75889%200.917108%2011.405%202.66902%2012.6866L2.06937%2014.4973C2.02234%2014.6384%202.06937%2014.7795%202.17519%2014.8735C2.28101%2014.9676%202.44562%2014.9793%202.5632%2014.9206L4.84421%2013.7801L5.11464%2013.8388H5.1264C5.83186%2013.9799%206.44327%2014.1093%207.19577%2014.1093C7.33686%2014.1093%207.87772%2014.0622%208.05409%2013.9799C8.92416%2016.0963%2011.2522%2017.519%2013.8624%2017.519C14.5209%2017.519%2015.1911%2017.3662%2015.8613%2017.2016L17.6132%2018.154C17.6602%2018.1775%2017.719%2018.201%2017.7778%2018.201C17.8601%2018.201%2017.9424%2018.1775%2018.0012%2018.1187C18.1188%2018.0246%2018.154%2017.8835%2018.1188%2017.7424L17.672%2016.2727C19.1652%2015.0852%2020%2013.639%2020%2012.2163ZM16.8842%2015.6966C16.7666%2015.7789%2016.7196%2015.9317%2016.7666%2016.0611L17.0135%2016.8959L15.9553%2016.3197C15.9083%2016.2962%2015.8495%2016.2727%2015.7907%2016.2727C15.7672%2016.2727%2015.7319%2016.2727%2015.7084%2016.2845C15.097%2016.4373%2014.4621%2016.6019%2013.8389%2016.6019C10.9818%2016.6019%208.65373%2014.6384%208.65373%2012.228C8.65373%209.81768%2010.9818%207.85413%2013.8389%207.85413C16.649%207.85413%2019.0123%209.85295%2019.0123%2012.228C19.0241%2013.4273%2018.2716%2014.6619%2016.8842%2015.6966ZM3.55085%2012.5102C3.59788%2012.3691%203.55085%2012.2163%203.42152%2012.1222C1.77543%2010.9699%200.940623%209.57077%200.940623%207.95995C0.940623%205.05577%203.73898%202.69246%207.18401%202.69246C10.194%202.69246%2012.8865%204.52667%2013.4744%206.96054C10.2645%207.03108%207.66608%209.31209%207.66608%2012.0752C7.66608%2012.4397%207.71311%2012.8159%207.81893%2013.1922C7.80717%2013.1922%207.78366%2013.1922%207.7719%2013.1922C7.58377%2013.2039%207.38389%2013.2157%207.18401%2013.2157C6.51382%2013.2157%205.93768%2013.0981%205.31452%2012.9688L4.93827%2012.8982C4.86772%2012.8865%204.78542%2012.8982%204.71487%2012.9217L3.15109%2013.7095L3.55085%2012.5102Z'%20fill='currentColor'/%3e%3cpath%20d='M11.9692%209.95898C11.6047%209.95898%2011.2402%2010.3235%2011.2402%2010.688C11.2402%2011.0525%2011.6047%2011.4169%2011.9692%2011.4169C12.5218%2011.4169%2012.8628%2011.0407%2012.8628%2010.688C12.8628%2010.3352%2012.5218%209.95898%2011.9692%209.95898Z'%20fill='currentColor'/%3e%3cpath%20d='M15.7202%209.95898C15.3557%209.95898%2015.0029%2010.3235%2015.0029%2010.688C15.0029%2011.0525%2015.3557%2011.4169%2015.7202%2011.4169C16.2728%2011.4169%2016.6137%2011.0407%2016.6137%2010.688C16.6137%2010.3352%2016.2728%209.95898%2015.7202%209.95898Z'%20fill='currentColor'/%3e%3c/svg%3e",
+            "alt": "",
+            "width": 16,
+            "height": 16
+          }
+        ],
+        "canvases": []
+      }
+    }
+  ]
+}

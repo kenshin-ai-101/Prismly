@@ -7,7 +7,7 @@ App.tsx: 路由树与 Ant Design ConfigProvider 主题
 index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.css）
 vite-env.d.ts: Vite 类型声明
 types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
-services/mockApi.ts: localStorage 替身 API，模拟 /canvas、/canvas/templates
+services/mockApi.ts: localStorage 替身 API；模板列表/详情（dev proxy→原站）、importTemplate 克隆
 services/mockUserApi.ts: 用户/订阅/积分 mock，对齐 /user/info、/subscribe/*、/team/credit/*
 store/canvasStore.ts: Zustand 画布节点与会话状态
 store/userStore.ts: 用户信息、订阅弹窗、账户抽屉状态
@@ -20,7 +20,16 @@ components/shared/Logo.tsx: 品牌 Logo
 components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
 components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERCE_TOOLS 常量
 components/workbench/QuickStartCard.tsx: 快速开始卡片（SOURCE: bundle Z1e，3/4 封面 + hover 试一试）
-components/workbench/AgentPromptInput.tsx: Agent 输入框，含 fillFromQuickStart imperative API
+components/workbench/TemplateMasonry.tsx: 灵感广场 antd Masonry 容器（SOURCE: Vx fI，columns 2-6 gutter 16）
+components/workbench/TemplateCard.tsx: 灵感广场模板大卡（SOURCE: cne；悬停展开、查看/应用按钮与跳转）
+components/workbench/TemplatePreviewModal.tsx: 模板只读预览弹窗（SOURCE: Ote；1400px 工作流预览 + 应用模板）
+components/workbench/TemplateGuideTrigger.tsx: 灵感广场「如何使用模板」Popover（SOURCE: q1e/G1e）
+components/workbench/ProjectCard.tsx: 项目卡片 N1e/Nv 双变体（coverType 0/1/2 + 时间格式 + 抽屉删除）
+components/workbench/CreateProjectCard.tsx: 新建项目 CM（50px 十字 SVG + rounded-[10px]）
+components/workbench/ProjectIcons.tsx: 项目卡片专用图标 wM/S1e/Cu（SOURCE: bundle）
+components/workbench/ProjectsPanel.tsx: 我的项目抽屉 X1e（5 列网格 + Nv 卡片）
+utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理（SOURCE: Pn/en）
+utils/templateFlow.ts: 模板 API elements → React Flow 节点/边（SOURCE: F3/Mh/Ote）
 components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie）
 components/canvas/CanvasSelectionBar.tsx: 节点选中底部批量操作条（SOURCE: cE 简化）
 components/canvas/CanvasCreditsIndicator.tsx: 画布顶栏紧凑积分指示器（SOURCE: Rie）

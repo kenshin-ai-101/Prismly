@@ -1,0 +1,58 @@
+{
+  "source": "SOURCE: workbench 最近项目演示数据，封面取自 quick-start/templates 真 CDN",
+  "projects": [
+    {
+      "id": "seed-proj-1",
+      "name": "电商主副套图",
+      "description": "",
+      "coverUrls": [
+        "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png"
+      ],
+      "coverType": 1,
+      "updatedAt": "2026-07-10T14:32:00.000Z",
+      "createdAt": "2026-07-08T09:15:00.000Z"
+    },
+    {
+      "id": "seed-proj-2",
+      "name": "夏季新品主图",
+      "description": "",
+      "coverUrls": [
+        "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260421/701763474044358656.jpg"
+      ],
+      "coverType": 1,
+      "updatedAt": "2026-07-09T11:20:00.000Z",
+      "createdAt": "2026-07-05T16:40:00.000Z"
+    },
+    {
+      "id": "seed-proj-3",
+      "name": "营销海报方案",
+      "description": "",
+      "coverUrls": [
+        "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260421/701764741080682496.jpg"
+      ],
+      "coverType": 1,
+      "updatedAt": "2026-07-07T18:05:00.000Z",
+      "createdAt": "2026-07-02T10:00:00.000Z"
+    },
+    {
+      "id": "seed-proj-4",
+      "name": "口播视频草稿",
+      "description": "",
+      "coverUrls": [
+        "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/admin/common/20260625/725275473147465728.mp4"
+      ],
+      "coverType": 2,
+      "updatedAt": "2026-07-06T08:45:00.000Z",
+      "createdAt": "2026-07-06T08:30:00.000Z"
+    },
+    {
+      "id": "seed-proj-5",
+      "name": "未命名",
+      "description": "",
+      "coverUrls": [],
+      "coverType": 0,
+      "updatedAt": "2026-07-04T13:10:00.000Z",
+      "createdAt": "2026-07-04T13:10:00.000Z"
+    }
+  ]
+}
