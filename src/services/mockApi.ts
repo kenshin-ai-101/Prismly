@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @/types、RECON/fixtures 真 API 快照
- * [OUTPUT]: 对外提供 mockApi（项目 CRUD、模板列表、快速开始）
- * [POS]: services 层的本地替身 API，数据来自 SOURCE: /api/canvas/* 登录态捕获
+ * [OUTPUT]: 对外提供 mockApi（项目 CRUD、模板列表、快速开始）、getProjectCount
+ * [POS]: services 层的本地替身 API；项目持久化 localStorage，seed 与用户项目合并不覆盖
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -15,19 +15,50 @@ import templateTagsFixture from '../../RECON/fixtures/template-tags-public.json'
 import templatesFixture from '../../RECON/fixtures/templates-public.json';
 
 const PROJECTS_KEY = 'martskill_projects';
-const PROJECTS_SEED_VERSION = 'v2-recent-projects';
+const PROJECTS_SEED_VERSION = 'v3-merge-user-projects';
 const SEED_VERSION_KEY = 'martskill_projects_seed_version';
 const delay = (ms = 300) => new Promise((r) => setTimeout(r, ms));
 
+const SEED_IDS = new Set(projectsSeedFixture.projects.map((p) => p.id));
+
+function isUserProject(id: string) {
+  return !SEED_IDS.has(id) && !id.startsWith('seed-proj-');
+}
+
+function buildSeedList(): CanvasProject[] {
+  return projectsSeedFixture.projects.map((p) => ({ ...p }));
+}
+
+function mergeSeedWithExisting(existing: CanvasProject[]): CanvasProject[] {
+  const userProjects = existing.filter((p) => isUserProject(p.id));
+  const seedList = buildSeedList();
+  const merged = [...userProjects, ...seedList];
+  const seen = new Set<string>();
+  const deduped = merged.filter((p) => {
+    if (seen.has(p.id)) return false;
+    seen.add(p.id);
+    return true;
+  });
+  deduped.sort(
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+  );
+  return deduped;
+}
+
 function loadProjects(): CanvasProject[] {
   try {
+    const raw = localStorage.getItem(PROJECTS_KEY);
+    const existing: CanvasProject[] = raw ? (JSON.parse(raw) as CanvasProject[]) : [];
     const seedVersion = localStorage.getItem(SEED_VERSION_KEY);
+
     if (seedVersion !== PROJECTS_SEED_VERSION) {
       localStorage.setItem(SEED_VERSION_KEY, PROJECTS_SEED_VERSION);
-      return seedProjects();
+      const merged = existing.length ? mergeSeedWithExisting(existing) : buildSeedList();
+      saveProjects(merged);
+      return merged;
     }
-    const raw = localStorage.getItem(PROJECTS_KEY);
-    return raw ? (JSON.parse(raw) as CanvasProject[]) : seedProjects();
+
+    return existing.length ? existing : seedProjects();
   } catch {
     return seedProjects();
   }
@@ -38,7 +69,7 @@ function saveProjects(list: CanvasProject[]) {
 }
 
 function seedProjects(): CanvasProject[] {
-  const list: CanvasProject[] = projectsSeedFixture.projects.map((p) => ({ ...p }));
+  const list = buildSeedList();
   saveProjects(list);
   return list;
 }
@@ -99,6 +130,10 @@ export const mockApi = {
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q));
     const start = (page - 1) * pageSize;
     return { data: list.slice(start, start + pageSize), total: list.length };
+  },
+
+  getProjectCount() {
+    return loadProjects().length;
   },
 
   async createProject(name = '未命名', description = '') {

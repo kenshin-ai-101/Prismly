@@ -1927,6 +1927,95 @@ body {
   color: var(--theme-deep-green);
 }
 
+/* ── Workbench 资产弹窗（SOURCE: Th / $t） ── */
+.common-close-btn {
+  background: #373737;
+  border: 1px solid #5d5d5d33;
+}
+
+.common-close-btn:hover {
+  background: #373737;
+}
+
+.common-close-btn:hover svg {
+  color: #fff;
+}
+
+.spin-no-bg .ant-spin-spinning .ant-spin-container::after,
+.spin-no-bg .ant-spin-nested-loading .ant-spin-container::after {
+  background: transparent;
+}
+
+/* ── 新建项目卡片（SOURCE: CM — 原生 button，对齐原站 flex 布局） ── */
+.create-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5715;
+  font-size: 14px;
+  font-family: inherit;
+  gap: 0;
+}
+
+.create-project-card:not(:disabled):hover,
+.create-project-card:not(:disabled):focus-visible {
+  background: var(--theme-bg-base);
+  color: var(--theme-text-base);
+}
+
+.create-project-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ── 资产弹窗（SOURCE: Th / Je） ── */
+.workbench-assets-modal .ant-modal-wrap {
+  overflow: hidden;
+}
+
+.workbench-assets-modal .ant-modal {
+  max-width: calc(100vw - 32px);
+  padding-bottom: 0;
+}
+
+.workbench-assets-modal .ant-modal-container {
+  box-shadow: var(--theme-shadow);
+}
+
+.workbench-assets-modal .ant-modal-body {
+  position: relative;
+  overflow: hidden;
+}
+
+.workbench-modal-close {
+  flex-shrink: 0;
+}
+
+.workbench-nav-item.ant-btn {
+  padding-inline: 8px;
+  gap: 6px;
+}
+
+.workbench-nav-item.ant-btn > .ant-btn-icon {
+  width: 20px;
+  margin-inline-end: 0;
+}
+
+.workbench-nav-item.ant-btn:not(:disabled):hover {
+  background: var(--theme-bg-gray) !important;
+  color: var(--theme-text-base) !important;
+}
+
 /* ── 快速开始卡片（SOURCE: Z1e — 显式 CSS 避免 Tailwind named group 未编译） ── */
 .scale-101 {
   transform: scale(1.01);

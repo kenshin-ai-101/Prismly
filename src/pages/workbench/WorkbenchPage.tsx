@@ -1,14 +1,19 @@
 /**
  * [INPUT]: 依赖 mockApi、workbench 子组件、RegisterWorkbenchHandlers
  * [OUTPUT]: 对外提供 WorkbenchPage 默认导出
- * [POS]: pages/workbench 核心页，对齐 Cfe 布局；灵感广场对齐 Vx+cne（真 API 素材 + 悬停展开卡片）
+ * [POS]: pages/workbench 核心页，对齐 Cfe 布局；「全部记录」用 WorkbenchNavModal（Th）居中弹窗
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, Drawer, Empty, Modal, Spin, message } from 'antd';
-import { CloseOutlined, RightOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button, Empty, Modal, Spin, message } from 'antd';
+import {
+  CloseOutlined,
+  RightOutlined,
+  SearchOutlined,
+} from '@ant-design/icons';
+import { WorkbenchProjectNavIcon, WorkbenchAssetsNavIcon } from '@/components/workbench/WorkbenchNavIcons';
 import { AnimatePresence, motion } from 'framer-motion';
 import { mockApi } from '@/services/mockApi';
 import type { CanvasProject, TemplateItem } from '@/types';
@@ -23,6 +28,7 @@ import {
 } from '@/components/workbench/EcommerceGuideModal';
 import { ProjectCard } from '@/components/workbench/ProjectCard';
 import { ProjectsPanel } from '@/components/workbench/ProjectsPanel';
+import { WorkbenchNavModal } from '@/components/workbench/WorkbenchNavModal';
 import { QuickStartCard } from '@/components/workbench/QuickStartCard';
 import { TemplateCard } from '@/components/workbench/TemplateCard';
 import { TemplateGuideTrigger } from '@/components/workbench/TemplateGuideTrigger';
@@ -53,8 +59,8 @@ export default function WorkbenchPage() {
   const [templateSearch, setTemplateSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const templateSearchRef = useRef<HTMLInputElement>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerView, setDrawerView] = useState<'project' | 'assets'>('project');
+  const [assetsModalOpen, setAssetsModalOpen] = useState(false);
+  const [assetsModalView, setAssetsModalView] = useState<'project' | 'assets'>('project');
   const [faqOpen, setFaqOpen] = useState(false);
   const [ecomGuideOpen, setEcomGuideOpen] = useState(false);
   const [guideTarget, setGuideTarget] = useState<EcommerceGuideTarget | null>(null);
@@ -113,7 +119,7 @@ export default function WorkbenchPage() {
     setCreating(true);
     try {
       const p = await mockApi.createProject(name, description);
-      navigate(`/canvas/${p.id}?openCanvas=true${extra}`);
+      navigate(`/canvas/${p.id}?openCanvas=${!isMobile}${extra}`, { state: { showGuide: true } });
     } catch {
       message.error('创建画布失败');
     } finally {
@@ -190,14 +196,43 @@ export default function WorkbenchPage() {
     [getClickHandler, isMobile, showPcTip],
   );
 
-  const openDrawer = (view: 'project' | 'assets') => {
-    setDrawerView(view);
-    setDrawerOpen(true);
+  const openAssetsModal = (view: 'project' | 'assets') => {
+    setAssetsModalView(view);
+    setAssetsModalOpen(true);
   };
+
+  const closeAssetsModal = () => {
+    setAssetsModalOpen(false);
+    void loadRecent();
+  };
+
+  const assetsNavItems = useMemo(
+    () => [
+      {
+        id: 'project',
+        title: '我的项目',
+        icon: <WorkbenchProjectNavIcon className="block text-lg" />,
+      },
+      {
+        id: 'assets',
+        title: '我的素材',
+        icon: <WorkbenchAssetsNavIcon className="block text-lg" />,
+      },
+    ],
+    [],
+  );
+
+  const renderAssetsModalContent = useCallback(
+    (activeId: string): ReactNode => {
+      if (activeId === 'project') return <ProjectsPanel open={assetsModalOpen} />;
+      return <Empty description="素材库功能演示占位" className="py-20" />;
+    },
+    [assetsModalOpen],
+  );
 
   const handlers = useMemo(
     () => ({
-      openAssets: () => openDrawer('assets'),
+      openAssets: () => openAssetsModal('assets'),
       openFaq: () => setFaqOpen(true),
       createCanvas: () => createAndGo(),
     }),
@@ -355,7 +390,7 @@ export default function WorkbenchPage() {
               type="text"
               className="hidden sm:flex items-center text-sm text-[var(--theme-text-color-2)] bg-transparent"
               disabled={loadingRecent}
-              onClick={() => openDrawer('project')}
+              onClick={() => openAssetsModal('project')}
             >
               全部记录 <RightOutlined className="block text-base" />
             </Button>
@@ -485,9 +520,15 @@ export default function WorkbenchPage() {
         </section>
       </div>
 
-      <Drawer title={drawerView === 'project' ? '我的项目' : '我的素材'} open={drawerOpen} onClose={() => setDrawerOpen(false)} width="80%" styles={{ body: { paddingTop: 16 } }}>
-        {drawerView === 'project' ? <ProjectsPanel open={drawerOpen} /> : <Empty description="素材库功能演示占位" className="py-20" />}
-      </Drawer>
+      <WorkbenchNavModal
+        open={assetsModalOpen}
+        onClose={closeAssetsModal}
+        items={assetsNavItems}
+        title="资产"
+        activeId={assetsModalView}
+        onActiveChange={(id) => setAssetsModalView(id as 'project' | 'assets')}
+        renderContent={renderAssetsModalContent}
+      />
 
       <Modal title="常见问题" open={faqOpen} onCancel={() => setFaqOpen(false)} footer={null} centered>
         <div className="space-y-4 text-sm text-[var(--theme-text-color-2)]">

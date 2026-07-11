@@ -25,9 +25,13 @@ components/workbench/TemplateCard.tsx: 灵感广场模板大卡（SOURCE: cne；
 components/workbench/TemplatePreviewModal.tsx: 模板只读预览弹窗（SOURCE: Ote；1400px 工作流预览 + 应用模板）
 components/workbench/TemplateGuideTrigger.tsx: 灵感广场「如何使用模板」Popover（SOURCE: q1e/G1e）
 components/workbench/ProjectCard.tsx: 项目卡片 N1e/Nv 双变体（coverType 0/1/2 + 时间格式 + 抽屉删除）
-components/workbench/CreateProjectCard.tsx: 新建项目 CM（50px 十字 SVG + rounded-[10px]）
+components/workbench/CreateProjectCard.tsx: 新建项目 CM（recent 方块按钮 + grid Nv 同构卡片）
 components/workbench/ProjectIcons.tsx: 项目卡片专用图标 wM/S1e/Cu（SOURCE: bundle）
-components/workbench/ProjectsPanel.tsx: 我的项目抽屉 X1e（5 列网格 + Nv 卡片）
+components/workbench/WorkbenchNavIcons.tsx: 资产弹窗侧栏图标 vI/wI（SOURCE: bundle）
+components/workbench/workbenchNavTypes.ts: WorkbenchNavItem 导航项类型
+components/workbench/ModalCloseButton.tsx: 居中弹窗关闭按钮（SOURCE: bundle $t）
+components/workbench/WorkbenchNavModal.tsx: 资产居中弹窗 Th（1268×782、左 nav w-49.5 + 右区滚动）
+components/workbench/ProjectsPanel.tsx: 我的项目面板 X1e（5 列网格 + Nv 卡片）
 utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理（SOURCE: Pn/en）
 utils/templateFlow.ts: 模板 API elements → React Flow 节点/边（SOURCE: F3/Mh/Ote）
 components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie）
