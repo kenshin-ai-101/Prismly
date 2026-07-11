@@ -1,0 +1,43 @@
+# src/
+> L2 | 父级: /CLAUDE.md
+
+成员清单
+main.tsx: React 挂载入口
+App.tsx: 路由树与 Ant Design ConfigProvider 主题
+index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.css）
+vite-env.d.ts: Vite 类型声明
+types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
+services/mockApi.ts: localStorage 替身 API，模拟 /canvas、/canvas/templates
+services/mockUserApi.ts: 用户/订阅/积分 mock，对齐 /user/info、/subscribe/*、/team/credit/*
+store/canvasStore.ts: Zustand 画布节点与会话状态
+store/userStore.ts: 用户信息、订阅弹窗、账户抽屉状态
+layouts/WorkbenchLayout.tsx: workbench 共用壳层（促销条+顶栏+侧栏+页脚）
+layouts/CanvasLayout.tsx: canvas 专用全屏壳层，挂载订阅/账户全局层（SOURCE: y1e 脱离 Cfe）
+layouts/AppShell.tsx: [已废弃] 旧通用顶栏，被 WorkbenchLayout 替代
+pages/workbench/WorkbenchPage.tsx: 工作台主页（复刻 Cfe 组件布局）
+pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉（SOURCE: b1e）
+components/shared/Logo.tsx: 品牌 Logo
+components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
+components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERCE_TOOLS 常量
+components/workbench/QuickStartCard.tsx: 快速开始卡片（SOURCE: bundle Z1e，3/4 封面 + hover 试一试）
+components/workbench/AgentPromptInput.tsx: Agent 输入框，含 fillFromQuickStart imperative API
+components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie）
+components/canvas/CanvasSelectionBar.tsx: 节点选中底部批量操作条（SOURCE: cE 简化）
+components/canvas/CanvasCreditsIndicator.tsx: 画布顶栏紧凑积分指示器（SOURCE: Rie）
+components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+头像+积分+Agent 切换，SOURCE: zie）
+components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3 等）
+components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用，SOURCE: _3）
+components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，含 hover 添加节点、素材库、上传触发
+hooks/useCanvasUpload.ts: 画布上传 hook（隐藏 input + 校验 + 落点建节点，SOURCE: QM/A6）
+services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、上传入库）
+components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e）
+components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: bundle o1e），openAPlus 触发
+components/canvas/FlowNodes.tsx: React Flow 四类型节点（base-node/group-node CSS）
+components/canvas/CustomEdge.tsx: 自定义边（custom-edge-delete-button）
+types/aplus.ts: APlusFormState 套图生成表单契约
+components/canvas/AgentChatPanel.tsx: [已废弃] 旧右侧 Agent 面板，由 AgentChatDrawer 替代
+hooks/useIsMobile.ts: matchMedia 移动端检测，对齐原站 Hn()
+hooks/useQuickStart.ts: 快速开始列表加载与 getClickHandler（aplus / fillFromQuickStart）
+
+法则: 成员完整·一行一文件·父级链接·技术词前置
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

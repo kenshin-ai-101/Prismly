@@ -1,0 +1,150 @@
+/**
+ * [INPUT]: 无外部依赖
+ * [OUTPUT]: 对外提供 CanvasProject、UserInfo、SubscriptionPackage、AccountDrawerTab 等核心类型
+ * [POS]: types 模块的类型契约层，被 services/store/pages 共同消费
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+export interface CanvasProject {
+  id: string;
+  name: string;
+  description: string;
+  coverUrls: string[];
+  coverType: number;
+  updatedAt: string;
+  createdAt: string;
+}
+
+export interface TemplateItem {
+  id: string;
+  name: string;
+  description: string;
+  coverUrl: string;
+  tagId: string;
+  tagName: string;
+  tags?: string[];
+  importCount?: number;
+  ownerName?: string;
+  ownerAvatar?: string;
+}
+
+export interface TemplateTag {
+  id: string;
+  name: string;
+}
+
+export interface QuickStartItem {
+  id: string;
+  title: string;
+  cover: string;
+  coverType: number;
+  type: number;
+  function?: string;
+  content?: string;
+  images?: string[];
+}
+
+export interface EcommerceTool {
+  seed: string;
+  title: string;
+  description: string;
+  image: string;
+  guideImage: string;
+}
+
+export type NodeKind = 'imageNode' | 'videoNode' | 'textNode' | 'groupNode';
+
+export type CanvasTool = 'select' | 'hand' | 'annotation';
+
+export interface CanvasNodeData extends Record<string, unknown> {
+  type: 'image' | 'video' | 'text' | 'group';
+  label: string;
+  prompt?: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  width?: number;
+  height?: number;
+  nodeStatus?: 'input' | 'output';
+}
+
+/** 素材库条目，对齐原站 _3 列表项 */
+export interface LibraryAsset {
+  id: string;
+  name: string;
+  type: 'image' | 'video';
+  url: string;
+  tag?: string;
+  ownerName?: string;
+  ownerAvatar?: string;
+  updatedAt: string;
+}
+
+export interface LibraryAssetTag {
+  label: string;
+  value: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'user' | 'assistant';
+  content: string;
+  createdAt: number;
+}
+
+export interface ChatSession {
+  id: string;
+  name: string;
+  createdAt: number;
+}
+
+export interface UserInfo {
+  id: string;
+  nickname: string;
+  username: string;
+  avatar: string;
+  level: number;
+  levelName: string;
+  score: number;
+  personalScore: number;
+  teamScore: number;
+  expiringScore7Days: number;
+  teamId: string | null;
+  memberExpireAt: string | null;
+}
+
+export interface CreditStatus {
+  in_team: boolean;
+  credit_preference: 1 | 2;
+}
+
+export interface SubscriptionPackage {
+  id: string;
+  name: string;
+  banner_description: string;
+  price: number;
+  original_price: number;
+  duration_days: number;
+  type: 0 | 1;
+  level: number;
+  recommend: 0 | 1;
+  monthly_credits: number;
+  features: string[];
+}
+
+export interface CreditConsumptionRecord {
+  id: string;
+  member_name: string;
+  member_account: string;
+  created_at: string;
+  member_role: string;
+  consume_type: string;
+  credit_scope: string;
+  package_name: string;
+  amount: number;
+}
+
+export type AccountDrawerTab =
+  | 'profile'
+  | 'my-credit-package'
+  | 'my-orders'
+  | 'credit-pack-addon';

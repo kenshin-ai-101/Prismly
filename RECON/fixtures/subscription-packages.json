@@ -1,0 +1,122 @@
+{
+  "packages": [
+    {
+      "id": "pkg-starter-7d",
+      "name": "Starter 尝鲜体验包",
+      "banner_description": "提前体验会员功能",
+      "price": 9.9,
+      "original_price": 39,
+      "duration_days": 7,
+      "type": 0,
+      "level": 1,
+      "recommend": 1,
+      "monthly_credits": 150,
+      "features": [
+        "150 积分/月（7天有效期）",
+        "约可生成 150 张图片",
+        "解锁高级模型",
+        "标准生成速度",
+        "1 个并发任务",
+        "无限免费生成（精选模型）",
+        "包含 GG-香蕉2、OG-Image2"
+      ]
+    },
+    {
+      "id": "pkg-basic-month",
+      "name": "Basic 新手体验包",
+      "banner_description": "适合个人创作者入门",
+      "price": 49,
+      "original_price": 99,
+      "duration_days": 30,
+      "type": 0,
+      "level": 2,
+      "recommend": 0,
+      "monthly_credits": 500,
+      "features": [
+        "500 积分/月",
+        "约可生成 500 张图片",
+        "解锁高级模型",
+        "优先生成速度",
+        "2 个并发任务"
+      ]
+    },
+    {
+      "id": "pkg-pro-month",
+      "name": "Pro 高性价比包",
+      "banner_description": "电商卖家高频创作首选",
+      "price": 99,
+      "original_price": 199,
+      "duration_days": 30,
+      "type": 0,
+      "level": 3,
+      "recommend": 0,
+      "monthly_credits": 1200,
+      "features": [
+        "1200 积分/月",
+        "约可生成 1200 张图片",
+        "全部高级模型",
+        "优先生成速度",
+        "3 个并发任务",
+        "无限免费生成（精选模型）"
+      ]
+    },
+    {
+      "id": "pkg-ultimate-month",
+      "name": "Ultimate 专业创作包",
+      "banner_description": "专业团队级创作能力",
+      "price": 199,
+      "original_price": 399,
+      "duration_days": 30,
+      "type": 0,
+      "level": 4,
+      "recommend": 0,
+      "monthly_credits": 3000,
+      "features": [
+        "3000 积分/月",
+        "约可生成 3000 张图片",
+        "全部模型无限制",
+        "极速生成",
+        "5 个并发任务"
+      ]
+    },
+    {
+      "id": "pkg-basic-year",
+      "name": "Basic 新手体验包",
+      "banner_description": "年付立省 20%",
+      "price": 470,
+      "original_price": 1188,
+      "duration_days": 365,
+      "type": 1,
+      "level": 2,
+      "recommend": 0,
+      "monthly_credits": 500,
+      "features": ["500 积分/月", "年付优惠", "2 个并发任务"]
+    },
+    {
+      "id": "pkg-pro-year",
+      "name": "Pro 高性价比包",
+      "banner_description": "年付最高立省 68%",
+      "price": 799,
+      "original_price": 2388,
+      "duration_days": 365,
+      "type": 1,
+      "level": 3,
+      "recommend": 1,
+      "monthly_credits": 1200,
+      "features": ["1200 积分/月", "年付最高立省 68%", "3 个并发任务", "无限免费生成（精选模型）"]
+    },
+    {
+      "id": "pkg-ultimate-year",
+      "name": "Ultimate 专业创作包",
+      "banner_description": "专业创作者年度方案",
+      "price": 1599,
+      "original_price": 4788,
+      "duration_days": 365,
+      "type": 1,
+      "level": 4,
+      "recommend": 0,
+      "monthly_credits": 3000,
+      "features": ["3000 积分/月", "年付优惠", "5 个并发任务"]
+    }
+  ]
+}

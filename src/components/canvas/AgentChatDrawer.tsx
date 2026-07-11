@@ -1,0 +1,400 @@
+/**
+ * [INPUT]: 依赖 useCanvasStore、antd、useIsMobile
+ * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉
+ * [POS]: canvas 页 Agent 面板，对应原站 e1e（ai-chat-drawer + message-list + Yhe 输入）
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { App, Button, Upload } from 'antd';
+import {
+  AppstoreOutlined,
+  ArrowUpOutlined,
+  DownOutlined,
+  PlusOutlined,
+} from '@ant-design/icons';
+import { useCanvasStore } from '@/store/canvasStore';
+import { useIsMobile } from '@/hooks/useIsMobile';
+
+const MIN_DRAWER_WIDTH = 320;
+const MAX_DRAWER_WIDTH = 560;
+const DEFAULT_DRAWER_WIDTH = 400;
+
+interface AgentChatDrawerProps {
+  fullscreen: boolean;
+  initialPrompt?: string;
+}
+
+function ChatEmptyView() {
+  return (
+    <div className="chat-empty-view">
+      <div className="chat-empty-body">
+        <h2 className="chat-empty-title">
+          Hello,
+          <br />
+          和 Agent 聊聊你的想法吧
+        </h2>
+        <div className="chat-empty-line" />
+        <p className="chat-empty-card-text">
+          没有好创意？先和Agent聊聊
+          <br />
+          它可以给你提供灵感哦！
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerProps) {
+  const { message } = App.useApp();
+  const isMobile = useIsMobile();
+  const {
+    messages,
+    sessions,
+    selectedSessionId,
+    addMessage,
+    updateMessage,
+    addSession,
+    selectSession,
+  } = useCanvasStore();
+
+  const [open, setOpen] = useState(!fullscreen);
+  const [width, setWidth] = useState(DEFAULT_DRAWER_WIDTH);
+  const [resizing, setResizing] = useState(false);
+  const [input, setInput] = useState('');
+  const [images, setImages] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [sessionPanelOpen, setSessionPanelOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const activeSession = sessions.find((s) => s.id === selectedSessionId);
+  const sessionTitle = activeSession?.name ?? '未命名会话';
+
+  useEffect(() => {
+    const occupied = fullscreen ? 0 : open ? width + 10 : 0;
+    document.documentElement.style.setProperty('--canvas-drawer-occupied', `${occupied}px`);
+    return () => {
+      document.documentElement.style.removeProperty('--canvas-drawer-occupied');
+    };
+  }, [open, width, fullscreen]);
+
+  useEffect(() => {
+    if (fullscreen) setOpen(true);
+  }, [fullscreen]);
+
+  useEffect(() => {
+    if (!initialPrompt?.trim()) return;
+    setOpen(true);
+    addMessage({
+      id: `init-${Date.now()}`,
+      sender: 'user',
+      content: initialPrompt,
+      createdAt: Date.now(),
+    });
+  }, [initialPrompt, addMessage]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages, loading]);
+
+  const handleSend = async () => {
+    const text = input.trim();
+    if (!text && images.length === 0) return;
+    setInput('');
+    setImages([]);
+    addMessage({
+      id: `u-${Date.now()}`,
+      sender: 'user',
+      content: text || '（附带参考图）',
+      createdAt: Date.now(),
+    });
+
+    setLoading(true);
+    const assistantId = `a-${Date.now()}`;
+    addMessage({
+      id: assistantId,
+      sender: 'assistant',
+      content: '正在思考...',
+      createdAt: Date.now(),
+    });
+
+    await new Promise((r) => setTimeout(r, 800));
+    updateMessage(
+      assistantId,
+      `收到您的需求：「${text || '参考图上传'}」。\n\n本复刻版为本地演示，已为您在画布上准备好工作流节点。连接真实后端后可触发 /canvas/sessions/chat/stream 流式生成。`,
+    );
+    setLoading(false);
+  };
+
+  const handleNewSession = () => {
+    const id = addSession(`会话 ${sessions.length + 1}`);
+    selectSession(id);
+    setSessionPanelOpen(false);
+    message.success('已创建新会话');
+  };
+
+  const startResize = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setResizing(true);
+    const startX = e.clientX;
+    const startW = width;
+
+    const onMove = (ev: MouseEvent) => {
+      const next = Math.min(MAX_DRAWER_WIDTH, Math.max(MIN_DRAWER_WIDTH, startW + ev.clientX - startX));
+      setWidth(next);
+    };
+    const onUp = () => {
+      setResizing(false);
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+      document.documentElement.classList.remove('canvas-drawer-resizing');
+    };
+
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'ew-resize';
+    document.documentElement.classList.add('canvas-drawer-resizing');
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  }, [width]);
+
+  const toggleOpen = () => setOpen((v) => !v);
+
+  const drawerClass = [
+    'ai-chat-drawer',
+    open ? 'open' : 'closed',
+    resizing ? 'resizing' : '',
+    fullscreen ? 'fullscreen' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const composer = (
+    <div className="drawer-composer">
+      <div className="drawer-composer-box">
+        <div className="drawer-composer-main">
+          <Upload
+            accept="image/*"
+            showUploadList={false}
+            beforeUpload={(file) => {
+              setImages((prev) => [...prev, URL.createObjectURL(file)]);
+              return false;
+            }}
+          >
+            <button type="button" className="drawer-composer-upload">
+              {images[0] ? (
+                <img src={images[0]} alt="" className="drawer-composer-thumb" />
+              ) : (
+                <>
+                  <PlusOutlined />
+                  <span>参考图</span>
+                </>
+              )}
+            </button>
+          </Upload>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="上传参考、输入文字、创意无限可能"
+            className="drawer-composer-textarea"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                void handleSend();
+              }
+            }}
+            disabled={loading}
+          />
+        </div>
+        <div className="drawer-composer-footer">
+          <span className="drawer-composer-badge">
+            <img src="/images/logo.svg" alt="" />
+            Agent
+          </span>
+          <button
+            type="button"
+            className="drawer-composer-send"
+            disabled={loading}
+            onClick={() => void handleSend()}
+            aria-label="发送"
+          >
+            <ArrowUpOutlined />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const messagesPanel = (
+    <>
+      <div className="message-list-outer">
+        <div
+          role="log"
+          aria-live="polite"
+          aria-label="聊天消息"
+          className="message-list"
+        >
+          {messages.length === 0 ? (
+            <ChatEmptyView />
+          ) : (
+            messages.map((m) => (
+              <div
+                key={m.id}
+                className={`chat-bubble ${m.sender === 'user' ? 'is-user' : 'is-assistant'}`}
+              >
+                {m.content}
+              </div>
+            ))
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+      </div>
+      {composer}
+    </>
+  );
+
+  return (
+    <aside
+      ref={drawerRef}
+      role="complementary"
+      aria-label="AI 对话助手"
+      className={drawerClass}
+      style={open && !fullscreen ? { width, '--drawer-width': `${width}px` } as React.CSSProperties : undefined}
+    >
+      {open && !fullscreen && (
+        <div
+          className="drawer-resize-handle"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="拖动调整宽度"
+          onMouseDown={startResize}
+        />
+      )}
+
+      {!fullscreen && (
+        <>
+          <div className={`drawer-info-pill ${open ? 'open' : ''}`}>
+            {open && (
+              <Button
+                type="text"
+                className="drawer-header-session-btn px-0"
+                onClick={() => setSessionPanelOpen((v) => !v)}
+              >
+                <span className="drawer-header-session-title">{sessionTitle}</span>
+                <DownOutlined className="block text-base" />
+              </Button>
+            )}
+            <div className="drawer-info-pill-actions">
+              {open && (
+                <Button
+                  type="text"
+                  className="drawer-header-btn"
+                  icon={<PlusOutlined className="block" />}
+                  onClick={handleNewSession}
+                  title="新建会话"
+                />
+              )}
+              <Button
+                type="text"
+                className={`drawer-toggle px-1 ${open ? 'bg-transparent' : 'gap-2 text-sm'}`}
+                onClick={toggleOpen}
+              >
+                {!open && <span className="drawer-header-session-title">{sessionTitle}</span>}
+                <AppstoreOutlined className="flex" />
+              </Button>
+            </div>
+          </div>
+          <div className="drawer-header-divider hide-on-closed" />
+        </>
+      )}
+
+      {open && fullscreen && (
+        <div className="drawer-fullscreen-body">
+          {!isMobile && !sessionPanelOpen ? (
+            <button
+              type="button"
+              className="drawer-fs-show-btn border-none cursor-pointer"
+              onClick={() => setSessionPanelOpen(true)}
+            >
+              <span className="truncate">{sessionTitle}</span>
+            </button>
+          ) : null}
+          {sessionPanelOpen && (
+            <div className="session-sidebar">
+              <div className="session-sidebar-header">
+                <span className="session-sidebar-title">开启创作</span>
+                <Button
+                  type="text"
+                  className="session-sidebar-collapse-btn"
+                  onClick={() => setSessionPanelOpen(false)}
+                >
+                  收起
+                </Button>
+              </div>
+              <Button block type="text" className="session-sidebar-new-btn" icon={<PlusOutlined />} onClick={handleNewSession}>
+                新对话
+              </Button>
+              <div className="session-sidebar-list">
+                {sessions.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={`session-item w-full text-left px-3 py-2 rounded-xl text-sm border-none cursor-pointer ${
+                      s.id === selectedSessionId
+                        ? 'bg-[var(--theme-light-green-transparent)] text-[var(--theme-text-base)]'
+                        : 'bg-transparent text-[var(--theme-text-color-2)] hover:bg-[var(--theme-bg-gray)]'
+                    }`}
+                    onClick={() => {
+                      selectSession(s.id);
+                      setSessionPanelOpen(false);
+                    }}
+                  >
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="drawer-fs-chat">{messagesPanel}</div>
+        </div>
+      )}
+
+      {sessionPanelOpen && !fullscreen && (
+        <>
+          <div
+            className="session-panel-backdrop"
+            onClick={() => setSessionPanelOpen(false)}
+            aria-hidden
+          />
+          <div className="session-panel">
+            <div className="session-panel-group">
+              {sessions.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={`session-item w-full text-left px-3 py-2 rounded-xl text-sm border-none cursor-pointer ${
+                    s.id === selectedSessionId
+                      ? 'bg-[var(--theme-light-green-transparent)]'
+                      : 'hover:bg-[var(--theme-bg-gray)]'
+                  }`}
+                  onClick={() => {
+                    selectSession(s.id);
+                    setSessionPanelOpen(false);
+                  }}
+                >
+                  {s.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
+      <div className={`drawer-content ${fullscreen ? 'is-fullscreen-hidden' : ''}`}>
+        {open && !fullscreen && messagesPanel}
+      </div>
+    </aside>
+  );
+}

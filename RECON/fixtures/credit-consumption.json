@@ -1,0 +1,59 @@
+{
+  "records": [
+    {
+      "id": "cons-001",
+      "member_name": "Mart 创作者",
+      "member_account": "138****8888",
+      "created_at": "2026-07-10T14:32:00+08:00",
+      "member_role": "个人",
+      "consume_type": "图片生成",
+      "credit_scope": "个人",
+      "package_name": "新手赠送积分",
+      "amount": 2
+    },
+    {
+      "id": "cons-002",
+      "member_name": "Mart 创作者",
+      "member_account": "138****8888",
+      "created_at": "2026-07-09T10:15:00+08:00",
+      "member_role": "个人",
+      "consume_type": "图片生成",
+      "credit_scope": "个人",
+      "package_name": "新手赠送积分",
+      "amount": 2
+    },
+    {
+      "id": "cons-003",
+      "member_name": "Mart 创作者",
+      "member_account": "138****8888",
+      "created_at": "2026-07-08T18:40:00+08:00",
+      "member_role": "个人",
+      "consume_type": "视频生成",
+      "credit_scope": "个人",
+      "package_name": "新手赠送积分",
+      "amount": 10
+    },
+    {
+      "id": "cons-004",
+      "member_name": "Mart 创作者",
+      "member_account": "138****8888",
+      "created_at": "2026-07-07T09:22:00+08:00",
+      "member_role": "个人",
+      "consume_type": "模板应用",
+      "credit_scope": "个人",
+      "package_name": "新手赠送积分",
+      "amount": 1
+    },
+    {
+      "id": "cons-005",
+      "member_name": "Mart 创作者",
+      "member_account": "138****8888",
+      "created_at": "2026-07-05T16:08:00+08:00",
+      "member_role": "个人",
+      "consume_type": "Agent 对话",
+      "credit_scope": "个人",
+      "package_name": "新手赠送积分",
+      "amount": 1
+    }
+  ]
+}

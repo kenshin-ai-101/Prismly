@@ -1,0 +1,77 @@
+{
+  "source": "SOURCE: /api/canvas/templates/public?page=1&size=12 (truncated)",
+  "templates": [
+    {
+      "id": "712844738688061440",
+      "name": "亚马逊A+套图模板 - 多类目通用",
+      "description": "亚马逊品牌注册卖家专用 A+ 内容模块",
+      "coverUrl": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png",
+      "tags": ["亚马逊", "跨境电商"],
+      "importCount": 167,
+      "tagId": "712128174410043392"
+    },
+    {
+      "id": "712844819902369792",
+      "name": "电商主副套图模板 - 多平台多类目通用",
+      "description": "适配 Amazon、Temu、TikTok Shop 等",
+      "coverUrl": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png",
+      "tags": ["亚马逊", "独立站", "跨境电商"],
+      "importCount": 113,
+      "tagId": "712128174410043392"
+    },
+    {
+      "id": "719739167948541952",
+      "name": "夏日多巴胺换妆",
+      "description": "热门夏日多巴胺换妆视频",
+      "coverUrl": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png",
+      "tags": ["服饰鞋包", "创意"],
+      "importCount": 91,
+      "tagId": "712128206446137344"
+    },
+    {
+      "id": "712855276407099392",
+      "name": "真人口播带货视频模板",
+      "description": "TikTok / Reels 口播视频",
+      "coverUrl": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png",
+      "tags": ["社媒", "跨境电商"],
+      "importCount": 48,
+      "tagId": "712128206446137344"
+    },
+    {
+      "id": "712855507366449152",
+      "name": "一衣四穿模板",
+      "description": "4 套穿搭方案",
+      "coverUrl": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png",
+      "tags": ["亚马逊", "服饰鞋包"],
+      "importCount": 42,
+      "tagId": "712128174410043392"
+    },
+    {
+      "id": "712855600000000001",
+      "name": "Ins 风创意社媒模板",
+      "description": "社交媒体种草图",
+      "coverUrl": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+      "tags": ["社媒", "创意"],
+      "importCount": 35,
+      "tagId": "712128268379230208"
+    },
+    {
+      "id": "712855600000000002",
+      "name": "直播切片视频模板",
+      "description": "直播带货切片",
+      "coverUrl": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+      "tags": ["营销视频", "社媒"],
+      "importCount": 28,
+      "tagId": "712128206446137344"
+    },
+    {
+      "id": "712855600000000003",
+      "name": "3C 数码产品海报",
+      "description": "科技产品营销视觉",
+      "coverUrl": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+      "tags": ["营销视觉"],
+      "importCount": 22,
+      "tagId": "712128268379230208"
+    }
+  ]
+}

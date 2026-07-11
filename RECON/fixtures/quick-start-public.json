@@ -1,0 +1,70 @@
+{
+  "source": "SOURCE: /api/canvas/quick-start/public (live fetch 2026-07-11)",
+  "capturedAt": "2026-07-11",
+  "data": [
+    {
+      "id": 12,
+      "title": "口播视频一键生成",
+      "content": "生成一段10秒的tiktok带货口播视频，英文口播，iPhone拍摄质感",
+      "images": [
+        "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/admin/common/20260625/725275498334261248.png"
+      ],
+      "cover": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/admin/common/20260625/725275473147465728.mp4",
+      "coverType": 1,
+      "type": 0,
+      "function": null
+    },
+    {
+      "id": 11,
+      "title": "电商套图一键生成",
+      "content": "",
+      "images": [],
+      "cover": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/admin/common/20260609/719497928045105152.png",
+      "coverType": 0,
+      "type": 1,
+      "function": "aplus"
+    },
+    {
+      "id": 10,
+      "title": "萌宠品牌VI设计",
+      "content": "PAW PAL 品牌包装展示。海报画面充满了温馨治愈的现代宠物生活氛围。背景是柔和米白搭配梦幻紫色调，营造出宠物友好家居的感觉，可爱极简主义品牌VI设计展示，以薰衣草紫和淡奶白为主色调，'PAW PAL'采用圆润无衬线字体，带有爪印图标装饰。先生成宠物零食罐、牵引绳套装、宠物碗、便携水碗、玩具礼盒、宠物湿巾包装、拾便袋分配器、宠物护照夹、毛梳等品牌延展物的单张拍摄效果，比例为 3:4。再生成整批物料在一个画面的展示图，包含零食罐、牵引绳、宠物碗、玩具球、湿巾包、拾便袋、护照夹、毛梳、宠物衣服、床垫、旅行包、身份牌、营养膏，每个产品有秩序的陈列在一起，下方有着一个淡紫色圆角展台和毛绒地毯装饰。背景是淡紫弥散渐变，呈现统一的品牌标识与风格，专业的品牌视觉氛围，突出产品多样性与品牌一致性，背景干净，契合宠物用品品牌包装定位，实景拍摄, 2k",
+      "images": [],
+      "cover": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260421/701764741080682496.jpg",
+      "coverType": 0,
+      "type": 0,
+      "function": null
+    },
+    {
+      "id": 9,
+      "title": "美妆个护场景摄影",
+      "content": "Product photography of  \"Satin Bloom\" perfume, transparent glass bottle with metal spray pump, beige cotton rope around the neck, iconic fabric label with full text, placed on dark green marble table, blooming pink rose in left background, vintage cut crystal goblet in right background, soft backlight, misty morning garden atmosphere, shallow depth of field, 50mm f/1.8 lens, 2K ultra-detailed, photorealistic, French retro luxury style, cinematic film tone, warm soft focus, high-end commercial aesthetic, professional product shot, editorial photography, kodak portra 400 film grain, 2k",
+      "images": [],
+      "cover": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260421/701764571840516096.jpg",
+      "coverType": 0,
+      "type": 0,
+      "function": null
+    },
+    {
+      "id": 8,
+      "title": "模特试穿服装换色",
+      "content": "将模特的衣服换为白色",
+      "images": [
+        "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+      ],
+      "cover": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984544076730368.jpg",
+      "coverType": 0,
+      "type": 0,
+      "function": null
+    },
+    {
+      "id": 7,
+      "title": "3C数码主图",
+      "content": "一幅高级灰调的音乐生活场景展示图，画面右侧错落陈列“Skild Art”品牌多款真无线降噪耳机及充电仓，包括入耳式与开放式型号，背景采用浅灰至磨砂黑色的横向渐变，产品logo为“Skild Art”，左侧搭配流动的声波状光影条纹。左侧标题：“HEAR THE UNSEEN – SKILD ART AUDIO!”，副标题：“Adaptive ANC 3.0 & 48h battery life – Skild Art Liberty TWS series.”。构图采用阶梯式弧形布局，耳机与充电仓呈错落悬浮状，形成听觉流动感。色彩以太空灰、曜石黑与玫瑰金为主，搭配耳机腔体的镜面与磨砂质感，营造沉浸纯净的音频氛围。画面风格为商业级产品摄影，强调耳塞硅胶材质与充电仓开合转轴细节。整体突出降噪深度与佩戴舒适性，适用于音频品牌形象与电商促销场景。2K",
+      "images": [],
+      "cover": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260421/701763474044358656.jpg",
+      "coverType": 0,
+      "type": 0,
+      "function": null
+    }
+  ]
+}

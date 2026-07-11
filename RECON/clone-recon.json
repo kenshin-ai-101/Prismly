@@ -1,0 +1,2241 @@
+{
+  "label": "clone",
+  "url": "http://localhost:5173/workbench",
+  "capturedAt": "2026-07-11T08:53:10.247Z",
+  "console": {
+    "errors": [],
+    "warnings": [],
+    "pageErrors": []
+  },
+  "captures": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshot": "screenshots/clone-1440.png",
+      "signals": {
+        "href": "http://localhost:5173/workbench",
+        "title": "MartSkill - AI 视觉工作台",
+        "lang": "zh-CN",
+        "bodyTextChars": 362,
+        "scrollHeight": 1503,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "h1": [],
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "电商主图"
+          },
+          {
+            "tag": "h3",
+            "text": "营销海报"
+          },
+          {
+            "tag": "h3",
+            "text": "背景替换"
+          },
+          {
+            "tag": "h3",
+            "text": "模特试穿"
+          },
+          {
+            "tag": "h3",
+            "text": "产品换色"
+          },
+          {
+            "tag": "h2",
+            "text": "快速开始"
+          },
+          {
+            "tag": "h2",
+            "text": "最近项目"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感广场"
+          }
+        ],
+        "metaDescription": "",
+        "counts": {
+          "links": 1,
+          "images": 20,
+          "video": 0,
+          "canvas": 0,
+          "sections": 6,
+          "forms": 0,
+          "buttons": 43,
+          "inputs": 2,
+          "interactive": 46,
+          "scripts": 2,
+          "stylesheets": 0
+        },
+        "frameworks": {
+          "react": true,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "http://localhost:5173/@vite/client",
+          "http://localhost:5173/src/main.tsx"
+        ],
+        "stylesheets": [],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "ant-layout-header !bg-[var(--theme-bg-base)] !px-4 sm:!px-8 flex items-center justify-between\n          border-b border-[var(--theme-border-base)] h-14 sticky t",
+            "text": "MartSkill我的项目我的素材常见问题工作台",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "sticky",
+              "backgroundColor": "rgb(254, 254, 254)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "hidden md:flex items-center gap-1",
+            "text": "我的项目我的素材常见问题",
+            "rect": {
+              "x": 549,
+              "y": 16,
+              "width": 338,
+              "height": 32
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content flex-1 css-dev-only-do-not-override-1tzaehp",
+            "text": "开启您的Agent模式，从灵感到成品一步完成上传图片电商主图一键高质量主图营销海报任意风格创意海报背景替换告别抠图模特试穿一个模特千张展示图产品换色所有颜色随心换快速开始电商主图营销海报背景替换模特试穿产品换色套图生成最近项目全部记录 新建项目夏季新品主图营销海报方案灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自",
+            "rect": {
+              "x": 0,
+              "y": 64,
+              "width": 1440,
+              "height": 1439
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "快速开始电商主图营销海报背景替换模特试穿产品换色套图生成",
+            "rect": {
+              "x": 64,
+              "y": 507,
+              "width": 1312,
+              "height": 249
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "最近项目全部记录 新建项目夏季新品主图营销海报方案",
+            "rect": {
+              "x": 64,
+              "y": 776,
+              "width": 1312,
+              "height": 321
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "inspiration",
+            "className": "flex flex-col gap-3",
+            "text": "灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自 设计师 B查看应 用TVC 卡点视频来自 官方查看应 用渐变背景主图来自 设计师 C",
+            "rect": {
+              "x": 64,
+              "y": 1116,
+              "width": 1312,
+              "height": 299
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--ant-modal-sm-width",
+            "var(--ant-modal-xs-width)"
+          ],
+          [
+            "--ant-modal-md-width",
+            "var(--ant-modal-sm-width)"
+          ],
+          [
+            "--ant-modal-lg-width",
+            "var(--ant-modal-md-width)"
+          ],
+          [
+            "--ant-modal-xl-width",
+            "var(--ant-modal-lg-width)"
+          ],
+          [
+            "--ant-modal-xxl-width",
+            "var(--ant-modal-xl-width)"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#555"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(255, 255, 255, 0.5)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(240, 240, 240, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#91919a"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-node-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #1a192b"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #1a192b"
+          ],
+          [
+            "--xy-node-border-radius-default",
+            "3px"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#1a192b"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(0, 89, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(0, 89, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#fefefe"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#f4f4f4"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#ffffff"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-resize-background-color-default",
+            "#3367d9"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#727272"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(150, 150, 150, 0.25)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(60, 60, 60, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#555"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#333"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#333"
+          ],
+          [
+            "--xy-node-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #3c3c3c"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(255, 255, 255, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #999"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#bebebe"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(200, 200, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(200, 200, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "#fff"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#5b5b5b"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--theme-bg-base",
+            "#fefefe"
+          ],
+          [
+            "--theme-bg-ui",
+            "#f8f9fa"
+          ],
+          [
+            "--theme-bg-gray",
+            "#f1f1f1"
+          ],
+          [
+            "--theme-bg-canvas-1",
+            "#e8e8e8"
+          ],
+          [
+            "--theme-border-base",
+            "#ebeced"
+          ],
+          [
+            "--theme-text-base",
+            "#0f1419"
+          ],
+          [
+            "--theme-text-color",
+            "#171717"
+          ],
+          [
+            "--theme-text-color-2",
+            "#5d5d5d"
+          ],
+          [
+            "--theme-text-color-3",
+            "#969696"
+          ],
+          [
+            "--theme-brand",
+            "#51fcb2"
+          ],
+          [
+            "--theme-light-green",
+            "#32e296"
+          ],
+          [
+            "--theme-light-green-transparent",
+            "#32e29633"
+          ],
+          [
+            "--theme-green",
+            "#00ba69"
+          ],
+          [
+            "--theme-deep-green",
+            "#195c48"
+          ],
+          [
+            "--theme-green-gradient",
+            "linear-gradient(90deg, #195c48 0%, #0e1b10 100%)"
+          ],
+          [
+            "--theme-blue",
+            "#1fa2dc"
+          ],
+          [
+            "--theme-sky-blue",
+            "#09caf5"
+          ],
+          [
+            "--theme-orange",
+            "#ff7825"
+          ],
+          [
+            "--theme-red",
+            "#fe431d"
+          ],
+          [
+            "--theme-purple",
+            "#6366f1"
+          ],
+          [
+            "--theme-shadow",
+            "0px 2px 4px 0px rgba(0, 0, 0, 0.1)"
+          ],
+          [
+            "--shadow-ui-base",
+            "0 1px 3px rgba(0, 0, 0, 0.06)"
+          ]
+        ],
+        "fonts": [],
+        "images": [
+          {
+            "src": "http://localhost:5173/images/logo.svg",
+            "alt": "MartSkill",
+            "width": 150,
+            "height": 150
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "套图生成",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "夏季新品主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报方案",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "极简白底主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "节日促销海报",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "户外场景展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "模特穿搭展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "TVC 卡点视频",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "渐变背景主图",
+            "width": 604,
+            "height": 604
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "screenshot": "screenshots/clone-768.png",
+      "signals": {
+        "href": "http://localhost:5173/workbench",
+        "title": "MartSkill - AI 视觉工作台",
+        "lang": "zh-CN",
+        "bodyTextChars": 362,
+        "scrollHeight": 1744,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "h1": [],
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "电商主图"
+          },
+          {
+            "tag": "h3",
+            "text": "营销海报"
+          },
+          {
+            "tag": "h3",
+            "text": "背景替换"
+          },
+          {
+            "tag": "h3",
+            "text": "模特试穿"
+          },
+          {
+            "tag": "h3",
+            "text": "产品换色"
+          },
+          {
+            "tag": "h2",
+            "text": "快速开始"
+          },
+          {
+            "tag": "h2",
+            "text": "最近项目"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感广场"
+          }
+        ],
+        "metaDescription": "",
+        "counts": {
+          "links": 1,
+          "images": 20,
+          "video": 0,
+          "canvas": 0,
+          "sections": 6,
+          "forms": 0,
+          "buttons": 43,
+          "inputs": 2,
+          "interactive": 46,
+          "scripts": 2,
+          "stylesheets": 0
+        },
+        "frameworks": {
+          "react": true,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "http://localhost:5173/@vite/client",
+          "http://localhost:5173/src/main.tsx"
+        ],
+        "stylesheets": [],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "ant-layout-header !bg-[var(--theme-bg-base)] !px-4 sm:!px-8 flex items-center justify-between\n          border-b border-[var(--theme-border-base)] h-14 sticky t",
+            "text": "MartSkill我的项目我的素材常见问题工作台",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 768,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "sticky",
+              "backgroundColor": "rgb(254, 254, 254)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "hidden md:flex items-center gap-1",
+            "text": "我的项目我的素材常见问题",
+            "rect": {
+              "x": 213,
+              "y": 16,
+              "width": 338,
+              "height": 32
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content flex-1 css-dev-only-do-not-override-1tzaehp",
+            "text": "开启您的Agent模式，从灵感到成品一步完成上传图片电商主图一键高质量主图营销海报任意风格创意海报背景替换告别抠图模特试穿一个模特千张展示图产品换色所有颜色随心换快速开始电商主图营销海报背景替换模特试穿产品换色套图生成最近项目全部记录 新建项目夏季新品主图营销海报方案灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自",
+            "rect": {
+              "x": 0,
+              "y": 64,
+              "width": 768,
+              "height": 1680
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "快速开始电商主图营销海报背景替换模特试穿产品换色套图生成",
+            "rect": {
+              "x": 32,
+              "y": 453,
+              "width": 704,
+              "height": 386
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "最近项目全部记录 新建项目夏季新品主图营销海报方案",
+            "rect": {
+              "x": 32,
+              "y": 859,
+              "width": 704,
+              "height": 295
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "inspiration",
+            "className": "flex flex-col gap-3",
+            "text": "灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自 设计师 B查看应 用TVC 卡点视频来自 官方查看应 用渐变背景主图来自 设计师 C",
+            "rect": {
+              "x": 32,
+              "y": 1174,
+              "width": 704,
+              "height": 482
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--ant-modal-sm-width",
+            "var(--ant-modal-xs-width)"
+          ],
+          [
+            "--ant-modal-md-width",
+            "var(--ant-modal-sm-width)"
+          ],
+          [
+            "--ant-modal-lg-width",
+            "var(--ant-modal-md-width)"
+          ],
+          [
+            "--ant-modal-xl-width",
+            "var(--ant-modal-lg-width)"
+          ],
+          [
+            "--ant-modal-xxl-width",
+            "var(--ant-modal-xl-width)"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#555"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(255, 255, 255, 0.5)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(240, 240, 240, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#91919a"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-node-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #1a192b"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #1a192b"
+          ],
+          [
+            "--xy-node-border-radius-default",
+            "3px"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#1a192b"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(0, 89, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(0, 89, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#fefefe"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#f4f4f4"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#ffffff"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-resize-background-color-default",
+            "#3367d9"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#727272"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(150, 150, 150, 0.25)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(60, 60, 60, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#555"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#333"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#333"
+          ],
+          [
+            "--xy-node-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #3c3c3c"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(255, 255, 255, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #999"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#bebebe"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(200, 200, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(200, 200, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "#fff"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#5b5b5b"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--theme-bg-base",
+            "#fefefe"
+          ],
+          [
+            "--theme-bg-ui",
+            "#f8f9fa"
+          ],
+          [
+            "--theme-bg-gray",
+            "#f1f1f1"
+          ],
+          [
+            "--theme-bg-canvas-1",
+            "#e8e8e8"
+          ],
+          [
+            "--theme-border-base",
+            "#ebeced"
+          ],
+          [
+            "--theme-text-base",
+            "#0f1419"
+          ],
+          [
+            "--theme-text-color",
+            "#171717"
+          ],
+          [
+            "--theme-text-color-2",
+            "#5d5d5d"
+          ],
+          [
+            "--theme-text-color-3",
+            "#969696"
+          ],
+          [
+            "--theme-brand",
+            "#51fcb2"
+          ],
+          [
+            "--theme-light-green",
+            "#32e296"
+          ],
+          [
+            "--theme-light-green-transparent",
+            "#32e29633"
+          ],
+          [
+            "--theme-green",
+            "#00ba69"
+          ],
+          [
+            "--theme-deep-green",
+            "#195c48"
+          ],
+          [
+            "--theme-green-gradient",
+            "linear-gradient(90deg, #195c48 0%, #0e1b10 100%)"
+          ],
+          [
+            "--theme-blue",
+            "#1fa2dc"
+          ],
+          [
+            "--theme-sky-blue",
+            "#09caf5"
+          ],
+          [
+            "--theme-orange",
+            "#ff7825"
+          ],
+          [
+            "--theme-red",
+            "#fe431d"
+          ],
+          [
+            "--theme-purple",
+            "#6366f1"
+          ],
+          [
+            "--theme-shadow",
+            "0px 2px 4px 0px rgba(0, 0, 0, 0.1)"
+          ],
+          [
+            "--shadow-ui-base",
+            "0 1px 3px rgba(0, 0, 0, 0.06)"
+          ]
+        ],
+        "fonts": [],
+        "images": [
+          {
+            "src": "http://localhost:5173/images/logo.svg",
+            "alt": "MartSkill",
+            "width": 150,
+            "height": 150
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "套图生成",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "夏季新品主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报方案",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "极简白底主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "节日促销海报",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "户外场景展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "模特穿搭展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "TVC 卡点视频",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "渐变背景主图",
+            "width": 604,
+            "height": 604
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "screenshot": "screenshots/clone-390.png",
+      "signals": {
+        "href": "http://localhost:5173/workbench",
+        "title": "MartSkill - AI 视觉工作台",
+        "lang": "zh-CN",
+        "bodyTextChars": 347,
+        "scrollHeight": 1767,
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "h1": [],
+        "headings": [
+          {
+            "tag": "h3",
+            "text": "电商主图"
+          },
+          {
+            "tag": "h3",
+            "text": "营销海报"
+          },
+          {
+            "tag": "h3",
+            "text": "背景替换"
+          },
+          {
+            "tag": "h3",
+            "text": "模特试穿"
+          },
+          {
+            "tag": "h3",
+            "text": "产品换色"
+          },
+          {
+            "tag": "h2",
+            "text": "快速开始"
+          },
+          {
+            "tag": "h2",
+            "text": "最近项目"
+          },
+          {
+            "tag": "h2",
+            "text": "灵感广场"
+          }
+        ],
+        "metaDescription": "",
+        "counts": {
+          "links": 1,
+          "images": 20,
+          "video": 0,
+          "canvas": 0,
+          "sections": 6,
+          "forms": 0,
+          "buttons": 43,
+          "inputs": 2,
+          "interactive": 46,
+          "scripts": 2,
+          "stylesheets": 0
+        },
+        "frameworks": {
+          "react": true,
+          "next": false,
+          "vue": false,
+          "nuxt": false,
+          "svelte": false,
+          "astro": false,
+          "three": false,
+          "gsap": false,
+          "lenis": false
+        },
+        "scripts": [
+          "http://localhost:5173/@vite/client",
+          "http://localhost:5173/src/main.tsx"
+        ],
+        "stylesheets": [],
+        "sections": [
+          {
+            "tag": "header",
+            "id": "",
+            "className": "ant-layout-header !bg-[var(--theme-bg-base)] !px-4 sm:!px-8 flex items-center justify-between\n          border-b border-[var(--theme-border-base)] h-14 sticky t",
+            "text": "MartSkill我的项目我的素材常见问题工作台",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 64
+            },
+            "style": {
+              "display": "flex",
+              "position": "sticky",
+              "backgroundColor": "rgb(254, 254, 254)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "nav",
+            "id": "",
+            "className": "hidden md:flex items-center gap-1",
+            "text": "我的项目我的素材常见问题",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "style": {
+              "display": "none",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "main",
+            "id": "",
+            "className": "ant-layout-content flex-1 css-dev-only-do-not-override-1tzaehp",
+            "text": "开启您的Agent模式，从灵感到成品一步完成上传图片电商主图一键高质量主图营销海报任意风格创意海报背景替换告别抠图模特试穿一个模特千张展示图产品换色所有颜色随心换快速开始电商主图营销海报背景替换模特试穿产品换色套图生成最近项目全部记录 新建项目夏季新品主图营销海报方案灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自",
+            "rect": {
+              "x": 0,
+              "y": 64,
+              "width": 390,
+              "height": 1703
+            },
+            "style": {
+              "display": "block",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "快速开始电商主图营销海报背景替换模特试穿产品换色套图生成",
+            "rect": {
+              "x": 16,
+              "y": 454,
+              "width": 358,
+              "height": 168
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "",
+            "className": "flex flex-col gap-3",
+            "text": "最近项目全部记录 新建项目夏季新品主图营销海报方案",
+            "rect": {
+              "x": 16,
+              "y": 642,
+              "width": 358,
+              "height": 196
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          },
+          {
+            "tag": "section",
+            "id": "inspiration",
+            "className": "flex flex-col gap-3",
+            "text": "灵感广场🔍全部电商主图营销海报模特试穿商品视频全部电商主图营销海报模特试穿商品视频查看应 用极简白底主图来自 官方查看应 用节日促销海报来自 官方查看应 用户外场景展示来自 设计师 A查看应 用模特穿搭展示来自 设计师 B查看应 用TVC 卡点视频来自 官方查看应 用渐变背景主图来自 设计师 C",
+            "rect": {
+              "x": 16,
+              "y": 858,
+              "width": 358,
+              "height": 761
+            },
+            "style": {
+              "display": "flex",
+              "position": "static",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgba(0, 0, 0, 0.88)",
+              "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+              "fontSize": "14px"
+            }
+          }
+        ],
+        "cssVariables": [
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "12px"
+          ],
+          [
+            "--arrow-offset-horizontal",
+            "calc(100% - 12px)"
+          ],
+          [
+            "--ant-modal-sm-width",
+            "var(--ant-modal-xs-width)"
+          ],
+          [
+            "--ant-modal-md-width",
+            "var(--ant-modal-sm-width)"
+          ],
+          [
+            "--ant-modal-lg-width",
+            "var(--ant-modal-md-width)"
+          ],
+          [
+            "--ant-modal-xl-width",
+            "var(--ant-modal-lg-width)"
+          ],
+          [
+            "--ant-modal-xxl-width",
+            "var(--ant-modal-xl-width)"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#555"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(255, 255, 255, 0.5)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(240, 240, 240, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#91919a"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#e2e2e2"
+          ],
+          [
+            "--xy-node-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #1a192b"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #1a192b"
+          ],
+          [
+            "--xy-node-border-radius-default",
+            "3px"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#1a192b"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#fff"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(0, 89, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(0, 89, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#fefefe"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#f4f4f4"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "inherit"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#eee"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#ffffff"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "inherit"
+          ],
+          [
+            "--xy-resize-background-color-default",
+            "#3367d9"
+          ],
+          [
+            "--xy-edge-stroke-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-edge-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-edge-stroke-selected-default",
+            "#727272"
+          ],
+          [
+            "--xy-connectionline-stroke-default",
+            "#b1b1b7"
+          ],
+          [
+            "--xy-connectionline-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-attribution-background-color-default",
+            "rgba(150, 150, 150, 0.25)"
+          ],
+          [
+            "--xy-minimap-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-minimap-mask-background-color-default",
+            "rgba(60, 60, 60, 0.6)"
+          ],
+          [
+            "--xy-minimap-mask-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-mask-stroke-width-default",
+            "1"
+          ],
+          [
+            "--xy-minimap-node-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-minimap-node-stroke-color-default",
+            "transparent"
+          ],
+          [
+            "--xy-minimap-node-stroke-width-default",
+            "2"
+          ],
+          [
+            "--xy-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-background-pattern-dots-color-default",
+            "#555"
+          ],
+          [
+            "--xy-background-pattern-lines-color-default",
+            "#333"
+          ],
+          [
+            "--xy-background-pattern-cross-color-default",
+            "#333"
+          ],
+          [
+            "--xy-node-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-node-border-default",
+            "1px solid #3c3c3c"
+          ],
+          [
+            "--xy-node-background-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-node-group-background-color-default",
+            "rgba(240, 240, 240, 0.25)"
+          ],
+          [
+            "--xy-node-boxshadow-hover-default",
+            "0 1px 4px 1px rgba(255, 255, 255, 0.08)"
+          ],
+          [
+            "--xy-node-boxshadow-selected-default",
+            "0 0 0 0.5px #999"
+          ],
+          [
+            "--xy-handle-background-color-default",
+            "#bebebe"
+          ],
+          [
+            "--xy-handle-border-color-default",
+            "#1e1e1e"
+          ],
+          [
+            "--xy-selection-background-color-default",
+            "rgba(200, 200, 220, 0.08)"
+          ],
+          [
+            "--xy-selection-border-default",
+            "1px dotted rgba(200, 200, 220, 0.8)"
+          ],
+          [
+            "--xy-controls-button-background-color-default",
+            "#2b2b2b"
+          ],
+          [
+            "--xy-controls-button-background-color-hover-default",
+            "#3e3e3e"
+          ],
+          [
+            "--xy-controls-button-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--xy-controls-button-color-hover-default",
+            "#fff"
+          ],
+          [
+            "--xy-controls-button-border-color-default",
+            "#5b5b5b"
+          ],
+          [
+            "--xy-controls-box-shadow-default",
+            "0 0 2px 1px rgba(0, 0, 0, 0.08)"
+          ],
+          [
+            "--xy-edge-label-background-color-default",
+            "#141414"
+          ],
+          [
+            "--xy-edge-label-color-default",
+            "#f8f8f8"
+          ],
+          [
+            "--theme-bg-base",
+            "#fefefe"
+          ],
+          [
+            "--theme-bg-ui",
+            "#f8f9fa"
+          ],
+          [
+            "--theme-bg-gray",
+            "#f1f1f1"
+          ],
+          [
+            "--theme-bg-canvas-1",
+            "#e8e8e8"
+          ],
+          [
+            "--theme-border-base",
+            "#ebeced"
+          ],
+          [
+            "--theme-text-base",
+            "#0f1419"
+          ],
+          [
+            "--theme-text-color",
+            "#171717"
+          ],
+          [
+            "--theme-text-color-2",
+            "#5d5d5d"
+          ],
+          [
+            "--theme-text-color-3",
+            "#969696"
+          ],
+          [
+            "--theme-brand",
+            "#51fcb2"
+          ],
+          [
+            "--theme-light-green",
+            "#32e296"
+          ],
+          [
+            "--theme-light-green-transparent",
+            "#32e29633"
+          ],
+          [
+            "--theme-green",
+            "#00ba69"
+          ],
+          [
+            "--theme-deep-green",
+            "#195c48"
+          ],
+          [
+            "--theme-green-gradient",
+            "linear-gradient(90deg, #195c48 0%, #0e1b10 100%)"
+          ],
+          [
+            "--theme-blue",
+            "#1fa2dc"
+          ],
+          [
+            "--theme-sky-blue",
+            "#09caf5"
+          ],
+          [
+            "--theme-orange",
+            "#ff7825"
+          ],
+          [
+            "--theme-red",
+            "#fe431d"
+          ],
+          [
+            "--theme-purple",
+            "#6366f1"
+          ],
+          [
+            "--theme-shadow",
+            "0px 2px 4px 0px rgba(0, 0, 0, 0.1)"
+          ],
+          [
+            "--shadow-ui-base",
+            "0 1px 3px rgba(0, 0, 0, 0.06)"
+          ]
+        ],
+        "fonts": [],
+        "images": [
+          {
+            "src": "http://localhost:5173/images/logo.svg",
+            "alt": "MartSkill",
+            "width": 150,
+            "height": 150
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "电商主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "背景替换",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "模特试穿",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "产品换色",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "套图生成",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "夏季新品主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "营销海报方案",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "极简白底主图",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "alt": "节日促销海报",
+            "width": 680,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "alt": "户外场景展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "alt": "模特穿搭展示",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "alt": "TVC 卡点视频",
+            "width": 604,
+            "height": 604
+          },
+          {
+            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "alt": "渐变背景主图",
+            "width": 604,
+            "height": 604
+          }
+        ],
+        "canvases": []
+      }
+    }
+  ]
+}

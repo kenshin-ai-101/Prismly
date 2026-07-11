@@ -1,0 +1,26 @@
+{
+  "original": {
+    "width": 1440,
+    "height": 9893
+  },
+  "clone": {
+    "width": 1440,
+    "height": 1503
+  },
+  "comparedCanvas": {
+    "width": 1440,
+    "height": 9893
+  },
+  "threshold": 0.08,
+  "changedPixels": 2228184,
+  "totalPixels": 14245920,
+  "diffPixelRatio": 0.15640857171737593,
+  "meanAbsDiff": 0.05416433013573408,
+  "rmse": 0.1402347550918301,
+  "visualScore": 3,
+  "files": {
+    "original": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/original-1440.png",
+    "clone": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/clone-1440.png",
+    "diff": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/visual-diff-1440.png"
+  }
+}
