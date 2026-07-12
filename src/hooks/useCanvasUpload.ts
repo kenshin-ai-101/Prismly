@@ -1,49 +1,62 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、NODE_SIZE
- * [OUTPUT]: 对外提供 useCanvasUpload（隐藏 input + 文件校验 + 落点建节点）
- * [POS]: canvas 上传中枢，对齐原站 b1e 的 QM/A6/Gf 链路（演示版用 blob URL）
+ * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、useAssetUpload、uploadValidation、NODE_SIZE
+ * [OUTPUT]: 对外提供 useCanvasUpload（隐藏 input + COS 上传 + 乐观预览 + 拖拽/粘贴）
+ * [POS]: canvas 上传中枢，对齐原站 QM/A6/gZ：blob 预览 → COS 直传 → ossURL 落节点
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
+import type { DragEvent } from 'react';
 import { App } from 'antd';
-import { useReactFlow } from '@xyflow/react';
 import type { Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
+import { useAssetUpload } from '@/hooks/useAssetUpload';
+import { inferMediaKind } from '@/utils/uploadValidation';
 
 const MAX_FILES = 5;
-const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-const VIDEO_TYPES = ['video/mp4', 'video/quicktime'];
-const IMAGE_MAX = 20 * 1024 * 1024;
-const VIDEO_MAX = 100 * 1024 * 1024;
 
-function validateFile(file: File): string | null {
-  if (IMAGE_TYPES.includes(file.type)) {
-    if (file.size > IMAGE_MAX) return '文件过大。请上传小于 20MB 的图片。';
-    return null;
-  }
-  if (VIDEO_TYPES.includes(file.type)) {
-    if (file.size > VIDEO_MAX) return '文件过大。请上传小于 100MB 的视频。';
-    return null;
-  }
-  if (file.type.startsWith('image/')) return '不支持的文件类型。请上传 JPG、PNG 或 WebP 格式的图片。';
-  if (file.type.startsWith('video/')) return '不支持的视频格式。请上传 MP4 或 MOV。';
-  return '不支持的文件类型';
+export { validateUploadFile as validateFile } from '@/utils/uploadValidation';
+
+function offsetPosition(pos: { x: number; y: number }, index: number) {
+  if (index === 0) return pos;
+  return {
+    x: pos.x + (Math.random() - 0.5) * 200,
+    y: pos.y + (Math.random() - 0.5) * 200,
+  };
 }
 
-function isVideo(file: File) {
-  return VIDEO_TYPES.includes(file.type) || file.type.startsWith('video/');
+function isEditableTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return !!target.closest('input, textarea, [contenteditable="true"]');
 }
 
-export function useCanvasUpload() {
+function isVideoUrl(url: string) {
+  return /\.(mp4|mov|webm)(\?|$)/i.test(url);
+}
+
+function mediaTag(kind: 'image' | 'video') {
+  return kind === 'video' ? 'video' : 'image';
+}
+
+interface UseCanvasUploadOptions {
+  setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>;
+  screenToFlowPosition: (pos: { x: number; y: number }) => { x: number; y: number };
+  pasteEnabled?: boolean;
+  folderId?: string;
+}
+
+export function useCanvasUpload(options: UseCanvasUploadOptions) {
+  const { setNodes, screenToFlowPosition, pasteEnabled = true, folderId } = options;
   const { message } = App.useApp();
-  const { screenToFlowPosition, setNodes } = useReactFlow();
+  const { uploadMedia, uploading } = useAssetUpload(folderId);
+
   const mixedInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const pendingNodeIdRef = useRef<string | null>(null);
+  const cursorFlowRef = useRef<{ x: number; y: number } | null>(null);
 
   const defaultPosition = useCallback(() => {
     return screenToFlowPosition({
@@ -52,54 +65,165 @@ export function useCanvasUpload() {
     });
   }, [screenToFlowPosition]);
 
-  const createNodeFromFile = useCallback(
-    async (file: File, position: { x: number; y: number }, offsetIndex = 0) => {
-      const err = validateFile(file);
-      if (err) {
-        message.error(err);
-        return null;
-      }
-      const url = URL.createObjectURL(file);
-      await mockLibraryApi.addFromFile(file, url);
-      const video = isVideo(file);
-      const type = video ? 'videoNode' : 'imageNode';
-      const kind = video ? 'video' : 'image';
+  const resolveUploadPosition = useCallback(
+    (clientPosition?: { x: number; y: number }) => {
+      if (clientPosition) return screenToFlowPosition(clientPosition);
+      return cursorFlowRef.current ?? defaultPosition();
+    },
+    [defaultPosition, screenToFlowPosition],
+  );
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      cursorFlowRef.current = screenToFlowPosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', onMove);
+    return () => window.removeEventListener('mousemove', onMove);
+  }, [screenToFlowPosition]);
+
+  const patchNode = useCallback(
+    (nodeId: string, patch: Partial<CanvasNodeData>) => {
+      setNodes((nds) =>
+        nds.map((n) => (n.id === nodeId ? { ...n, data: { ...n.data, ...patch } } : n)),
+      );
+    },
+    [setNodes],
+  );
+
+  const removeNode = useCallback(
+    (nodeId: string) => {
+      setNodes((nds) => nds.filter((n) => n.id !== nodeId));
+    },
+    [setNodes],
+  );
+
+  const createNodeFromUrl = useCallback(
+    (url: string, kind: 'image' | 'video', position: { x: number; y: number }, label?: string) => {
+      const type = kind === 'video' ? 'videoNode' : 'imageNode';
       const size = NODE_SIZE[kind];
-      const id = `${type}-${Date.now()}-${offsetIndex}`;
       const node: Node<CanvasNodeData> = {
-        id,
+        id: `${type}-${Date.now()}`,
         type,
-        position: { x: position.x + offsetIndex * 40, y: position.y + offsetIndex * 40 },
+        position,
         data: {
           type: kind,
-          label: file.name.replace(/\.[^.]+$/, '') || (video ? '视频' : '图片'),
+          label: label ?? (kind === 'video' ? '视频' : '图片'),
           prompt: '',
           width: size.width,
           height: size.height,
-          ...(video ? { videoUrl: url } : { imageUrl: url }),
+          ...(kind === 'video' ? { videoUrl: url } : { imageUrl: url }),
         },
       };
       setNodes((nds) => [...nds, node]);
       return node;
     },
-    [message, setNodes],
+    [setNodes],
+  );
+
+  const persistUploadedAsset = useCallback(
+    async (file: File, url: string, assetId?: string) => {
+      await mockLibraryApi.addFromFile(file, url, assetId);
+    },
+    [],
+  );
+
+  const uploadAndBindNode = useCallback(
+    async (
+      file: File,
+      position: { x: number; y: number },
+      offsetIndex = 0,
+      targetNodeId?: string | null,
+    ) => {
+      const kind = inferMediaKind(file);
+      if (!kind) {
+        message.error('不支持的文件格式');
+        return null;
+      }
+
+      const previewUrl = URL.createObjectURL(file);
+      const type = kind === 'video' ? 'videoNode' : 'imageNode';
+      const size = NODE_SIZE[kind];
+      const nodeId = targetNodeId ?? `${type}-${Date.now()}-${offsetIndex}`;
+      const pos = targetNodeId ? position : offsetPosition(position, offsetIndex);
+      const label = file.name.replace(/\.[^.]+$/, '') || (kind === 'video' ? '视频' : '图片');
+
+      const optimistic: CanvasNodeData = {
+        type: kind,
+        label,
+        prompt: '',
+        width: size.width,
+        height: size.height,
+        isUploading: true,
+        uploadProgress: 0,
+        ...(kind === 'video' ? { videoUrl: previewUrl } : { imageUrl: previewUrl }),
+      };
+
+      if (targetNodeId) {
+        patchNode(targetNodeId, optimistic);
+      } else {
+        setNodes((nds) => [...nds, { id: nodeId, type, position: pos, data: optimistic }]);
+      }
+
+      try {
+        const uploaded = await uploadMedia(file, {
+          tag: mediaTag(kind),
+          onProgress: (percent) => patchNode(nodeId, { uploadProgress: percent }),
+        });
+
+        if (uploaded.isLocalFallback) {
+          message.warning('云端上传不可用，已使用本地预览（刷新后失效）');
+        }
+
+        const finalData: Partial<CanvasNodeData> = {
+          isUploading: false,
+          uploadProgress: undefined,
+          label: uploaded.fileName.replace(/\.[^.]+$/, '') || label,
+          ...(kind === 'video'
+            ? { videoUrl: uploaded.ossURL, imageUrl: undefined }
+            : { imageUrl: uploaded.ossURL, videoUrl: undefined }),
+        };
+        patchNode(nodeId, finalData);
+
+        if (!uploaded.isLocalFallback) {
+          URL.revokeObjectURL(previewUrl);
+        }
+
+        await persistUploadedAsset(file, uploaded.ossURL, uploaded.assetId);
+        return { id: nodeId, type, position: pos, data: { ...optimistic, ...finalData } } as Node<CanvasNodeData>;
+      } catch (err) {
+        URL.revokeObjectURL(previewUrl);
+        if (targetNodeId) {
+          patchNode(nodeId, { isUploading: false, uploadProgress: undefined });
+        } else {
+          removeNode(nodeId);
+        }
+        const msg = err instanceof Error ? err.message : '上传失败';
+        message.error(msg);
+        return null;
+      }
+    },
+    [message, patchNode, persistUploadedAsset, removeNode, setNodes, uploadMedia],
   );
 
   const uploadFiles = useCallback(
     async (files: File[], position?: { x: number; y: number }) => {
+      if (uploading) {
+        message.warning('正在上传中，请稍候');
+        return;
+      }
       const list = files.slice(0, MAX_FILES);
       if (files.length > MAX_FILES) {
         message.warning(`最多同时上传 ${MAX_FILES} 个文件`);
       }
-      const pos = position ?? defaultPosition();
+      const basePos = position ?? resolveUploadPosition();
       let created = 0;
       for (let i = 0; i < list.length; i++) {
-        const node = await createNodeFromFile(list[i], pos, i);
+        const node = await uploadAndBindNode(list[i], basePos, i);
         if (node) created += 1;
       }
       if (created > 0) message.success(`已上传 ${created} 个文件到画布`);
     },
-    [createNodeFromFile, defaultPosition, message],
+    [message, resolveUploadPosition, uploadAndBindNode, uploading],
   );
 
   const openMixedUpload = useCallback(() => {
@@ -121,80 +245,86 @@ export function useCanvasUpload() {
       const files = e.target.files;
       e.target.value = '';
       if (!files?.length) return;
-      await uploadFiles(Array.from(files));
+      await uploadFiles(Array.from(files), resolveUploadPosition());
     },
-    [uploadFiles],
-  );
-
-  const applyToNode = useCallback(
-    (nodeId: string, url: string, kind: 'image' | 'video') => {
-      setNodes((nds) =>
-        nds.map((n) => {
-          if (n.id !== nodeId) return n;
-          const data = n.data as CanvasNodeData;
-          return {
-            ...n,
-            data: {
-              ...data,
-              imageUrl: kind === 'image' ? url : undefined,
-              videoUrl: kind === 'video' ? url : undefined,
-            },
-          };
-        }),
-      );
-    },
-    [setNodes],
+    [resolveUploadPosition, uploadFiles],
   );
 
   const handleSingleFile = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>, kind: 'image' | 'video') => {
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       const nodeId = pendingNodeIdRef.current;
       pendingNodeIdRef.current = null;
       e.target.value = '';
       if (!file) return;
-      const err = validateFile(file);
-      if (err) {
-        message.error(err);
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      await mockLibraryApi.addFromFile(file, url);
-      if (nodeId) {
-        applyToNode(nodeId, url, kind);
-        message.success('已替换节点素材');
-        return;
-      }
-      const pos = defaultPosition();
-      await createNodeFromFile(file, pos, 0);
-      message.success('已上传文件');
+
+      const node = await uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
+      if (!node) return;
+      message.success(nodeId ? '已替换节点素材' : '已上传文件');
     },
-    [applyToNode, createNodeFromFile, defaultPosition, message],
+    [message, resolveUploadPosition, uploadAndBindNode],
   );
 
   const applyLibraryAsset = useCallback(
     (asset: { type: 'image' | 'video'; url: string; name: string }) => {
-      const pos = defaultPosition();
-      const type = asset.type === 'video' ? 'videoNode' : 'imageNode';
-      const size = NODE_SIZE[asset.type];
-      const node: Node<CanvasNodeData> = {
-        id: `${type}-${Date.now()}`,
-        type,
-        position: pos,
-        data: {
-          type: asset.type,
-          label: asset.name,
-          prompt: '',
-          width: size.width,
-          height: size.height,
-          ...(asset.type === 'video' ? { videoUrl: asset.url } : { imageUrl: asset.url }),
-        },
-      };
-      setNodes((nds) => [...nds, node]);
+      const pos = resolveUploadPosition();
+      createNodeFromUrl(asset.url, asset.type, pos, asset.name);
       message.success('已应用素材到画布');
     },
-    [defaultPosition, message, setNodes],
+    [createNodeFromUrl, message, resolveUploadPosition],
   );
+
+  const onDragOver = useCallback((e: DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  }, []);
+
+  const onDrop = useCallback(
+    async (e: DragEvent) => {
+      e.preventDefault();
+      const position = resolveUploadPosition({ x: e.clientX, y: e.clientY });
+
+      const files = Array.from(e.dataTransfer.files);
+      if (files.length > 0) {
+        await uploadFiles(files, position);
+        return;
+      }
+
+      const url =
+        e.dataTransfer.getData('text/uri-list') ||
+        e.dataTransfer.getData('URL') ||
+        e.dataTransfer.getData('text/plain');
+      const trimmed = url.split('\n').find((line) => /^https?:\/\//i.test(line.trim()))?.trim();
+      if (!trimmed) return;
+
+      const kind = isVideoUrl(trimmed) ? 'video' : 'image';
+      createNodeFromUrl(trimmed, kind, position);
+      message.success('已添加链接到画布');
+    },
+    [createNodeFromUrl, message, resolveUploadPosition, uploadFiles],
+  );
+
+  useEffect(() => {
+    if (!pasteEnabled) return;
+
+    const onPaste = (e: ClipboardEvent) => {
+      if (isEditableTarget(e.target)) return;
+      const files = Array.from(e.clipboardData?.files ?? []).filter((f) =>
+        f.type.startsWith('image/'),
+      );
+      if (files.length === 0) return;
+
+      e.preventDefault();
+      const list = files.slice(0, MAX_FILES);
+      if (files.length > MAX_FILES) {
+        message.warning(`一次最多可导入 ${MAX_FILES} 张图片，已为你导入前 ${MAX_FILES} 张`);
+      }
+      void uploadFiles(list, resolveUploadPosition());
+    };
+
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+  }, [message, pasteEnabled, resolveUploadPosition, uploadFiles]);
 
   return {
     mixedInputRef,
@@ -204,9 +334,12 @@ export function useCanvasUpload() {
     openImageUpload,
     openVideoUpload,
     handleMixedChange,
-    handleImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e, 'image'),
-    handleVideoChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e, 'video'),
+    handleImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
+    handleVideoChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
     uploadFiles,
     applyLibraryAsset,
+    onDragOver,
+    onDrop,
+    uploading,
   };
 }

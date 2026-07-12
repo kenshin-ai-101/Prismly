@@ -71,6 +71,9 @@ export interface CanvasNodeData extends Record<string, unknown> {
   width?: number;
   height?: number;
   nodeStatus?: 'input' | 'output';
+  /** COS 直传进行中（原站 isFileUploading） */
+  isUploading?: boolean;
+  uploadProgress?: number;
 }
 
 /** 素材库条目，对齐原站 _3 列表项 */
@@ -116,6 +119,8 @@ export interface UserInfo {
   expiringScore7Days: number;
   teamId: string | null;
   memberExpireAt: string | null;
+  /** 个人素材库默认目录，原站 gu 上传依赖 */
+  defaultFolderId?: string;
 }
 
 export interface CreditStatus {

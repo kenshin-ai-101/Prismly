@@ -1,11 +1,11 @@
 /**
  * [INPUT]: 依赖 @xyflow/react、canvas 子组件、mockApi、useCanvasStore
  * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗
- * [POS]: pages/canvas 核心编辑器，复刻原站 Ise 层叠布局（flow 底层 + stage 浮层）
+ * [POS]: pages/canvas 核心编辑器；nodes/edges 以 Zustand 为单一数据源，ReactFlow 受控渲染
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ReactFlow,
@@ -13,10 +13,14 @@ import {
   BackgroundVariant,
   MiniMap,
   addEdge,
-  useNodesState,
-  useEdgesState,
+  applyEdgeChanges,
+  applyNodeChanges,
   type Connection,
+  type EdgeChange,
   type Node,
+  type NodeChange,
+  type ReactFlowInstance,
+  type Edge,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Spin, message } from 'antd';
@@ -27,6 +31,14 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
 import { useCanvasUpload } from '@/hooks/useCanvasUpload';
+import { useImageTaskModal } from '@/hooks/useImageTaskModal';
+import { useCanvasCapabilities } from '@/hooks/useCanvasCapabilities';
+import { CanvasUploadContext } from '@/contexts/CanvasUploadContext';
+import { CanvasNodeActionsContext } from '@/contexts/CanvasNodeActionsContext';
+import { ImageTaskModal } from '@/components/canvas/ImageTaskModal';
+import { ImageCropModal, type CropModalState } from '@/components/canvas/ImageCropModal';
+import { ECOMMERCE_SEED_TO_TOOL } from '@/constants/canvasTools';
+import type { ImageToolSubmitPayload, ModalImageToolKey } from '@/types/canvasTools';
 import { CanvasBottomControls } from '@/components/canvas/CanvasBottomControls';
 import { CanvasSelectionBar } from '@/components/canvas/CanvasSelectionBar';
 import { AgentChatDrawer } from '@/components/canvas/AgentChatDrawer';
@@ -35,6 +47,14 @@ import { edgeTypes } from '@/components/canvas/CustomEdge';
 import { nodeTypes } from '@/components/canvas/FlowNodes';
 import type { APlusFormState } from '@/types/aplus';
 
+/** ReactFlow 未就绪时的落点兜底（与默认 demo 节点区域一致） */
+function fallbackFlowPosition(client: { x: number; y: number }) {
+  return {
+    x: client.x * 2.5 - 400,
+    y: client.y * 2.5 - 300,
+  };
+}
+
 function CanvasEditor({
   canvasId,
   agentFullscreen,
@@ -42,6 +62,7 @@ function CanvasEditor({
   initialPrompt,
   aplusOpen,
   setAplusOpen,
+  ecommerceSeed,
 }: {
   canvasId: string;
   agentFullscreen: boolean;
@@ -49,38 +70,117 @@ function CanvasEditor({
   initialPrompt?: string;
   aplusOpen: boolean;
   setAplusOpen: (v: boolean) => void;
+  ecommerceSeed?: string;
 }) {
-  const storeNodes = useCanvasStore((s) => s.nodes);
-  const storeEdges = useCanvasStore((s) => s.edges);
-  const setStoreNodes = useCanvasStore((s) => s.setNodes);
-  const setStoreEdges = useCanvasStore((s) => s.setEdges);
+  const nodes = useCanvasStore((s) => s.nodes);
+  const edges = useCanvasStore((s) => s.edges);
+  const updateNodes = useCanvasStore((s) => s.updateNodes);
+  const updateEdges = useCanvasStore((s) => s.updateEdges);
 
-  const [nodes, , onNodesChange] = useNodesState(storeNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(storeEdges);
+  const flowRef = useRef<ReactFlowInstance<Node<CanvasNodeData>, Edge> | null>(null);
+  const screenToFlowPositionRef = useRef(fallbackFlowPosition);
+
+  const setNodes = useCallback<Dispatch<SetStateAction<Node<CanvasNodeData>[]>>>(
+    (updater) => updateNodes(updater),
+    [updateNodes],
+  );
+
+  const screenToFlowPosition = useCallback(
+    (pos: { x: number; y: number }) => screenToFlowPositionRef.current(pos),
+    [],
+  );
+
   const [selectedTool, setSelectedTool] = useState<CanvasTool>('select');
   // SOURCE: [Ms,Vf]=useState(!1) — 小地图默认关闭
   const [showMinimap, setShowMinimap] = useState(false);
   const [snapToGrid, setSnapToGrid] = useState(false);
 
-  const addNode = useAddCanvasNode();
-  const upload = useCanvasUpload();
+  const addNode = useAddCanvasNode(setNodes, screenToFlowPosition);
+  const upload = useCanvasUpload({ setNodes, screenToFlowPosition, pasteEnabled: !agentFullscreen });
+  const { taskModal, openTaskModal, closeTaskModal, setActiveTool } = useImageTaskModal();
+  const [cropModal, setCropModal] = useState<CropModalState>({
+    open: false,
+    nodeId: '',
+    imageUrl: '',
+    nodeLabel: '',
+  });
+
+  const openImageCrop = useCallback((nodeId: string, imageUrl: string, nodeLabel: string) => {
+    setCropModal({ open: true, nodeId, imageUrl, nodeLabel });
+  }, []);
+
+  const closeCropModal = useCallback(() => {
+    setCropModal({ open: false, nodeId: '', imageUrl: '', nodeLabel: '' });
+  }, []);
+
+  const { actions, submitTaskModal } = useCanvasCapabilities({
+    openTaskModal,
+    openImageCrop,
+    swapImage: upload.openImageUpload,
+  });
+
+  const handleTaskSubmit = useCallback(
+    async (payload: ImageToolSubmitPayload) => {
+      try {
+        const res = await submitTaskModal(taskModal.nodeId, taskModal.imageUrl, payload);
+        if (res.success) {
+          message.success(res.message);
+          return true;
+        }
+        message.error('任务提交失败');
+        return false;
+      } catch {
+        message.error('任务提交失败');
+        return false;
+      }
+    },
+    [submitTaskModal, taskModal.imageUrl, taskModal.nodeId],
+  );
+
   const panOnDrag = selectedTool === 'hand';
   const nodesDraggable = selectedTool === 'select';
   const selectedCount = nodes.filter((n) => n.selected).length;
+  const ecommerceOpenedRef = useRef(false);
 
   useEffect(() => {
-    setStoreNodes(nodes as Node<CanvasNodeData>[]);
-  }, [nodes, setStoreNodes]);
+    if (!ecommerceSeed || agentFullscreen || ecommerceOpenedRef.current) return;
+    const tool = ECOMMERCE_SEED_TO_TOOL[ecommerceSeed] as ModalImageToolKey | undefined;
+    if (!tool) return;
+    const imageNode = nodes.find(
+      (n) => n.type === 'imageNode' && (n.data as CanvasNodeData).imageUrl,
+    );
+    if (!imageNode) return;
+    const d = imageNode.data as CanvasNodeData;
+    ecommerceOpenedRef.current = true;
+    openTaskModal(imageNode.id, d.imageUrl!, d.label, tool);
+  }, [agentFullscreen, ecommerceSeed, nodes, openTaskModal]);
 
-  useEffect(() => {
-    setStoreEdges(edges);
-  }, [edges, setStoreEdges]);
+  const onNodesChange = useCallback(
+    (changes: NodeChange<Node<CanvasNodeData>>[]) => {
+      updateNodes((nds) => applyNodeChanges(changes, nds));
+    },
+    [updateNodes],
+  );
+
+  const onEdgesChange = useCallback(
+    (changes: EdgeChange[]) => {
+      updateEdges((eds) => applyEdgeChanges(changes, eds));
+    },
+    [updateEdges],
+  );
 
   const onConnect = useCallback(
     (connection: Connection) =>
-      setEdges((eds) => addEdge({ ...connection, type: 'customEdge', animated: true }, eds)),
-    [setEdges],
+      updateEdges((eds) =>
+        addEdge({ ...connection, type: 'customEdge', animated: true }, eds),
+      ),
+    [updateEdges],
   );
+
+  const handleFlowInit = useCallback((instance: ReactFlowInstance<Node<CanvasNodeData>, Edge>) => {
+    flowRef.current = instance;
+    screenToFlowPositionRef.current = instance.screenToFlowPosition.bind(instance);
+  }, []);
 
   const handleAPlusGenerate = useCallback(async (_form: APlusFormState) => {
     message.success('套图生成任务已提交（演示）');
@@ -88,7 +188,14 @@ function CanvasEditor({
   }, []);
 
   return (
-    <div className="app" role="application" aria-label="图片画布编辑器">
+    <CanvasUploadContext.Provider
+      value={{
+        openImageUpload: upload.openImageUpload,
+        openVideoUpload: upload.openVideoUpload,
+      }}
+    >
+      <CanvasNodeActionsContext.Provider value={actions}>
+      <div className="app" role="application" aria-label="图片画布编辑器">
       <CanvasHeader
         canvasId={canvasId}
         agentFullscreen={agentFullscreen}
@@ -100,9 +207,12 @@ function CanvasEditor({
           <ReactFlow
             nodes={nodes}
             edges={edges}
+            onInit={handleFlowInit}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
+            onDragOver={upload.onDragOver}
+            onDrop={upload.onDrop}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
             defaultViewport={{ x: 0, y: 0, zoom: 0.4 }}
@@ -158,41 +268,52 @@ function CanvasEditor({
                 applyLibraryAsset: upload.applyLibraryAsset,
               }}
             />
-            <input
-              ref={upload.mixedInputRef}
-              type="file"
-              accept="image/*,video/*"
-              multiple
-              onChange={upload.handleMixedChange}
-              className="canvas-hidden-file-input"
-              aria-hidden
-            />
-            <input
-              ref={upload.imageInputRef}
-              type="file"
-              accept="image/*"
-              onChange={upload.handleImageChange}
-              className="canvas-hidden-file-input"
-              aria-hidden
-            />
-            <input
-              ref={upload.videoInputRef}
-              type="file"
-              accept="video/*"
-              onChange={upload.handleVideoChange}
-              className="canvas-hidden-file-input"
-              aria-hidden
-            />
           </div>
         </div>
 
         <CanvasSelectionBar selectedCount={selectedCount} />
       </div>
 
+      {/* 隐藏 file input 放在始终挂载层，避免 canvas-content is-hidden 影响 */}
+      <input
+        ref={upload.mixedInputRef}
+        type="file"
+        accept="image/*,video/*"
+        multiple
+        onChange={upload.handleMixedChange}
+        className="canvas-hidden-file-input"
+        aria-hidden
+      />
+      <input
+        ref={upload.imageInputRef}
+        type="file"
+        accept="image/*"
+        onChange={upload.handleImageChange}
+        className="canvas-hidden-file-input"
+        aria-hidden
+      />
+      <input
+        ref={upload.videoInputRef}
+        type="file"
+        accept="video/*"
+        onChange={upload.handleVideoChange}
+        className="canvas-hidden-file-input"
+        aria-hidden
+      />
+
       <AgentChatDrawer fullscreen={agentFullscreen} initialPrompt={initialPrompt} />
 
       <APlusModal open={aplusOpen} onClose={() => setAplusOpen(false)} onGenerate={handleAPlusGenerate} />
+      <ImageTaskModal
+        state={taskModal}
+        onClose={closeTaskModal}
+        onActiveToolChange={setActiveTool}
+        onSubmit={handleTaskSubmit}
+      />
+      <ImageCropModal state={cropModal} onClose={closeCropModal} setNodes={setNodes} />
     </div>
+      </CanvasNodeActionsContext.Provider>
+    </CanvasUploadContext.Provider>
   );
 }
 
@@ -248,8 +369,12 @@ export default function CanvasPage() {
   }, [id, openEcommerce, searchParams, navigate, location.pathname]);
 
   useEffect(() => {
-    if (openEcommerce && seed) message.info(`已打开电商工具：${seed}`);
+    if (openEcommerce && seed) {
+      setAgentFullscreen(false);
+    }
   }, [openEcommerce, seed]);
+
+  const ecommerceSeed = openEcommerce === 'true' ? seed ?? undefined : undefined;
 
   useEffect(() => {
     if (searchParams.get('openAPlus') !== 'true') return;
@@ -281,6 +406,7 @@ export default function CanvasPage() {
       initialPrompt={initialPrompt}
       aplusOpen={aplusOpen}
       setAplusOpen={setAplusOpen}
+      ecommerceSeed={ecommerceSeed}
     />
   );
 }

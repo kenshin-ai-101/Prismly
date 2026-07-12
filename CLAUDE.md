@@ -4,6 +4,7 @@ React 19 + Vite 6 + TypeScript + Ant Design 6 + Tailwind CSS 4 + @xyflow/react +
 
 <directory>
 src/ - 应用源码 (4子目录: components, pages, services, store)
+server/ - 统一后端服务 (Express，对齐原站 /api 契约)
 public/ - 静态资源
 RECON/ - 逆向侦察产物（原站 bundle/CSS/截图）
 </directory>
@@ -26,9 +27,14 @@ tsconfig.json - TypeScript 严格模式
 
 ```bash
 npm install
-npm run dev    # http://127.0.0.1:5173/
+cd server && npm install && cd ..
+cp server/.env.example server/.env   # 填入 COS_SECRET_ID / COS_SECRET_KEY
+npm run dev:server   # 终端1: http://127.0.0.1:3001/api
+npm run dev          # 终端2: http://127.0.0.1:5173/
 npm run build
 ```
+
+素材上传走腾讯云 COS 直传：`martskill-1307094887.cos.ap-shanghai.myqcloud.com`（prepare → COS → complete）。未配置密钥时 server 回退本地 `/api/local-upload`。
 
 ## 复刻模式
 

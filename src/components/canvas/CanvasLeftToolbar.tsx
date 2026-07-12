@@ -5,9 +5,8 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import { App, Button, Popover, Tooltip } from 'antd';
-import { useReactFlow } from '@xyflow/react';
 import type { Node } from '@xyflow/react';
 import type { CanvasNodeData, CanvasTool, LibraryAsset } from '@/types';
 import { nodeTypes } from '@/components/canvas/FlowNodes';
@@ -325,8 +324,10 @@ export function CanvasLeftToolbar({
 }
 
 /** 在视口中心附近落点新节点 */
-export function useAddCanvasNode() {
-  const { screenToFlowPosition, setNodes } = useReactFlow();
+export function useAddCanvasNode(
+  setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>,
+  screenToFlowPosition: (pos: { x: number; y: number }) => { x: number; y: number },
+) {
 
   return (type: keyof typeof nodeTypes, label: string) => {
     const position = screenToFlowPosition({

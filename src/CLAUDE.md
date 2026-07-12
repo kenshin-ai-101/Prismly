@@ -7,9 +7,19 @@ App.tsx: 路由树与 Ant Design ConfigProvider 主题
 index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.css）
 vite-env.d.ts: Vite 类型声明
 types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
-services/mockApi.ts: localStorage 替身 API；模板列表/详情（dev proxy→原站）、importTemplate 克隆
-services/mockUserApi.ts: 用户/订阅/积分 mock，含 logout 清除会话
-services/auth.ts: 本地 token 鉴权与 mockLogin/mockLogout（未登录 / landing，已登录 /workbench）
+services/httpClient.ts: fetch 基座，/skildart-api → 本地 server /api
+utils/passwordHash.ts: 客户端 MD5，对齐原站 bundle Pa(iP)
+services/authApi.ts: 登录注册 API，提交 MD5 密码、接收 accessToken
+services/userApi.ts: 用户/订阅/积分 API，对齐 /user/*、/subscribe/*
+services/canvasApi.ts: 画布项目/模板 API，对齐 /canvas/*
+services/libraryApi.ts: 素材库 API，对齐 /assets
+services/canvasElementsApi.ts: 画布 AI 工具 API，对齐 /canvas/elements/image/*
+services/assetsUploadApi.ts: prepare → 腾讯云 COS 直传 → complete 三步上传链
+services/auth.ts: localStorage token 门禁
+services/mockApi.ts: 兼容重导出 canvasApi
+services/mockUserApi.ts: 兼容重导出 userApi
+services/mockLibraryApi.ts: 兼容重导出 libraryApi
+services/mockCanvasElementsApi.ts: 兼容重导出 canvasElementsApi
 store/canvasStore.ts: Zustand 画布节点与会话状态
 store/userStore.ts: 用户信息、鉴权态、订阅弹窗、账户抽屉、async logout
 layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
@@ -54,11 +64,26 @@ components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+头像+积�
 components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3 等）
 components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用，SOURCE: _3）
 components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，含 hover 添加节点、素材库、上传触发
-hooks/useCanvasUpload.ts: 画布上传 hook（隐藏 input + 校验 + 落点建节点，SOURCE: QM/A6）
-services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、上传入库）
+hooks/useCanvasUpload.ts: 画布上传 hook（COS 三步链 + 乐观预览 + 拖拽/粘贴，SOURCE: QM/A6/gZ）
+hooks/useAssetUpload.ts: 素材 COS 上传编排 hook，对齐原站 gu（含本地回退）
+contexts/CanvasUploadContext.tsx: 节点层上传动作 Context，供 FlowNodes 替换/空态上传
+services/httpClient.ts: /skildart-api 请求基座 + COS XHR 直传
+services/assetsUploadApi.ts: /assets/upload/prepare|complete 三步上传 API
+utils/uploadValidation.ts: 上传校验（图片 50MB、视频 500MB/120s）
+types/upload.ts: UploadPrepareData、UploadedAsset 上传契约
+services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、COS URL 入库索引）
 components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e）
 components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: bundle o1e），openAPlus 触发
-components/canvas/FlowNodes.tsx: React Flow 四类型节点（base-node/group-node CSS）
+components/canvas/FlowNodes.tsx: React Flow 四类型节点；图片节点选中浮层 11 项 AI 工具栏
+components/canvas/ImageNodeToolbar.tsx: 图片节点工具栏 SOURCE $U（9 AI 工具 + 替换/下载）
+components/canvas/ImageTaskModal.tsx: 920×520 AI 工具弹窗（产品换色/背景替换/电商主图等 6 表单）
+components/canvas/ImageCropModal.tsx: 图片裁剪编辑器 SOURCE E6
+contexts/CanvasNodeActionsContext.tsx: 节点 AI 动作 Context SOURCE pu
+hooks/useCanvasCapabilities.ts: 节点 AI 能力 handler SOURCE One
+hooks/useImageTaskModal.ts: Task Modal 状态机 SOURCE nd
+services/mockCanvasElementsApi.ts: /canvas/elements/* mock API
+types/canvasTools.ts: ImageToolKey、各工具表单 payload 类型
+constants/canvasTools.ts: 工具栏配置、平台/比例/预设常量
 components/canvas/CustomEdge.tsx: 自定义边（custom-edge-delete-button）
 types/aplus.ts: APlusFormState 套图生成表单契约
 components/canvas/AgentChatPanel.tsx: [已废弃] 旧右侧 Agent 面板，由 AgentChatDrawer 替代

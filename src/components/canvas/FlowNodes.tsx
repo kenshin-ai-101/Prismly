@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react Handle/NodeToolbar、antd Input、NODE_SIZE
+ * [INPUT]: 依赖 @xyflow/react、CanvasUploadContext、CanvasNodeActions、ImageNodeToolbar
  * [OUTPUT]: 对外提供 ImageNode、VideoNode、TextNode、GroupNode、nodeTypes
- * [POS]: canvas 节点渲染器，对应原站 BN/zN/zA/_A + base-node CSS
+ * [POS]: canvas 节点渲染器；图片节点选中浮层 11 项 AI 工具栏，上传中叠加层对齐原站
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -14,10 +14,12 @@ import {
   FontSizeOutlined,
   SwapOutlined,
   DownloadOutlined,
-  ScissorOutlined,
 } from '@ant-design/icons';
 import type { CanvasNodeData } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
+import { useCanvasUploadContext } from '@/contexts/CanvasUploadContext';
+import { useCanvasNodeActions } from '@/contexts/CanvasNodeActionsContext';
+import { ImageNodeToolbar } from '@/components/canvas/ImageNodeToolbar';
 
 function NodeTypeIcon({ type }: { type: CanvasNodeData['type'] }) {
   if (type === 'video') return <PlayCircleOutlined className="base-tag-icon" />;
@@ -25,40 +27,34 @@ function NodeTypeIcon({ type }: { type: CanvasNodeData['type'] }) {
   return <FileImageOutlined className="base-tag-icon" />;
 }
 
-function NodeToolbarPanel({ type }: { type: CanvasNodeData['type'] }) {
-  if (type === 'image') {
-    return (
-      <div className="canvas-toolbar nodrag nopan">
-        <button type="button" className="canvas-toolbar-button">
-          <SwapOutlined /> 替换
-        </button>
-        <button type="button" className="canvas-toolbar-button">
-          <ScissorOutlined /> 抠图
-        </button>
-        <button type="button" className="canvas-toolbar-button">
-          <DownloadOutlined /> 下载
-        </button>
-      </div>
-    );
-  }
+function VideoToolbarPanel({ onReplace, onDownload }: { onReplace?: () => void; onDownload?: () => void }) {
   return (
     <div className="canvas-toolbar nodrag nopan">
-      <button type="button" className="canvas-toolbar-button">
+      <button type="button" className="canvas-toolbar-replace-button" onClick={onReplace}>
+        <SwapOutlined /> 替换
+      </button>
+      <button type="button" className="canvas-toolbar-download-button" onClick={onDownload}>
         <DownloadOutlined /> 下载
       </button>
     </div>
   );
 }
 
-function MediaNode({ data, selected, type }: NodeProps & { type: CanvasNodeData['type'] }) {
+function ImageNodeBody({
+  id,
+  data,
+  selected,
+}: Pick<NodeProps, 'id' | 'data' | 'selected'>) {
+  const upload = useCanvasUploadContext();
   const d = data as unknown as CanvasNodeData;
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(d.label);
-  const w = d.width ?? NODE_SIZE[type === 'text' ? 'text' : type === 'video' ? 'video' : 'image'].width;
-  const h = d.height ?? NODE_SIZE[type === 'text' ? 'text' : type === 'video' ? 'video' : 'image'].height;
+  const w = d.width ?? NODE_SIZE.image.width;
+  const h = d.height ?? NODE_SIZE.image.height;
   const hasImage = !!d.imageUrl;
-  const hasVideo = !!d.videoUrl;
-  const hasMedia = hasImage || hasVideo;
+
+  const handleReplace = () => upload?.openImageUpload(id);
+  const handleEmptyUpload = () => upload?.openImageUpload(id);
 
   const commitLabel = () => {
     setEditing(false);
@@ -68,27 +64,28 @@ function MediaNode({ data, selected, type }: NodeProps & { type: CanvasNodeData[
   return (
     <>
       <NodeToolbar isVisible={!!selected} position={Position.Top} offset={12}>
-        <NodeToolbarPanel type={type} />
+        <ImageNodeToolbar
+          nodeId={id}
+          imageUrl={d.imageUrl}
+          nodeLabel={label}
+          hasImage={hasImage}
+        />
       </NodeToolbar>
 
       <div
-        className={`base-node nodrag nopan ${selected ? 'selected' : ''}`}
+        className={`base-node ${selected ? 'selected' : ''}`}
         style={{ width: w, height: h }}
       >
         <Handle type="target" position={Position.Left} className="base-node-handle" id="target" />
         <Handle type="source" position={Position.Right} className="base-node-handle" id="source" />
 
         <div className="base-node-content">
-          {d.nodeStatus === 'input' && (
-            <div className="base-node-status-tag input">必填</div>
-          )}
-          {d.nodeStatus === 'output' && (
-            <div className="base-node-status-tag output">结果</div>
-          )}
+          {d.nodeStatus === 'input' && <div className="base-node-status-tag input">必填</div>}
+          {d.nodeStatus === 'output' && <div className="base-node-status-tag output">结果</div>}
 
-          <div className={`base-node-header ${selected ? 'visible' : ''}`}>
+          <div className={`base-node-header nodrag nopan ${selected ? 'visible' : ''}`}>
             <div className="base-node-header-left">
-              <NodeTypeIcon type={type} />
+              <NodeTypeIcon type="image" />
               {editing ? (
                 <Input
                   aria-label="节点名称编辑"
@@ -103,7 +100,7 @@ function MediaNode({ data, selected, type }: NodeProps & { type: CanvasNodeData[
               ) : (
                 <div
                   aria-label="节点名称"
-                  className="node-name"
+                  className="node-name nodrag"
                   onDoubleClick={() => setEditing(true)}
                 >
                   {label}
@@ -112,36 +109,39 @@ function MediaNode({ data, selected, type }: NodeProps & { type: CanvasNodeData[
             </div>
           </div>
 
-          <div className={`image-node-content ${type === 'text' ? 'text-node-content' : ''}`}>
-            {!hasMedia && type !== 'text' && (
-              <div className="base-node-empty">
+          <div className="image-node-content">
+            {!hasImage && !d.isUploading && (
+              <button
+                type="button"
+                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan"
+                onClick={handleEmptyUpload}
+                aria-label="上传图片"
+              >
                 <FileImageOutlined className="base-node-empty-icon" />
-              </div>
+              </button>
             )}
-            {hasImage && (
+            {(hasImage || d.isUploading) && (
               <img
                 src={d.imageUrl}
                 alt={label}
-                className="image-node-img"
+                className={`image-node-img ${d.isUploading ? 'is-uploading' : ''}`}
                 draggable={false}
               />
             )}
-            {hasVideo && type === 'video' && (
-              <video
-                src={d.videoUrl}
-                className="image-node-img"
-                controls
-                muted
-                playsInline
-              />
-            )}
-            {type === 'text' && (
-              <div className="text-node-body">
-                <p className="text-node-prompt">{d.prompt || '输入文本提示词'}</p>
+            {d.isUploading && (
+              <div className="image-node-upload-overlay nodrag nopan" aria-live="polite">
+                <span className="image-node-upload-text">上传中...</span>
+                {typeof d.uploadProgress === 'number' && (
+                  <span className="image-node-upload-progress">{d.uploadProgress}%</span>
+                )}
               </div>
             )}
-            {selected && hasImage && type === 'image' && (
-              <button type="button" className="image-node-replace-btn nodrag">
+            {selected && hasImage && !d.isUploading && (
+              <button
+                type="button"
+                className="image-node-replace-btn nodrag nopan"
+                onClick={handleReplace}
+              >
                 <SwapOutlined />
                 替换图片
               </button>
@@ -153,19 +153,113 @@ function MediaNode({ data, selected, type }: NodeProps & { type: CanvasNodeData[
   );
 }
 
-export const ImageNode = memo((props: NodeProps) => (
-  <MediaNode {...props} type="image" />
-));
+function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeData['type'] }) {
+  if (type === 'image') {
+    return <ImageNodeBody id={id} data={data} selected={selected} />;
+  }
+
+  const upload = useCanvasUploadContext();
+  const actions = useCanvasNodeActions();
+  const d = data as unknown as CanvasNodeData;
+  const [editing, setEditing] = useState(false);
+  const [label, setLabel] = useState(d.label);
+  const w = d.width ?? NODE_SIZE[type === 'text' ? 'text' : 'video'].width;
+  const h = d.height ?? NODE_SIZE[type === 'text' ? 'text' : 'video'].height;
+  const hasVideo = !!d.videoUrl;
+
+  const handleReplace = () => upload?.openVideoUpload(id);
+  const handleEmptyUpload = () => upload?.openVideoUpload(id);
+
+  const commitLabel = () => {
+    setEditing(false);
+    d.label = label.trim() || d.label;
+  };
+
+  return (
+    <>
+      {type === 'video' && (
+        <NodeToolbar isVisible={!!selected} position={Position.Top} offset={12}>
+          <VideoToolbarPanel
+            onReplace={handleReplace}
+            onDownload={() => d.videoUrl && actions?.downloadNode(d.videoUrl, label)}
+          />
+        </NodeToolbar>
+      )}
+
+      <div className={`base-node ${selected ? 'selected' : ''}`} style={{ width: w, height: h }}>
+        <Handle type="target" position={Position.Left} className="base-node-handle" id="target" />
+        <Handle type="source" position={Position.Right} className="base-node-handle" id="source" />
+
+        <div className="base-node-content">
+          <div className={`base-node-header nodrag nopan ${selected ? 'visible' : ''}`}>
+            <div className="base-node-header-left">
+              <NodeTypeIcon type={type} />
+              {editing ? (
+                <Input
+                  aria-label="节点名称编辑"
+                  className="node-name-input nodrag"
+                  value={label}
+                  onChange={(e) => setLabel(e.target.value)}
+                  maxLength={100}
+                  onBlur={commitLabel}
+                  onPressEnter={commitLabel}
+                  autoFocus
+                />
+              ) : (
+                <div aria-label="节点名称" className="node-name nodrag" onDoubleClick={() => setEditing(true)}>
+                  {label}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className={`image-node-content ${type === 'text' ? 'text-node-content' : ''}`}>
+            {!hasVideo && !d.isUploading && type === 'video' && (
+              <button
+                type="button"
+                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan"
+                onClick={handleEmptyUpload}
+                aria-label="上传视频"
+              >
+                <FileImageOutlined className="base-node-empty-icon" />
+              </button>
+            )}
+            {(hasVideo || d.isUploading) && type === 'video' && (
+              <video
+                src={d.videoUrl}
+                className={`image-node-img nodrag nopan ${d.isUploading ? 'is-uploading' : ''}`}
+                controls={!d.isUploading}
+                muted
+                playsInline
+              />
+            )}
+            {d.isUploading && type === 'video' && (
+              <div className="image-node-upload-overlay nodrag nopan" aria-live="polite">
+                <span className="image-node-upload-text">上传中...</span>
+                {typeof d.uploadProgress === 'number' && (
+                  <span className="image-node-upload-progress">{d.uploadProgress}%</span>
+                )}
+              </div>
+            )}
+            {type === 'text' && (
+              <div className="text-node-body nodrag nopan">
+                <p className="text-node-prompt">{d.prompt || '输入文本提示词'}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export const ImageNode = memo((props: NodeProps) => <MediaNode {...props} type="image" />);
 ImageNode.displayName = 'ImageNode';
 
-export const VideoNode = memo((props: NodeProps) => (
-  <MediaNode {...props} type="video" />
-));
+export const VideoNode = memo((props: NodeProps) => <MediaNode {...props} type="video" />);
 VideoNode.displayName = 'VideoNode';
 
-export const TextNode = memo((props: NodeProps) => (
-  <MediaNode {...props} type="text" />
-));
+export const TextNode = memo((props: NodeProps) => <MediaNode {...props} type="text" />);
 TextNode.displayName = 'TextNode';
 
 export const GroupNode = memo(({ data, selected }: NodeProps) => {
@@ -181,13 +275,10 @@ export const GroupNode = memo(({ data, selected }: NodeProps) => {
   };
 
   return (
-    <div
-      className={`group-node nodrag nopan ${selected ? 'selected' : ''}`}
-      style={{ width: w, height: h }}
-    >
+    <div className={`group-node ${selected ? 'selected' : ''}`} style={{ width: w, height: h }}>
       <Handle type="target" position={Position.Left} className="base-node-handle" />
       <Handle type="source" position={Position.Right} className="base-node-handle" />
-      <div className="group-node-header">
+      <div className="group-node-header nodrag nopan">
         {editing ? (
           <Input
             className="group-node-name group-node-name-input nodrag"
@@ -199,7 +290,7 @@ export const GroupNode = memo(({ data, selected }: NodeProps) => {
             autoFocus
           />
         ) : (
-          <div className="group-node-name" onDoubleClick={() => setEditing(true)}>
+          <div className="group-node-name nodrag" onDoubleClick={() => setEditing(true)}>
             {label}
           </div>
         )}

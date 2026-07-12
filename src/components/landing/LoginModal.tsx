@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 antd Modal/Tabs、ModalCloseButton、landingContent、auth
+ * [INPUT]: 依赖 antd Modal/Tabs、authApi、landingContent
  * [OUTPUT]: 对外提供 LoginModal 登录弹窗（微信/手机/账号/邮箱 Tab）
  * [POS]: landing 默认弹层，对齐原站 ame；左侧仅展示 login_popup 图，权益说明在 CreditsClaimPopover
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { App, Button, Checkbox, Input, Modal, Tabs } from 'antd';
 import { WechatOutlined } from '@ant-design/icons';
 import { LOGIN_POPUP_IMAGE } from '@/data/landingContent';
-import { mockLogin } from '@/services/auth';
+import { authApi } from '@/services/authApi';
 import { useUserStore } from '@/store/userStore';
 import { ModalCloseButton } from '@/components/workbench/ModalCloseButton';
 
@@ -34,18 +34,55 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
   const [agreed, setAgreed] = useState(false);
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
+  const [account, setAccount] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleLogin = async () => {
     if (!agreed) {
       message.warning('请先阅读并同意《用户协议》和《隐私政策》');
       return;
     }
-    mockLogin();
-    await refreshUser();
-    onClose();
-    const params = new URLSearchParams(window.location.search);
-    const redirect = params.get('redirect') || '/workbench';
-    navigate(redirect, { replace: true });
+    try {
+      if (tab === 'phone') {
+        if (!phone.trim()) {
+          message.warning('请输入手机号');
+          return;
+        }
+        await authApi.loginByCode(phone.trim(), code.trim() || '123456');
+      } else if (tab === 'wechat') {
+        await authApi.loginByWechat();
+      } else if (tab === 'account' || tab === 'email') {
+        if (!account.trim()) {
+          message.warning(tab === 'email' ? '请输入邮箱' : '请输入账号');
+          return;
+        }
+        if (!password.trim()) {
+          message.warning('请输入密码');
+          return;
+        }
+        await authApi.loginByPassword(account.trim(), password.trim());
+      }
+      await refreshUser();
+      onClose();
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get('redirect') || '/workbench';
+      navigate(redirect, { replace: true });
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '登录失败');
+    }
+  };
+
+  const handleSendCode = async () => {
+    if (!phone.trim()) {
+      message.warning('请输入手机号');
+      return;
+    }
+    try {
+      const res = await authApi.sendCode(phone.trim());
+      message.success(res.message || '验证码已发送');
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '发送失败');
+    }
   };
 
   const titlePrefix = tab === 'phone' ? '登录/注册' : '登录';
@@ -112,7 +149,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                   onChange={(e) => setCode(e.target.value)}
                   className="login-input"
                 />
-                <Button type="text" className="send-code-button">
+                <Button type="text" className="send-code-button" onClick={handleSendCode}>
                   获取验证码
                 </Button>
               </div>
@@ -128,6 +165,8 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 <Input
                   bordered={false}
                   placeholder={tab === 'email' ? '请输入邮箱' : '请输入账号'}
+                  value={account}
+                  onChange={(e) => setAccount(e.target.value)}
                   className="login-input"
                 />
               </div>
@@ -135,6 +174,8 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
                 <Input.Password
                   bordered={false}
                   placeholder="请输入密码"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="login-input"
                 />
               </div>

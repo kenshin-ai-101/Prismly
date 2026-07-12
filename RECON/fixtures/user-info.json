@@ -10,5 +10,6 @@
   "teamScore": 50,
   "expiringScore7Days": 0,
   "teamId": "team-demo",
-  "memberExpireAt": null
+  "memberExpireAt": null,
+  "defaultFolderId": ""
 }

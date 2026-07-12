@@ -1,4 +1,7 @@
 node_modules/
+server/node_modules/
+server/uploads/
+server/data/
 dist/
 .DS_Store
 *.local

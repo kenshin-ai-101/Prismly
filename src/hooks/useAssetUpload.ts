@@ -1,0 +1,103 @@
+/**
+ * [INPUT]: 依赖 assetsUploadApi、mockUserApi、uploadValidation、auth
+ * [OUTPUT]: 对外提供 useAssetUpload（folderId 注入 + 上传状态 + 本地回退）
+ * [POS]: hooks 层素材上传编排，对齐原站 gu；API 不可用时回退 blob URL 保证演示可用
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+import { useCallback, useRef, useState } from 'react';
+import { assetsUploadApi } from '@/services/assetsUploadApi';
+import { ApiError } from '@/services/httpClient';
+import { getToken } from '@/services/auth';
+import { mockUserApi } from '@/services/mockUserApi';
+import { validateUploadFile } from '@/utils/uploadValidation';
+import type { UploadedAsset } from '@/types/upload';
+
+export interface UploadMediaResult extends UploadedAsset {
+  /** true 表示未走 COS，仅本地 blob 预览 */
+  isLocalFallback: boolean;
+  previewUrl?: string;
+}
+
+interface UploadMediaOptions {
+  tag?: string;
+  onProgress?: (percent: number) => void;
+}
+
+async function resolveFolderId(explicit?: string): Promise<string> {
+  if (explicit?.trim()) return explicit.trim();
+  try {
+    if (!getToken()) return '';
+    const user = await mockUserApi.getUserInfo();
+    return user.defaultFolderId?.trim() ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function useAssetUpload(folderId?: string) {
+  const [uploading, setUploading] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const cancelAll = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  }, []);
+
+  const uploadMedia = useCallback(
+    async (file: File, options?: UploadMediaOptions): Promise<UploadMediaResult> => {
+      const validationError = await validateUploadFile(file);
+      if (validationError) throw new Error(validationError);
+
+      const resolvedFolderId = await resolveFolderId(folderId);
+      const previewUrl = URL.createObjectURL(file);
+      const controller = new AbortController();
+      abortRef.current = controller;
+      setUploading(true);
+
+      try {
+        if (!getToken() || !resolvedFolderId) {
+          throw new ApiError('未配置上传目录，使用本地预览', 401);
+        }
+
+        const uploaded = await assetsUploadApi.uploadFile(file, {
+          folderId: resolvedFolderId,
+          tag: options?.tag,
+          signal: controller.signal,
+          onProgress: options?.onProgress,
+        });
+
+        URL.revokeObjectURL(previewUrl);
+        return { ...uploaded, isLocalFallback: false };
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') throw err;
+        return {
+          assetId: `local-${Date.now()}`,
+          fileName: file.name,
+          ossURL: previewUrl,
+          fileSize: file.size,
+          fileExt: file.name.split('.').pop()?.toLowerCase() ?? '',
+          isLocalFallback: true,
+          previewUrl,
+        };
+      } finally {
+        if (abortRef.current === controller) abortRef.current = null;
+        setUploading(false);
+      }
+    },
+    [folderId],
+  );
+
+  const uploadMany = useCallback(
+    async (files: File[], options?: UploadMediaOptions) => {
+      const results: UploadMediaResult[] = [];
+      for (const file of files) {
+        results.push(await uploadMedia(file, options));
+      }
+      return results;
+    },
+    [uploadMedia],
+  );
+
+  return { uploadMedia, uploadMany, uploading, cancelAll };
+}

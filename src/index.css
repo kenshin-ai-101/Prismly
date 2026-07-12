@@ -1378,12 +1378,21 @@ body {
 
 .canvas-toolbar {
   display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: min(96vw, 980px);
+  overflow-x: auto;
   padding: 5px 10px;
-  gap: 8px;
+  gap: 4px;
   border-radius: 12px;
   background: var(--theme-bg-base);
   border: 1px solid var(--theme-border-base);
   font-size: 12px;
+  scrollbar-width: none;
+}
+
+.canvas-toolbar::-webkit-scrollbar {
+  display: none;
 }
 
 .canvas-toolbar-button {
@@ -1391,6 +1400,7 @@ body {
   align-items: center;
   gap: 4px;
   height: 32px;
+  flex-shrink: 0;
   color: var(--theme-text-base);
   border-radius: 10px;
   padding: 8px 5px;
@@ -1400,7 +1410,32 @@ body {
   cursor: pointer;
 }
 
-.canvas-toolbar-button:hover {
+.canvas-toolbar-button.ant-btn {
+  height: 32px;
+  padding-inline: 5px;
+}
+
+.canvas-toolbar-cost {
+  font-size: 10px;
+  color: var(--theme-text-color-3);
+}
+
+.canvas-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--theme-border-base);
+  flex-shrink: 0;
+}
+
+.canvas-toolbar-replace-button,
+.canvas-toolbar-download-button {
+  flex-shrink: 0;
+}
+
+.canvas-toolbar-button:hover,
+.canvas-toolbar-replace-button:hover,
+.canvas-toolbar-download-button:hover {
   background-color: var(--theme-bg-gray);
 }
 
@@ -1568,6 +1603,30 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.image-node-img.is-uploading,
+.image-node-content video.is-uploading {
+  opacity: 0.72;
+}
+
+.image-node-upload-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
+  z-index: 3;
+}
+
+.image-node-upload-progress {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
 }
 
 .image-node-replace-btn {
@@ -2962,3 +3021,226 @@ body {
 .template-preview-modal__dot--output {
   background: var(--theme-green);
 }
+
+/* ── 图片节点 AI Task Modal（SOURCE: image-task-modal） ── */
+.image-task-modal .ant-modal-content {
+  border-radius: 24px;
+  padding: 16px;
+  background: var(--theme-bg-ui);
+}
+
+.image-task-modal-body {
+  display: flex;
+  gap: 16px;
+  height: 520px;
+}
+
+.image-task-preview {
+  width: 343px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-task-preview-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--theme-text-color-2);
+}
+
+.image-task-preview-img {
+  flex: 1;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+  background: var(--theme-bg-gray);
+  border: 1px solid var(--theme-border-base);
+}
+
+.image-task-preview-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--theme-bg-gray);
+  color: var(--theme-text-color-3);
+}
+
+.image-task-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-task-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.image-task-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--theme-text-color-2);
+  cursor: pointer;
+}
+
+.image-task-tab.active {
+  background: var(--theme-light-green-transparent);
+  color: var(--theme-text-base);
+}
+
+.image-task-single-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--theme-text-base);
+}
+
+.image-task-form-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.image-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.image-task-form-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--theme-text-base);
+}
+
+.image-task-form-desc {
+  font-size: 12px;
+  color: var(--theme-text-color-2);
+  font-weight: 400;
+}
+
+.image-task-ratio-grid,
+.image-task-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.image-task-ratio-item,
+.image-task-platform-item {
+  border: 1px solid var(--theme-border-base);
+  background: var(--theme-bg-base);
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.image-task-ratio-item.active,
+.image-task-platform-item.active {
+  border-color: var(--theme-light-green);
+  background: var(--theme-light-green-transparent);
+}
+
+.image-task-ref-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 96px;
+  height: 96px;
+  border: 1px dashed var(--theme-border-base);
+  border-radius: 12px;
+  background: var(--theme-bg-gray);
+  cursor: pointer;
+}
+
+.image-task-ref-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.image-task-hd-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-task-hd-cost {
+  margin-left: 6px;
+  font-size: 10px;
+  color: var(--theme-text-color-3);
+}
+
+.image-task-hd-tip {
+  margin: 0;
+  font-size: 12px;
+  color: var(--theme-text-color-3);
+}
+
+.image-task-footer {
+  padding-top: 12px;
+}
+
+.image-task-generate-btn {
+  height: 40px !important;
+  border-radius: 12px !important;
+  background: var(--theme-text-base) !important;
+}
+
+.image-task-generate-cost {
+  margin-left: 8px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* ── 图片裁剪 Modal ── */
+.image-crop-create-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--theme-bg-gray);
+  border: 1px solid var(--theme-border-base);
+}
+
+.image-crop-create-stage.shape-rounded {
+  border-radius: 24px;
+}
+
+.image-crop-create-stage.shape-ellipse {
+  border-radius: 50%;
+}
+
+.image-crop-create-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-crop-create-size-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  font-size: 11px;
+}
+

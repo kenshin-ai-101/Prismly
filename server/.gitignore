@@ -1,0 +1,6 @@
+node_modules/
+data/db.json
+data/users.json
+data/sessions.json
+uploads/
+.env

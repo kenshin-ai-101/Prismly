@@ -8,6 +8,7 @@
 import { create } from 'zustand';
 import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData, ChatMessage, ChatSession } from '@/types';
+import type { SetStateAction } from 'react';
 
 /** SOURCE: bundle 默认图片节点尺寸 Ra() 量级 */
 export const NODE_SIZE = {
@@ -29,7 +30,9 @@ interface CanvasStore {
   selectedSessionId: string;
   messages: ChatMessage[];
   setNodes: (nodes: Node<CanvasNodeData>[]) => void;
+  updateNodes: (updater: SetStateAction<Node<CanvasNodeData>[]>) => void;
   setEdges: (edges: Edge[]) => void;
+  updateEdges: (updater: SetStateAction<Edge[]>) => void;
   addMessage: (msg: ChatMessage) => void;
   updateMessage: (id: string, content: string) => void;
   addSession: (name: string) => string;
@@ -80,7 +83,15 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
   selectedSessionId: '',
   messages: [],
   setNodes: (nodes) => set({ nodes }),
+  updateNodes: (updater) =>
+    set((s) => ({
+      nodes: typeof updater === 'function' ? updater(s.nodes) : updater,
+    })),
   setEdges: (edges) => set({ edges }),
+  updateEdges: (updater) =>
+    set((s) => ({
+      edges: typeof updater === 'function' ? updater(s.edges) : updater,
+    })),
   addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
   updateMessage: (id, content) =>
     set((s) => ({

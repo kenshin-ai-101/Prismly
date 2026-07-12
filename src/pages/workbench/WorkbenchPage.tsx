@@ -16,7 +16,7 @@ import {
 import { WorkbenchProjectNavIcon, WorkbenchAssetsNavIcon } from '@/components/workbench/WorkbenchNavIcons';
 import { AnimatePresence, motion } from 'framer-motion';
 import { mockApi } from '@/services/mockApi';
-import type { CanvasProject, TemplateItem } from '@/types';
+import type { CanvasProject, TemplateItem, TemplateTag } from '@/types';
 import { RegisterWorkbenchHandlers } from '@/layouts/WorkbenchLayout';
 import { AgentPromptInput, type AgentPromptInputHandle } from '@/components/workbench/AgentPromptInput';
 import { CreateProjectCard } from '@/components/workbench/CreateProjectCard';
@@ -64,7 +64,11 @@ export default function WorkbenchPage() {
   const [faqOpen, setFaqOpen] = useState(false);
   const [ecomGuideOpen, setEcomGuideOpen] = useState(false);
   const [guideTarget, setGuideTarget] = useState<EcommerceGuideTarget | null>(null);
-  const tags = mockApi.getTemplateTags();
+  const [tags, setTags] = useState<TemplateTag[]>([{ id: 'all', name: '全部' }]);
+
+  useEffect(() => {
+    void mockApi.fetchTemplateTags().then(setTags);
+  }, []);
 
   const loadTemplates = useCallback(async () => {
     setLoadingTemplates(true);
