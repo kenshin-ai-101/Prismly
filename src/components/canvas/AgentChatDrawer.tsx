@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 useCanvasStore、antd、useIsMobile
  * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉
- * [POS]: canvas 页 Agent 面板，对应原站 e1e（ai-chat-drawer + message-list + Yhe 输入）
+ * [POS]: canvas 页 Agent 面板，对应原站 e1e；打开画布时左侧抽屉默认展开「未命名会话」，关闭画布时默认展开「开启创作」
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,11 +10,13 @@ import { App, Button, Upload } from 'antd';
 import {
   AppstoreOutlined,
   ArrowUpOutlined,
+  CommentOutlined,
   DownOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
   PlusOutlined,
 } from '@ant-design/icons';
 import { useCanvasStore } from '@/store/canvasStore';
-import { useIsMobile } from '@/hooks/useIsMobile';
 
 const MIN_DRAWER_WIDTH = 320;
 const MAX_DRAWER_WIDTH = 560;
@@ -47,7 +49,6 @@ function ChatEmptyView() {
 
 export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerProps) {
   const { message } = App.useApp();
-  const isMobile = useIsMobile();
   const {
     messages,
     sessions,
@@ -58,19 +59,26 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
     selectSession,
   } = useCanvasStore();
 
-  // SOURCE: e1e defaultOpen=false；fullscreen 时自动展开
-  const [open, setOpen] = useState(false);
+  // SOURCE: 打开/关闭画布时 Agent 抽屉均默认展开
+  const [open, setOpen] = useState(true);
   const [width, setWidth] = useState(DEFAULT_DRAWER_WIDTH);
   const [resizing, setResizing] = useState(false);
   const [input, setInput] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [sessionPanelOpen, setSessionPanelOpen] = useState(false);
+  // SOURCE: 关闭画布（fullscreen）时左侧默认展开「开启创作」会话栏
+  const [sessionPanelOpen, setSessionPanelOpen] = useState(fullscreen);
   const drawerRef = useRef<HTMLElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const activeSession = sessions.find((s) => s.id === selectedSessionId);
   const sessionTitle = activeSession?.name ?? '未命名会话';
+
+  const ensureActiveSession = () => {
+    if (selectedSessionId && sessions.some((s) => s.id === selectedSessionId)) return;
+    const id = addSession('未命名会话');
+    selectSession(id);
+  };
 
   useEffect(() => {
     const occupied = fullscreen ? 0 : open ? width + 10 : 0;
@@ -81,19 +89,21 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   }, [open, width, fullscreen]);
 
   useEffect(() => {
-    setOpen(fullscreen);
+    setOpen(true);
+    setSessionPanelOpen(fullscreen);
   }, [fullscreen]);
 
   useEffect(() => {
     if (!initialPrompt?.trim()) return;
     setOpen(true);
+    ensureActiveSession();
     addMessage({
       id: `init-${Date.now()}`,
       sender: 'user',
       content: initialPrompt,
       createdAt: Date.now(),
     });
-  }, [initialPrompt, addMessage]);
+  }, [initialPrompt, addMessage, addSession, selectSession, sessions, selectedSessionId]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -102,6 +112,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   const handleSend = async () => {
     const text = input.trim();
     if (!text && images.length === 0) return;
+    ensureActiveSession();
     setInput('');
     setImages([]);
     addMessage({
@@ -131,7 +142,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   const handleNewSession = () => {
     const id = addSession(`会话 ${sessions.length + 1}`);
     selectSession(id);
-    setSessionPanelOpen(false);
+    if (!fullscreen) setSessionPanelOpen(false);
     message.success('已创建新会话');
   };
 
@@ -313,13 +324,15 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
 
       {open && fullscreen && (
         <div className="drawer-fullscreen-body">
-          {!isMobile && !sessionPanelOpen ? (
+          {!sessionPanelOpen ? (
             <button
               type="button"
               className="drawer-fs-show-btn border-none cursor-pointer"
               onClick={() => setSessionPanelOpen(true)}
+              aria-label="展开会话栏"
             >
-              <span className="truncate">{sessionTitle}</span>
+              <span className="drawer-fs-show-btn-title truncate">{sessionTitle}</span>
+              <MenuUnfoldOutlined className="drawer-fs-show-btn-icon" />
             </button>
           ) : null}
           {sessionPanelOpen && (
@@ -329,32 +342,39 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
                 <Button
                   type="text"
                   className="session-sidebar-collapse-btn"
+                  icon={<MenuFoldOutlined />}
+                  aria-label="收起会话栏"
                   onClick={() => setSessionPanelOpen(false)}
-                >
-                  收起
-                </Button>
+                />
               </div>
-              <Button block type="text" className="session-sidebar-new-btn" icon={<PlusOutlined />} onClick={handleNewSession}>
+              <Button
+                block
+                type="text"
+                className="session-sidebar-new-btn"
+                icon={<CommentOutlined />}
+                onClick={handleNewSession}
+              >
                 新对话
               </Button>
               <div className="session-sidebar-list">
-                {sessions.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`session-item w-full text-left px-3 py-2 rounded-xl text-sm border-none cursor-pointer ${
-                      s.id === selectedSessionId
-                        ? 'bg-[var(--theme-light-green-transparent)] text-[var(--theme-text-base)]'
-                        : 'bg-transparent text-[var(--theme-text-color-2)] hover:bg-[var(--theme-bg-gray)]'
-                    }`}
-                    onClick={() => {
-                      selectSession(s.id);
-                      setSessionPanelOpen(false);
-                    }}
-                  >
-                    {s.name}
-                  </button>
-                ))}
+                {sessions.length === 0 ? (
+                  <p className="session-sidebar-empty">暂无会话</p>
+                ) : (
+                  sessions.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className={`session-item w-full text-left px-3 py-2 rounded-xl text-sm border-none cursor-pointer ${
+                        s.id === selectedSessionId
+                          ? 'bg-[var(--theme-light-green-transparent)] text-[var(--theme-text-base)]'
+                          : 'bg-transparent text-[var(--theme-text-color-2)] hover:bg-[var(--theme-bg-gray)]'
+                      }`}
+                      onClick={() => selectSession(s.id)}
+                    >
+                      {s.name}
+                    </button>
+                  ))
+                )}
               </div>
             </div>
           )}

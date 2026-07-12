@@ -73,13 +73,11 @@ const defaultEdges: Edge[] = [
   { id: 'e1', source: 'input-1', target: 'output-1', type: 'customEdge', animated: true },
 ];
 
-const defaultSessionId = 'session-default';
-
 export const useCanvasStore = create<CanvasStore>((set, get) => ({
   nodes: defaultNodes,
   edges: defaultEdges,
-  sessions: [{ id: defaultSessionId, name: '未命名会话', createdAt: Date.now() }],
-  selectedSessionId: defaultSessionId,
+  sessions: [],
+  selectedSessionId: '',
   messages: [],
   setNodes: (nodes) => set({ nodes }),
   setEdges: (edges) => set({ edges }),
@@ -110,8 +108,8 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       nodes: defaultNodes,
       edges: defaultEdges,
       messages: [],
-      sessions: [{ id: defaultSessionId, name: '未命名会话', createdAt: Date.now() }],
-      selectedSessionId: defaultSessionId,
+      sessions: [],
+      selectedSessionId: '',
     }),
 }));
 
