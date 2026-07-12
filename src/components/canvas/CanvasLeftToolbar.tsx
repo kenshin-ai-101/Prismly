@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、LibraryAssetsPanel、上传回调
  * [OUTPUT]: 对外提供 CanvasLeftToolbar、useAddCanvasNode
- * [POS]: canvas 左侧工具条 Cie，含 hover 添加节点、完整素材库 _3、上传触发
+ * [POS]: canvas 左侧工具条 Cie，含 hover 添加节点、素材库；上传走持久化 file input（Popover destroyOnHidden=false）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -31,7 +31,6 @@ import { NODE_SIZE } from '@/store/canvasStore';
 interface CanvasUploadApi {
   openMixedUpload: () => void;
   applyLibraryAsset: (asset: { type: 'image' | 'video'; url: string; name: string }) => void;
-  mixedUploadInputId?: string;
 }
 
 interface CanvasLeftToolbarProps {
@@ -75,25 +74,18 @@ function AddNodeMenuItem({
 function AddNodePopover({
   onAddNode,
   onUpload,
-  mixedUploadInputId,
 }: {
   onAddNode: CanvasLeftToolbarProps['onAddNode'];
   onUpload: () => void;
-  mixedUploadInputId?: string;
 }) {
   return (
     <div className="add-node-popover canvas-ui-base">
       <MenuSectionTitle>添加文件</MenuSectionTitle>
-      {mixedUploadInputId ? (
-        <label htmlFor={mixedUploadInputId} className="add-node-menu-item cursor-pointer">
-          <span className="add-node-menu-icon">
-            <IconAddNodeUpload className="toolbar-icon" />
-          </span>
-          <span className="add-node-menu-label">上传</span>
-        </label>
-      ) : (
-        <AddNodeMenuItem icon={<IconAddNodeUpload className="toolbar-icon" />} title="上传" onClick={onUpload} />
-      )}
+      <AddNodeMenuItem
+        icon={<IconAddNodeUpload className="toolbar-icon" />}
+        title="上传"
+        onClick={onUpload}
+      />
       <MenuSectionTitle>添加节点</MenuSectionTitle>
       <AddNodeMenuItem
         icon={<IconAddNodeImage className="toolbar-icon" />}
@@ -184,6 +176,12 @@ export function CanvasLeftToolbar({
     overlayClassName: TOOLBAR_POPOVER_CLASS,
   };
 
+  /** 添加节点菜单：文件选择器打开时 hover 弹层会卸载，须保持挂载 */
+  const addNodePopoverProps = {
+    ...popoverProps,
+    destroyOnHidden: false,
+  };
+
   const tooltipProps = {
     placement: 'right' as const,
     arrow: false,
@@ -195,14 +193,8 @@ export function CanvasLeftToolbar({
       <div className="left-toolbar-content canvas-ui-base">
         <div className="toolbar-button-wrapper">
           <Popover
-            {...popoverProps}
-            content={
-              <AddNodePopover
-                onAddNode={onAddNode}
-                onUpload={upload.openMixedUpload}
-                mixedUploadInputId={upload.mixedUploadInputId}
-              />
-            }
+            {...addNodePopoverProps}
+            content={<AddNodePopover onAddNode={onAddNode} onUpload={upload.openMixedUpload} />}
             trigger="hover"
             mouseEnterDelay={0}
           >

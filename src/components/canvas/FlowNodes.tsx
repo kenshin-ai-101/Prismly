@@ -58,7 +58,6 @@ function ImageNodeBody({
   const hasImage = !!d.imageUrl;
 
   const handleReplace = () => upload?.openImageUpload(id);
-  const handleEmptyUpload = () => upload?.openImageUpload(id);
   const handlePreview = () => {
     if (!d.imageUrl) return;
     actions?.openMediaPreview?.({
@@ -124,14 +123,22 @@ function ImageNodeBody({
 
           <div className="image-node-content">
             {!hasImage && !d.isUploading && (
-              <button
-                type="button"
-                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan"
-                onClick={handleEmptyUpload}
+              <label
+                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan node-empty-upload"
                 aria-label="上传图片"
               >
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="node-empty-file-input"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (file) upload?.acceptImageFile(file, id);
+                  }}
+                />
                 <FileImageOutlined className="base-node-empty-icon" />
-              </button>
+              </label>
             )}
             {(hasImage || d.isUploading) && (
               <MediaHoverHint visible={hasImage && !d.isUploading}>
@@ -190,7 +197,6 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
   const hasVideo = !!d.videoUrl;
 
   const handleReplace = () => upload?.openVideoUpload(id);
-  const handleEmptyUpload = () => upload?.openVideoUpload(id);
   const handlePreview = () => {
     if (!d.videoUrl) return;
     actions?.openMediaPreview?.({
@@ -246,14 +252,22 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
 
           <div className={`image-node-content ${type === 'text' ? 'text-node-content' : ''}`}>
             {!hasVideo && !d.isUploading && type === 'video' && (
-              <button
-                type="button"
-                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan"
-                onClick={handleEmptyUpload}
+              <label
+                className="base-node-empty border-none bg-transparent cursor-pointer w-full h-full nodrag nopan node-empty-upload"
                 aria-label="上传视频"
               >
+                <input
+                  type="file"
+                  accept="video/*"
+                  className="node-empty-file-input"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (file) upload?.acceptVideoFile(file, id);
+                  }}
+                />
                 <FileImageOutlined className="base-node-empty-icon" />
-              </button>
+              </label>
             )}
             {(hasVideo || d.isUploading) && type === 'video' && (
               <MediaHoverHint visible={hasVideo && !d.isUploading}>

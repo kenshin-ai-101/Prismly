@@ -232,6 +232,8 @@ function CanvasEditor({
       value={{
         openImageUpload: upload.openImageUpload,
         openVideoUpload: upload.openVideoUpload,
+        acceptImageFile: upload.acceptImageFile,
+        acceptVideoFile: upload.acceptVideoFile,
       }}
     >
       <CanvasNodeActionsContext.Provider value={actions}>
@@ -308,7 +310,6 @@ function CanvasEditor({
               upload={{
                 openMixedUpload: upload.openMixedUpload,
                 applyLibraryAsset: upload.applyLibraryAsset,
-                mixedUploadInputId: CANVAS_MIXED_UPLOAD_INPUT_ID,
               }}
             />
           </div>
@@ -328,27 +329,27 @@ function CanvasEditor({
         type="file"
         accept="image/*,video/*"
         multiple
-        onChange={upload.handleMixedChange}
         className="canvas-hidden-file-input"
         aria-hidden
+        tabIndex={-1}
       />
       <input
         id={CANVAS_IMAGE_UPLOAD_INPUT_ID}
         ref={upload.imageInputRef}
         type="file"
         accept="image/*"
-        onChange={upload.handleImageChange}
         className="canvas-hidden-file-input"
         aria-hidden
+        tabIndex={-1}
       />
       <input
         id={CANVAS_VIDEO_UPLOAD_INPUT_ID}
         ref={upload.videoInputRef}
         type="file"
         accept="video/*"
-        onChange={upload.handleVideoChange}
         className="canvas-hidden-file-input"
         aria-hidden
+        tabIndex={-1}
       />
 
       <AgentChatDrawer

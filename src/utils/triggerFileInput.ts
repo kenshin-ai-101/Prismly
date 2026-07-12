@@ -1,13 +1,11 @@
-/** 在用户手势链内唤起文件选择器（兼容 Popover 内 programmatic click 失效） */
-export function triggerFileInput(input: HTMLInputElement | null | undefined) {
-  if (!input) return;
-  if (typeof input.showPicker === 'function') {
-    try {
-      input.showPicker();
-      return;
-    } catch {
-      // Safari / 非安全上下文回退 click
-    }
-  }
-  input.click();
+/** 在用户手势链内唤起文件选择器（file input 仅用 click，勿用 showPicker——Popover/React 下会吞手势） */
+export function triggerFileInput(
+  input: HTMLInputElement | null | undefined,
+  inputId?: string,
+) {
+  const el =
+    input ??
+    (inputId ? (document.getElementById(inputId) as HTMLInputElement | null) : null);
+  if (!el) return;
+  el.click();
 }

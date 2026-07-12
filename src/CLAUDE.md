@@ -67,8 +67,8 @@ components/canvas/CanvasCreditsIndicator.tsx: 画布顶栏紧凑积分指示器�
 components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+头像+积分+Agent 切换，SOURCE: zie）
 components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3 等）
 components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用，SOURCE: _3）
-components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，含 hover 添加节点、素材库、上传触发
-hooks/useCanvasUpload.ts: 画布上传 hook（label 触发 + runCanvasMediaUpload 全链，SOURCE: sre/gZ）
+components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，上传按钮触发持久化 file input（Popover 不销毁）
+hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input 原生 change + runCanvasMediaUpload 全链，SOURCE: sre/gZ）
 hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts、taskApi.ts、canvasImageParseApi.ts
 hooks/useCanvasNodeContextMenu.ts: 节点右键交互 hook（onNodeContextMenu + 四项动作，SOURCE: rL/lL/cL/oL）
 hooks/useAssetUpload.ts: Agent 参考图 COS 上传（含本地回退）

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、useAssetUpload、canvasUploadPipeline、uploadValidation
+ * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、uploadValidation、triggerFileInput
  * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
- * [POS]: canvas 上传中枢，对齐原站 sre：batch→COS→batch→parse→task/batch
+ * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 原生 change 监听 + runCanvasMediaUpload 全链
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -12,9 +12,11 @@ import type { Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
+import { mockUserApi } from '@/services/mockUserApi';
 import { runCanvasMediaUpload } from '@/services/canvasUploadPipeline';
 import { ApiError } from '@/services/httpClient';
 import { getToken } from '@/services/auth';
+import { useUserStore } from '@/store/userStore';
 import { inferMediaKind } from '@/utils/uploadValidation';
 import { triggerFileInput } from '@/utils/triggerFileInput';
 
@@ -45,6 +47,22 @@ function isVideoUrl(url: string) {
 
 function mediaTag(kind: 'image' | 'video') {
   return kind === 'video' ? 'video' : 'image';
+}
+
+async function resolveFolderId(explicit?: string): Promise<string> {
+  if (explicit?.trim()) return explicit.trim();
+
+  const cached = useUserStore.getState().user?.defaultFolderId?.trim();
+  if (cached) return cached;
+
+  if (!getToken()) return '';
+  try {
+    const user = await mockUserApi.getUserInfo();
+    useUserStore.setState({ user, authenticated: true });
+    return user.defaultFolderId?.trim() ?? '';
+  } catch {
+    return '';
+  }
 }
 
 export interface CanvasSyncBridge {
@@ -160,16 +178,18 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     [],
   );
 
-  const ensureUploadReady = useCallback(() => {
+  const ensureUploadReady = useCallback(async () => {
     if (!getToken()) {
       throw new ApiError('请先登录后再上传', 401);
-    }
-    if (!folderId?.trim()) {
-      throw new ApiError('上传目录未就绪，请稍候重试', 400);
     }
     if (!canvasId?.trim()) {
       throw new ApiError('画布 ID 无效', 400);
     }
+    const resolvedFolderId = await resolveFolderId(folderId);
+    if (!resolvedFolderId) {
+      throw new ApiError('上传目录未就绪，请稍候重试', 400);
+    }
+    return resolvedFolderId;
   }, [canvasId, folderId]);
 
   const uploadAndBindNode = useCallback(
@@ -185,8 +205,9 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         return null;
       }
 
+      let resolvedFolderId: string;
       try {
-        ensureUploadReady();
+        resolvedFolderId = await ensureUploadReady();
       } catch (err) {
         message.error(err instanceof Error ? err.message : '无法上传');
         return null;
@@ -232,7 +253,7 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         const result = await runCanvasMediaUpload({
           canvasId,
           file,
-          folderId: folderId!,
+          folderId: resolvedFolderId,
           kind,
           tag: mediaTag(kind),
           node: targetNodeId ? { ...draftNode, id: targetNodeId } : draftNode,
@@ -317,44 +338,76 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     [message, resolveUploadPosition, uploadAndBindNode, uploading],
   );
 
+  const acceptImageFile = useCallback(
+    (file: File, nodeId?: string) => {
+      void uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
+    },
+    [resolveUploadPosition, uploadAndBindNode],
+  );
+
+  const acceptVideoFile = useCallback(
+    (file: File, nodeId?: string) => {
+      void uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
+    },
+    [resolveUploadPosition, uploadAndBindNode],
+  );
+
+  // 持久化 file input 用原生 change 监听，避免 Popover 卸载导致 React onChange 丢失
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+
+    const bind = (id: string, handler: (e: Event) => void) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', handler);
+      cleanups.push(() => el.removeEventListener('change', handler));
+    };
+
+    bind(CANVAS_MIXED_UPLOAD_INPUT_ID, (e) => {
+      const input = e.currentTarget as HTMLInputElement;
+      const files = input.files;
+      if (!files?.length) return;
+      const list = Array.from(files);
+      input.value = '';
+      void uploadFiles(list, resolveUploadPosition());
+    });
+
+    bind(CANVAS_IMAGE_UPLOAD_INPUT_ID, (e) => {
+      const input = e.currentTarget as HTMLInputElement;
+      const file = input.files?.[0];
+      const nodeId = pendingNodeIdRef.current;
+      pendingNodeIdRef.current = null;
+      input.value = '';
+      if (!file) return;
+      void uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
+    });
+
+    bind(CANVAS_VIDEO_UPLOAD_INPUT_ID, (e) => {
+      const input = e.currentTarget as HTMLInputElement;
+      const file = input.files?.[0];
+      const nodeId = pendingNodeIdRef.current;
+      pendingNodeIdRef.current = null;
+      input.value = '';
+      if (!file) return;
+      void uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
+    });
+
+    return () => cleanups.forEach((off) => off());
+  }, [resolveUploadPosition, uploadAndBindNode, uploadFiles]);
+
   const openMixedUpload = useCallback(() => {
-    triggerFileInput(mixedInputRef.current);
+    triggerFileInput(mixedInputRef.current, CANVAS_MIXED_UPLOAD_INPUT_ID);
   }, []);
 
   const openImageUpload = useCallback((nodeId?: string) => {
     pendingNodeIdRef.current = nodeId ?? null;
-    triggerFileInput(imageInputRef.current);
+    triggerFileInput(imageInputRef.current, CANVAS_IMAGE_UPLOAD_INPUT_ID);
   }, []);
 
   const openVideoUpload = useCallback((nodeId?: string) => {
     pendingNodeIdRef.current = nodeId ?? null;
-    triggerFileInput(videoInputRef.current);
+    triggerFileInput(videoInputRef.current, CANVAS_VIDEO_UPLOAD_INPUT_ID);
   }, []);
-
-  const handleMixedChange = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>) => {
-      const files = e.target.files;
-      e.target.value = '';
-      if (!files?.length) return;
-      await uploadFiles(Array.from(files), resolveUploadPosition());
-    },
-    [resolveUploadPosition, uploadFiles],
-  );
-
-  const handleSingleFile = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
-      const nodeId = pendingNodeIdRef.current;
-      pendingNodeIdRef.current = null;
-      e.target.value = '';
-      if (!file) return;
-
-      const node = await uploadAndBindNode(file, resolveUploadPosition(), 0, nodeId);
-      if (!node) return;
-      message.success(nodeId ? '已替换节点素材' : '已上传文件');
-    },
-    [message, resolveUploadPosition, uploadAndBindNode],
-  );
 
   const applyLibraryAsset = useCallback(
     (asset: { type: 'image' | 'video'; url: string; name: string }) => {
@@ -433,9 +486,8 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     openMixedUpload,
     openImageUpload,
     openVideoUpload,
-    handleMixedChange,
-    handleImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
-    handleVideoChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
+    acceptImageFile,
+    acceptVideoFile,
     uploadFiles,
     addUploadedMediaToCanvas,
     applyLibraryAsset,

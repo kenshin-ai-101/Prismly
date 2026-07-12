@@ -10,6 +10,8 @@ import { createContext, useContext } from 'react';
 export interface CanvasUploadContextValue {
   openImageUpload: (nodeId?: string) => void;
   openVideoUpload: (nodeId?: string) => void;
+  acceptImageFile: (file: File, nodeId?: string) => void;
+  acceptVideoFile: (file: File, nodeId?: string) => void;
 }
 
 export const CanvasUploadContext = createContext<CanvasUploadContextValue | null>(null);
