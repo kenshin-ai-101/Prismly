@@ -18,14 +18,15 @@ tsconfig.json - TypeScript 严格模式
 
 | 路径 | 页面 | 说明 |
 |------|------|------|
-| `/workbench` | 工作台 | Agent 输入 + 快速开始 + 最近项目 + 灵感广场 |
-| `/canvas/:id` | 画布编辑器 | 独立全屏布局 + React Flow + 左侧 Agent 抽屉 |
+| `/` | 营销落地页 | 未登录默认页（登录弹窗 + Hero + 功能 + 模板 + 定价） |
+| `/workbench` | 工作台 | 已登录：Agent 输入 + 快速开始 + 最近项目 + 灵感广场 |
+| `/canvas/:id` | 画布编辑器 | 已登录：独立全屏布局 + React Flow + 左侧 Agent 抽屉 |
 
 ## 运行
 
 ```bash
 npm install
-npm run dev    # http://127.0.0.1:5173/workbench
+npm run dev    # http://127.0.0.1:5173/
 npm run build
 ```
 

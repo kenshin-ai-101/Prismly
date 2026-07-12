@@ -8,15 +8,28 @@ index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.
 vite-env.d.ts: Vite 类型声明
 types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
 services/mockApi.ts: localStorage 替身 API；模板列表/详情（dev proxy→原站）、importTemplate 克隆
-services/mockUserApi.ts: 用户/订阅/积分 mock，对齐 /user/info、/subscribe/*、/team/credit/*
+services/mockUserApi.ts: 用户/订阅/积分 mock，含 logout 清除会话
+services/auth.ts: 本地 token 鉴权与 mockLogin/mockLogout（未登录 / landing，已登录 /workbench）
 store/canvasStore.ts: Zustand 画布节点与会话状态
-store/userStore.ts: 用户信息、订阅弹窗、账户抽屉状态
-layouts/WorkbenchLayout.tsx: workbench 共用壳层（促销条+顶栏+侧栏+页脚）
+store/userStore.ts: 用户信息、鉴权态、订阅弹窗、账户抽屉、async logout
+layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
+layouts/WorkbenchLayout.tsx: 已登录 workbench 共用壳层（促销条+顶栏+侧栏+页脚）
 layouts/CanvasLayout.tsx: canvas 专用全屏壳层，挂载订阅/账户全局层（SOURCE: y1e 脱离 Cfe）
 layouts/AppShell.tsx: [已废弃] 旧通用顶栏，被 WorkbenchLayout 替代
+pages/landing/LandingPage.tsx: 未登录营销首页（Hero + 双模式 + 五大功能 + 模板 + 定价）
+data/landingContent.ts: landing 文案、CDN 媒体、login_popup / 积分横幅 / 活动常量
 pages/workbench/WorkbenchPage.tsx: 工作台主页（复刻 Cfe 组件布局）
 pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉（SOURCE: b1e）
-components/shared/Logo.tsx: 品牌 Logo
+components/shared/Logo.tsx: 品牌 Logo（Skild Art wordmark SVG，可配置跳转目标）
+components/landing/LoginModal.tsx: 未登录登录弹窗（SOURCE: ame；左图右表单四 Tab）
+components/landing/CreditsClaimPopover.tsx: 顶栏登录按钮旁领取积分 Popover（SOURCE: fV）
+components/landing/LandingHeader.tsx: 未登录公开顶栏（首页/定价/活动条/登录+积分浮层）
+components/landing/HeroCarousel.tsx: landing Hero 右侧轮播（SOURCE: fne/Bb）
+components/landing/LandingVideo.tsx: landing 视口内自动播放视频（SOURCE: bundle _b）
+components/auth/AuthGate.tsx: GuestOnly/RequireAuth 路由守卫
+components/workbench/OfficialQrPopover.tsx: 顶栏「官方二维码」Popover（SOURCE: gV，skildart_kf.png）
+components/workbench/WorkbenchHeader.tsx: workbench 主顶栏（Logo + 调查链接 + 官方二维码/消息/积分/头像）
+components/workbench/WorkbenchFooter.tsx: workbench 页脚（Logo + 标语 + ICP 备案链接）
 components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
 components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERCE_TOOLS 常量
 components/workbench/QuickStartCard.tsx: 快速开始卡片（SOURCE: bundle Z1e，3/4 封面 + hover 试一试）
@@ -50,6 +63,7 @@ components/canvas/CustomEdge.tsx: 自定义边（custom-edge-delete-button）
 types/aplus.ts: APlusFormState 套图生成表单契约
 components/canvas/AgentChatPanel.tsx: [已废弃] 旧右侧 Agent 面板，由 AgentChatDrawer 替代
 hooks/useIsMobile.ts: matchMedia 移动端检测，对齐原站 Hn()
+hooks/useLogout.ts: 确认登出 + mock API + 跳转 landing，供顶栏与个人中心复用
 hooks/useQuickStart.ts: 快速开始列表加载与 getClickHandler（aplus / fillFromQuickStart）
 
 法则: 成员完整·一行一文件·父级链接·技术词前置

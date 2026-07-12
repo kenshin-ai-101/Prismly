@@ -10,23 +10,23 @@ import { Link } from 'react-router-dom';
 interface LogoProps {
   height?: number;
   vertical?: boolean;
+  to?: string;
 }
 
-export function Logo({ height = 28, vertical = false }: LogoProps) {
+export function Logo({ height = 28, vertical = false, to = '/workbench' }: LogoProps) {
   return (
     <Link
-      to="/workbench"
+      to={to}
       className={`inline-flex items-center gap-2 ${vertical ? 'flex-col gap-2.5' : ''}`}
-      aria-label="MartSkill-logo"
+      aria-label="SkilArt-logo"
     >
       <img
         style={{ height }}
-        src="/images/logo.svg"
-        alt="MartSkill"
+        src="/images/logo-skildart.svg"
+        alt="SkilArt-logo"
         draggable={false}
         className="block"
       />
-      <span className="text-sm font-semibold text-[var(--theme-text-color)]">MartSkill</span>
     </Link>
   );
 }

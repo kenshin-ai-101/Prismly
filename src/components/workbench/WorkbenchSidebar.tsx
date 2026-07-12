@@ -15,7 +15,7 @@ import {
 } from '@ant-design/icons';
 
 const NAV = [
-  { key: 'home', title: '首页', tooltip: '工作台首页', icon: HomeOutlined, path: '/workbench' },
+  { key: 'home', title: '首页', tooltip: '工作台首页', icon: HomeOutlined, path: '/' },
   { key: 'assets', title: '资产', tooltip: '我的素材', icon: FolderOutlined, action: 'assets' as const },
   { key: 'canvas', title: '画布', tooltip: '新建画布', icon: AppstoreOutlined, action: 'canvas' as const },
   { key: 'faq', title: 'FAQ', tooltip: '常见问题', icon: QuestionCircleOutlined, action: 'faq' as const },
@@ -44,7 +44,9 @@ export function WorkbenchSidebar({ onAssets, onCreateCanvas, onFaq }: WorkbenchS
   return (
     <aside className="hidden sm:flex flex-col items-center w-[72px] shrink-0 py-4 gap-1 border-r border-[var(--theme-border-base)] bg-[var(--theme-bg-base)]">
       {NAV.map((item) => {
-        const active = item.path ? location.pathname === item.path : false;
+        const active = item.path
+          ? location.pathname === item.path || (item.path === '/' && location.pathname === '/workbench')
+          : false;
         const Icon = item.icon;
         return (
           <Tooltip key={item.key} title={item.tooltip} placement="right">

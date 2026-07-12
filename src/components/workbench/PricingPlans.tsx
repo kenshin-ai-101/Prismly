@@ -14,6 +14,8 @@ import type { SubscriptionPackage } from '@/types';
 
 interface PricingPlansProps {
   showTitle?: boolean;
+  guestMode?: boolean;
+  onGuestSubscribe?: () => void;
   onSubscribeSuccess?: () => void;
 }
 
@@ -23,7 +25,12 @@ function durationLabel(days: number) {
   return `${days}天`;
 }
 
-export function PricingPlans({ showTitle = true, onSubscribeSuccess }: PricingPlansProps) {
+export function PricingPlans({
+  showTitle = true,
+  guestMode = false,
+  onGuestSubscribe,
+  onSubscribeSuccess,
+}: PricingPlansProps) {
   const user = useUserStore((s) => s.user);
   const refreshUser = useUserStore((s) => s.refreshUser);
   const [yearly, setYearly] = useState(false);
@@ -57,6 +64,10 @@ export function PricingPlans({ showTitle = true, onSubscribeSuccess }: PricingPl
   );
 
   const handleSubscribe = async (pkg: SubscriptionPackage) => {
+    if (guestMode) {
+      onGuestSubscribe?.();
+      return;
+    }
     if (user?.level === pkg.level) return;
     setActivePkg(pkg);
     setPayOpen(true);

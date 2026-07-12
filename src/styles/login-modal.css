@@ -1,0 +1,107 @@
+/* SOURCE: index-C2owbcI1.css — login-modal-* / wechat-qr-panel */
+.login-modal-wrap{background:var(--theme-bg-base);border-radius:24px;padding:12px;overflow:hidden}
+.login-modal-layout{display:flex;position:relative;min-height:100%}
+.login-modal-promo{display:none;flex-shrink:0;width:420px}
+.login-modal-promo-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.login-modal{display:flex;flex-direction:column;flex:1;min-width:0;position:relative;padding:20px 80px;-webkit-user-select:none;user-select:none}
+@media(min-width:640px){.login-modal-layout:not(.login-modal-layout--forgot) .login-modal-promo{display:block}
+.login-modal-layout:not(.login-modal-layout--forgot) .login-modal{min-height:720px}}
+.login-close-btn{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border-color:var(--theme-border-base)}
+.login-logo{height:35px;object-fit:contain}
+.login-logo-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.login-brand{height:11px;font-size:20px;font-weight:600;color:var(--theme-text-base);letter-spacing:-.02em}
+.login-title{font-size:32px;color:var(--theme-text-color-2);text-align:left;margin-top:40px}
+.login-title-text{font-weight:500;color:var(--theme-text-base)}
+.login-title-sub{color:var(--theme-text-color-2);text-align:center}
+.login-email-alert{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fe431d1a;border-radius:20px;box-sizing:border-box}
+.login-email-alert .anticon{flex-shrink:0;color:var(--theme-red);font-size:16px}
+.login-email-alert-text{flex:1;min-width:0;font-size:14px;line-height:1.5714;color:var(--theme-red)}
+.login-email-alert-text-link{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;vertical-align:baseline}
+.login-email-alert-text-link:hover{opacity:.85}
+.login-email-alert-footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;font-size:13px}
+.login-email-alert-footer-prompt{color:var(--theme-text-color-3)}
+.login-email-alert-footer-link{display:inline;margin:0;padding:0;border:none;background:none;font:inherit;color:#3582ff;cursor:pointer}
+.login-email-alert-footer-arrow{font-weight:300}
+.login-email-alert-footer-link:hover{opacity:.9;text-decoration:underline}
+.login-form{display:flex;flex-direction:column;gap:16px}
+.login-form-field{display:flex;flex-direction:column;gap:6px}
+.login-field-error{padding:0 4px;font-size:12px;line-height:1.4;color:var(--theme-red)}
+.login-forgot-entry-container{display:flex;align-items:center;justify-content:space-between}
+.login-forgot-entry,.login-forgot-back{padding:0;background:none;border:none;color:var(--theme-text-color-3);font-size:12px;cursor:pointer;height:auto}:is(.login-forgot-entry,.login-forgot-back):hover{color:var(--theme-text-base)}
+.login-forgot-entry-link{color:#3582ff}
+.login-phone-login-footer{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--theme-text-color-3);gap:4px}
+.login-others.login-others--hidden{display:none}
+.login-form .ant-form-item{margin-bottom:20px}
+.login-form .ant-form-item-explain-error{color:var(--theme-red)}
+.login-form .ant-form-item:last-of-type{margin-bottom:0}
+.login-form-item-btn .ant-form-item-control-input-content{margin-top:50px}
+.login-form .input-wrapper{display:flex;height:48px;color:var(--theme-text-base);border-radius:12px;font-size:14px;box-sizing:border-box;font-weight:400;border:1px solid var(--theme-border-base);background:transparent;transition:all .2s}
+.login-form .input-wrapper.error{border-color:var(--theme-red)}
+.login-form .input-wrapper .login-input{flex:1;height:100%;background:transparent;border:none;outline:none;box-shadow:none;font-size:14px;font-weight:400;color:var(--theme-text-base);box-sizing:border-box;padding:0 16px}
+.login-form .input-wrapper .ant-input-password{flex:1;display:flex;align-items:center;height:100%;background:transparent;border:none}
+.login-form .input-wrapper .ant-input-password .ant-input-suffix{font-size:20px;color:var(--theme-text-color-2)}
+.login-form .input-wrapper .ant-input-password .ant-input{flex:1;background:transparent;border:none;padding:0 20px 0 0}
+.login-form .input-wrapper .ant-input-password .ant-input:-webkit-autofill,.login-form .input-wrapper .ant-input-password .ant-input:-webkit-autofill:hover,.login-form .input-wrapper .ant-input-password .ant-input:-webkit-autofill:focus,.login-form .input-wrapper .ant-input-password .ant-input:-webkit-autofill:active{-webkit-text-fill-color:var(--theme-text-base)!important;-webkit-box-shadow:0 0 0 1000px transparent inset!important;transition:background-color 99999s ease-in-out 0s}
+.input-field{display:flex;flex-direction:column;gap:8px}
+.input-field .login-input-title{font-size:12px;font-weight:500}
+.login-form .ant-input::placeholder{color:#a2a2a2}
+.login-form-item-agreement{display:flex;align-items:center}
+.login-form-item-agreement .ant-form-item-control-input{min-height:auto}
+.login-form .login-agreement.ant-checkbox-wrapper{display:flex;align-items:center;justify-content:center}
+.login-form .login-agreement.ant-checkbox-wrapper .ant-checkbox-inner{background-color:transparent;border-color:#696969;border-radius:6px}
+.login-agreement-text{font-size:12px;color:var(--theme-text-color-3);line-height:1.5;text-align:center;margin-top:auto;padding-top:15px}
+.login-agreement-text a{color:#3582ff;text-decoration:none}
+.login-agreement-text a:hover{text-decoration:underline}
+.login-agreement-checkbox{margin-top:15px}
+.login-agreement-checkbox .ant-checkbox{border-color:transparent;background:#0f1419}
+.login-agreement-checkbox .ant-checkbox:not(.ant-checkbox-checked){background:#d9d9d9}
+.login-agreement-text-link{font-size:12px;color:var(--theme-text-color-3)}
+.login-form .login-btn{position:relative;height:44px;background:var(--theme-text-base);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:600;margin-top:14px}
+.login-form .login-btn.ant-btn:disabled{opacity:.6}
+.login-others{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:28px;padding-top:24px;border-top:1px solid var(--theme-border-base)}
+.login-others .login-other-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;background:transparent;border:none;border-radius:50%;color:#888;transition:color .2s,background .2s}
+.login-others .login-other-btn .ant-btn-icon{display:flex}
+.login-others .login-other-btn:hover{color:#fff}
+.login-others .login-other-btn.ant-btn .anticon,.login-others .login-other-btn.ant-btn svg{width:24px;height:24px}
+.login-others .login-other-btn.active{color:#fff;background:#1a1a1a}
+.code-input-wrapper{display:flex}
+.send-code-button{border-radius:0;padding:0 10px;font-size:12px;border:0;height:100%;background:transparent}
+.google-login-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px}
+.google-login-overlay{position:absolute;inset:0;overflow:hidden;border-radius:50%;opacity:0;z-index:1}
+@media(max-width:768px){.login-modal-wrap{max-width:calc(100vw - 32px)}
+.login-modal{padding:20px}
+.login-form .input-wrapper .login-input,.login-form .input-wrapper .ant-input-password .ant-input{font-size:16px}
+.login-title{font-size:24px}}
+.login-input input:-webkit-autofill,.login-input:-webkit-autofill,.login-input:-webkit-autofill:hover,.login-input:-webkit-autofill:focus,.login-input:-webkit-autofill:active,.login-input:-internal-autofill-selected{background-color:none;transition:all 5000s ease-in-out;box-shadow:inset 0 0 0 2000px #383838;-webkit-text-fill-color:var(--theme-text-base)!important;caret-color:var(--theme-text-base)!important;-webkit-caret-color:var(--theme-text-base)!important}
+.login-tabs.ant-tabs{margin-top:30px}
+.login-tabs .ant-tabs-nav{margin-bottom:30px}
+.login-tabs .ant-tabs-nav:before{border-bottom-width:0}
+.login-tabs .ant-tabs-tab{font-size:14px;color:var(--theme-text-color-2);padding:8px 0}
+.login-tabs .ant-tabs-tab+.ant-tabs-tab{margin-left:20px}
+.login-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn{color:var(--theme-text-base);font-weight:500}
+.login-tabs .ant-tabs-ink-bar{background:var(--theme-text-base);height:1px}
+.login-tabs .ant-tabs-content-holder,.login-tabs .ant-tabs-content,.login-tabs .ant-tabs-tabpane{overflow:visible}
+.login-google-row{position:relative;width:100%;min-height:44px;cursor:pointer;box-sizing:border-box}
+.login-google-row__face{display:flex;align-items:center;column-gap:10px}
+.login-google-row__hit{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0}
+.login-google-row__gsi-host{width:100%;height:100%;min-height:44px}
+.wechat-qr-panel{display:flex;flex-direction:column;align-items:center}
+.wechat-qr-panel__text{font-size:14px;text-align:center;margin:0 auto}
+.wechat-qr-panel__text-sub{font-size:12px;color:var(--theme-text-color-3);text-align:center;margin-top:28px}
+.wechat-qr-panel__frame{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:12px;overflow:hidden;background:#fff;padding:16px}
+.wechat-qr-panel__container{width:300px;height:230px}
+.wechat-qr-panel__container iframe{display:block;border:0}
+.wechat-qr-panel__loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffffd9;z-index:1}
+.wechat-qr-panel__mask{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#ffffff59;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:not-allowed;pointer-events:auto}
+.wechat-qr-panel__mask-text{margin:0;max-width:220px;font-size:13px;line-height:1.6;color:var(--theme-text-base);text-align:center;text-shadow:0 0 8px #fff,0 2px 12px #fff}
+.wechat-qr-panel__processing{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#ffffff80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:wait;pointer-events:auto}
+.wechat-qr-panel__processing-text{margin:0;font-size:13px;color:var(--theme-text-color-2)}
+.wechat-qr-panel__hint{margin:12px 0 0;font-size:13px;color:var(--theme-text-color-2);text-align:center}
+.wechat-qr-panel--error{min-height:200px;justify-content:center}
+.wechat-qr-panel--error .wechat-qr-panel__hint{color:var(--theme-red)}
+.wechat-qr-panel__frame--mp{align-items:center;min-height:200px;width:100%;padding:24px 16px}
+.wechat-qr-panel__mp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:280px;height:44px;margin-bottom:20px;border:none;border-radius:8px;background:#07c160;color:#fff;font-size:15px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.wechat-qr-panel__mp-btn:disabled{opacity:.45;cursor:not-allowed}
+.wechat-qr-panel__mp-btn-icon{width:22px;height:22px;filter:brightness(0) invert(1)}
+.wechat-qr-panel--mp .wechat-qr-panel__text{width:100%}
+.wechat-qr-panel--mp .wechat-qr-panel__text-sub{margin-top:12px}

@@ -69,7 +69,7 @@ export function CanvasHeader({
         <button
           type="button"
           className="flex items-center justify-center w-8 h-10 cursor-pointer border-none bg-transparent"
-          onClick={() => navigate('/workbench')}
+          onClick={() => navigate('/')}
           aria-label="返回工作台"
         >
           <img

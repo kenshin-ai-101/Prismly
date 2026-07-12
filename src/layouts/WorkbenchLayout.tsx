@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react、Workbench 子组件
  * [OUTPUT]: 对外提供 WorkbenchLayout、RegisterWorkbenchHandlers；挂载 SubscribeModal/AccountDrawer
- * [POS]: workbench/canvas 共用壳层（促销条+顶栏+侧栏），替代通用 AppShell
+ * [POS]: workbench/canvas 共用壳层（促销条+顶栏+侧栏），促销条 fixed 时顶栏下移不遮挡
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -74,10 +74,10 @@ export function WorkbenchLayout() {
   return (
     <ActionsContext.Provider value={actions}>
       <HandlersContext.Provider value={handlersCtx}>
-        <div className="min-h-screen flex flex-col bg-[var(--theme-bg-ui)]">
+        <div className="workbench-layout app-layout app-layout-promotion-visible min-h-screen flex flex-col bg-[var(--theme-bg-ui)]">
           <PromotionBanner />
           <WorkbenchHeader />
-          <div className="flex flex-1 min-h-0 pb-14 sm:pb-0">
+          <div className="workbench-shell flex flex-1 min-h-0 pb-14 sm:pb-0">
             <WorkbenchSidebar
               onAssets={actions.openAssets}
               onCreateCanvas={actions.createCanvas}
@@ -111,7 +111,7 @@ function MobileBottomNav({ actions }: { actions: WorkbenchActions }) {
     <nav className="sm:hidden fixed bottom-0 inset-x-0 z-50 flex justify-around items-center h-14 bg-[var(--theme-bg-base)] border-t border-[var(--theme-border-base)]">
       {items.map((item) => {
         const Icon = item.icon;
-        const active = item.key === 'home' && location.pathname === '/workbench';
+        const active = item.key === 'home' && (location.pathname === '/' || location.pathname === '/workbench');
         return (
           <button
             key={item.key}

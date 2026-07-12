@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @/types、RECON/fixtures 用户/订阅/积分快照
- * [OUTPUT]: 对外提供 mockUserApi（用户信息、积分状态、套餐、消耗记录）
+ * [OUTPUT]: 对外提供 mockUserApi（用户信息、积分状态、套餐、消耗记录、logout）
  * [POS]: services 层的用户域 mock，对齐 SOURCE: /user/info、/subscribe/*、/team/credit/*
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -11,6 +11,7 @@ import type {
   SubscriptionPackage,
   UserInfo,
 } from '@/types';
+import { getToken, mockLogout } from '@/services/auth';
 import userFixture from '../../RECON/fixtures/user-info.json';
 import packagesFixture from '../../RECON/fixtures/subscription-packages.json';
 import consumptionFixture from '../../RECON/fixtures/credit-consumption.json';
@@ -49,6 +50,9 @@ const LEVEL_NAMES: Record<number, string> = {
 export const mockUserApi = {
   async getUserInfo() {
     await delay();
+    if (!getToken()) {
+      throw new Error('UNAUTHORIZED');
+    }
     const user = loadUser();
     user.levelName = LEVEL_NAMES[user.level] ?? '免费版';
     user.score = user.personalScore + user.teamScore;
@@ -147,5 +151,12 @@ export const mockUserApi = {
       );
     }
     return { list, total: list.length };
+  },
+
+  /** 模拟 POST /auth/logout — 清除本地会话，不擦除项目/画布等业务数据 */
+  async logout() {
+    await delay(200);
+    mockLogout();
+    return { ok: true as const };
   },
 };

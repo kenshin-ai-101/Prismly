@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 mockUserApi、useUserStore、antd
+ * [INPUT]: 依赖 mockUserApi、useUserStore、useLogout、antd
  * [OUTPUT]: 对外提供 ProfilePanel 个人中心面板（SOURCE: s4 组件简化版）
  * [POS]: 账户抽屉「个人中心」Tab 内容，展示昵称/等级/会员信息
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,9 +7,10 @@
 
 import { useState } from 'react';
 import { App, Avatar, Button, Input } from 'antd';
-import { EditOutlined, UserOutlined } from '@ant-design/icons';
+import { EditOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { mockUserApi } from '@/services/mockUserApi';
 import { useUserStore } from '@/store/userStore';
+import { useLogout } from '@/hooks/useLogout';
 
 function formatDate(iso: string | null) {
   if (!iso) return '-';
@@ -24,6 +25,7 @@ export function ProfilePanel() {
   const user = useUserStore((s) => s.user);
   const refreshUser = useUserStore((s) => s.refreshUser);
   const openSubscribe = useUserStore((s) => s.openSubscribe);
+  const { confirmLogout } = useLogout();
   const [editing, setEditing] = useState(false);
   const [nickname, setNickname] = useState(user?.nickname ?? '');
   const [saving, setSaving] = useState(false);
@@ -118,6 +120,16 @@ export function ProfilePanel() {
           升级会员
         </Button>
       )}
+
+      <Button
+        danger
+        type="default"
+        icon={<LogoutOutlined />}
+        className="w-fit mt-auto"
+        onClick={confirmLogout}
+      >
+        退出登录
+      </Button>
     </div>
   );
 }

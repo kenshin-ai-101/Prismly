@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 useUserStore、antd Popover/Modal、UserOutlined 等图标
+ * [INPUT]: 依赖 useUserStore、useLogout、antd Popover、UserOutlined 等图标
  * [OUTPUT]: 对外提供 UserMenuPopover 头像下拉菜单（SOURCE: MC/JF 组件）
  * [POS]: workbench 顶栏头像区，承载个人中心/积分记录/积分充值/退出登录
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,7 +7,7 @@
 
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import { App, Avatar, Popover } from 'antd';
+import { Avatar, Popover } from 'antd';
 import {
   CreditCardOutlined,
   FileTextOutlined,
@@ -15,6 +15,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import { useUserStore } from '@/store/userStore';
+import { useLogout } from '@/hooks/useLogout';
 
 function MenuItem({
   icon,
@@ -38,29 +39,13 @@ function MenuItem({
 }
 
 export function UserMenuPopover() {
-  const { modal } = App.useApp();
   const user = useUserStore((s) => s.user);
   const openSubscribe = useUserStore((s) => s.openSubscribe);
   const openAccount = useUserStore((s) => s.openAccount);
+  const { confirmLogout } = useLogout();
   const [open, setOpen] = useState(false);
 
   const close = () => setOpen(false);
-
-  const handleLogout = () => {
-    close();
-    modal.confirm({
-      centered: true,
-      title: '确认登出',
-      content: '确定要退出登录吗？',
-      okText: '确定',
-      okType: 'danger',
-      cancelText: '取消',
-      onOk: () => {
-        localStorage.removeItem('martskill_user');
-        window.location.reload();
-      },
-    });
-  };
 
   const content = (
     <div className="w-55 rounded-3xl overflow-hidden bg-[var(--theme-bg-base)] text-[var(--theme-text-base)] border border-[var(--theme-border-base)] shadow-lg">
@@ -108,7 +93,14 @@ export function UserMenuPopover() {
       </div>
       <div className="h-px bg-[var(--theme-border-base)]" />
       <div className="p-2">
-        <MenuItem icon={<LogoutOutlined />} label="退出登录" onClick={handleLogout} />
+        <MenuItem
+          icon={<LogoutOutlined />}
+          label="退出登录"
+          onClick={() => {
+            close();
+            confirmLogout();
+          }}
+        />
       </div>
     </div>
   );
