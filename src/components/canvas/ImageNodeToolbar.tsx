@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 CanvasNodeActionsContext、constants/canvasTools、ImageNodeToolbarIcons
  * [OUTPUT]: 对外提供 ImageNodeToolbar 图片节点选中浮层工具栏
- * [POS]: canvas 图片节点工具栏，对齐原站 $U（9 工具 + 替换/下载 + 更多溢出）
+ * [POS]: canvas 图片节点工具栏，对齐原站 $U（按钮仅 label；抠图/精修 hover tooltip 显示积分）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -77,13 +77,11 @@ export function ImageNodeToolbar({ nodeId, imageUrl, nodeLabel, hasImage }: Imag
     const loading = actions?.isToolLoading(nodeId, tool.key) ?? false;
     const cost = TOOL_CREDIT_COST[tool.key];
     const tooltip =
-      tool.key === 'matting' && cost
+      tool.key === 'matting' && cost != null
         ? `抠图将消耗 ${cost} 积分`
-        : tool.key === 'optimize' && cost
+        : tool.key === 'optimize' && cost != null
           ? `AI 精修将消耗 ${cost} 积分`
-          : cost
-            ? `消耗 ${cost} 积分`
-            : undefined;
+          : undefined;
 
     const btn = (
       <Button
@@ -99,7 +97,6 @@ export function ImageNodeToolbar({ nodeId, imageUrl, nodeLabel, hasImage }: Imag
         }}
       >
         {tool.label}
-        {cost ? <span className="canvas-toolbar-cost">{cost}</span> : null}
       </Button>
     );
 

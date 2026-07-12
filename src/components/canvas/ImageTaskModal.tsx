@@ -278,7 +278,12 @@ export function ImageTaskModal({
     setRecentColors(loadRecentColors());
   }, [state.open, state.nodeId]);
 
-  const activeCost = TOOL_CREDIT_COST[state.activeTool] ?? 0;
+  const activeCost = useMemo(() => {
+    if (state.activeTool === 'hdUpscale') {
+      return HD_RESOLUTION_OPTIONS.find((opt) => opt.value === hdUpscale.resolution)?.cost ?? 0;
+    }
+    return TOOL_CREDIT_COST[state.activeTool] ?? 0;
+  }, [state.activeTool, hdUpscale.resolution]);
   /** SOURCE: Dre — v = tools.length > 1 时才展示 Tab */
   const showTabs = state.tools.length > 1;
 

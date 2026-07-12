@@ -353,6 +353,7 @@ function CanvasEditor({
 
       <AgentChatDrawer
         fullscreen={agentFullscreen}
+        defaultOpen={false}
         initialPrompt={initialPrompt}
         onUploadedToCanvas={upload.addUploadedMediaToCanvas}
       />

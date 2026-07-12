@@ -57,16 +57,17 @@ export const TASK_MODAL_TITLES: Record<ModalImageToolKey, string> = {
   hdUpscale: '高清放大',
 };
 
-/** SOURCE: bundle kre + Ys 积分展示（演示值） */
+/** SOURCE: RECON api-model base_cost + bundle wre 高清档位 */
 export const TOOL_CREDIT_COST: Partial<Record<ImageToolKey, number>> = {
-  productColor: 3,
-  backgroundReplace: 3,
-  ecomMainImage: 3,
-  modelFit: 3,
-  marketingPoster: 3,
-  matting: 2,
-  optimize: 2,
+  productColor: 8,
+  backgroundReplace: 8,
+  ecomMainImage: 8,
+  modelFit: 15,
+  marketingPoster: 10,
+  matting: 1,
+  optimize: 15,
   hdUpscale: 9,
+  imageCrop: 0,
 };
 
 export const HD_RESOLUTION_OPTIONS = [

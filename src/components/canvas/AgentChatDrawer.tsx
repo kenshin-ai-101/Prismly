@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 useCanvasStore、antd、useAssetUpload、uploadValidation
  * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉
- * [POS]: canvas 页 Agent 面板；参考图走 COS 三步链并同步落画布节点
+ * [POS]: canvas 页 Agent 面板；画布工作区默认收起 pill，展开宽 400px（SOURCE: Qhe=360/$he=900）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -20,12 +20,15 @@ import { useCanvasStore } from '@/store/canvasStore';
 import { useAssetUpload } from '@/hooks/useAssetUpload';
 import { inferMediaKind } from '@/utils/uploadValidation';
 
-const MIN_DRAWER_WIDTH = 320;
-const MAX_DRAWER_WIDTH = 560;
+const MIN_DRAWER_WIDTH = 360;
+const MAX_DRAWER_WIDTH = 900;
 const DEFAULT_DRAWER_WIDTH = 400;
+const DRAWER_OCCUPIED_GAP = 10;
 
 interface AgentChatDrawerProps {
   fullscreen: boolean;
+  /** SOURCE: e1e defaultOpen — 画布工作区默认 false，仅 pill */
+  defaultOpen?: boolean;
   initialPrompt?: string;
   /** 参考图上传 COS 成功后同步落到画布节点 */
   onUploadedToCanvas?: (url: string, kind: 'image' | 'video', fileName: string) => void;
@@ -51,7 +54,12 @@ function ChatEmptyView() {
   );
 }
 
-export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas }: AgentChatDrawerProps) {
+export function AgentChatDrawer({
+  fullscreen,
+  defaultOpen = false,
+  initialPrompt,
+  onUploadedToCanvas,
+}: AgentChatDrawerProps) {
   const { message } = App.useApp();
   const { uploadMedia } = useAssetUpload();
   const {
@@ -64,17 +72,17 @@ export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas 
     selectSession,
   } = useCanvasStore();
 
-  // SOURCE: 打开/关闭画布时 Agent 抽屉均默认展开
-  const [open, setOpen] = useState(true);
+  // SOURCE: e1e — 画布工作区 defaultOpen=false，仅 drawer-info-pill
+  const [open, setOpen] = useState(defaultOpen);
   const [width, setWidth] = useState(DEFAULT_DRAWER_WIDTH);
   const [resizing, setResizing] = useState(false);
   const [input, setInput] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [loading, setLoading] = useState(false);
-  // SOURCE: 关闭画布（fullscreen）时左侧默认展开「开启创作」会话栏
   const [sessionPanelOpen, setSessionPanelOpen] = useState(fullscreen);
   const drawerRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const activeSession = sessions.find((s) => s.id === selectedSessionId);
@@ -87,7 +95,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas 
   };
 
   useEffect(() => {
-    const occupied = fullscreen ? 0 : open ? width + 10 : 0;
+    const occupied = fullscreen ? 0 : open ? width + DRAWER_OCCUPIED_GAP : 0;
     document.documentElement.style.setProperty('--canvas-drawer-occupied', `${occupied}px`);
     return () => {
       document.documentElement.style.removeProperty('--canvas-drawer-occupied');
@@ -95,8 +103,27 @@ export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas 
   }, [open, width, fullscreen]);
 
   useEffect(() => {
-    setOpen(true);
-    setSessionPanelOpen(fullscreen);
+    const pillEl = pillRef.current;
+    const drawerEl = drawerRef.current;
+    if (!pillEl || !drawerEl) return;
+
+    const syncPillWidth = () => {
+      drawerEl.style.setProperty('--pill-width', `${pillEl.getBoundingClientRect().width}px`);
+    };
+
+    syncPillWidth();
+    const ro = new ResizeObserver(syncPillWidth);
+    ro.observe(pillEl);
+    return () => ro.disconnect();
+  }, [open, sessionTitle, fullscreen]);
+
+  useEffect(() => {
+    if (fullscreen) {
+      setOpen(true);
+      setSessionPanelOpen(true);
+    } else {
+      setSessionPanelOpen(false);
+    }
   }, [fullscreen]);
 
   useEffect(() => {
@@ -328,7 +355,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas 
 
       {!fullscreen && (
         <>
-          <div className={`drawer-info-pill ${open ? 'open' : ''}`}>
+          <div ref={pillRef} className={`drawer-info-pill ${open ? 'open' : 'closed'}`}>
             {open && (
               <Button
                 type="text"
@@ -366,15 +393,15 @@ export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas 
       {open && fullscreen && (
         <div className="drawer-fullscreen-body">
           {!sessionPanelOpen ? (
-            <button
-              type="button"
-              className="drawer-fs-show-btn border-none cursor-pointer"
+            <Button
+              type="text"
+              className="drawer-fs-show-btn"
               onClick={() => setSessionPanelOpen(true)}
               aria-label="展开会话栏"
             >
-              <span className="drawer-fs-show-btn-title truncate">{sessionTitle}</span>
+              <span className="drawer-header-session-title drawer-fs-show-btn-title">{sessionTitle}</span>
               <MenuUnfoldOutlined className="drawer-fs-show-btn-icon" />
-            </button>
+            </Button>
           ) : null}
           {sessionPanelOpen && (
             <div className="session-sidebar">

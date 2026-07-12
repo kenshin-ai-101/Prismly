@@ -1483,11 +1483,6 @@ body {
   padding-inline: 5px;
 }
 
-.canvas-toolbar-cost {
-  font-size: 10px;
-  color: var(--theme-text-color-3);
-}
-
 .canvas-toolbar-divider,
 .line-divider {
   width: 1px;
@@ -2280,6 +2275,7 @@ body {
   border-radius: 10px;
   border: 1px solid var(--theme-border-base);
   white-space: nowrap;
+  transition: background 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
 
 .drawer-info-pill.open {
@@ -2291,11 +2287,18 @@ body {
   justify-content: space-between;
 }
 
+.drawer-info-pill.open > :first-child {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+}
+
 .drawer-info-pill-actions {
   display: flex;
   align-items: center;
   margin-left: auto;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .drawer-header-divider {
@@ -2307,8 +2310,22 @@ body {
 
 .drawer-header-btn,
 .drawer-header-session-btn {
+  height: 30px;
   color: var(--theme-text-base);
   background: transparent;
+}
+
+.drawer-header-session-btn {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.drawer-header-session-btn svg {
+  flex-shrink: 0;
 }
 
 .drawer-header-session-title {
@@ -2322,6 +2339,12 @@ body {
   border: none !important;
   box-shadow: none !important;
   max-width: 160px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.drawer-toggle svg {
+  flex-shrink: 0;
 }
 
 .ai-chat-drawer.closed .hide-on-closed {
@@ -2617,22 +2640,25 @@ body {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 52px;
-  min-width: 160px;
-  max-width: 280px;
-  padding: 0 16px;
-  border-radius: 20px;
-  border: 1px solid var(--theme-border-base);
-  background: var(--theme-bg-base);
+  gap: 8px;
+  height: 40px;
+  max-width: 240px;
+  padding: 0 12px !important;
+  border: none !important;
+  border-radius: 10px;
+  background: var(--theme-bg-base) !important;
   color: var(--theme-text-base);
+  overflow: hidden;
   box-shadow: 0 8px 24px -8px #00000026;
+}
+
+.drawer-fs-show-btn svg {
+  flex-shrink: 0;
 }
 
 .drawer-fs-show-btn-title {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
   text-align: left;
 }
 
@@ -2658,8 +2684,13 @@ body {
   overflow-y: auto;
   background: var(--theme-bg-base);
   border: 1px solid var(--theme-border-base);
+  box-shadow: 0 8px 16px -12px #00000013;
   border-radius: 20px;
+  flex-shrink: 0;
   padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .session-sidebar-header {

@@ -80,7 +80,7 @@ services/libraryApi.ts: 素材库 API（/assets 列表 + collect-from-url 入库
 utils/uploadValidation.ts: 上传校验（图片 50MB、视频 500MB/120s）
 types/upload.ts: UploadPrepareData、UploadedAsset 上传契约
 services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、COS URL 入库索引）
-components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e）
+components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e；画布 defaultOpen=false pill 40px，展开 400px 可拖 360–900）
 components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: bundle o1e），openAPlus 触发
 components/canvas/FlowNodes.tsx: React Flow 四类型节点；hover「双击放大」、选中左上角替换、双击预览变换工具条
 components/canvas/MediaHoverHint.tsx: 媒体 hover 提示层，展示「双击放大」

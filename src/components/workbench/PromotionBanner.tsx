@@ -29,7 +29,7 @@ export function PromotionBanner({ onBannerClick }: PromotionBannerProps) {
           🔥
         </span>
         <span className="promotion-banner-text">
-          限时折扣，¥9.9 锁定会员最低价，开启 GG-香蕉 2 和 OG-Image2 无限免费生成，年度会员最高立省 68%
+          限时折扣，¥9.9 锁定会员最低价，开启 Google-NanoBanana 2 和 GPT-Image 2 无限免费生成，年度会员最高立省 68%
         </span>
         <Button type="link" className="promotion-banner-btn" onClick={handleClick}>
           立即升级
