@@ -31,6 +31,7 @@ import { NODE_SIZE } from '@/store/canvasStore';
 interface CanvasUploadApi {
   openMixedUpload: () => void;
   applyLibraryAsset: (asset: { type: 'image' | 'video'; url: string; name: string }) => void;
+  mixedUploadInputId?: string;
 }
 
 interface CanvasLeftToolbarProps {
@@ -74,14 +75,25 @@ function AddNodeMenuItem({
 function AddNodePopover({
   onAddNode,
   onUpload,
+  mixedUploadInputId,
 }: {
   onAddNode: CanvasLeftToolbarProps['onAddNode'];
   onUpload: () => void;
+  mixedUploadInputId?: string;
 }) {
   return (
     <div className="add-node-popover canvas-ui-base">
       <MenuSectionTitle>添加文件</MenuSectionTitle>
-      <AddNodeMenuItem icon={<IconAddNodeUpload className="toolbar-icon" />} title="上传" onClick={onUpload} />
+      {mixedUploadInputId ? (
+        <label htmlFor={mixedUploadInputId} className="add-node-menu-item cursor-pointer">
+          <span className="add-node-menu-icon">
+            <IconAddNodeUpload className="toolbar-icon" />
+          </span>
+          <span className="add-node-menu-label">上传</span>
+        </label>
+      ) : (
+        <AddNodeMenuItem icon={<IconAddNodeUpload className="toolbar-icon" />} title="上传" onClick={onUpload} />
+      )}
       <MenuSectionTitle>添加节点</MenuSectionTitle>
       <AddNodeMenuItem
         icon={<IconAddNodeImage className="toolbar-icon" />}
@@ -184,7 +196,13 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
-            content={<AddNodePopover onAddNode={onAddNode} onUpload={upload.openMixedUpload} />}
+            content={
+              <AddNodePopover
+                onAddNode={onAddNode}
+                onUpload={upload.openMixedUpload}
+                mixedUploadInputId={upload.mixedUploadInputId}
+              />
+            }
             trigger="hover"
             mouseEnterDelay={0}
           >

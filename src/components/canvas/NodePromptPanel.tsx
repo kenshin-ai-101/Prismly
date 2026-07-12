@@ -1,0 +1,265 @@
+/**
+ * [INPUT]: 依赖 modelApi、modelParams、modelPricing、PromptParamsPopover、canvasElementsApi
+ * [OUTPUT]: 对外提供 NodePromptPanel（完整提示词生成面板）
+ * [POS]: canvas 节点底部 prompt-textarea，对齐原站 Vq 简化可演示版
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { App, Button, Input, Select } from 'antd';
+import { SendOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { modelApi } from '@/services/modelApi';
+import { canvasElementsApi } from '@/services/canvasElementsApi';
+import type { CanvasModelRecord, NodeGenerateSettings } from '@/types/canvasModels';
+import {
+  buildDefaultParams,
+  filterModelsByMedia,
+  formatParamSummary,
+} from '@/utils/modelParams';
+import { calculateModelCost } from '@/utils/modelPricing';
+import { PromptParamsPopover } from '@/components/canvas/PromptParamsPopover';
+
+const { TextArea } = Input;
+
+interface NodePromptPanelProps {
+  nodeId: string;
+  mediaType: 'image' | 'video';
+  prompt: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  genSettings?: NodeGenerateSettings;
+  onPromptChange: (prompt: string) => void;
+  onSettingsChange: (settings: NodeGenerateSettings) => void;
+}
+
+export function NodePromptPanel({
+  nodeId,
+  mediaType,
+  prompt,
+  imageUrl,
+  videoUrl,
+  genSettings,
+  onPromptChange,
+  onSettingsChange,
+}: NodePromptPanelProps) {
+  const { message } = App.useApp();
+  const [models, setModels] = useState<CanvasModelRecord[]>([]);
+  const [loadingModels, setLoadingModels] = useState(true);
+  const [generating, setGenerating] = useState(false);
+  const [draft, setDraft] = useState(prompt);
+  const [modelName, setModelName] = useState(genSettings?.model ?? '');
+  const [params, setParams] = useState<Record<string, string | number>>(
+    genSettings?.params ?? {},
+  );
+  const [count, setCount] = useState(genSettings?.count ?? 1);
+
+  const mediaModels = useMemo(
+    () => filterModelsByMedia(models, mediaType),
+    [models, mediaType],
+  );
+
+  const selectedModel = useMemo(
+    () => mediaModels.find((m) => m.modelName === modelName) ?? mediaModels[0] ?? null,
+    [mediaModels, modelName],
+  );
+
+  useEffect(() => {
+    setDraft(prompt);
+  }, [prompt]);
+
+  useEffect(() => {
+    if (genSettings?.model) setModelName(genSettings.model);
+    if (genSettings?.params && Object.keys(genSettings.params).length > 0) {
+      setParams(genSettings.params);
+    }
+    if (genSettings?.count) setCount(genSettings.count);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 切换节点时恢复持久化参数
+  }, [nodeId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const list = await modelApi.listModels();
+        if (!cancelled) setModels(list);
+      } catch {
+        if (!cancelled) message.error('模型列表加载失败');
+      } finally {
+        if (!cancelled) setLoadingModels(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [message]);
+
+  useEffect(() => {
+    if (!selectedModel) return;
+    if (!modelName) setModelName(selectedModel.modelName);
+    if (!genSettings?.params || Object.keys(genSettings.params).length === 0) {
+      setParams(buildDefaultParams(selectedModel));
+    }
+  }, [selectedModel, modelName, genSettings?.params]);
+
+  const persistSettings = useCallback(
+    (patch: Partial<NodeGenerateSettings>) => {
+      const next: NodeGenerateSettings = {
+        model: patch.model ?? modelName ?? selectedModel?.modelName,
+        params: patch.params ?? params,
+        count: patch.count ?? count,
+      };
+      onSettingsChange(next);
+    },
+    [count, modelName, onSettingsChange, params, selectedModel?.modelName],
+  );
+
+  const handleModelChange = (nextModel: string) => {
+    setModelName(nextModel);
+    const model = mediaModels.find((m) => m.modelName === nextModel) ?? null;
+    const nextParams = buildDefaultParams(model);
+    setParams(nextParams);
+    persistSettings({ model: nextModel, params: nextParams });
+  };
+
+  const handleParamsChange = (next: Record<string, string | number>) => {
+    setParams(next);
+    persistSettings({ params: next });
+  };
+
+  const handleCountChange = (next: number) => {
+    setCount(next);
+    persistSettings({ count: next });
+  };
+
+  const handlePromptBlur = () => {
+    if (draft !== prompt) onPromptChange(draft);
+  };
+
+  const cost = useMemo(
+    () => calculateModelCost(selectedModel, params, count),
+    [selectedModel, params, count],
+  );
+
+  const summary = useMemo(
+    () => formatParamSummary(selectedModel, params, mediaType, count),
+    [selectedModel, params, mediaType, count],
+  );
+
+  const modelOptions = useMemo(() => {
+    const paid = mediaModels.filter((m) => (m.level ?? 0) === 0);
+    const free = mediaModels.filter((m) => (m.level ?? 0) > 0 && (m.paramsJson?.base_cost ?? 0) === 0);
+    const groups: Array<{ label: string; options: Array<{ label: string; value: string }> }> = [];
+    if (paid.length) {
+      groups.push({
+        label: '积分高速通道',
+        options: paid.map((m) => ({ label: m.displayName, value: m.modelName })),
+      });
+    }
+    if (free.length) {
+      groups.push({
+        label: '订阅专属福利',
+        options: free.map((m) => ({ label: `${m.displayName} · 限免`, value: m.modelName })),
+      });
+    }
+    return groups.flatMap((g) => g.options);
+  }, [mediaModels]);
+
+  const handleGenerate = async () => {
+    const text = draft.trim();
+    if (!text) {
+      message.warning('请先输入提示词');
+      return;
+    }
+    if (!selectedModel) {
+      message.warning('请选择模型');
+      return;
+    }
+    onPromptChange(text);
+    persistSettings({});
+    setGenerating(true);
+    try {
+      const body = {
+        elementId: nodeId,
+        prompt: text,
+        model: selectedModel.modelName,
+        count,
+        params,
+        ...(mediaType === 'image'
+          ? { images: imageUrl ? [imageUrl] : [] }
+          : { videos: videoUrl ? [videoUrl] : [], images: imageUrl ? [imageUrl] : [] }),
+      };
+      const res =
+        mediaType === 'image'
+          ? await canvasElementsApi.generateImage(body)
+          : await canvasElementsApi.generateVideo(body);
+      message.success(res.message || '生成任务已提交');
+    } catch {
+      message.error('生成失败，请稍后重试');
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  return (
+    <div
+      className="node-prompt-panel nodrag nopan nowheel"
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      <TextArea
+        aria-label="节点提示词"
+        className="node-prompt-textarea"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={handlePromptBlur}
+        placeholder={
+          mediaType === 'image'
+            ? '输入你的创意想法，如：清新自然的氛围，一瓶香水，超写实自然青苔岩石'
+            : '描述你想生成的视频画面与动作'
+        }
+        autoSize={{ minRows: 3, maxRows: 8 }}
+        autoFocus
+      />
+
+      <div className="node-prompt-toolbar">
+        <Select
+          aria-label="生成模型"
+          className="node-prompt-model-select"
+          loading={loadingModels}
+          disabled={generating || modelOptions.length <= 1}
+          value={selectedModel?.modelName}
+          onChange={handleModelChange}
+          options={modelOptions}
+          popupMatchSelectWidth={false}
+          variant="borderless"
+        />
+
+        <PromptParamsPopover
+          model={selectedModel}
+          mediaType={mediaType}
+          params={params}
+          count={count}
+          loading={generating}
+          summary={summary}
+          onParamsChange={handleParamsChange}
+          onCountChange={handleCountChange}
+        />
+
+        <div className="node-prompt-toolbar-right">
+          <div className="node-prompt-cost" aria-label="预计消耗积分">
+            <ThunderboltOutlined className="node-prompt-cost-icon" />
+            <span className="node-prompt-cost-value">{cost}</span>
+          </div>
+          <Button
+            aria-label="提示词提交按钮"
+            type="primary"
+            className="node-prompt-submit-btn"
+            icon={<SendOutlined />}
+            loading={generating}
+            disabled={!draft.trim() || generating}
+            onClick={() => void handleGenerate()}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -8,12 +8,20 @@
 import { createContext, useContext } from 'react';
 import type { ImageToolKey, ModalImageToolKey } from '@/types/canvasTools';
 
+export interface CanvasMediaPreviewPayload {
+  nodeId: string;
+  mediaUrl: string;
+  mediaType: 'image' | 'video';
+  label: string;
+}
+
 export interface CanvasNodeActionsValue {
   openTaskModal: (nodeId: string, imageUrl: string, nodeLabel: string, tool: ModalImageToolKey) => void;
   openImageCrop: (nodeId: string, imageUrl: string, nodeLabel: string) => void;
   runDirectTool: (nodeId: string, imageUrl: string, tool: 'matting' | 'optimize') => Promise<void>;
   downloadNode: (url: string, name: string) => void;
   swapImage: (nodeId: string) => void;
+  openMediaPreview?: (payload: CanvasMediaPreviewPayload) => void;
   isToolLoading: (nodeId: string, tool: ImageToolKey) => boolean;
   isCropFeatureNew: boolean;
   markCropFeatureViewed: () => void;

@@ -7,7 +7,7 @@ App.tsx: 路由树与 Ant Design ConfigProvider 主题
 index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.css）
 vite-env.d.ts: Vite 类型声明
 types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
-services/httpClient.ts: fetch 基座，/skildart-api → 本地 server /api
+services/httpClient.ts: fetch 基座，/api → 本地 server /api
 utils/passwordHash.ts: 客户端 MD5，对齐原站 bundle Pa(iP)
 services/authApi.ts: 登录注册 API，提交 MD5 密码、接收 accessToken
 services/userApi.ts: 用户/订阅/积分 API，对齐 /user/*、/subscribe/*
@@ -20,7 +20,10 @@ services/mockApi.ts: 兼容重导出 canvasApi
 services/mockUserApi.ts: 兼容重导出 userApi
 services/mockLibraryApi.ts: 兼容重导出 libraryApi
 services/mockCanvasElementsApi.ts: 兼容重导出 canvasElementsApi
-store/canvasStore.ts: Zustand 画布节点与会话状态
+store/canvasStore.ts: Zustand 画布运行时内存态；拓扑持久化由 useCanvasSync + /canvas/batch 负责，媒体 URL 在 COS
+hooks/useCanvasSync.ts: 画布 load/hydrate + 1s debounce batch 保存，对齐原站 At 服务
+services/canvasPersistApi.ts: GET /canvas/elements|connections、POST /canvas/batch、loadCanvas
+utils/flowPersistence.ts: React Flow ↔ API elements/connections 双向转换
 store/userStore.ts: 用户信息、鉴权态、订阅弹窗、账户抽屉、async logout
 layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
 layouts/WorkbenchLayout.tsx: 已登录 workbench 共用壳层（促销条+顶栏+侧栏+页脚）
@@ -58,27 +61,45 @@ components/workbench/ProjectsPanel.tsx: 我的项目面板 X1e（5 列网格 + N
 utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理（SOURCE: Pn/en）
 utils/templateFlow.ts: 模板 API elements → React Flow 节点/边（SOURCE: F3/Mh/Ote）
 components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie）
-components/canvas/CanvasSelectionBar.tsx: 节点选中底部批量操作条（SOURCE: cE 简化）
+components/canvas/CanvasNodeContextMenu.tsx: 节点右键浮层菜单（下载/入库/合规/删除，SOURCE: Aie）
+components/canvas/AddToLibraryModal.tsx: 右键入库确认弹窗（标签/文件夹，SOURCE: zj）
 components/canvas/CanvasCreditsIndicator.tsx: 画布顶栏紧凑积分指示器（SOURCE: Rie）
 components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+头像+积分+Agent 切换，SOURCE: zie）
 components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3 等）
 components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用，SOURCE: _3）
 components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，含 hover 添加节点、素材库、上传触发
-hooks/useCanvasUpload.ts: 画布上传 hook（COS 三步链 + 乐观预览 + 拖拽/粘贴，SOURCE: QM/A6/gZ）
-hooks/useAssetUpload.ts: 素材 COS 上传编排 hook，对齐原站 gu（含本地回退）
+hooks/useCanvasUpload.ts: 画布上传 hook（label 触发 + runCanvasMediaUpload 全链，SOURCE: sre/gZ）
+hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts、taskApi.ts、canvasImageParseApi.ts
+hooks/useCanvasNodeContextMenu.ts: 节点右键交互 hook（onNodeContextMenu + 四项动作，SOURCE: rL/lL/cL/oL）
+hooks/useAssetUpload.ts: Agent 参考图 COS 上传（含本地回退）
 contexts/CanvasUploadContext.tsx: 节点层上传动作 Context，供 FlowNodes 替换/空态上传
-services/httpClient.ts: /skildart-api 请求基座 + COS XHR 直传
+services/httpClient.ts: /api 请求基座 + COS XHR 直传
 services/assetsUploadApi.ts: /assets/upload/prepare|complete 三步上传 API
+services/complianceApi.ts: 素材合规校验 API（/compliance/asset/check + 轮询 result）
+services/libraryApi.ts: 素材库 API（/assets 列表 + collect-from-url 入库）
 utils/uploadValidation.ts: 上传校验（图片 50MB、视频 500MB/120s）
 types/upload.ts: UploadPrepareData、UploadedAsset 上传契约
 services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、COS URL 入库索引）
 components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e）
 components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: bundle o1e），openAPlus 触发
-components/canvas/FlowNodes.tsx: React Flow 四类型节点；图片节点选中浮层 11 项 AI 工具栏
-components/canvas/ImageNodeToolbar.tsx: 图片节点工具栏 SOURCE $U（9 AI 工具 + 替换/下载）
-components/canvas/ImageTaskModal.tsx: 920×520 AI 工具弹窗（产品换色/背景替换/电商主图等 6 表单）
-components/canvas/ImageCropModal.tsx: 图片裁剪编辑器 SOURCE E6
-contexts/CanvasNodeActionsContext.tsx: 节点 AI 动作 Context SOURCE pu
+components/canvas/FlowNodes.tsx: React Flow 四类型节点；hover「双击放大」、选中左上角替换、双击预览变换工具条
+components/canvas/MediaHoverHint.tsx: 媒体 hover 提示层，展示「双击放大」
+components/canvas/NodeMediaReplaceButton.tsx: 节点左上角「替换图片/视频」按钮
+components/canvas/CanvasMediaPreviewOverlay.tsx: 画布内媒体预览层（翻转/旋转/缩放/下载工具条）
+components/canvas/NodePromptControls.tsx: 节点底部「提示词」按钮与展开完整生成面板
+components/canvas/NodePromptPanel.tsx: 完整 prompt-textarea（模型/参数/积分/生成）
+components/canvas/PromptParamsPopover.tsx: 宽高比/分辨率/画质/张数参数 Popover
+services/modelApi.ts: /model 模型列表 API
+types/canvasModels.ts: 生成模型与节点 genSettings 契约
+utils/modelParams.ts: 模型 paramsJson 解析与摘要
+utils/modelPricing.ts: 模型积分计费
+components/canvas/ImageNodeToolbar.tsx: 图片节点工具栏 SOURCE $U（9 AI 工具 + 更多/替换/下载，原站 SVG 图标）
+components/canvas/ImageNodeToolbarIcons.tsx: 节点工具栏 SOURCE SVG 图标集（Mj/Lj/Ej 等，对齐 bundle $U）
+components/canvas/ImageTaskModal.tsx: 920×520 AI 工具弹窗（ire/jre 六表单；营销海报 bre 标题 Segmented + qb 预设 + Lf 比例图标）
+components/canvas/ImageCropModal.tsx: 1280×840 裁剪编辑器（ReactCrop + 平台预设 + 形状/圆角，SOURCE ImageCropCreateModal）
+constants/canvasTools.ts: 工具栏配置、平台/比例/海报 bre+qb 预设、积分常量 SOURCE GA/qA/bre/qb
+constants/cropPresets.ts: 裁剪平台比例预设 SOURCE bundle Gi
+contexts/CanvasNodeActionsContext.tsx: 节点 AI 动作 + openMediaPreview Context SOURCE pu
 hooks/useCanvasCapabilities.ts: 节点 AI 能力 handler SOURCE One
 hooks/useImageTaskModal.ts: Task Modal 状态机 SOURCE nd
 services/mockCanvasElementsApi.ts: /canvas/elements/* mock API

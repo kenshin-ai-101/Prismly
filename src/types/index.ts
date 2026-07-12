@@ -62,6 +62,16 @@ export type NodeKind = 'imageNode' | 'videoNode' | 'textNode' | 'groupNode';
 
 export type CanvasTool = 'select' | 'hand' | 'annotation';
 
+import type { NodeGenerateSettings } from '@/types/canvasModels';
+
+export interface CanvasNodeComplianceRecord {
+  assetId: string;
+  asset_url: string;
+  status: string;
+  errorCode?: string;
+  errorMessage?: string;
+}
+
 export interface CanvasNodeData extends Record<string, unknown> {
   type: 'image' | 'video' | 'text' | 'group';
   label: string;
@@ -74,6 +84,12 @@ export interface CanvasNodeData extends Record<string, unknown> {
   /** COS 直传进行中（原站 isFileUploading） */
   isUploading?: boolean;
   uploadProgress?: number;
+  /** Seedance2.0 素材合规校验记录（原站 compliance[]） */
+  compliance?: CanvasNodeComplianceRecord[];
+  /** 当前轮询中的素材 URL（原站 complianceCheckingUrl） */
+  complianceCheckingUrl?: string;
+  /** 节点生成参数（模型/宽高比/分辨率/画质/张数） */
+  genSettings?: NodeGenerateSettings;
 }
 
 /** 素材库条目，对齐原站 _3 列表项 */

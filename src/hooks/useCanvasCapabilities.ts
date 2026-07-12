@@ -126,7 +126,7 @@ export function useCanvasCapabilities({
             posterStyle: d.posterStyle,
             moodKeywords: d.moodKeywords,
             refImage: d.refImageUrl,
-            outputRatio: d.ratio,
+            outputRatio: d.ratio || '按照原图比例',
           });
         }
         case 'hdUpscale': {

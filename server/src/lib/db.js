@@ -20,6 +20,11 @@ const EMPTY_DB = {
   creditPrefs: {},
   pendingUploads: {},
   teamAssets: [],
+  /** 画布 element 拓扑（媒体 URL 指向 COS） */
+  canvasElements: {},
+  canvasConnections: {},
+  /** 异步任务（ImageParse 等） */
+  tasks: {},
 };
 
 function ensureDir() {

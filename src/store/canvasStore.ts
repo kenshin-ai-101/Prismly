@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @/types 的 CanvasNodeData、ChatMessage、ChatSession
- * [OUTPUT]: 对外提供 useCanvasStore（Zustand 画布、会话与消息状态）
- * [POS]: store 层的画布运行时状态，被 Canvas 页与 Agent 抽屉消费
+ * [OUTPUT]: 对外提供 useCanvasStore（Zustand 画布、会话与消息状态）、markProjectLoaded、NODE_SIZE、DEMO 占位 URL
+ * [POS]: store 层的画布运行时内存态；拓扑持久化由 useCanvasSync + canvasPersistApi 负责，媒体 URL 在 COS
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -29,6 +29,8 @@ interface CanvasStore {
   sessions: ChatSession[];
   selectedSessionId: string;
   messages: ChatMessage[];
+  /** 当前画布内存态绑定的项目 id，切换项目时清空节点 */
+  loadedProjectId: string | null;
   setNodes: (nodes: Node<CanvasNodeData>[]) => void;
   updateNodes: (updater: SetStateAction<Node<CanvasNodeData>[]>) => void;
   setEdges: (edges: Edge[]) => void;
@@ -39,49 +41,20 @@ interface CanvasStore {
   selectSession: (id: string) => void;
   renameSession: (id: string, name: string) => void;
   resetCanvas: () => void;
+  markProjectLoaded: (projectId: string) => void;
 }
 
-const defaultNodes: Node<CanvasNodeData>[] = [
-  {
-    id: 'input-1',
-    type: 'imageNode',
-    position: { x: 180, y: 140 },
-    data: {
-      type: 'image',
-      label: '商品图',
-      prompt: '上传商品参考图',
-      nodeStatus: 'input',
-      imageUrl: DEMO_INPUT,
-      width: NODE_SIZE.image.width,
-      height: NODE_SIZE.image.height,
-    },
-  },
-  {
-    id: 'output-1',
-    type: 'imageNode',
-    position: { x: 560, y: 140 },
-    data: {
-      type: 'image',
-      label: '生成结果',
-      prompt: 'AI 生成输出',
-      imageUrl: DEMO_OUTPUT,
-      nodeStatus: 'output',
-      width: NODE_SIZE.image.width,
-      height: NODE_SIZE.image.height,
-    },
-  },
-];
-
-const defaultEdges: Edge[] = [
-  { id: 'e1', source: 'input-1', target: 'output-1', type: 'customEdge', animated: true },
-];
+const emptyCanvasState = {
+  nodes: [] as Node<CanvasNodeData>[],
+  edges: [] as Edge[],
+  messages: [] as ChatMessage[],
+  sessions: [] as ChatSession[],
+  selectedSessionId: '',
+};
 
 export const useCanvasStore = create<CanvasStore>((set, get) => ({
-  nodes: defaultNodes,
-  edges: defaultEdges,
-  sessions: [],
-  selectedSessionId: '',
-  messages: [],
+  ...emptyCanvasState,
+  loadedProjectId: null,
   setNodes: (nodes) => set({ nodes }),
   updateNodes: (updater) =>
     set((s) => ({
@@ -116,12 +89,10 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
     })),
   resetCanvas: () =>
     set({
-      nodes: defaultNodes,
-      edges: defaultEdges,
-      messages: [],
-      sessions: [],
-      selectedSessionId: '',
+      ...emptyCanvasState,
+      loadedProjectId: null,
     }),
+  markProjectLoaded: (projectId) => set({ loadedProjectId: projectId }),
 }));
 
 export { DEMO_INPUT, DEMO_OUTPUT };

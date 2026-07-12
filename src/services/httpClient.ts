@@ -1,13 +1,13 @@
 /**
  * [INPUT]: 依赖 auth.getToken
  * [OUTPUT]: 对外提供 apiRequest、uploadFormToCos
- * [POS]: services 层 HTTP 基座，经 Vite proxy 转发 /skildart-api → 本地 server /api
+ * [POS]: services 层 HTTP 基座，经 Vite proxy 转发 /api → 本地 server /api
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { getToken } from '@/services/auth';
 
-const API_PREFIX = '/skildart-api';
+const API_PREFIX = '/api';
 
 export interface ApiEnvelope<T> {
   code: number;
@@ -55,6 +55,9 @@ export async function apiRequest<T>(
   try {
     json = (await res.json()) as ApiEnvelope<T>;
   } catch {
+    if (res.status >= 500) {
+      throw new ApiError('后端服务不可用，请确认已运行 npm run dev:server', res.status);
+    }
     throw new ApiError(res.status === 401 ? '未登录或登录已过期' : '请求失败', res.status);
   }
 

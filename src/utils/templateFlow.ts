@@ -7,6 +7,7 @@
 
 import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData, NodeKind } from '@/types';
+import type { NodeGenerateSettings } from '@/types/canvasModels';
 
 /** SOURCE: /api/canvas/templates/public/:id 返回的 element 条目 */
 export interface TemplateApiElement {
@@ -21,12 +22,14 @@ export interface TemplateApiElement {
   height?: number;
   zIndex?: number;
   targets?: string[] | null;
+  /** 原站 element 处理态：0 Processing / 3 Ready */
+  status?: number;
   data?: {
     images?: Array<{ url?: string }>;
     videos?: Array<{ url?: string }>;
     contents?: Array<{ text?: string }>;
   };
-  tmpParams?: { prompt?: string };
+  tmpParams?: { prompt?: string; model?: string; count?: number; [key: string]: unknown };
 }
 
 export interface TemplatePublicDetail {
@@ -68,6 +71,17 @@ function apiElementToNode(
   const videoUrl = el.data?.videos?.[0]?.url;
   const textContent = el.data?.contents?.[0]?.text;
   const parentId = el.parentId && el.parentId !== '0' ? el.parentId : undefined;
+  const tmp = el.tmpParams;
+  const genSettings: NodeGenerateSettings | undefined = tmp
+    ? {
+        model: typeof tmp.model === 'string' ? tmp.model : undefined,
+        count: typeof tmp.count === 'number' ? tmp.count : undefined,
+        params: Object.fromEntries(
+          Object.entries(tmp)
+            .filter(([k, v]) => !['prompt', 'model', 'count'].includes(k) && (typeof v === 'string' || typeof v === 'number')),
+        ) as Record<string, string | number>,
+      }
+    : undefined;
 
   return {
     id: el.id,
@@ -89,7 +103,8 @@ function apiElementToNode(
       label: el.name ?? '未命名',
       imageUrl,
       videoUrl,
-      prompt: textContent ?? el.tmpParams?.prompt,
+      prompt: textContent ?? (typeof tmp?.prompt === 'string' ? tmp.prompt : undefined),
+      genSettings,
       nodeStatus: mapNodeStatus(el.nodeStatus),
       width: el.width,
       height: el.height,

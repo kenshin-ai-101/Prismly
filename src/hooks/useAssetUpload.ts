@@ -10,6 +10,7 @@ import { assetsUploadApi } from '@/services/assetsUploadApi';
 import { ApiError } from '@/services/httpClient';
 import { getToken } from '@/services/auth';
 import { mockUserApi } from '@/services/mockUserApi';
+import { useUserStore } from '@/store/userStore';
 import { validateUploadFile } from '@/utils/uploadValidation';
 import type { UploadedAsset } from '@/types/upload';
 
@@ -19,16 +20,27 @@ export interface UploadMediaResult extends UploadedAsset {
   previewUrl?: string;
 }
 
+export const CANVAS_MIXED_UPLOAD_INPUT_ID = 'canvas-mixed-upload-input';
+export const CANVAS_IMAGE_UPLOAD_INPUT_ID = 'canvas-image-upload-input';
+export const CANVAS_VIDEO_UPLOAD_INPUT_ID = 'canvas-video-upload-input';
+
 interface UploadMediaOptions {
   tag?: string;
   onProgress?: (percent: number) => void;
+  /** 画布上传必须为 false，禁止静默 blob 回退 */
+  allowLocalFallback?: boolean;
 }
 
 async function resolveFolderId(explicit?: string): Promise<string> {
   if (explicit?.trim()) return explicit.trim();
+
+  const cached = useUserStore.getState().user?.defaultFolderId?.trim();
+  if (cached) return cached;
+
   try {
     if (!getToken()) return '';
     const user = await mockUserApi.getUserInfo();
+    useUserStore.setState({ user, authenticated: true });
     return user.defaultFolderId?.trim() ?? '';
   } catch {
     return '';
@@ -71,6 +83,9 @@ export function useAssetUpload(folderId?: string) {
         return { ...uploaded, isLocalFallback: false };
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') throw err;
+        if (options?.allowLocalFallback === false) {
+          throw err instanceof Error ? err : new Error('上传失败');
+        }
         return {
           assetId: `local-${Date.now()}`,
           fileName: file.name,

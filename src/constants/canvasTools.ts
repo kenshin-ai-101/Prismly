@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 无外部依赖
  * [OUTPUT]: 对外提供工具栏配置、平台/比例/预设常量
- * [POS]: canvas 图片 AI 工具的静态配置，对齐原站 bundle GA/qA/XA/KA/JA/QA
+ * [POS]: canvas 图片 AI 工具的静态配置，含营销海报 bre/qb 预设，对齐 bundle GA/qA/JA/QA
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -31,6 +31,12 @@ export const ECOMMERCE_PLATFORMS = [
   { label: '抖音电商', value: '抖音电商' },
   { label: '小红书', value: '小红书' },
 ] as const;
+
+/** SOURCE: bundle bre 海报风格模式 */
+export const POSTER_STYLE_MODE_OPTIONS = [
+  { label: '预设风格', value: 'preset' as const },
+  { label: '自定义风格', value: 'custom' as const },
+];
 
 /** SOURCE: bundle qb 海报预设 */
 export const POSTER_STYLE_PRESETS = [
@@ -84,6 +90,8 @@ export interface ToolbarToolDef {
   key: ImageToolKey;
   label: string;
   modal?: boolean;
+  /** SOURCE: bundle $U collapsed — 收进「更多」Popover */
+  collapsed?: boolean;
 }
 
 /** SOURCE: bundle $U 工具顺序 */
@@ -94,7 +102,7 @@ export const IMAGE_TOOLBAR_TOOLS: ToolbarToolDef[] = [
   { key: 'modelFit', label: '模特试穿', modal: true },
   { key: 'marketingPoster', label: '营销海报', modal: true },
   { key: 'matting', label: '抠图' },
-  { key: 'optimize', label: 'AI精修' },
+  { key: 'optimize', label: 'AI 精修' },
   { key: 'hdUpscale', label: '高清放大', modal: true },
   { key: 'imageCrop', label: '图片裁剪' },
 ];

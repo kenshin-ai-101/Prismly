@@ -34,7 +34,9 @@ npm run dev          # 终端2: http://127.0.0.1:5173/
 npm run build
 ```
 
-素材上传走腾讯云 COS 直传：`martskill-1307094887.cos.ap-shanghai.myqcloud.com`（prepare → COS → complete）。未配置密钥时 server 回退本地 `/api/local-upload`。
+素材上传走腾讯云 COS：默认 `COS_UPLOAD_MODE=proxy`（prepare → `/api/local-upload` → server 代传 COS → complete）；设 `direct` 时浏览器直传 bucket。未配置密钥时回退本地落盘。
+
+画布拓扑（节点/连线）经 `GET /canvas/elements|connections` 加载、`POST /canvas/batch` 防抖保存至 server/db.json；节点内媒体 URL 指向 COS。
 
 ## 复刻模式
 

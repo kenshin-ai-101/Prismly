@@ -10,7 +10,9 @@ cd server && npm install && npm run dev   # http://127.0.0.1:3001/api
 # 或根目录: npm run dev:server
 ```
 
-复制 `server/.env.example` 为 `server/.env`，填入 `COS_SECRET_ID` / `COS_SECRET_KEY` 后重启即可直传存储桶 `martskill-1307094887`（ap-shanghai）。
+复制 `server/.env.example` 为 `server/.env`，填入 `COS_SECRET_ID` / `COS_SECRET_KEY` 后重启即可上传至存储桶 `martskill-1307094887`（ap-shanghai）。
+
+默认 `COS_UPLOAD_MODE=proxy`：浏览器 POST `/api/local-upload`，由 server 代传 COS，**无需**在 COS 控制台配置 CORS。若需浏览器直传（对齐原站），设 `COS_UPLOAD_MODE=direct` 并在 COS 控制台配置跨域规则。
 
 ## 成员清单
 
@@ -18,7 +20,7 @@ package.json: 后端依赖与 dev/start 脚本
 src/index.js: HTTP 服务入口，加载 .env，默认 3001
 src/app.js: Express 组装，/api 路由挂载 + /uploads 静态服务
 src/lib/env.js: 轻量 .env 加载（不覆盖已有 process.env）
-src/lib/cos.js: 腾讯云 COS POST policy 签名（bucket/region 可 env 覆盖）
+src/lib/cos.js: 腾讯云 COS POST policy 签名 + proxy/direct 上传模式与 uploadFileToCos 代传
 src/lib/envelope.js: 原站响应信封 { code, msg, data }
 src/lib/password.js: MD5 密码校验，对齐原站 Pa() 客户端哈希
 src/lib/token.js: JWT accessToken 签发/校验（data.accessToken）
@@ -30,8 +32,10 @@ src/lib/seeds.js: RECON/fixtures 种子数据加载
 src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子
 src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login（mock 验证码 123456）
 src/routes/user.js: /user/info、/team/*、/subscribe/*、/auth/logout
-src/routes/canvas.js: /canvas CRUD、模板、快速开始、/canvas/elements/image/* mock
-src/routes/assets.js: /assets/upload/prepare|complete、/local-upload（COS 未配置时回退）、/assets、/folders
+src/routes/canvas.js: /canvas CRUD、模板、GET elements/connections、POST batch、POST /canvas/elements/image/parse
+src/routes/task.js: POST /task/batch、GET /task/:id（ImageParse 202 轮询 mock）
+src/routes/assets.js: /assets/upload/prepare|complete、/local-upload（COS proxy 代传）、/assets、/folders
+src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock
 src/routes/public.js: /version、/model、/activities（RECON 网络 fixture）
 data/db.json: 项目/素材/文件夹等业务运行时数据（gitignore）
 data/users.json: 用户注册/登录数据（gitignore）
@@ -41,7 +45,7 @@ uploads/: 本地上传回退目录（gitignore）
 
 ## API 前缀
 
-所有端点挂载于 `/api`，与 Vite proxy `/skildart-api` → `http://127.0.0.1:3001/api` 对齐。
+所有端点挂载于 `/api`，与 Vite proxy `/api` → `http://127.0.0.1:3001/api` 对齐。
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

@@ -11,7 +11,6 @@ import { Empty, Input, Pagination, Spin } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import { mockApi } from '@/services/mockApi';
 import type { CanvasProject } from '@/types';
-import { useIsMobile } from '@/hooks/useIsMobile';
 import { CreateProjectCard } from './CreateProjectCard';
 import { ProjectCard } from './ProjectCard';
 
@@ -21,7 +20,6 @@ interface ProjectsPanelProps {
 
 export function ProjectsPanel({ open }: ProjectsPanelProps) {
   const navigate = useNavigate();
-  const isMobile = useIsMobile();
   const composingRef = useRef(false);
   const [searchInput, setSearchInput] = useState('');
   const [debounced, setDebounced] = useState('');
@@ -64,7 +62,7 @@ export function ProjectsPanel({ open }: ProjectsPanelProps) {
     setCreating(true);
     try {
       const p = await mockApi.createProject();
-      navigate(`/canvas/${p.id}?openCanvas=${!isMobile}`, { state: { showGuide: true } });
+      navigate(`/canvas/${p.id}`, { state: { showGuide: true } });
     } finally {
       setCreating(false);
     }

@@ -40,6 +40,10 @@ export const canvasElementsApi = {
     submit('/canvas/elements/image/visual-optimization', body),
   superResolution: (body: Record<string, unknown>) =>
     submit('/canvas/elements/image/super-resolution', body),
+  generateImage: (body: Record<string, unknown>) =>
+    submit('/canvas/elements/image/generate', body),
+  generateVideo: (body: Record<string, unknown>) =>
+    submit('/canvas/elements/video/generate', body),
 };
 
 /** @deprecated 使用 canvasElementsApi */

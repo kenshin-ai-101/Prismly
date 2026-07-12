@@ -16,6 +16,7 @@ import {
 import { WorkbenchProjectNavIcon, WorkbenchAssetsNavIcon } from '@/components/workbench/WorkbenchNavIcons';
 import { AnimatePresence, motion } from 'framer-motion';
 import { mockApi } from '@/services/mockApi';
+import { ApiError } from '@/services/httpClient';
 import type { CanvasProject, TemplateItem, TemplateTag } from '@/types';
 import { RegisterWorkbenchHandlers } from '@/layouts/WorkbenchLayout';
 import { AgentPromptInput, type AgentPromptInputHandle } from '@/components/workbench/AgentPromptInput';
@@ -123,9 +124,9 @@ export default function WorkbenchPage() {
     setCreating(true);
     try {
       const p = await mockApi.createProject(name, description);
-      navigate(`/canvas/${p.id}?openCanvas=${!isMobile}${extra}`, { state: { showGuide: true } });
-    } catch {
-      message.error('创建画布失败');
+      navigate(`/canvas/${p.id}${extra ? `?${extra.replace(/^\?/, '')}` : ''}`, { state: { showGuide: true } });
+    } catch (err) {
+      message.error(err instanceof ApiError ? err.message : '创建画布失败');
     } finally {
       setCreating(false);
     }
@@ -146,8 +147,8 @@ export default function WorkbenchPage() {
     try {
       const p = await mockApi.createProject(title);
       navigate(`/canvas/${p.id}?openEcommerce=true&seed=${seed}&openCanvas=true`);
-    } catch {
-      message.error('创建画布失败');
+    } catch (err) {
+      message.error(err instanceof ApiError ? err.message : '创建画布失败');
     }
   };
 

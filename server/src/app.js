@@ -15,7 +15,9 @@ import { authRouter } from './routes/auth.js';
 import { userRouter, subscribeRouter } from './routes/user.js';
 import { canvasRouter } from './routes/canvas.js';
 import { assetsRouter } from './routes/assets.js';
+import { complianceRouter } from './routes/compliance.js';
 import { publicRouter } from './routes/public.js';
+import { taskRouter } from './routes/task.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS_DIR = path.join(__dirname, '../uploads');
@@ -36,6 +38,8 @@ export function createApp() {
   api.use(subscribeRouter);
   api.use(canvasRouter);
   api.use(assetsRouter);
+  api.use(complianceRouter);
+  api.use(taskRouter);
   api.use(publicRouter);
 
   app.use('/api', api);

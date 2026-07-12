@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @xyflow/react、CanvasUploadContext、CanvasNodeActions、ImageNodeToolbar
  * [OUTPUT]: 对外提供 ImageNode、VideoNode、TextNode、GroupNode、nodeTypes
- * [POS]: canvas 节点渲染器；图片节点选中浮层 11 项 AI 工具栏，上传中叠加层对齐原站
+ * [POS]: canvas 节点渲染器；hover 提示、选中替换、双击预览变换，底部「提示词」+ 顶部 AI 工具栏
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -20,6 +20,9 @@ import { NODE_SIZE } from '@/store/canvasStore';
 import { useCanvasUploadContext } from '@/contexts/CanvasUploadContext';
 import { useCanvasNodeActions } from '@/contexts/CanvasNodeActionsContext';
 import { ImageNodeToolbar } from '@/components/canvas/ImageNodeToolbar';
+import { MediaHoverHint } from '@/components/canvas/MediaHoverHint';
+import { NodeMediaReplaceButton } from '@/components/canvas/NodeMediaReplaceButton';
+import { NodePromptControls } from '@/components/canvas/NodePromptControls';
 
 function NodeTypeIcon({ type }: { type: CanvasNodeData['type'] }) {
   if (type === 'video') return <PlayCircleOutlined className="base-tag-icon" />;
@@ -46,6 +49,7 @@ function ImageNodeBody({
   selected,
 }: Pick<NodeProps, 'id' | 'data' | 'selected'>) {
   const upload = useCanvasUploadContext();
+  const actions = useCanvasNodeActions();
   const d = data as unknown as CanvasNodeData;
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(d.label);
@@ -55,6 +59,15 @@ function ImageNodeBody({
 
   const handleReplace = () => upload?.openImageUpload(id);
   const handleEmptyUpload = () => upload?.openImageUpload(id);
+  const handlePreview = () => {
+    if (!d.imageUrl) return;
+    actions?.openMediaPreview?.({
+      nodeId: id,
+      mediaUrl: d.imageUrl,
+      mediaType: 'image',
+      label,
+    });
+  };
 
   const commitLabel = () => {
     setEditing(false);
@@ -121,12 +134,18 @@ function ImageNodeBody({
               </button>
             )}
             {(hasImage || d.isUploading) && (
-              <img
-                src={d.imageUrl}
-                alt={label}
-                className={`image-node-img ${d.isUploading ? 'is-uploading' : ''}`}
-                draggable={false}
-              />
+              <MediaHoverHint visible={hasImage && !d.isUploading}>
+                <img
+                  src={d.imageUrl}
+                  alt={label}
+                  className={`image-node-img ${d.isUploading ? 'is-uploading' : ''}`}
+                  draggable={false}
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    if (!d.isUploading) handlePreview();
+                  }}
+                />
+              </MediaHoverHint>
             )}
             {d.isUploading && (
               <div className="image-node-upload-overlay nodrag nopan" aria-live="polite">
@@ -137,17 +156,20 @@ function ImageNodeBody({
               </div>
             )}
             {selected && hasImage && !d.isUploading && (
-              <button
-                type="button"
-                className="image-node-replace-btn nodrag nopan"
-                onClick={handleReplace}
-              >
-                <SwapOutlined />
-                替换图片
-              </button>
+              <NodeMediaReplaceButton label="替换图片" onClick={handleReplace} />
             )}
           </div>
         </div>
+
+        <NodePromptControls
+          nodeId={id}
+          selected={!!selected}
+          mediaType="image"
+          prompt={d.prompt}
+          imageUrl={d.imageUrl}
+          genSettings={d.genSettings}
+          showFooter={hasImage && !d.isUploading}
+        />
       </div>
     </>
   );
@@ -169,6 +191,15 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
 
   const handleReplace = () => upload?.openVideoUpload(id);
   const handleEmptyUpload = () => upload?.openVideoUpload(id);
+  const handlePreview = () => {
+    if (!d.videoUrl) return;
+    actions?.openMediaPreview?.({
+      nodeId: id,
+      mediaUrl: d.videoUrl,
+      mediaType: 'video',
+      label,
+    });
+  };
 
   const commitLabel = () => {
     setEditing(false);
@@ -225,13 +256,19 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
               </button>
             )}
             {(hasVideo || d.isUploading) && type === 'video' && (
-              <video
-                src={d.videoUrl}
-                className={`image-node-img nodrag nopan ${d.isUploading ? 'is-uploading' : ''}`}
-                controls={!d.isUploading}
-                muted
-                playsInline
-              />
+              <MediaHoverHint visible={hasVideo && !d.isUploading}>
+                <video
+                  src={d.videoUrl}
+                  className={`image-node-img nodrag nopan ${d.isUploading ? 'is-uploading' : ''}`}
+                  controls={!d.isUploading}
+                  muted
+                  playsInline
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    if (!d.isUploading) handlePreview();
+                  }}
+                />
+              </MediaHoverHint>
             )}
             {d.isUploading && type === 'video' && (
               <div className="image-node-upload-overlay nodrag nopan" aria-live="polite">
@@ -241,6 +278,9 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
                 )}
               </div>
             )}
+            {selected && hasVideo && !d.isUploading && type === 'video' && (
+              <NodeMediaReplaceButton label="替换视频" onClick={handleReplace} />
+            )}
             {type === 'text' && (
               <div className="text-node-body nodrag nopan">
                 <p className="text-node-prompt">{d.prompt || '输入文本提示词'}</p>
@@ -248,6 +288,18 @@ function MediaNode({ id, data, selected, type }: NodeProps & { type: CanvasNodeD
             )}
           </div>
         </div>
+
+        {type === 'video' && (
+          <NodePromptControls
+            nodeId={id}
+            selected={!!selected}
+            mediaType="video"
+            prompt={d.prompt}
+            videoUrl={d.videoUrl}
+            genSettings={d.genSettings}
+            showFooter={hasVideo && !d.isUploading}
+          />
+        )}
       </div>
     </>
   );

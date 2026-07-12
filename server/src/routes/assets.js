@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 express、multer、envelope、auth、db、cos
- * [OUTPUT]: 对外提供 assetsRouter（prepare/local-upload/complete、assets、folders）
- * [POS]: server 素材上传路由，对齐原站 COS 三步链；已配置密钥时直传腾讯云，否则回退本地落盘
+ * [OUTPUT]: 对外提供 assetsRouter（prepare/local-upload/complete、collect-from-url、assets、folders）
+ * [POS]: server 素材上传路由，对齐原站 COS 三步链；proxy 模式经 local-upload 代传 COS，direct 需 bucket CORS
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -14,7 +14,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
 import { mutateDb } from '../lib/db.js';
-import { createCosPostPolicy, isCosConfigured } from '../lib/cos.js';
+import {
+  createCosPostPolicy,
+  isCosConfigured,
+  shouldUseBrowserCosUpload,
+  uploadFileToCos,
+} from '../lib/cos.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS_DIR = path.join(__dirname, '../../uploads');
@@ -32,6 +37,11 @@ function getBaseUrl(req) {
   return `http://127.0.0.1:${port}`;
 }
 
+/** 走 Vite proxy 的相对路径，避免浏览器跨端口 CORS 预检 */
+function getProxyUploadHost() {
+  return process.env.COS_UPLOAD_PROXY_HOST?.trim() || '/api/local-upload';
+}
+
 assetsRouter.post(
   '/assets/upload/prepare',
   authRequired,
@@ -46,8 +56,10 @@ assetsRouter.post(
     const key = `uploads/${req.user.id}/${fileId}${ext}`;
     const baseUrl = getBaseUrl(req);
     const useCos = isCosConfigured();
+    const browserDirect = shouldUseBrowserCosUpload();
     const cos = useCos ? createCosPostPolicy(key) : null;
     const fileUrl = cos?.fileUrl ?? `${baseUrl}/uploads/${req.user.id}/${fileId}${ext}`;
+    const uploadHost = browserDirect ? cos.host : getProxyUploadHost();
 
     mutateDb((db) => {
       db.pendingUploads[fileId] = {
@@ -75,7 +87,7 @@ assetsRouter.post(
         qKeyTime: cos?.qKeyTime ?? String(Math.floor(Date.now() / 1000)),
         qSignature: cos?.qSignature ?? 'mock-signature',
         xCosSecurityToken: cos?.xCosSecurityToken ?? 'mock-token',
-        host: cos?.host ?? `${baseUrl}/api/local-upload`,
+        host: uploadHost,
       }),
     );
   }),
@@ -104,6 +116,14 @@ assetsRouter.post(
     const targetName = `${fileId}${ext}`;
     const targetPath = path.join(userDir, targetName);
     fs.renameSync(req.file.path, targetPath);
+
+    if (pending.storage === 'cos') {
+      try {
+        await uploadFileToCos(targetPath, pending.mimeType, pending.key);
+      } finally {
+        if (fs.existsSync(targetPath)) fs.unlinkSync(targetPath);
+      }
+    }
 
     res.status(200).send('');
   }),
@@ -194,6 +214,52 @@ assetsRouter.get(
       Object.values(db.folders).filter((f) => f.userId === req.user.id),
     );
     res.json(ok({ data: folders, total: folders.length }));
+  }),
+);
+
+assetsRouter.post(
+  '/assets/collect-from-url',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const { ossUrl, tag, targetFolderId, fileName } = req.body ?? {};
+    if (!ossUrl) return res.json(fail('缺少 ossUrl', 400));
+    if (!tag) return res.json(fail('缺少 tag', 400));
+    const folderId = targetFolderId ?? req.user.defaultFolderId;
+    if (!folderId) return res.json(fail('文件夹 ID 不存在', 400));
+
+    const assetId = `asset-${uuidv4().slice(0, 8)}`;
+    const resolvedName = (fileName ?? '画布素材').trim() || '画布素材';
+    const extMatch = String(ossUrl).match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
+    const fileExt = extMatch?.[1]?.toLowerCase() ?? 'png';
+    const isVideo = ['mp4', 'mov', 'webm'].includes(fileExt);
+
+    const asset = {
+      id: assetId,
+      userId: req.user.id,
+      folderId,
+      fileName: resolvedName.includes('.') ? resolvedName : `${resolvedName}.${fileExt}`,
+      ossURL: ossUrl,
+      fileSize: 0,
+      fileExt,
+      mimeType: isVideo ? 'video/mp4' : `image/${fileExt === 'jpg' ? 'jpeg' : fileExt}`,
+      tag,
+      type: isVideo ? 'video' : 'image',
+      createdAt: new Date().toISOString(),
+    };
+
+    mutateDb((db) => {
+      if (!db.assets[req.user.id]) db.assets[req.user.id] = [];
+      const exists = db.assets[req.user.id].some((item) => item.ossURL === ossUrl);
+      if (!exists) db.assets[req.user.id].unshift(asset);
+    });
+
+    res.json(
+      ok({
+        id: assetId,
+        fileName: asset.fileName,
+        ossURL: asset.ossURL,
+      }),
+    );
   }),
 );
 

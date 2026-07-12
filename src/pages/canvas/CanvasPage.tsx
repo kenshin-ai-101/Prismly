@@ -5,7 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ReactFlow,
@@ -26,28 +26,33 @@ import '@xyflow/react/dist/style.css';
 import { Spin, message } from 'antd';
 import { mockApi } from '@/services/mockApi';
 import { useCanvasStore } from '@/store/canvasStore';
+import { useUserStore } from '@/store/userStore';
 import type { CanvasNodeData, CanvasTool } from '@/types';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
-import { useCanvasUpload } from '@/hooks/useCanvasUpload';
+import { useCanvasUpload, CANVAS_MIXED_UPLOAD_INPUT_ID, CANVAS_IMAGE_UPLOAD_INPUT_ID, CANVAS_VIDEO_UPLOAD_INPUT_ID } from '@/hooks/useCanvasUpload';
 import { useImageTaskModal } from '@/hooks/useImageTaskModal';
 import { useCanvasCapabilities } from '@/hooks/useCanvasCapabilities';
 import { CanvasUploadContext } from '@/contexts/CanvasUploadContext';
-import { CanvasNodeActionsContext } from '@/contexts/CanvasNodeActionsContext';
+import { CanvasNodeActionsContext, type CanvasMediaPreviewPayload } from '@/contexts/CanvasNodeActionsContext';
+import { CanvasMediaPreviewOverlay } from '@/components/canvas/CanvasMediaPreviewOverlay';
 import { ImageTaskModal } from '@/components/canvas/ImageTaskModal';
 import { ImageCropModal, type CropModalState } from '@/components/canvas/ImageCropModal';
 import { ECOMMERCE_SEED_TO_TOOL } from '@/constants/canvasTools';
 import type { ImageToolSubmitPayload, ModalImageToolKey } from '@/types/canvasTools';
 import { CanvasBottomControls } from '@/components/canvas/CanvasBottomControls';
-import { CanvasSelectionBar } from '@/components/canvas/CanvasSelectionBar';
+import { CanvasNodeContextMenu } from '@/components/canvas/CanvasNodeContextMenu';
+import { AddToLibraryModal } from '@/components/canvas/AddToLibraryModal';
 import { AgentChatDrawer } from '@/components/canvas/AgentChatDrawer';
+import { useCanvasNodeContextMenu } from '@/hooks/useCanvasNodeContextMenu';
+import { useCanvasSync } from '@/hooks/useCanvasSync';
 import { APlusModal } from '@/components/canvas/APlusModal';
 import { edgeTypes } from '@/components/canvas/CustomEdge';
 import { nodeTypes } from '@/components/canvas/FlowNodes';
 import type { APlusFormState } from '@/types/aplus';
 
-/** ReactFlow 未就绪时的落点兜底（与默认 demo 节点区域一致） */
+/** ReactFlow 未就绪时的落点兜底（视口中心附近） */
 function fallbackFlowPosition(client: { x: number; y: number }) {
   return {
     x: client.x * 2.5 - 400,
@@ -95,8 +100,24 @@ function CanvasEditor({
   const [showMinimap, setShowMinimap] = useState(false);
   const [snapToGrid, setSnapToGrid] = useState(false);
 
+  const refreshUser = useUserStore((s) => s.refreshUser);
+  const defaultFolderId = useUserStore((s) => s.user?.defaultFolderId);
+
+  useEffect(() => {
+    void refreshUser();
+  }, [refreshUser]);
+
+  const { syncBridge } = useCanvasSync({ canvasId, enabled: true });
+
   const addNode = useAddCanvasNode(setNodes, screenToFlowPosition);
-  const upload = useCanvasUpload({ setNodes, screenToFlowPosition, pasteEnabled: !agentFullscreen });
+  const upload = useCanvasUpload({
+    canvasId,
+    setNodes,
+    screenToFlowPosition,
+    pasteEnabled: !agentFullscreen,
+    folderId: defaultFolderId,
+    sync: syncBridge,
+  });
   const { taskModal, openTaskModal, closeTaskModal, setActiveTool } = useImageTaskModal();
   const [cropModal, setCropModal] = useState<CropModalState>({
     open: false,
@@ -113,10 +134,27 @@ function CanvasEditor({
     setCropModal({ open: false, nodeId: '', imageUrl: '', nodeLabel: '' });
   }, []);
 
-  const { actions, submitTaskModal } = useCanvasCapabilities({
+  const { actions: baseActions, submitTaskModal } = useCanvasCapabilities({
     openTaskModal,
     openImageCrop,
     swapImage: upload.openImageUpload,
+  });
+
+  const [mediaPreview, setMediaPreview] = useState<CanvasMediaPreviewPayload | null>(null);
+  const openMediaPreview = useCallback((payload: CanvasMediaPreviewPayload) => {
+    setMediaPreview(payload);
+  }, []);
+  const closeMediaPreview = useCallback(() => setMediaPreview(null), []);
+
+  const actions = useMemo(
+    () => ({ ...baseActions, openMediaPreview }),
+    [baseActions, openMediaPreview],
+  );
+
+  const nodeContextMenu = useCanvasNodeContextMenu({
+    setNodes,
+    downloadNode: actions.downloadNode,
+    defaultFolderId,
   });
 
   const handleTaskSubmit = useCallback(
@@ -139,7 +177,6 @@ function CanvasEditor({
 
   const panOnDrag = selectedTool === 'hand';
   const nodesDraggable = selectedTool === 'select';
-  const selectedCount = nodes.filter((n) => n.selected).length;
   const ecommerceOpenedRef = useRef(false);
 
   useEffect(() => {
@@ -149,11 +186,14 @@ function CanvasEditor({
     const imageNode = nodes.find(
       (n) => n.type === 'imageNode' && (n.data as CanvasNodeData).imageUrl,
     );
-    if (!imageNode) return;
-    const d = imageNode.data as CanvasNodeData;
     ecommerceOpenedRef.current = true;
+    if (!imageNode) {
+      upload.openMixedUpload();
+      return;
+    }
+    const d = imageNode.data as CanvasNodeData;
     openTaskModal(imageNode.id, d.imageUrl!, d.label, tool);
-  }, [agentFullscreen, ecommerceSeed, nodes, openTaskModal]);
+  }, [agentFullscreen, ecommerceSeed, nodes, openTaskModal, upload.openMixedUpload]);
 
   const onNodesChange = useCallback(
     (changes: NodeChange<Node<CanvasNodeData>>[]) => {
@@ -195,7 +235,7 @@ function CanvasEditor({
       }}
     >
       <CanvasNodeActionsContext.Provider value={actions}>
-      <div className="app" role="application" aria-label="图片画布编辑器">
+      <div className={`app${mediaPreview ? ' is-media-preview-active' : ''}`} role="application" aria-label="图片画布编辑器">
       <CanvasHeader
         canvasId={canvasId}
         agentFullscreen={agentFullscreen}
@@ -211,6 +251,8 @@ function CanvasEditor({
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
+            onNodeContextMenu={nodeContextMenu.onNodeContextMenu}
+            onPaneClick={nodeContextMenu.onPaneClick}
             onDragOver={upload.onDragOver}
             onDrop={upload.onDrop}
             nodeTypes={nodeTypes}
@@ -266,16 +308,22 @@ function CanvasEditor({
               upload={{
                 openMixedUpload: upload.openMixedUpload,
                 applyLibraryAsset: upload.applyLibraryAsset,
+                mixedUploadInputId: CANVAS_MIXED_UPLOAD_INPUT_ID,
               }}
             />
           </div>
         </div>
 
-        <CanvasSelectionBar selectedCount={selectedCount} />
+        <CanvasNodeContextMenu
+          state={nodeContextMenu.menuState}
+          onClose={nodeContextMenu.closeMenu}
+          {...nodeContextMenu.menuProps}
+        />
       </div>
 
       {/* 隐藏 file input 放在始终挂载层，避免 canvas-content is-hidden 影响 */}
       <input
+        id={CANVAS_MIXED_UPLOAD_INPUT_ID}
         ref={upload.mixedInputRef}
         type="file"
         accept="image/*,video/*"
@@ -285,6 +333,7 @@ function CanvasEditor({
         aria-hidden
       />
       <input
+        id={CANVAS_IMAGE_UPLOAD_INPUT_ID}
         ref={upload.imageInputRef}
         type="file"
         accept="image/*"
@@ -293,6 +342,7 @@ function CanvasEditor({
         aria-hidden
       />
       <input
+        id={CANVAS_VIDEO_UPLOAD_INPUT_ID}
         ref={upload.videoInputRef}
         type="file"
         accept="video/*"
@@ -301,7 +351,13 @@ function CanvasEditor({
         aria-hidden
       />
 
-      <AgentChatDrawer fullscreen={agentFullscreen} initialPrompt={initialPrompt} />
+      <AgentChatDrawer
+        fullscreen={agentFullscreen}
+        initialPrompt={initialPrompt}
+        onUploadedToCanvas={upload.addUploadedMediaToCanvas}
+      />
+
+      <CanvasMediaPreviewOverlay preview={mediaPreview} onClose={closeMediaPreview} />
 
       <APlusModal open={aplusOpen} onClose={() => setAplusOpen(false)} onGenerate={handleAPlusGenerate} />
       <ImageTaskModal
@@ -311,6 +367,12 @@ function CanvasEditor({
         onSubmit={handleTaskSubmit}
       />
       <ImageCropModal state={cropModal} onClose={closeCropModal} setNodes={setNodes} />
+      <AddToLibraryModal
+        open={!!nodeContextMenu.libraryTarget}
+        target={nodeContextMenu.libraryTarget}
+        defaultFolderId={defaultFolderId}
+        onClose={nodeContextMenu.closeLibraryModal}
+      />
     </div>
       </CanvasNodeActionsContext.Provider>
     </CanvasUploadContext.Provider>
@@ -327,7 +389,7 @@ export default function CanvasPage() {
   const [loading, setLoading] = useState(true);
   const [aplusOpen, setAplusOpen] = useState(false);
   const [agentFullscreen, setAgentFullscreen] = useState(
-    () => searchParams.get('openCanvas') !== 'true',
+    () => searchParams.get('openCanvas') === 'false',
   );
 
   const openEcommerce = searchParams.get('openEcommerce');
@@ -347,6 +409,7 @@ export default function CanvasPage() {
         useCanvasStore.getState().resetCanvas();
         try {
           await mockApi.importTemplate(id, tmplId);
+          useCanvasStore.getState().markProjectLoaded(id);
           if (!cancelled) {
             message.success('模板已克隆');
             const next = new URLSearchParams(searchParams);

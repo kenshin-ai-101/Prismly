@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 useCanvasStore、antd、useIsMobile
+ * [INPUT]: 依赖 useCanvasStore、antd、useAssetUpload、uploadValidation
  * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉
- * [POS]: canvas 页 Agent 面板，对应原站 e1e；打开画布时左侧抽屉默认展开「未命名会话」，关闭画布时默认展开「开启创作」
+ * [POS]: canvas 页 Agent 面板；参考图走 COS 三步链并同步落画布节点
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -17,6 +17,8 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { useCanvasStore } from '@/store/canvasStore';
+import { useAssetUpload } from '@/hooks/useAssetUpload';
+import { inferMediaKind } from '@/utils/uploadValidation';
 
 const MIN_DRAWER_WIDTH = 320;
 const MAX_DRAWER_WIDTH = 560;
@@ -25,6 +27,8 @@ const DEFAULT_DRAWER_WIDTH = 400;
 interface AgentChatDrawerProps {
   fullscreen: boolean;
   initialPrompt?: string;
+  /** 参考图上传 COS 成功后同步落到画布节点 */
+  onUploadedToCanvas?: (url: string, kind: 'image' | 'video', fileName: string) => void;
 }
 
 function ChatEmptyView() {
@@ -47,8 +51,9 @@ function ChatEmptyView() {
   );
 }
 
-export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerProps) {
+export function AgentChatDrawer({ fullscreen, initialPrompt, onUploadedToCanvas }: AgentChatDrawerProps) {
   const { message } = App.useApp();
+  const { uploadMedia } = useAssetUpload();
   const {
     messages,
     sessions,
@@ -65,6 +70,7 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   const [resizing, setResizing] = useState(false);
   const [input, setInput] = useState('');
   const [images, setImages] = useState<string[]>([]);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [loading, setLoading] = useState(false);
   // SOURCE: 关闭画布（fullscreen）时左侧默认展开「开启创作」会话栏
   const [sessionPanelOpen, setSessionPanelOpen] = useState(fullscreen);
@@ -108,6 +114,40 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
+
+  const handleReferenceUpload = useCallback(
+    async (file: File) => {
+      const kind = inferMediaKind(file);
+      if (kind !== 'image') {
+        message.error('参考图仅支持图片格式');
+        return;
+      }
+
+      const previewUrl = URL.createObjectURL(file);
+      setImages((prev) => [...prev, previewUrl]);
+      setUploadingImage(true);
+
+      try {
+        const uploaded = await uploadMedia(file, { tag: 'image' });
+        setImages((prev) =>
+          prev.map((url) => (url === previewUrl ? uploaded.ossURL : url)),
+        );
+        onUploadedToCanvas?.(uploaded.ossURL, 'image', uploaded.fileName);
+        if (!uploaded.isLocalFallback) {
+          URL.revokeObjectURL(previewUrl);
+        } else {
+          message.warning('云端上传不可用，已使用本地预览');
+        }
+      } catch (err) {
+        URL.revokeObjectURL(previewUrl);
+        setImages((prev) => prev.filter((url) => url !== previewUrl));
+        message.error(err instanceof Error ? err.message : '参考图上传失败');
+      } finally {
+        setUploadingImage(false);
+      }
+    },
+    [message, onUploadedToCanvas, uploadMedia],
+  );
 
   const handleSend = async () => {
     const text = input.trim();
@@ -190,18 +230,19 @@ export function AgentChatDrawer({ fullscreen, initialPrompt }: AgentChatDrawerPr
           <Upload
             accept="image/*"
             showUploadList={false}
+            disabled={uploadingImage || loading}
             beforeUpload={(file) => {
-              setImages((prev) => [...prev, URL.createObjectURL(file)]);
+              void handleReferenceUpload(file);
               return false;
             }}
           >
-            <button type="button" className="drawer-composer-upload">
+            <button type="button" className="drawer-composer-upload" disabled={uploadingImage || loading}>
               {images[0] ? (
                 <img src={images[0]} alt="" className="drawer-composer-thumb" />
               ) : (
                 <>
                   <PlusOutlined />
-                  <span>参考图</span>
+                  <span>{uploadingImage ? '上传中' : '参考图'}</span>
                 </>
               )}
             </button>

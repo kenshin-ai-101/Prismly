@@ -57,9 +57,12 @@ export interface ModelFitPayload {
 }
 
 export interface MarketingPosterPayload {
+  /** preset 取预设名，custom 取 customStyle */
+  mode: 'preset' | 'custom';
   posterStyle: string;
   moodKeywords?: string;
   refImageUrl?: string;
+  /** 空字符串表示保持原图比例（SOURCE: Lf 默认） */
   ratio: string;
 }
 

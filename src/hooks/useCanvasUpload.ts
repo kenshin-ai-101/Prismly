@@ -1,21 +1,28 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、useAssetUpload、uploadValidation、NODE_SIZE
- * [OUTPUT]: 对外提供 useCanvasUpload（隐藏 input + COS 上传 + 乐观预览 + 拖拽/粘贴）
- * [POS]: canvas 上传中枢，对齐原站 QM/A6/gZ：blob 预览 → COS 直传 → ossURL 落节点
+ * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、useAssetUpload、canvasUploadPipeline、uploadValidation
+ * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
+ * [POS]: canvas 上传中枢，对齐原站 sre：batch→COS→batch→parse→task/batch
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import type { DragEvent } from 'react';
 import { App } from 'antd';
 import type { Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
-import { useAssetUpload } from '@/hooks/useAssetUpload';
+import { runCanvasMediaUpload } from '@/services/canvasUploadPipeline';
+import { ApiError } from '@/services/httpClient';
+import { getToken } from '@/services/auth';
 import { inferMediaKind } from '@/utils/uploadValidation';
+import { triggerFileInput } from '@/utils/triggerFileInput';
 
 const MAX_FILES = 5;
+
+export const CANVAS_MIXED_UPLOAD_INPUT_ID = 'canvas-mixed-upload-input';
+export const CANVAS_IMAGE_UPLOAD_INPUT_ID = 'canvas-image-upload-input';
+export const CANVAS_VIDEO_UPLOAD_INPUT_ID = 'canvas-video-upload-input';
 
 export { validateUploadFile as validateFile } from '@/utils/uploadValidation';
 
@@ -40,17 +47,25 @@ function mediaTag(kind: 'image' | 'video') {
   return kind === 'video' ? 'video' : 'image';
 }
 
+export interface CanvasSyncBridge {
+  registerElementId: (id: string) => void;
+  remapElementId: (tempId: string, serverId: string) => void;
+  skipNextFlush: () => void;
+}
+
 interface UseCanvasUploadOptions {
+  canvasId: string;
   setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>;
   screenToFlowPosition: (pos: { x: number; y: number }) => { x: number; y: number };
   pasteEnabled?: boolean;
   folderId?: string;
+  sync?: CanvasSyncBridge;
 }
 
 export function useCanvasUpload(options: UseCanvasUploadOptions) {
-  const { setNodes, screenToFlowPosition, pasteEnabled = true, folderId } = options;
+  const { canvasId, setNodes, screenToFlowPosition, pasteEnabled = true, folderId, sync } = options;
   const { message } = App.useApp();
-  const { uploadMedia, uploading } = useAssetUpload(folderId);
+  const [uploading, setUploading] = useState(false);
 
   const mixedInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
@@ -90,6 +105,23 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     [setNodes],
   );
 
+  const replaceNodeId = useCallback(
+    (tempId: string, serverId: string, patch?: Partial<CanvasNodeData>) => {
+      setNodes((nds) =>
+        nds.map((n) => {
+          if (n.id !== tempId) return n;
+          return {
+            ...n,
+            id: serverId,
+            data: patch ? { ...n.data, ...patch } : n.data,
+          };
+        }),
+      );
+      sync?.remapElementId(tempId, serverId);
+    },
+    [setNodes, sync],
+  );
+
   const removeNode = useCallback(
     (nodeId: string) => {
       setNodes((nds) => nds.filter((n) => n.id !== nodeId));
@@ -115,9 +147,10 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         },
       };
       setNodes((nds) => [...nds, node]);
+      sync?.registerElementId(node.id);
       return node;
     },
-    [setNodes],
+    [setNodes, sync],
   );
 
   const persistUploadedAsset = useCallback(
@@ -126,6 +159,18 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     },
     [],
   );
+
+  const ensureUploadReady = useCallback(() => {
+    if (!getToken()) {
+      throw new ApiError('请先登录后再上传', 401);
+    }
+    if (!folderId?.trim()) {
+      throw new ApiError('上传目录未就绪，请稍候重试', 400);
+    }
+    if (!canvasId?.trim()) {
+      throw new ApiError('画布 ID 无效', 400);
+    }
+  }, [canvasId, folderId]);
 
   const uploadAndBindNode = useCallback(
     async (
@@ -140,10 +185,17 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         return null;
       }
 
+      try {
+        ensureUploadReady();
+      } catch (err) {
+        message.error(err instanceof Error ? err.message : '无法上传');
+        return null;
+      }
+
       const previewUrl = URL.createObjectURL(file);
       const type = kind === 'video' ? 'videoNode' : 'imageNode';
       const size = NODE_SIZE[kind];
-      const nodeId = targetNodeId ?? `${type}-${Date.now()}-${offsetIndex}`;
+      const nodeId = targetNodeId ?? `temp_${type}-${Date.now()}-${offsetIndex}`;
       const pos = targetNodeId ? position : offsetPosition(position, offsetIndex);
       const label = file.name.replace(/\.[^.]+$/, '') || (kind === 'video' ? '视频' : '图片');
 
@@ -158,38 +210,64 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         ...(kind === 'video' ? { videoUrl: previewUrl } : { imageUrl: previewUrl }),
       };
 
+      const draftNode: Node<CanvasNodeData> = {
+        id: nodeId,
+        type,
+        position: pos,
+        data: optimistic,
+      };
+
+      sync?.skipNextFlush();
+
       if (targetNodeId) {
         patchNode(targetNodeId, optimistic);
       } else {
-        setNodes((nds) => [...nds, { id: nodeId, type, position: pos, data: optimistic }]);
+        setNodes((nds) => [...nds, draftNode]);
       }
 
-      try {
-        const uploaded = await uploadMedia(file, {
-          tag: mediaTag(kind),
-          onProgress: (percent) => patchNode(nodeId, { uploadProgress: percent }),
-        });
+      let activeNodeId = nodeId;
 
-        if (uploaded.isLocalFallback) {
-          message.warning('云端上传不可用，已使用本地预览（刷新后失效）');
-        }
+      try {
+        setUploading(true);
+        const result = await runCanvasMediaUpload({
+          canvasId,
+          file,
+          folderId: folderId!,
+          kind,
+          tag: mediaTag(kind),
+          node: targetNodeId ? { ...draftNode, id: targetNodeId } : draftNode,
+          onProgress: (percent) => patchNode(activeNodeId, { uploadProgress: percent }),
+          onServerElementId: (tempId, serverId) => {
+            activeNodeId = serverId;
+            sync?.registerElementId(serverId);
+            if (tempId !== serverId) {
+              replaceNodeId(tempId, serverId);
+            }
+          },
+        });
 
         const finalData: Partial<CanvasNodeData> = {
           isUploading: false,
           uploadProgress: undefined,
-          label: uploaded.fileName.replace(/\.[^.]+$/, '') || label,
+          label: result.asset.fileName.replace(/\.[^.]+$/, '') || label,
           ...(kind === 'video'
-            ? { videoUrl: uploaded.ossURL, imageUrl: undefined }
-            : { imageUrl: uploaded.ossURL, videoUrl: undefined }),
+            ? { videoUrl: result.asset.ossURL, imageUrl: undefined }
+            : { imageUrl: result.asset.ossURL, videoUrl: undefined }),
         };
-        patchNode(nodeId, finalData);
 
-        if (!uploaded.isLocalFallback) {
-          URL.revokeObjectURL(previewUrl);
-        }
+        const activeId = result.serverElementId;
+        patchNode(activeId, finalData);
+        URL.revokeObjectURL(previewUrl);
 
-        await persistUploadedAsset(file, uploaded.ossURL, uploaded.assetId);
-        return { id: nodeId, type, position: pos, data: { ...optimistic, ...finalData } } as Node<CanvasNodeData>;
+        await persistUploadedAsset(file, result.asset.ossURL, result.asset.assetId);
+        sync?.skipNextFlush();
+
+        return {
+          id: activeId,
+          type,
+          position: pos,
+          data: { ...optimistic, ...finalData },
+        } as Node<CanvasNodeData>;
       } catch (err) {
         URL.revokeObjectURL(previewUrl);
         if (targetNodeId) {
@@ -200,9 +278,22 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         const msg = err instanceof Error ? err.message : '上传失败';
         message.error(msg);
         return null;
+      } finally {
+        setUploading(false);
       }
     },
-    [message, patchNode, persistUploadedAsset, removeNode, setNodes, uploadMedia],
+    [
+      canvasId,
+      ensureUploadReady,
+      folderId,
+      message,
+      patchNode,
+      persistUploadedAsset,
+      removeNode,
+      replaceNodeId,
+      setNodes,
+      sync,
+    ],
   );
 
   const uploadFiles = useCallback(
@@ -227,17 +318,17 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   );
 
   const openMixedUpload = useCallback(() => {
-    mixedInputRef.current?.click();
+    triggerFileInput(mixedInputRef.current);
   }, []);
 
   const openImageUpload = useCallback((nodeId?: string) => {
     pendingNodeIdRef.current = nodeId ?? null;
-    imageInputRef.current?.click();
+    triggerFileInput(imageInputRef.current);
   }, []);
 
   const openVideoUpload = useCallback((nodeId?: string) => {
     pendingNodeIdRef.current = nodeId ?? null;
-    videoInputRef.current?.click();
+    triggerFileInput(videoInputRef.current);
   }, []);
 
   const handleMixedChange = useCallback(
@@ -326,6 +417,15 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     return () => document.removeEventListener('paste', onPaste);
   }, [message, pasteEnabled, resolveUploadPosition, uploadFiles]);
 
+  const addUploadedMediaToCanvas = useCallback(
+    (url: string, kind: 'image' | 'video', fileName?: string) => {
+      const label = fileName?.replace(/\.[^.]+$/, '') || (kind === 'video' ? '视频' : '图片');
+      createNodeFromUrl(url, kind, resolveUploadPosition(), label);
+      message.success('已添加到画布');
+    },
+    [createNodeFromUrl, message, resolveUploadPosition],
+  );
+
   return {
     mixedInputRef,
     imageInputRef,
@@ -337,6 +437,7 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     handleImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
     handleVideoChange: (e: React.ChangeEvent<HTMLInputElement>) => void handleSingleFile(e),
     uploadFiles,
+    addUploadedMediaToCanvas,
     applyLibraryAsset,
     onDragOver,
     onDrop,

@@ -1,18 +1,19 @@
 /**
  * [INPUT]: 依赖 antd Modal/Tabs/Upload、useAssetUpload、canvasTools 常量与类型
- * [OUTPUT]: 对外提供 ImageTaskModal（920×520 AI 工具弹窗，SOURCE: ire/jre）
- * [POS]: canvas 图片节点 Modal 工具集合，对齐原站 6 个 Task 表单
+ * [OUTPUT]: 对外提供 ImageTaskModal（920×520 AI 工具弹窗，SOURCE: ire/jre/JA）
+ * [POS]: canvas 图片节点 Modal 工具集合，营销海报对齐原站 bre+qb+Lf 结构
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { Button, ColorPicker, Input, Modal, Radio, Segmented, Select, Upload, message } from 'antd';
+import { Button, ColorPicker, Input, Modal, Radio, Select, Upload, message } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { useAssetUpload } from '@/hooks/useAssetUpload';
 import {
   ASPECT_RATIO_OPTIONS,
   ECOMMERCE_PLATFORMS,
   HD_RESOLUTION_OPTIONS,
+  POSTER_STYLE_MODE_OPTIONS,
   POSTER_STYLE_PRESETS,
   TASK_MODAL_TITLES,
   TOOL_CREDIT_COST,
@@ -30,6 +31,24 @@ import type {
 } from '@/types/canvasTools';
 
 const { TextArea } = Input;
+const RECENT_COLORS_KEY = 'skild:recent-colors';
+const DEFAULT_RECENT_COLORS = ['#0f0f0f', '#ffffff', '#d2fdf3', '#195c48', '#ff5d5d', '#f5f5f5'];
+
+function loadRecentColors(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_COLORS_KEY);
+    if (!raw) return DEFAULT_RECENT_COLORS;
+    const parsed = JSON.parse(raw) as string[];
+    return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_RECENT_COLORS;
+  } catch {
+    return DEFAULT_RECENT_COLORS;
+  }
+}
+
+function pushRecentColor(hex: string) {
+  const next = [hex, ...loadRecentColors().filter((c) => c !== hex)].slice(0, 8);
+  localStorage.setItem(RECENT_COLORS_KEY, JSON.stringify(next));
+}
 
 interface ImageTaskModalProps {
   state: TaskModalState;
@@ -56,6 +75,47 @@ function FormHeading({
   );
 }
 
+function TitleModeSegment({
+  options,
+  value,
+  onChange,
+}: {
+  options: { label: string; value: string }[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="image-task-mode-segment">
+      {options.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          className={`image-task-mode-segment-btn ${value === opt.value ? 'active' : ''}`}
+          onClick={() => onChange(opt.value)}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function AspectRatioIcon({ ratio }: { ratio: string }) {
+  const [w, h] = ratio.split(':').map(Number);
+  const boxW = 26;
+  const boxH = 18;
+  const scale = Math.min(22 / w, 14 / h);
+  const rectW = Math.max(2, Math.round(w * scale));
+  const rectH = Math.max(2, Math.round(h * scale));
+  const x = (boxW - rectW) / 2;
+  const y = (boxH - rectH) / 2;
+  return (
+    <svg width={boxW} height={boxH} viewBox={`0 0 ${boxW} ${boxH}`} fill="none" className="shrink-0">
+      <rect x={x} y={y} width={rectW} height={rectH} stroke="currentColor" strokeWidth="1.5" rx="1" />
+    </svg>
+  );
+}
+
 function OutputRatioPicker({
   value,
   onChange,
@@ -63,19 +123,29 @@ function OutputRatioPicker({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const normalized = value === 'auto' ? '' : value;
+  const ratioOptions = ASPECT_RATIO_OPTIONS.filter((opt) => opt.value !== 'auto');
+
   return (
-    <div className="image-task-ratio-grid">
-      {ASPECT_RATIO_OPTIONS.map((opt) => (
-        <button
-          key={opt.value}
-          type="button"
-          className={`image-task-ratio-item ${value === opt.value ? 'active' : ''}`}
-          onClick={() => onChange(opt.value)}
-        >
-          {opt.label}
-        </button>
-      ))}
-    </div>
+    <section className="image-task-ratio-section">
+      <FormHeading title="请选择输出比例" description="(选填，默认保持原图比例)" />
+      <div className="image-task-ratio-icon-grid">
+        {ratioOptions.map((opt) => {
+          const active = normalized === opt.value;
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              className={`image-task-ratio-icon-item ${active ? 'active' : ''}`}
+              onClick={() => onChange(active ? '' : opt.value)}
+            >
+              <AspectRatioIcon ratio={opt.value} />
+              <span>{opt.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -162,40 +232,55 @@ export function ImageTaskModal({
   onSubmit,
 }: ImageTaskModalProps) {
   const [loading, setLoading] = useState(false);
+  const [recentColors, setRecentColors] = useState(loadRecentColors);
+  const [colorPickerOpen, setColorPickerOpen] = useState(false);
   const [productColor, setProductColor] = useState<ProductColorPayload>({
     mode: 'color',
     color: '#0f0f0f',
     ratio: 'auto',
   });
   const [bgReplace, setBgReplace] = useState<BackgroundReplacePayload>({
-    mode: 'text',
+    mode: 'image',
     text: '',
     ratio: 'auto',
   });
   const [ecomMain, setEcomMain] = useState<EcomMainPayload>({ platform: 'Amazon' });
   const [modelFit, setModelFit] = useState<ModelFitPayload>({
-    mode: 'text',
+    mode: 'image',
     text: '',
     ratio: 'auto',
   });
-  const [poster, setPoster] = useState<MarketingPosterPayload>({
-    posterStyle: POSTER_STYLE_PRESETS[0],
+  const [poster, setPoster] = useState({
+    mode: 'preset' as 'preset' | 'custom',
+    presetStyle: POSTER_STYLE_PRESETS[0],
+    customStyle: '',
     moodKeywords: '',
-    ratio: 'auto',
+    refImageUrl: undefined as string | undefined,
+    ratio: '',
   });
   const [hdUpscale, setHdUpscale] = useState<HdUpscalePayload>({ resolution: '4k' });
 
   useEffect(() => {
     if (!state.open) return;
     setProductColor({ mode: 'color', color: '#0f0f0f', ratio: 'auto' });
-    setBgReplace({ mode: 'text', text: '', ratio: 'auto' });
+    setBgReplace({ mode: 'image', text: '', ratio: 'auto' });
     setEcomMain({ platform: 'Amazon' });
-    setModelFit({ mode: 'text', text: '', ratio: 'auto' });
-    setPoster({ posterStyle: POSTER_STYLE_PRESETS[0], moodKeywords: '', ratio: 'auto' });
+    setModelFit({ mode: 'image', text: '', ratio: 'auto' });
+    setPoster({
+      mode: 'preset',
+      presetStyle: POSTER_STYLE_PRESETS[0],
+      customStyle: '',
+      moodKeywords: '',
+      refImageUrl: undefined,
+      ratio: '',
+    });
     setHdUpscale({ resolution: '4k' });
+    setRecentColors(loadRecentColors());
   }, [state.open, state.nodeId]);
 
   const activeCost = TOOL_CREDIT_COST[state.activeTool] ?? 0;
+  /** SOURCE: Dre — v = tools.length > 1 时才展示 Tab */
+  const showTabs = state.tools.length > 1;
 
   const tabItems = useMemo(
     () =>
@@ -206,21 +291,83 @@ export function ImageTaskModal({
     [state.tools],
   );
 
+  const modalTitle = useMemo(() => {
+    if (showTabs) return null;
+    switch (state.activeTool) {
+      case 'productColor':
+        return (
+          <div className="image-task-modal-title-segment">
+            <TitleModeSegment
+              value={productColor.mode}
+              onChange={(v) => setProductColor((p) => ({ ...p, mode: v as 'color' | 'text' }))}
+              options={[
+                { label: '颜色选择器选色', value: 'color' },
+                { label: '文案描述颜色', value: 'text' },
+              ]}
+            />
+          </div>
+        );
+      case 'backgroundReplace':
+        return (
+          <div className="image-task-modal-title-segment">
+            <TitleModeSegment
+              value={bgReplace.mode}
+              onChange={(v) => setBgReplace((p) => ({ ...p, mode: v as 'image' | 'text' }))}
+              options={[
+                { label: '上传背景图', value: 'image' },
+                { label: '文案描述背景', value: 'text' },
+              ]}
+            />
+          </div>
+        );
+      case 'modelFit':
+        return (
+          <div className="image-task-modal-title-segment">
+            <TitleModeSegment
+              value={modelFit.mode}
+              onChange={(v) => setModelFit((p) => ({ ...p, mode: v as 'image' | 'text' }))}
+              options={[
+                { label: '上传模特照片', value: 'image' },
+                { label: '文案描述模特', value: 'text' },
+              ]}
+            />
+          </div>
+        );
+      case 'marketingPoster':
+        return (
+          <div className="image-task-modal-title-segment">
+            <TitleModeSegment
+              value={poster.mode}
+              onChange={(v) =>
+                setPoster((p) => ({
+                  ...p,
+                  mode: v as 'preset' | 'custom',
+                }))
+              }
+              options={[...POSTER_STYLE_MODE_OPTIONS]}
+            />
+          </div>
+        );
+      default:
+        return null;
+    }
+  }, [showTabs, state.activeTool, productColor.mode, bgReplace.mode, modelFit.mode, poster.mode]);
+
   const validate = (): string | null => {
     switch (state.activeTool) {
       case 'productColor':
-        if (productColor.mode === 'text' && !productColor.text?.trim()) return '请填写颜色描述';
+        if (productColor.mode === 'text' && !productColor.text?.trim()) return '请输入目标颜色';
         return null;
       case 'backgroundReplace':
-        if (bgReplace.mode === 'text' && !bgReplace.text?.trim()) return '请填写背景描述';
-        if (bgReplace.mode === 'image' && !bgReplace.imageUrl) return '请上传背景参考图';
+        if (bgReplace.mode === 'text' && !bgReplace.text?.trim()) return '请输入背景图描述';
+        if (bgReplace.mode === 'image' && !bgReplace.imageUrl) return '请上传背景图';
         return null;
       case 'modelFit':
         if (modelFit.mode === 'text' && !modelFit.text?.trim()) return '请填写模特描述';
-        if (modelFit.mode === 'image' && !modelFit.imageUrl) return '请上传模特参考图';
+        if (modelFit.mode === 'image' && !modelFit.imageUrl) return '请上传模特图';
         return null;
       case 'marketingPoster':
-        if (poster.posterStyle === 'custom' && !poster.moodKeywords?.trim()) return '请填写自定义风格';
+        if (poster.mode === 'custom' && !poster.customStyle.trim()) return '请输入海报风格描述';
         return null;
       default:
         return null;
@@ -234,12 +381,20 @@ export function ImageTaskModal({
       return;
     }
     setLoading(true);
+    const posterSubmit: MarketingPosterPayload = {
+      mode: poster.mode,
+      posterStyle: poster.mode === 'preset' ? poster.presetStyle : poster.customStyle.trim(),
+      moodKeywords: poster.moodKeywords.trim() || undefined,
+      refImageUrl: poster.refImageUrl,
+      ratio: poster.ratio,
+    };
+
     const payloadMap: Record<ModalImageToolKey, ImageToolSubmitPayload> = {
       productColor: { tool: 'productColor', data: productColor },
       backgroundReplace: { tool: 'backgroundReplace', data: bgReplace },
       ecomMainImage: { tool: 'ecomMainImage', data: ecomMain },
       modelFit: { tool: 'modelFit', data: modelFit },
-      marketingPoster: { tool: 'marketingPoster', data: poster },
+      marketingPoster: { tool: 'marketingPoster', data: posterSubmit },
       hdUpscale: { tool: 'hdUpscale', data: hdUpscale },
     };
     const ok = await onSubmit(payloadMap[state.activeTool]);
@@ -252,46 +407,74 @@ export function ImageTaskModal({
       case 'productColor':
         return (
           <div className="image-task-form">
-            <FormHeading title="换色方式" required />
-            <Segmented
-              value={productColor.mode}
-              onChange={(v) => setProductColor((p) => ({ ...p, mode: v as 'color' | 'text' }))}
-              options={[
-                { label: '颜色选择', value: 'color' },
-                { label: '文字描述', value: 'text' },
-              ]}
-            />
             {productColor.mode === 'color' ? (
-              <ColorPicker
-                value={productColor.color}
-                onChange={(_, hex) => setProductColor((p) => ({ ...p, color: hex }))}
-                className="mt-4"
-              />
+              <>
+                <FormHeading title="请选择目标颜色" required />
+                <ColorPicker
+                  value={productColor.color}
+                  open={colorPickerOpen}
+                  onOpenChange={setColorPickerOpen}
+                  placement="rightTop"
+                  showText
+                  className="image-task-color-picker"
+                  onChange={(_, hex) => {
+                    setProductColor((p) => ({ ...p, color: hex }));
+                    pushRecentColor(hex);
+                    setRecentColors(loadRecentColors());
+                  }}
+                  panelRender={(panel) => (
+                    <div className="image-task-color-panel">
+                      <div className="image-task-color-panel-head">
+                        <span>点击下方面板选取颜色</span>
+                        <Button type="text" size="small" onClick={() => setColorPickerOpen(false)}>
+                          确认
+                        </Button>
+                      </div>
+                      {panel}
+                    </div>
+                  )}
+                />
+                {recentColors.length > 0 && (
+                  <>
+                    <FormHeading title="最近使用" description="" />
+                    <div className="image-task-recent-colors">
+                      {recentColors.map((color) => (
+                        <button
+                          key={color}
+                          type="button"
+                          className="image-task-recent-color"
+                          style={{ background: color }}
+                          title={color}
+                          onClick={() => setProductColor((p) => ({ ...p, color }))}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </>
             ) : (
-              <Input
-                className="mt-4"
-                placeholder="雾霾蓝"
-                maxLength={50}
-                value={productColor.text}
-                onChange={(e) => setProductColor((p) => ({ ...p, text: e.target.value }))}
-              />
+              <>
+                <FormHeading title="请描述你需要的颜色" required />
+                <Input
+                  placeholder="示例：雾霾蓝"
+                  maxLength={50}
+                  showCount
+                  value={productColor.text}
+                  onChange={(e) => setProductColor((p) => ({ ...p, text: e.target.value }))}
+                  className="image-task-input-gray"
+                />
+              </>
             )}
-            <FormHeading title="输出比例" />
-            <OutputRatioPicker value={productColor.ratio} onChange={(ratio) => setProductColor((p) => ({ ...p, ratio }))} />
+            <OutputRatioPicker
+              value={productColor.ratio}
+              onChange={(ratio) => setProductColor((p) => ({ ...p, ratio }))}
+            />
           </div>
         );
       case 'backgroundReplace':
         return (
           <div className="image-task-form">
-            <FormHeading title="背景方式" required />
-            <Segmented
-              value={bgReplace.mode}
-              onChange={(v) => setBgReplace((p) => ({ ...p, mode: v as 'image' | 'text' }))}
-              options={[
-                { label: '参考图', value: 'image' },
-                { label: '文字描述', value: 'text' },
-              ]}
-            />
+            <FormHeading title={bgReplace.mode === 'image' ? '上传背景图' : '请描述背景'} required />
             {bgReplace.mode === 'image' ? (
               <RefUploadButton
                 label="上传背景图"
@@ -300,15 +483,15 @@ export function ImageTaskModal({
               />
             ) : (
               <TextArea
-                className="mt-4"
                 rows={3}
                 placeholder="北欧客厅自然光"
                 maxLength={200}
+                showCount
                 value={bgReplace.text}
                 onChange={(e) => setBgReplace((p) => ({ ...p, text: e.target.value }))}
+                className="image-task-input-gray"
               />
             )}
-            <FormHeading title="输出比例" />
             <OutputRatioPicker value={bgReplace.ratio} onChange={(ratio) => setBgReplace((p) => ({ ...p, ratio }))} />
           </div>
         );
@@ -333,15 +516,7 @@ export function ImageTaskModal({
       case 'modelFit':
         return (
           <div className="image-task-form">
-            <FormHeading title="模特方式" required />
-            <Segmented
-              value={modelFit.mode}
-              onChange={(v) => setModelFit((p) => ({ ...p, mode: v as 'image' | 'text' }))}
-              options={[
-                { label: '模特图', value: 'image' },
-                { label: '文字描述', value: 'text' },
-              ]}
-            />
+            <FormHeading title={modelFit.mode === 'image' ? '上传模特图' : '请描述模特'} required />
             {modelFit.mode === 'image' ? (
               <RefUploadButton
                 label="上传模特图"
@@ -350,54 +525,59 @@ export function ImageTaskModal({
               />
             ) : (
               <TextArea
-                className="mt-4"
                 rows={3}
                 placeholder="25岁女性，亚洲面孔，自然微笑"
                 maxLength={200}
+                showCount
                 value={modelFit.text}
                 onChange={(e) => setModelFit((p) => ({ ...p, text: e.target.value }))}
+                className="image-task-input-gray"
               />
             )}
-            <FormHeading title="输出比例" />
             <OutputRatioPicker value={modelFit.ratio} onChange={(ratio) => setModelFit((p) => ({ ...p, ratio }))} />
           </div>
         );
       case 'marketingPoster':
         return (
           <div className="image-task-form">
-            <FormHeading title="海报风格" required />
-            <Select
-              className="w-full"
-              value={poster.posterStyle}
-              onChange={(posterStyle) => setPoster((p) => ({ ...p, posterStyle }))}
-              options={[
-                ...POSTER_STYLE_PRESETS.map((s) => ({ label: s, value: s })),
-                { label: '自定义风格', value: 'custom' },
-              ]}
-            />
-            {poster.posterStyle === 'custom' && (
+            {poster.mode === 'preset' ? (
+              <Select
+                variant="borderless"
+                className="image-task-poster-preset-select"
+                popupMatchSelectWidth={false}
+                value={poster.presetStyle}
+                onChange={(presetStyle) => setPoster((p) => ({ ...p, presetStyle }))}
+                options={POSTER_STYLE_PRESETS.map((s) => ({ label: s, value: s }))}
+              />
+            ) : (
               <Input
-                className="mt-3"
-                placeholder="输入自定义风格"
+                className="image-task-input-gray"
+                placeholder="示例：复古国潮中国风"
                 maxLength={50}
-                value={poster.moodKeywords}
-                onChange={(e) => setPoster((p) => ({ ...p, moodKeywords: e.target.value }))}
+                showCount
+                value={poster.customStyle}
+                onChange={(e) => setPoster((p) => ({ ...p, customStyle: e.target.value }))}
               />
             )}
-            <FormHeading title="氛围关键词" description="可选" />
-            <Input
-              placeholder="温暖、极简、节日"
-              maxLength={50}
-              value={poster.moodKeywords}
-              onChange={(e) => setPoster((p) => ({ ...p, moodKeywords: e.target.value }))}
-            />
-            <FormHeading title="参考海报" description="可选" />
-            <RefUploadButton
-              label="上传参考海报"
-              value={poster.refImageUrl}
-              onChange={(refImageUrl) => setPoster((p) => ({ ...p, refImageUrl }))}
-            />
-            <FormHeading title="输出比例" />
+            <section className="image-task-form-section">
+              <FormHeading title="补充氛围关键词" description="(可选，帮助 AI 更好地理解你的需求)" />
+              <Input
+                placeholder="示例：高级感、清透、自然光"
+                maxLength={50}
+                showCount
+                value={poster.moodKeywords}
+                onChange={(e) => setPoster((p) => ({ ...p, moodKeywords: e.target.value }))}
+                className="image-task-input-gray"
+              />
+            </section>
+            <section className="image-task-form-section image-task-form-section--compact">
+              <FormHeading title="上传海报板式参考" description="(可选，帮助 AI 参照你喜欢的排版)" />
+              <RefUploadButton
+                label="上传参考海报"
+                value={poster.refImageUrl}
+                onChange={(refImageUrl) => setPoster((p) => ({ ...p, refImageUrl }))}
+              />
+            </section>
             <OutputRatioPicker value={poster.ratio} onChange={(ratio) => setPoster((p) => ({ ...p, ratio }))} />
           </div>
         );
@@ -435,41 +615,41 @@ export function ImageTaskModal({
       destroyOnHidden
       maskClosable={false}
       className="image-task-modal"
-      title={null}
+      title={modalTitle}
       data-testid="image-task-modal"
+      data-tools={state.tools.join(',')}
+      data-show-tabs={showTabs}
     >
-      <div className="image-task-modal-body">
-        <div className="image-task-preview">
-          <p className="image-task-preview-label">原图预览</p>
-          {state.imageUrl ? (
-            <img src={state.imageUrl} alt={state.nodeLabel} className="image-task-preview-img" />
-          ) : (
-            <div className="image-task-preview-empty">暂无图片</div>
-          )}
-        </div>
-        <div className="image-task-main">
-          {state.tools.length > 1 ? (
-            <div className="image-task-tabs">
-              {tabItems.map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  className={`image-task-tab ${state.activeTool === tab.key ? 'active' : ''}`}
-                  onClick={() => onActiveToolChange(tab.key as ModalImageToolKey)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <h2 className="image-task-single-title">{TASK_MODAL_TITLES[state.activeTool]}</h2>
-          )}
-          <div className="image-task-form-scroll">{renderForm()}</div>
-          <SubmitFooter
-            cost={activeCost}
-            loading={loading}
-            onSubmit={() => void handleSubmit()}
-          />
+      <div className="image-task-modal-inner">
+        <div className="image-task-modal-body">
+          <div className="image-task-preview" data-testid="preview-panel">
+            <p className="image-task-preview-label">原图预览</p>
+            {state.imageUrl ? (
+              <div className="image-task-preview-frame">
+                <img src={state.imageUrl} alt={state.nodeLabel} className="image-task-preview-img" data-testid="preview-image" />
+              </div>
+            ) : (
+              <div className="image-task-preview-empty">暂无图片</div>
+            )}
+          </div>
+          <div className="image-task-main">
+            {showTabs ? (
+              <div className="image-task-tabs">
+                {tabItems.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    className={`image-task-tab ${state.activeTool === tab.key ? 'active' : ''}`}
+                    onClick={() => onActiveToolChange(tab.key as ModalImageToolKey)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className="image-task-form-scroll">{renderForm()}</div>
+            <SubmitFooter cost={activeCost} loading={loading} onSubmit={() => void handleSubmit()} />
+          </div>
         </div>
       </div>
     </Modal>

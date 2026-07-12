@@ -41,3 +41,10 @@ publicRouter.get(
     res.json(ok({ total: 1, joined: 0 }));
   }),
 );
+
+publicRouter.get(
+  '/health',
+  asyncHandler(async (_req, res) => {
+    res.json(ok({ status: 'ok', ts: new Date().toISOString() }));
+  }),
+);

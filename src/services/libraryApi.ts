@@ -91,6 +91,19 @@ export const libraryApi = {
   async addFromFile(_file: File, _url: string, _assetId?: string) {
     return null;
   },
+
+  /** 画布节点 URL 入库，对齐原站 POST /assets/collect-from-url */
+  async collectFromUrl(payload: {
+    ossUrl: string;
+    tag: string;
+    targetFolderId: string;
+    fileName?: string;
+  }) {
+    await apiRequest<{ id: string }>('/assets/collect-from-url', {
+      method: 'POST',
+      jsonBody: payload,
+    });
+  },
 };
 
 /** @deprecated 使用 libraryApi */
