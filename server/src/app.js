@@ -13,6 +13,7 @@ import cors from 'cors';
 import { fail } from './lib/envelope.js';
 import { authRouter } from './routes/auth.js';
 import { userRouter, subscribeRouter } from './routes/user.js';
+import { teamRouter } from './routes/team.js';
 import { canvasRouter } from './routes/canvas.js';
 import { assetsRouter } from './routes/assets.js';
 import { complianceRouter } from './routes/compliance.js';
@@ -35,6 +36,7 @@ export function createApp() {
   const api = express.Router();
   api.use(authRouter);
   api.use(userRouter);
+  api.use(teamRouter);
   api.use(subscribeRouter);
   api.use(canvasRouter);
   api.use(assetsRouter);

@@ -1,13 +1,41 @@
 /**
  * [INPUT]: 依赖 react
- * [OUTPUT]: 对外提供 Cie 工具栏全套 SOURCE 图标组件
- * [POS]: canvas 左侧工具条图标库，路径取自 RECON/index-DrnHKJO4.js（bie/yie/vie/wie/Z3/lE/Y3/Ha 等）
+ * [OUTPUT]: 对外提供 Cie 工具栏全套 SOURCE 图标组件、IconPromptSubmit
+ * [POS]: canvas 左侧工具条与节点 prompt 图标库，路径取自 RECON/index-DrnHKJO4.js（bie/yie/vie/wie/Z3/lE/Y3/B3 等）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement>;
+
+/** SOURCE: B3 — 节点 prompt 面板提交按钮，纸飞机朝右上角 */
+export function IconPromptSubmit(props: IconProps) {
+  return (
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      {...props}
+    >
+      <path
+        d="M4.93337 4.21344L10.5934 2.32677C13.1334 1.4801 14.5134 2.86677 13.6734 5.40677L11.7867 11.0668C10.52 14.8734 8.44004 14.8734 7.17337 11.0668L6.61337 9.38677L4.93337 8.82677C1.1267 7.5601 1.1267 5.48677 4.93337 4.21344Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M6.73999 9.10012L9.12666 6.70679"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 /** SOURCE: tl — 节点底部「提示词」按钮图标 */
 export function IconPromptEdit(props: IconProps) {

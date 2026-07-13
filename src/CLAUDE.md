@@ -11,29 +11,33 @@ services/httpClient.ts: fetch 基座，/api → 本地 server /api
 utils/passwordHash.ts: 客户端 MD5，对齐原站 bundle Pa(iP)
 services/authApi.ts: 登录注册 API，提交 MD5 密码、接收 accessToken
 services/userApi.ts: 用户/订阅/积分 API，对齐 /user/*、/subscribe/*
+services/teamApi.ts: 团队管理/配额/流水/邀请 API，对齐 /team/*（SOURCE: st）
 services/canvasApi.ts: 画布项目/模板 API，对齐 /canvas/*
 services/libraryApi.ts: 素材库 API，对齐 /assets
 services/canvasElementsApi.ts: 画布 AI 工具 API，对齐 /canvas/elements/image/*
 services/assetsUploadApi.ts: prepare → 腾讯云 COS 直传 → complete 三步上传链
 services/auth.ts: localStorage token 门禁
 services/mockApi.ts: 兼容重导出 canvasApi
-services/mockUserApi.ts: 兼容重导出 userApi
+services/mockUserApi.ts: 兼容重导出 userApi + teamApi
 services/mockLibraryApi.ts: 兼容重导出 libraryApi
 services/mockCanvasElementsApi.ts: 兼容重导出 canvasElementsApi
 store/canvasStore.ts: Zustand 画布运行时内存态；拓扑持久化由 useCanvasSync + /canvas/batch 负责，媒体 URL 在 COS
 hooks/useCanvasSync.ts: 画布 load/hydrate + 1s debounce batch 保存，对齐原站 At 服务
 services/canvasPersistApi.ts: GET /canvas/elements|connections、POST /canvas/batch、loadCanvas
 utils/flowPersistence.ts: React Flow ↔ API elements/connections 双向转换
-store/userStore.ts: 用户信息、鉴权态、订阅弹窗、账户抽屉、async logout
+store/userStore.ts: 用户信息、鉴权态、订阅/账户/团队抽屉、async logout
+hooks/useTeamContext.ts: inTeam/isAdmin/isMember + teamStatusView 过期/禁用/可操作判定（SOURCE: $a/LP/Jg Phase B）
 layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
-layouts/WorkbenchLayout.tsx: 已登录 workbench 共用壳层（促销条+顶栏+侧栏+页脚）
-layouts/CanvasLayout.tsx: canvas 专用全屏壳层，挂载订阅/账户全局层（SOURCE: y1e 脱离 Cfe）
+utils/teamInvite.ts: ?team= URL 捕获与 session pending token helper（SOURCE: lme/Lh）
+layouts/WorkbenchLayout.tsx: 已登录 workbench 共用壳层，挂载 Subscribe/Account/Team/Invite/TeamSubscribe 全局层
+layouts/CanvasLayout.tsx: canvas 专用全屏壳层，挂载订阅/账户/团队全局层（SOURCE: y1e 脱离 Cfe）
 layouts/AppShell.tsx: [已废弃] 旧通用顶栏，被 WorkbenchLayout 替代
 pages/landing/LandingPage.tsx: 未登录营销首页（Hero + 双模式 + 五大功能 + 模板 + 定价）
 data/landingContent.ts: landing 文案、CDN 媒体、login_popup / 积分横幅 / 活动常量
 pages/workbench/WorkbenchPage.tsx: 工作台主页（复刻 Cfe 组件布局）
 pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉（SOURCE: b1e）
-components/shared/Logo.tsx: 品牌 Logo（Skild Art wordmark SVG，可配置跳转目标）
+components/shared/Logo.tsx: 品牌 Logo
+components/shared/CreditIcons.tsx: 积分体系 SOURCE 图标（Ns/Sre/Zg/CO/cP），顶栏/菜单/生成按钮复用（Skild Art wordmark SVG，可配置跳转目标）
 components/landing/LoginModal.tsx: 未登录登录弹窗（SOURCE: ame；左图右表单四 Tab）
 components/landing/CreditsClaimPopover.tsx: 顶栏登录按钮旁领取积分 Popover（SOURCE: fV）
 components/landing/LandingHeader.tsx: 未登录公开顶栏（首页/定价/活动条/登录+积分浮层）
@@ -41,6 +45,21 @@ components/landing/HeroCarousel.tsx: landing Hero 右侧轮播（SOURCE: fne/Bb�
 components/landing/LandingVideo.tsx: landing 视口内自动播放视频（SOURCE: bundle _b）
 components/auth/AuthGate.tsx: GuestOnly/RequireAuth 路由守卫
 components/workbench/OfficialQrPopover.tsx: 顶栏「官方二维码」Popover（SOURCE: gV，skildart_kf.png）
+components/workbench/UserMenuPopover.tsx: 头像下拉菜单（个人中心/积分/充值/团队/登出，SOURCE: MC/JF）
+components/workbench/TeamManageDrawer.tsx: 管理员团队管理侧栏（SOURCE: KF/Th）
+components/workbench/TeamMyDrawer.tsx: 成员「我的团队」抽屉（SOURCE: xC member）
+components/workbench/TeamAllocateModal.tsx: 配额分配/回收弹窗（SOURCE: mC）
+components/workbench/team/TeamOverviewPanel.tsx: 团队账户一览 + 过期/禁用续费引导（SOURCE: x4/Jg Phase B）
+components/workbench/team/TeamMembersPanel.tsx: 成员管理表 + 邀请入口；过期时禁用邀请/分配（SOURCE: BF/Jg Phase B）
+components/workbench/team/TeamInviteModal.tsx: 链接/账号邀请弹窗（SOURCE: fC）
+components/workbench/team/TeamInviteAcceptModal.tsx: 接受邀请填昵称（SOURCE: hme）
+components/workbench/team/TeamInviteCoordinator.tsx: 登录后 pending token / 账号邀请弹窗 orchestrator
+hooks/useTeamOrderPolling.ts: 团队版支付状态轮询（SOURCE: SO）
+components/workbench/TeamSubscribeModal.tsx: 团队版开通/续费弹窗（SOURCE: Jg）
+components/workbench/TeamPayQrModal.tsx: 团队版扫码支付弹窗（SOURCE: uC 精简）
+components/workbench/team/TeamQuotaPoolPanel.tsx: 团队配额池（SOURCE: YF）
+components/workbench/team/TeamConsumptionPanel.tsx: 团队消耗记录（SOURCE: bF）
+components/workbench/team/TeamTransactionPanel.tsx: 分配与回收记录（SOURCE: fF）
 components/workbench/WorkbenchHeader.tsx: workbench 主顶栏（Logo + 调查链接 + 官方二维码/消息/积分/头像）
 components/workbench/WorkbenchFooter.tsx: workbench 页脚（Logo + 标语 + ICP 备案链接）
 components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
@@ -63,9 +82,11 @@ utils/templateFlow.ts: 模板 API elements → React Flow 节点/边（SOURCE: F
 components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie）
 components/canvas/CanvasNodeContextMenu.tsx: 节点右键浮层菜单（下载/入库/合规/删除，SOURCE: Aie）
 components/canvas/AddToLibraryModal.tsx: 右键入库确认弹窗（标签/文件夹，SOURCE: zj）
-components/canvas/CanvasCreditsIndicator.tsx: 画布顶栏紧凑积分指示器（SOURCE: Rie）
-components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+头像+积分+Agent 切换，SOURCE: zie）
-components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3 等）
+contexts/CreditChargeContext.tsx: 画布创作扣费 Provider + cse 切换重试；30033 引导团队续费（SOURCE: Yf/E5/Jg Phase B）
+components/canvas/CreditInsufficientModal.tsx: 积分不足切换弹窗（SOURCE: cse/lse）
+utils/toolCreditCost.ts: AI 工具/节点生成积分计费汇总
+components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+积分+Agent 切换+个人资料，SOURCE: zie）
+components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3/B3 等），含节点 prompt 提交纸飞机 IconPromptSubmit
 components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用，SOURCE: _3）
 components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，上传按钮触发持久化 file input（Popover 不销毁）
 hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input 原生 change + runCanvasMediaUpload 全链，SOURCE: sre/gZ）

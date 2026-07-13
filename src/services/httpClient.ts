@@ -17,11 +17,13 @@ export interface ApiEnvelope<T> {
 
 export class ApiError extends Error {
   code: number;
+  data: unknown;
 
-  constructor(message: string, code = -1) {
+  constructor(message: string, code = -1, data: unknown = null) {
     super(message);
     this.name = 'ApiError';
     this.code = code;
+    this.data = data;
   }
 }
 
@@ -61,8 +63,12 @@ export async function apiRequest<T>(
     throw new ApiError(res.status === 401 ? '未登录或登录已过期' : '请求失败', res.status);
   }
 
-  if (json.code !== 200 || json.data == null) {
-    throw new ApiError(json.msg || '请求失败', json.code);
+  if (json.code !== 200) {
+    throw new ApiError(json.msg || '请求失败', json.code, json.data);
+  }
+
+  if (json.data == null) {
+    throw new ApiError(json.msg || '请求失败', json.code, json.data);
   }
 
   return json;

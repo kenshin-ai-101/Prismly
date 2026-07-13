@@ -9,8 +9,8 @@ export function ok(data) {
   return { code: 200, msg: 'ok', data };
 }
 
-export function fail(msg, code = 500) {
-  return { code, msg, data: null };
+export function fail(msg, code = 500, data = null) {
+  return { code, msg, data };
 }
 
 export function asyncHandler(fn) {

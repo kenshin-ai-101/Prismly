@@ -7,7 +7,9 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { App, Button, Popover, Segmented } from 'antd';
-import { RightOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { RightOutlined } from '@ant-design/icons';
+import { CreditFilledIcon } from '@/components/shared/CreditIcons';
+import { useTeamContext } from '@/hooks/useTeamContext';
 import { mockUserApi } from '@/services/mockUserApi';
 import { useUserStore } from '@/store/userStore';
 import type { CreditStatus } from '@/types';
@@ -35,7 +37,7 @@ export function CreditsPopover({ children }: CreditsPopoverProps) {
   const [status, setStatus] = useState<CreditStatus | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const inTeam = !!user?.teamId;
+  const { inTeam } = useTeamContext();
 
   useEffect(() => {
     if (open && inTeam) {
@@ -90,6 +92,12 @@ export function CreditsPopover({ children }: CreditsPopoverProps) {
           <div className="text-sm text-[var(--theme-text-color-2)]">团队积分</div>
           <div className="text-2xl font-semibold tabular-nums">{formatScore(user?.teamScore ?? 0)}</div>
         </div>
+        <img
+          src="/images/logo.svg"
+          alt=""
+          className="absolute z-0 -right-2 -top-5 h-29 w-auto opacity-[0.03] grayscale -rotate-20 pointer-events-none select-none"
+          draggable={false}
+        />
       </div>
 
       {(user?.expiringScore7Days ?? 0) > 0 && (
@@ -139,11 +147,9 @@ export function CreditsPopover({ children }: CreditsPopoverProps) {
       classNames={{ root: 'user-menu-popover' }}
     >
       {children ?? (
-        <button type="button" className="points-indicator">
-          <ThunderboltOutlined className="text-base text-[var(--theme-light-green)]" />
-          <span className="text-[var(--theme-text-base)] tabular-nums font-medium">
-            {formatScore(user?.score ?? 0)}
-          </span>
+        <button type="button" className="workbench-credits-btn" aria-label="积分">
+          <CreditFilledIcon className="block text-base text-[var(--theme-light-green)]" />
+          <span className="text-sm font-medium tabular-nums">{formatScore(user?.score ?? 0)}</span>
         </button>
       )}
     </Popover>

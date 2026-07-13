@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 mockUserApi、antd、useUserStore
- * [OUTPUT]: 对外提供 PricingPlans 定价套餐区（SOURCE: Sj 组件）
- * [POS]: workbench 订阅弹窗内的套餐选择器，按月/年切换展示卡片
+ * [OUTPUT]: 对外提供 PricingPlans 定价套餐区（SOURCE: Sj）；含月/年切换与团队版入口
+ * [POS]: 订阅弹窗/landing 定价区；团队版按钮对齐原站，与月年切换同排展示
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -33,6 +33,8 @@ export function PricingPlans({
 }: PricingPlansProps) {
   const user = useUserStore((s) => s.user);
   const refreshUser = useUserStore((s) => s.refreshUser);
+  const closeSubscribe = useUserStore((s) => s.closeSubscribe);
+  const openTeamSubscribe = useUserStore((s) => s.openTeamSubscribe);
   const [yearly, setYearly] = useState(false);
   const [packages, setPackages] = useState<SubscriptionPackage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -104,31 +106,36 @@ export function PricingPlans({
     <section className="psn-section">
       <div className="psn-title-box">
         {showTitle && <div className="psn-title">选择你的增长计划</div>}
-        <div className="psn-toggle">
+        <div className="psn-title-toolbar">
+          <div className="psn-toggle">
+            <button
+              type="button"
+              className={`psn-toggle-btn ${yearly ? '' : 'active'}`}
+              onClick={() => setYearly(false)}
+            >
+              按月付费
+            </button>
+            <button
+              type="button"
+              className={`psn-toggle-btn ${yearly ? 'active' : ''}`}
+              onClick={() => setYearly(true)}
+            >
+              按年付费
+            </button>
+          </div>
           <button
             type="button"
-            className={`psn-toggle-btn ${yearly ? '' : 'active'}`}
-            onClick={() => setYearly(false)}
+            className="psn-team-btn"
+            onClick={() => {
+              closeSubscribe();
+              openTeamSubscribe();
+            }}
           >
-            按月付费
-          </button>
-          <button
-            type="button"
-            className={`psn-toggle-btn ${yearly ? 'active' : ''}`}
-            onClick={() => setYearly(true)}
-          >
-            按年付费
+            <TeamOutlined className="text-base" />
+            团队版
           </button>
         </div>
       </div>
-
-      {visible.length > 0 && (
-        <div className="flex justify-end mb-6 w-full">
-          <Button type="text" className="rounded-[10px] psn-team-btn border-0 h-9 text-sm" icon={<TeamOutlined />}>
-            团队版
-          </Button>
-        </div>
-      )}
 
       {loading ? (
         <div className="flex justify-center py-16">

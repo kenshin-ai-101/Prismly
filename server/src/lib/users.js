@@ -10,6 +10,7 @@ import { getDb, mutateDb } from './db.js';
 import { getUserById, mutateUsers } from './userStore.js';
 import { loadProjectSeed } from './seeds.js';
 import { normalizeStoredPassword, passwordMatches } from './password.js';
+import { getTeamStatusViewForUser } from './teamStatus.js';
 
 const LEVEL_NAMES = {
   0: '免费版',
@@ -25,6 +26,7 @@ function maskPhone(phone) {
 }
 
 export function toUserInfo(user) {
+  const teamRole = user.teamRole === 1 || user.teamRole === 2 ? user.teamRole : undefined;
   return {
     id: user.id,
     nickname: user.nickname,
@@ -37,6 +39,8 @@ export function toUserInfo(user) {
     teamScore: user.teamScore ?? 0,
     expiringScore7Days: user.expiringScore7Days ?? 0,
     teamId: user.teamId ?? null,
+    teamRole,
+    teamStatusView: getTeamStatusViewForUser(user),
     memberExpireAt: user.memberExpireAt ?? null,
     defaultFolderId: user.defaultFolderId ?? '',
     agreementFlags: user.agreementFlags ?? [],
@@ -101,9 +105,10 @@ export function findOrCreateUser({ account, password, nickname }) {
         avatar: '',
         level: 0,
         personalScore: 20,
-        teamScore: 50,
+        teamScore: 0,
         expiringScore7Days: 0,
-        teamId: 'team-demo',
+        teamId: null,
+        teamRole: undefined,
         memberExpireAt: null,
         agreementFlags: [],
         createdAt: new Date().toISOString(),

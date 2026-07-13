@@ -28,10 +28,12 @@ src/lib/auth.js: Bearer JWT 解析中间件
 src/lib/sessionStore.js: data/sessions.json 会话状态读写
 src/lib/userStore.js: data/users.json 用户注册/登录读写
 src/lib/db.js: data/db.json 业务数据读写（不含 users）
-src/lib/seeds.js: RECON/fixtures 种子数据加载
-src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子
-src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login（mock 验证码 123456）
-src/routes/user.js: /user/info、/team/*、/subscribe/*、/auth/logout
+src/lib/seeds.js: RECON/fixtures 种子加载；模板详情缺失时回源 skildart 并缓存至 RECON/network/fixtures
+src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；toUserInfo 含 teamRole
+src/lib/teams.js: 团队种子/成员/配额分配/流水/扣费/邀请；过期态 assertTeamActive 门禁（SOURCE: st API）
+src/lib/teamStatus.js: 订阅状态同步、expire 判定、subscribe 视图、filterActiveTeamPackages（SOURCE: DO/RO/Jg Phase B）
+src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
+src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅（SOURCE: st）
 src/routes/canvas.js: /canvas CRUD、模板、GET elements/connections、POST batch、POST /canvas/elements/image/parse
 src/routes/task.js: POST /task/batch、GET /task/:id（ImageParse 202 轮询 mock）
 src/routes/assets.js: /assets/upload/prepare|complete、/local-upload（COS proxy 代传）、/assets、/folders

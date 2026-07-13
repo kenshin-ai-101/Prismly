@@ -1,0 +1,37 @@
+{
+  "min_seats": 3,
+  "max_seats": 9,
+  "monthly": {
+    "price_per_seat": 99,
+    "original_price_per_seat": 199,
+    "credits_per_seat": 1000,
+    "banner_description": "适合轻量团队统一开通、付费、分配预算",
+    "benefit_groups": [
+      {
+        "sort": 0,
+        "items": [
+          { "sort": 0, "enabled": true, "label": "专属高速处理通道" },
+          { "sort": 1, "enabled": true, "label": "统一团队管理" },
+          { "sort": 2, "enabled": true, "label": "抢先体验所有 AI 新功能" }
+        ]
+      }
+    ]
+  },
+  "annual": {
+    "price_per_seat": 999,
+    "original_price_per_seat": 1999,
+    "credits_per_seat": 12000,
+    "banner_description": "年付更省，适合稳定协作团队",
+    "benefit_groups": [
+      {
+        "sort": 0,
+        "items": [
+          { "sort": 0, "enabled": true, "label": "专属高速处理通道" },
+          { "sort": 1, "enabled": true, "label": "统一团队管理" },
+          { "sort": 2, "enabled": true, "label": "抢先体验所有 AI 新功能" },
+          { "sort": 3, "enabled": true, "label": "年付积分一次性到账" }
+        ]
+      }
+    ]
+  }
+}

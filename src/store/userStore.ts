@@ -8,7 +8,7 @@
 import { create } from 'zustand';
 import { mockUserApi } from '@/services/mockUserApi';
 import { isAuthenticated } from '@/services/auth';
-import type { AccountDrawerTab, UserInfo } from '@/types';
+import type { AccountDrawerTab, TeamManageTab, UserInfo } from '@/types';
 
 interface UserState {
   user: UserInfo | null;
@@ -16,12 +16,22 @@ interface UserState {
   authenticated: boolean;
   subscribeOpen: boolean;
   accountTab: AccountDrawerTab | null;
+  teamManageOpen: boolean;
+  teamManageTab: TeamManageTab;
+  teamMyOpen: boolean;
+  teamSubscribeOpen: boolean;
   refreshUser: () => Promise<void>;
   logout: () => Promise<void>;
   openSubscribe: () => void;
   closeSubscribe: () => void;
   openAccount: (tab: AccountDrawerTab) => void;
   closeAccount: () => void;
+  openTeamManage: (tab?: TeamManageTab) => void;
+  closeTeamManage: () => void;
+  openTeamMy: () => void;
+  closeTeamMy: () => void;
+  openTeamSubscribe: () => void;
+  closeTeamSubscribe: () => void;
 }
 
 export const useUserStore = create<UserState>((set) => ({
@@ -30,6 +40,10 @@ export const useUserStore = create<UserState>((set) => ({
   authenticated: isAuthenticated(),
   subscribeOpen: false,
   accountTab: null,
+  teamManageOpen: false,
+  teamManageTab: 'account-overview',
+  teamMyOpen: false,
+  teamSubscribeOpen: false,
 
   refreshUser: async () => {
     if (!isAuthenticated()) {
@@ -49,11 +63,25 @@ export const useUserStore = create<UserState>((set) => ({
 
   logout: async () => {
     await mockUserApi.logout();
-    set({ user: null, authenticated: false, subscribeOpen: false, accountTab: null });
+    set({
+      user: null,
+      authenticated: false,
+      subscribeOpen: false,
+      accountTab: null,
+      teamManageOpen: false,
+      teamMyOpen: false,
+      teamSubscribeOpen: false,
+    });
   },
 
   openSubscribe: () => set({ subscribeOpen: true }),
   closeSubscribe: () => set({ subscribeOpen: false }),
   openAccount: (tab) => set({ accountTab: tab }),
   closeAccount: () => set({ accountTab: null }),
+  openTeamManage: (tab = 'account-overview') => set({ teamManageOpen: true, teamManageTab: tab }),
+  closeTeamManage: () => set({ teamManageOpen: false }),
+  openTeamMy: () => set({ teamMyOpen: true }),
+  closeTeamMy: () => set({ teamMyOpen: false }),
+  openTeamSubscribe: () => set({ teamSubscribeOpen: true }),
+  closeTeamSubscribe: () => set({ teamSubscribeOpen: false }),
 }));

@@ -6,3 +6,4 @@
  */
 
 export { userApi, mockUserApi } from '@/services/userApi';
+export { teamApi } from '@/services/teamApi';

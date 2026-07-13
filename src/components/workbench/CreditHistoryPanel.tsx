@@ -39,8 +39,11 @@ export function CreditHistoryPanel() {
   }, [search, load]);
 
   const columns = [
-    { title: '时间', dataIndex: 'created_at', key: 'time', width: 160, render: (v: string) => formatTime(v) },
-    { title: '消费类型', dataIndex: 'consume_type', key: 'type', width: 100 },
+    { title: '时间', dataIndex: 'created_at', key: 'time', width: 150, render: (v: string) => formatTime(v) },
+    { title: '成员', dataIndex: 'member_name', key: 'member', width: 96, ellipsis: true },
+    { title: '角色', dataIndex: 'member_role', key: 'role', width: 72 },
+    { title: '消费类型', dataIndex: 'consume_type', key: 'type', width: 96 },
+    { title: '额度来源', dataIndex: 'credit_scope', key: 'scope', width: 72 },
     { title: '来源配额包', dataIndex: 'package_name', key: 'pkg', ellipsis: true },
     {
       title: '扣减额度',
@@ -75,7 +78,7 @@ export function CreditHistoryPanel() {
               columns={columns}
               dataSource={records}
               pagination={{ pageSize: 10, showSizeChanger: false }}
-              scroll={{ x: 520 }}
+              scroll={{ x: 640 }}
             />
           )}
         </Spin>

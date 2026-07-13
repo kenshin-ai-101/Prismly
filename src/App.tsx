@@ -16,6 +16,7 @@ import { CanvasLayout } from '@/layouts/CanvasLayout';
 import LandingPage from '@/pages/landing/LandingPage';
 import WorkbenchPage from '@/pages/workbench/WorkbenchPage';
 import CanvasPage from '@/pages/canvas/CanvasPage';
+import { TeamInviteUrlCapture } from '@/components/workbench/team/TeamInviteCoordinator';
 
 const theme = {
   token: {
@@ -31,6 +32,7 @@ export default function App() {
     <ConfigProvider locale={zhCN} theme={theme}>
       <AntApp>
         <BrowserRouter>
+          <TeamInviteUrlCapture />
           <Routes>
             <Route
               element={

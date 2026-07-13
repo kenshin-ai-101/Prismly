@@ -12,7 +12,12 @@ import { isAuthenticated } from '@/services/auth';
 export function GuestOnly({ children }: { children: ReactNode }) {
   const location = useLocation();
   if (isAuthenticated()) {
-    const redirect = new URLSearchParams(location.search).get('redirect') || '/workbench';
+    const params = new URLSearchParams(location.search);
+    const team = params.get('team')?.trim();
+    if (team) {
+      return <Navigate to={`/workbench?team=${encodeURIComponent(team)}`} replace />;
+    }
+    const redirect = params.get('redirect') || '/workbench';
     return <Navigate to={redirect} replace />;
   }
   return children;

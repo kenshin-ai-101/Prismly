@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 antd、mockLibraryApi、useUserStore、LibraryAsset 类型
+ * [INPUT]: 依赖 antd、mockLibraryApi、useTeamContext、LibraryAsset 类型
  * [OUTPUT]: 对外提供 LibraryAssetsPanel 完整素材库浮层（SOURCE: _3）
  * [POS]: canvas 左侧工具栏「我的素材」Popover 内容，含标签筛选/网格/预览/应用
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { App, Button, Empty, Modal, Pagination, Spin, Tabs } from 'antd';
 import type { LibraryAsset } from '@/types';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
-import { useUserStore } from '@/store/userStore';
+import { useTeamContext } from '@/hooks/useTeamContext';
 
 interface LibraryAssetsPanelProps {
   onApply: (asset: LibraryAsset) => void | Promise<void>;
@@ -228,8 +228,7 @@ function LibraryTabBody({
 }
 
 export function LibraryAssetsPanel({ onApply }: LibraryAssetsPanelProps) {
-  const user = useUserStore((s) => s.user);
-  const inTeam = Boolean(user?.teamId) || (user?.teamScore ?? 0) > 0;
+  const { inTeam } = useTeamContext();
   const [showBanner, setShowBanner] = useState(() => {
     try {
       return localStorage.getItem('martskill_library_onboarding_dismissed') !== '1';

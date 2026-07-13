@@ -19,6 +19,10 @@ import { WorkbenchSidebar } from '@/components/workbench/WorkbenchSidebar';
 import { WorkbenchFooter } from '@/components/workbench/WorkbenchFooter';
 import { SubscribeModal } from '@/components/workbench/SubscribeModal';
 import { AccountDrawer } from '@/components/workbench/AccountDrawer';
+import { TeamManageDrawer } from '@/components/workbench/TeamManageDrawer';
+import { TeamMyDrawer } from '@/components/workbench/TeamMyDrawer';
+import { TeamInviteCoordinator } from '@/components/workbench/team/TeamInviteCoordinator';
+import { TeamSubscribeModal } from '@/components/workbench/TeamSubscribeModal';
 import { useUserStore } from '@/store/userStore';
 
 export interface WorkbenchActions {
@@ -49,6 +53,8 @@ export function WorkbenchLayout() {
   const location = useLocation();
   const isCanvas = location.pathname.startsWith('/canvas/');
   const refreshUser = useUserStore((s) => s.refreshUser);
+  const teamSubscribeOpen = useUserStore((s) => s.teamSubscribeOpen);
+  const closeTeamSubscribe = useUserStore((s) => s.closeTeamSubscribe);
   const [assetsHandler, setAssetsHandler] = useState<() => void>(() => noop);
   const [faqHandler, setFaqHandler] = useState<() => void>(() => noop);
   const [createHandler, setCreateHandler] = useState<() => void>(() => noop);
@@ -91,6 +97,10 @@ export function WorkbenchLayout() {
           <MobileBottomNav actions={actions} />
           <SubscribeModal />
           <AccountDrawer />
+          <TeamManageDrawer />
+          <TeamMyDrawer />
+          <TeamInviteCoordinator />
+          <TeamSubscribeModal open={teamSubscribeOpen} onClose={closeTeamSubscribe} />
         </div>
       </HandlersContext.Provider>
     </ActionsContext.Provider>

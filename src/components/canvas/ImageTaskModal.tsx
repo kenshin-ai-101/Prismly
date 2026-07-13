@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, ColorPicker, Input, Modal, Radio, Select, Upload, message } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
+import { CreditOutlinedIcon } from '@/components/shared/CreditIcons';
 import { useAssetUpload } from '@/hooks/useAssetUpload';
 import {
   ASPECT_RATIO_OPTIONS,
@@ -168,6 +169,7 @@ function SubmitFooter({
         loading={loading}
         disabled={disabled}
         className="image-task-generate-btn"
+        icon={<CreditOutlinedIcon className="block text-lg" />}
         onClick={onSubmit}
       >
         立即生成

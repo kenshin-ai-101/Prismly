@@ -134,6 +134,10 @@ export interface UserInfo {
   teamScore: number;
   expiringScore7Days: number;
   teamId: string | null;
+  /** 1=管理员 2=成员，仅 teamId 存在时有效（SOURCE: $a/LP） */
+  teamRole?: 1 | 2;
+  /** 团队订阅态：active/expired/disabled/dissolved（SOURCE: dC/DO/RO） */
+  teamStatusView?: 'active' | 'expired' | 'disabled' | 'dissolved' | null;
   memberExpireAt: string | null;
   /** 个人素材库默认目录，原站 gu 上传依赖 */
   defaultFolderId?: string;
@@ -168,6 +172,161 @@ export interface CreditConsumptionRecord {
   credit_scope: string;
   package_name: string;
   amount: number;
+}
+
+/** 团队配额包（SOURCE: YF/getOverview） */
+export interface TeamCreditPackage {
+  package_id: string;
+  credit_scope: string;
+  credit_scope_name: string;
+  package_name: string;
+  total_quota: number;
+  team_available_quota: number;
+  member_allocated_quota: number;
+  member_available_quota?: number;
+  effective_end_at: string;
+  purchased_at: string;
+}
+
+/** 团队成员（SOURCE: BF/listMembers） */
+export interface TeamMember {
+  id: string;
+  user_id: string;
+  role: 1 | 2;
+  real_name: string;
+  remaining_credit: number;
+  quota_detail_count: number;
+  nickname?: string;
+  avatar?: string;
+  username?: string;
+  phone?: string;
+  email?: string;
+  joinedAt?: string;
+}
+
+export interface TeamOverview {
+  team: {
+    name: string;
+    avatar: string;
+    max_members: number;
+    seats: number;
+    team_status_view: 'active' | 'expired' | 'disabled' | 'dissolved';
+  };
+  subscribe: { billing_cycle: number; seats: number; expire_at: string | null };
+  admin_profile: { avatar: string; nickname: string; username: string };
+  admin_self_preference: 1 | 2;
+  credit_summary: {
+    balance: number;
+    available_quota: number;
+    member_allocated_quota: number;
+    packages: TeamCreditPackage[];
+  };
+  member_summary: { total_members: number };
+}
+
+export interface MyTeamInfo {
+  team: {
+    name: string;
+    avatar: string;
+    team_status_view: string;
+    max_members: number;
+    seats: number;
+  };
+  admin_profile: { avatar: string; nickname: string; username: string };
+  my_role: 1 | 2;
+  credit_preference: 1 | 2;
+  my_packages: TeamCreditPackage[];
+  remaining_credit: number;
+  subscribe: { expire_at: string | null };
+}
+
+export interface TeamTransaction {
+  id: string;
+  team_id: string;
+  record_type: number;
+  record_type_name: string;
+  member_id: string;
+  member_name: string;
+  package_id: string;
+  package_name: string;
+  amount: number;
+  operator_name: string;
+  created_at: string;
+}
+
+export type TeamManageTab =
+  | 'account-overview'
+  | 'member-management'
+  | 'consumption-records'
+  | 'team-quota-pool'
+  | 'allocation-recycle-records'
+  | 'dissolve-team';
+
+/** 链接/账号邀请创建结果（SOURCE: fC/sendInvitation） */
+export interface TeamInvitationResult {
+  invite_code: string;
+  id?: string;
+  expires_at?: string;
+}
+
+/** 邀请详情（SOURCE: hme/getInviteDetail） */
+export interface TeamInviteDetail {
+  invite_code: string;
+  team_name: string;
+  inviter_nickname?: string;
+  admin_nickname?: string;
+  inviterNickname?: string;
+  adminNickname?: string;
+  admin_email?: string;
+  remark?: string;
+  expires_at?: string;
+  type?: 'link' | 'account';
+}
+
+/** 邀请列表项 */
+export interface TeamInvitation {
+  id: string;
+  invite_code: string;
+  type: 'link' | 'account';
+  remark: string;
+  status: 'pending' | 'accepted' | 'revoked' | 'expired';
+  target_account?: string | null;
+  target_nickname?: string;
+  created_at: string;
+  expires_at: string;
+}
+
+/** 团队版定价计划项（SOURCE: Jg/getPricing） */
+export interface TeamPricingPlan {
+  price_per_seat: number;
+  original_price_per_seat: number;
+  credits_per_seat: number;
+  banner_description: string;
+  benefit_groups?: Array<{
+    sort: number;
+    items: Array<{ sort: number; enabled: boolean; label: string }>;
+  }>;
+}
+
+export interface TeamPricing {
+  min_seats: number;
+  max_seats: number;
+  monthly: TeamPricingPlan;
+  annual: TeamPricingPlan;
+}
+
+export interface TeamSubscribeOrderResult {
+  order_id: string;
+  payment_url?: string;
+  qr_code_url?: string;
+  total_price: number;
+}
+
+export interface TeamOrderStatus {
+  order_id: string;
+  status: number;
+  kind: 'place' | 'renew';
+  team_id: string | null;
 }
 
 export type AccountDrawerTab =

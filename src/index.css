@@ -42,6 +42,74 @@
   padding: 0;
 }
 
+/* ── 用户头像菜单 Popover（SOURCE: MC/JF + user-menu-popover） ── */
+.user-menu-popover.ant-popover {
+  filter: none;
+}
+
+.user-menu-popover .ant-popover-container,
+.user-menu-popover__container {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.user-menu-popover .ant-popover-content {
+  padding: 0 !important;
+}
+
+.user-menu-panel {
+  width: 13.75rem;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--theme-bg-base);
+  color: var(--theme-text-base);
+  border: 1px solid var(--theme-border-base);
+  box-shadow: var(--shadow-ui-base);
+}
+
+.user-menu-item.ant-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  gap: 12px;
+  padding-inline: 8px;
+  border: none;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--theme-text-base);
+  box-shadow: none;
+}
+
+.user-menu-item.ant-btn:hover,
+.user-menu-item.ant-btn:focus-visible {
+  background: var(--theme-bg-gray) !important;
+  color: var(--theme-text-base) !important;
+}
+
+.user-menu-item.ant-btn .ant-btn-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+.user-menu-item__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--theme-text-color-2);
+  transition: color 0.2s;
+}
+
+.user-menu-item.ant-btn:hover .user-menu-item__icon,
+.user-menu-item.ant-btn:focus-visible .user-menu-item__icon {
+  color: var(--theme-text-base);
+}
+
 .credits-claim-popover {
   width: min(calc(100vw - 32px), 405px);
   margin-top: 8px;
@@ -335,22 +403,22 @@ body {
   }
 }
 
-/* ── 顶栏积分指示器（SOURCE: .points-indicator） ── */
-.points-indicator {
-  font-size: 14px;
-  height: 36px;
-  display: flex;
+/* ── 工作台顶栏积分按钮（SOURCE: gV header LC trigger） ── */
+.workbench-credits-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 4px;
-  cursor: pointer;
+  height: 36px;
   padding: 0 10px;
-  border-radius: 12px;
   border: none;
-  background: var(--theme-bg-gray);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--theme-text-base);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.points-indicator:hover {
+.workbench-credits-btn:hover {
   background: rgba(0, 0, 0, 0.06);
 }
 
@@ -369,6 +437,34 @@ body {
   flex-direction: column;
   align-items: center;
   margin-bottom: 24px;
+}
+
+.psn-title-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.psn-team-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--theme-light-green);
+  color: var(--theme-green);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.psn-team-btn:hover {
+  opacity: 0.88;
 }
 
 .psn-title {

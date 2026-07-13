@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 modelApi、modelParams、modelPricing、PromptParamsPopover、canvasElementsApi
+ * [INPUT]: 依赖 modelApi、modelParams、modelPricing、PromptParamsPopover、canvasElementsApi、useCreditCharge
  * [OUTPUT]: 对外提供 NodePromptPanel（完整提示词生成面板）
  * [POS]: canvas 节点底部 prompt-textarea，对齐原站 Vq 简化可演示版
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,7 +7,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { App, Button, Input, Select } from 'antd';
-import { SendOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { CreditFilledIcon } from '@/components/shared/CreditIcons';
+import { IconPromptSubmit } from '@/components/canvas/CanvasToolbarIcons';
 import { modelApi } from '@/services/modelApi';
 import { canvasElementsApi } from '@/services/canvasElementsApi';
 import type { CanvasModelRecord, NodeGenerateSettings } from '@/types/canvasModels';
@@ -18,6 +19,7 @@ import {
 } from '@/utils/modelParams';
 import { calculateModelCost } from '@/utils/modelPricing';
 import { PromptParamsPopover } from '@/components/canvas/PromptParamsPopover';
+import { useCreditCharge } from '@/contexts/CreditChargeContext';
 
 const { TextArea } = Input;
 
@@ -43,6 +45,7 @@ export function NodePromptPanel({
   onSettingsChange,
 }: NodePromptPanelProps) {
   const { message } = App.useApp();
+  const { chargeCredits } = useCreditCharge();
   const [models, setModels] = useState<CanvasModelRecord[]>([]);
   const [loadingModels, setLoadingModels] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -176,6 +179,11 @@ export function NodePromptPanel({
     }
     onPromptChange(text);
     persistSettings({});
+
+    const consumeType = mediaType === 'image' ? '图片生成' : '视频生成';
+    const paid = await chargeCredits(cost, consumeType);
+    if (!paid) return;
+
     setGenerating(true);
     try {
       const body = {
@@ -246,14 +254,18 @@ export function NodePromptPanel({
 
         <div className="node-prompt-toolbar-right">
           <div className="node-prompt-cost" aria-label="预计消耗积分">
-            <ThunderboltOutlined className="node-prompt-cost-icon" />
+            <CreditFilledIcon className="node-prompt-cost-icon" />
             <span className="node-prompt-cost-value">{cost}</span>
           </div>
           <Button
             aria-label="提示词提交按钮"
             type="primary"
             className="node-prompt-submit-btn"
-            icon={<SendOutlined />}
+            icon={
+              <IconPromptSubmit
+                className={`text-base flex ${!draft.trim() || generating ? 'text-zinc-400' : 'text-white'}`}
+              />
+            }
             loading={generating}
             disabled={!draft.trim() || generating}
             onClick={() => void handleGenerate()}

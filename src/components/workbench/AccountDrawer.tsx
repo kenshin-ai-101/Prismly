@@ -7,12 +7,11 @@
 
 import type { ReactNode } from 'react';
 import { Drawer } from 'antd';
+import { ShoppingOutlined, UserOutlined } from '@ant-design/icons';
 import {
-  CreditCardOutlined,
-  FileTextOutlined,
-  ShoppingOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
+  CreditHistoryIcon,
+  CreditPackAddonIcon,
+} from '@/components/shared/CreditIcons';
 import { useUserStore } from '@/store/userStore';
 import type { AccountDrawerTab } from '@/types';
 import { ProfilePanel } from '@/components/workbench/ProfilePanel';
@@ -21,9 +20,9 @@ import { OrdersPanel } from '@/components/workbench/OrdersPanel';
 
 const NAV: Array<{ id: AccountDrawerTab; title: string; icon: ReactNode; memberOnly?: boolean }> = [
   { id: 'profile', title: '个人中心', icon: <UserOutlined className="text-xl" /> },
-  { id: 'my-credit-package', title: '积分记录', icon: <FileTextOutlined className="text-xl" /> },
+  { id: 'my-credit-package', title: '积分记录', icon: <CreditHistoryIcon className="text-xl" /> },
   { id: 'my-orders', title: '我的订单', icon: <ShoppingOutlined className="text-xl" /> },
-  { id: 'credit-pack-addon', title: '积分加购', icon: <CreditCardOutlined className="text-xl" />, memberOnly: true },
+  { id: 'credit-pack-addon', title: '积分加购', icon: <CreditPackAddonIcon className="text-xl" />, memberOnly: true },
 ];
 
 export function AccountDrawer() {

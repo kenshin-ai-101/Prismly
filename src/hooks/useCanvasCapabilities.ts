@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 antd App、mockCanvasElementsApi、CanvasUploadContext、useImageTaskModal
+ * [INPUT]: 依赖 antd App、mockCanvasElementsApi、CanvasUploadContext、useCreditCharge、toolCreditCost
  * [OUTPUT]: 对外提供 useCanvasCapabilities（节点 AI 工具 handler + 下载/裁剪状态）
  * [POS]: canvas 图片节点能力中枢，对齐原站 One hook
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -20,7 +20,9 @@ import type {
   ProductColorPayload,
 } from '@/types/canvasTools';
 import type { CanvasNodeActionsValue } from '@/contexts/CanvasNodeActionsContext';
+import { useCreditCharge } from '@/contexts/CreditChargeContext';
 import { IMAGE_CROP_FEATURE_KEY } from '@/constants/canvasTools';
+import { getDirectToolCost, getToolConsumeLabel, getToolSubmitCost } from '@/utils/toolCreditCost';
 
 interface UseCanvasCapabilitiesOptions {
   openTaskModal: (nodeId: string, imageUrl: string, nodeLabel: string, tool: ModalImageToolKey) => void;
@@ -38,6 +40,7 @@ export function useCanvasCapabilities({
   swapImage,
 }: UseCanvasCapabilitiesOptions) {
   const { message } = App.useApp();
+  const { chargeCredits } = useCreditCharge();
   const [loadingKeys, setLoadingKeys] = useState<Set<string>>(() => new Set());
   const [cropFeatureNew, setCropFeatureNew] = useState(
     () => localStorage.getItem(IMAGE_CROP_FEATURE_KEY) !== 'true',
@@ -70,6 +73,11 @@ export function useCanvasCapabilities({
 
   const runDirectTool = useCallback(
     async (nodeId: string, imageUrl: string, tool: 'matting' | 'optimize') => {
+      const cost = getDirectToolCost(tool);
+      const consumeType = tool === 'matting' ? '抠图' : 'AI 精修';
+      const paid = await chargeCredits(cost, consumeType);
+      if (!paid) return;
+
       setLoading(nodeId, tool, true);
       try {
         const api = tool === 'matting' ? mockCanvasElementsApi.matting : mockCanvasElementsApi.optimize;
@@ -81,11 +89,15 @@ export function useCanvasCapabilities({
         setLoading(nodeId, tool, false);
       }
     },
-    [message, setLoading],
+    [chargeCredits, message, setLoading],
   );
 
   const submitTaskModal = useCallback(
     async (nodeId: string, imageUrl: string, payload: ImageToolSubmitPayload) => {
+      const cost = getToolSubmitCost(payload);
+      const paid = await chargeCredits(cost, getToolConsumeLabel(payload));
+      if (!paid) return { success: false, message: '积分不足' };
+
       const bodyBase = { elementId: nodeId, images: [imageUrl] };
       switch (payload.tool) {
         case 'productColor': {
@@ -137,7 +149,7 @@ export function useCanvasCapabilities({
           return { success: false, message: '未知工具' };
       }
     },
-    [],
+    [chargeCredits],
   );
 
   const markCropFeatureViewed = useCallback(() => {

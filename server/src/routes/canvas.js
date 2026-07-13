@@ -262,7 +262,7 @@ canvasRouter.get(
   '/canvas/templates/public/:id',
   optionalAuth,
   asyncHandler(async (req, res) => {
-    const detail = loadTemplateDetail(req.params.id);
+    const detail = await loadTemplateDetail(req.params.id);
     if (!detail) return res.json(fail('模板不存在', 404));
     res.json(ok(detail));
   }),

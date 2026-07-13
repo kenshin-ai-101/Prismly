@@ -1,22 +1,57 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、users、db
- * [OUTPUT]: 对外提供 userRouter（/user/info、/user/update、/team/*）
- * [POS]: server 用户域路由，对齐原站用户资料与积分偏好 API
+ * [OUTPUT]: 对外提供 userRouter（/user/info、/user/update）、subscribeRouter（套餐列表/下单 mock）
+ * [POS]: server 用户域路由；subscribe 套餐优先读 RECON network fixture 并对齐 features 字段
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { Router } from 'express';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired, revokeAccessToken } from '../lib/auth.js';
+import { loadFixture, loadNetworkFixture } from '../lib/seeds.js';
 import {
   toUserInfo,
-  getUserCreditPref,
-  setUserCreditPref,
   getUserOrders,
   addUserOrder,
   updateUser,
 } from '../lib/users.js';
-import { loadFixture } from '../lib/seeds.js';
+
+/** 对齐原站 /subscribe/package/client/list 字段，兼容 benefit_groups → features */
+function normalizeSubscriptionPackage(raw) {
+  if (raw.features?.length) return raw;
+
+  const features = (raw.benefit_groups ?? [])
+    .slice()
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .flatMap((group) =>
+      (group.items ?? [])
+        .filter((item) => item.enabled !== false)
+        .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+        .map((item) => item.label),
+    );
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    banner_description: raw.banner_description ?? raw.description ?? '',
+    price: raw.price,
+    original_price: raw.original_price,
+    duration_days: raw.duration_days,
+    type: raw.type,
+    level: raw.level,
+    recommend: raw.recommend ?? 0,
+    monthly_credits: raw.score ?? raw.monthly_credits ?? 0,
+    features: features.length > 0 ? features : [raw.description].filter(Boolean),
+  };
+}
+
+function loadSubscriptionPackages() {
+  const network = loadNetworkFixture('api-subscribe-package-client-list-0c27ac12ee.json');
+  if (network?.data?.length) {
+    return network.data.map(normalizeSubscriptionPackage);
+  }
+  return (loadFixture('subscription-packages.json').packages ?? []).map(normalizeSubscriptionPackage);
+}
 
 export const userRouter = Router();
 
@@ -37,48 +72,6 @@ userRouter.put(
       nickname: nickname?.trim() || req.user.nickname,
     });
     res.json(ok(toUserInfo(user)));
-  }),
-);
-
-userRouter.get(
-  '/team/my/credit-status',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    res.json(
-      ok({
-        in_team: !!req.user.teamId,
-        credit_preference: getUserCreditPref(req.user.id),
-      }),
-    );
-  }),
-);
-
-userRouter.put(
-  '/team/my/preference',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    const pref = Number(req.body?.credit_preference ?? req.body?.preference);
-    if (pref !== 1 && pref !== 2) return res.json(fail('无效的积分偏好', 400));
-    setUserCreditPref(req.user.id, pref);
-    res.json(ok({ credit_preference: pref }));
-  }),
-);
-
-userRouter.get(
-  '/team/credit/consumption',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    const search = String(req.query.search ?? '').trim().toLowerCase();
-    let records = loadFixture('credit-consumption.json').records ?? [];
-    if (search) {
-      records = records.filter(
-        (r) =>
-          r.member_name?.toLowerCase().includes(search) ||
-          r.member_account?.toLowerCase().includes(search) ||
-          r.consume_type?.toLowerCase().includes(search),
-      );
-    }
-    res.json(ok({ data: records, total: records.length }));
   }),
 );
 
@@ -105,8 +98,7 @@ export const subscribeRouter = Router();
 subscribeRouter.get(
   '/subscribe/package/client/list',
   asyncHandler(async (_req, res) => {
-    const packages = loadFixture('subscription-packages.json').packages ?? [];
-    res.json(ok(packages));
+    res.json(ok(loadSubscriptionPackages()));
   }),
 );
 
@@ -115,7 +107,7 @@ subscribeRouter.post(
   authRequired,
   asyncHandler(async (req, res) => {
     const packageId = String(req.query.packageId ?? req.body?.packageId ?? '');
-    const packages = loadFixture('subscription-packages.json').packages ?? [];
+    const packages = loadSubscriptionPackages();
     const pkg = packages.find((p) => p.id === packageId);
     if (!pkg) return res.json(fail('套餐不存在', 404));
     const orderId = `order-${Date.now()}`;
@@ -134,7 +126,7 @@ subscribeRouter.post(
   authRequired,
   asyncHandler(async (req, res) => {
     const packageId = String(req.body?.packageId ?? req.query?.packageId ?? '');
-    const packages = loadFixture('subscription-packages.json').packages ?? [];
+    const packages = loadSubscriptionPackages();
     const pkg = packages.find((p) => p.id === packageId);
     if (!pkg) return res.json(fail('套餐不存在', 404));
 

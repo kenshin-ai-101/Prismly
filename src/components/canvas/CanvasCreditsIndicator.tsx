@@ -5,7 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { ThunderboltOutlined } from '@ant-design/icons';
+import { CreditFilledIcon } from '@/components/shared/CreditIcons';
 import { CreditsPopover } from '@/components/workbench/CreditsPopover';
 import { useUserStore } from '@/store/userStore';
 
@@ -16,7 +16,7 @@ export function CanvasCreditsIndicator() {
   return (
     <CreditsPopover>
       <div className="points-indicator">
-        <ThunderboltOutlined className="flex text-base text-[var(--theme-light-green)]" />
+        <CreditFilledIcon className="flex text-base text-[var(--theme-light-green)]" />
         <span className="text-[var(--theme-text-base)] tabular-nums font-medium">{score}</span>
       </div>
     </CreditsPopover>

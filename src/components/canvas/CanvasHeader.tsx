@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react-router-dom、antd Input、CreditsPopover、UserMenuPopover、useIsMobile
  * [OUTPUT]: 对外提供 CanvasHeader 画布顶栏
- * [POS]: canvas 页顶部导航，对应原站 zie（返回+可编辑名称+积分+Agent 切换）
+ * [POS]: canvas 页顶部导航，对应原站 zie（返回+可编辑名称+积分+Agent 切换+个人资料）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -104,7 +104,6 @@ export function CanvasHeader({
       </div>
 
       <div className="flex items-center gap-2">
-        <UserMenuPopover />
         <CanvasCreditsIndicator />
         {!isMobile && (
           <Button
@@ -116,6 +115,7 @@ export function CanvasHeader({
             {agentFullscreen ? '打开画布' : '关闭画布'}
           </Button>
         )}
+        <UserMenuPopover />
       </div>
     </div>
   );
