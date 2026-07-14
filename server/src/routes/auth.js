@@ -1,20 +1,14 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、users、accountAuth
- * [OUTPUT]: 对外提供 authRouter（登录/发码/忘记密码/重置密码/Google OAuth）
- * [POS]: server 鉴权路由；对齐 bundle An.login* /forgot /reset /oauth/google
+ * [INPUT]: 依赖 express、envelope、auth、users
+ * [OUTPUT]: 对外提供 authRouter（/code、/user/code/login、/user/login、/user/wechat/login）
+ * [POS]: server 鉴权路由，mock 短信/邮箱验证，登录后签发 Bearer token
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { Router } from 'express';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
-import { createAccessToken, authRequired } from '../lib/auth.js';
+import { createAccessToken } from '../lib/auth.js';
 import { findOrCreateUser } from '../lib/users.js';
-import {
-  verifyForgotCode,
-  resetPasswordByToken,
-  resetPassword,
-  googleLogin,
-} from '../lib/accountAuth.js';
 
 export const authRouter = Router();
 
@@ -90,55 +84,5 @@ authRouter.post(
     const account = code?.trim() ? `wx_${code.trim()}` : `wx_demo_${Date.now()}`;
     const user = findOrCreateUser({ account, nickname: '微信用户' });
     loginSuccess(res, user);
-  }),
-);
-
-/** POST /forgot/verify — 校验忘记密码验证码，返回 resetToken */
-authRouter.post(
-  '/forgot/verify',
-  asyncHandler(async (req, res) => {
-    try {
-      res.json(ok(verifyForgotCode(req.body ?? {})));
-    } catch (e) {
-      res.json(fail(e.message, e.code ?? 400));
-    }
-  }),
-);
-
-/** POST /forgot/reset — 凭 resetToken 设置新密码（MD5） */
-authRouter.post(
-  '/forgot/reset',
-  asyncHandler(async (req, res) => {
-    try {
-      res.json(ok(resetPasswordByToken(req.body ?? {})));
-    } catch (e) {
-      res.json(fail(e.message, e.code ?? 400));
-    }
-  }),
-);
-
-/** POST /reset — 登录态改密 / 首次设密 */
-authRouter.post(
-  '/reset',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    try {
-      res.json(ok(resetPassword(req.user.id, req.body ?? {})));
-    } catch (e) {
-      res.json(fail(e.message, e.code ?? 400));
-    }
-  }),
-);
-
-/** POST /oauth/google/login — Google OAuth mock */
-authRouter.post(
-  '/oauth/google/login',
-  asyncHandler(async (req, res) => {
-    try {
-      const data = googleLogin(req.body ?? {});
-      res.json(ok({ accessToken: data.accessToken }));
-    } catch (e) {
-      res.json(fail(e.message, e.code ?? 400));
-    }
   }),
 );

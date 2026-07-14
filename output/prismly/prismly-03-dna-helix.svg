@@ -1,0 +1,31 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - DNA Helix</title>
+  <desc>双螺旋DNA，Canvas×Agent双核的完美象征</desc>
+  <defs>
+    <linearGradient id="dh-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="100%" stop-color="#32e296"/>
+    </linearGradient>
+    <linearGradient id="dh-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#51fcb2"/>
+    </linearGradient>
+  </defs>
+  <!-- 螺旋线1 -->
+  <path d="M 30,15 Q 70,25 50,50 Q 30,75 70,85" fill="none" stroke="url(#dh-1)" stroke-width="3" stroke-linecap="round"/>
+  <!-- 螺旋线2 -->
+  <path d="M 70,15 Q 30,25 50,50 Q 70,75 30,85" fill="none" stroke="url(#dh-2)" stroke-width="3" stroke-linecap="round"/>
+  <!-- 连接横杆 -->
+  <line x1="38" y1="25" x2="62" y2="25" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+  <line x1="35" y1="38" x2="65" y2="38" stroke="#32e296" stroke-width="2" stroke-linecap="round"/>
+  <line x1="50" y1="50" x2="50" y2="50" stroke="#fefefe" stroke-width="3" stroke-linecap="round"/>
+  <line x1="35" y1="62" x2="65" y2="62" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" y1="75" x2="62" y2="75" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+  <!-- 节点球 -->
+  <circle cx="30" cy="15" r="5" fill="url(#dh-1)"/>
+  <circle cx="70" cy="15" r="5" fill="url(#dh-2)"/>
+  <circle cx="50" cy="50" r="7" fill="#fefefe" stroke="url(#dh-1)" stroke-width="2"/>
+  <circle cx="50" cy="50" r="3" fill="#51fcb2"/>
+  <circle cx="30" cy="85" r="5" fill="url(#dh-1)"/>
+  <circle cx="70" cy="85" r="5" fill="url(#dh-2)"/>
+</svg>

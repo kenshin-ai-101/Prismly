@@ -1,15 +1,27 @@
 /**
  * [INPUT]: 无外部依赖
  * [OUTPUT]: 对外提供 getToken/setToken/clearAuth/isAuthenticated/mockLogin/mockLogout
- * [POS]: 本地演示鉴权层，对齐原站 token cookie 门禁（/workbench 需登录，/ 未登录展示 landing）
+ * [POS]: 本地鉴权门禁；仅承认服务端 JWT，拒绝历史 mock-* 伪 token
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 const TOKEN_KEY = 'martskill_token';
 
+/** 历史 mockLogin 残留；服务端不认，会让 RequireAuth 放行却 API 全 401 */
+function isValidAccessToken(token: string | null | undefined): token is string {
+  if (!token?.trim()) return false;
+  if (token.startsWith('mock-')) return false;
+  return true;
+}
+
 export function getToken(): string | null {
   try {
-    return localStorage.getItem(TOKEN_KEY);
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!isValidAccessToken(token)) {
+      if (token) clearAuth();
+      return null;
+    }
+    return token;
   } catch {
     return null;
   }
@@ -33,6 +45,7 @@ export function mockLogout() {
   clearAuth();
 }
 
+/** @deprecated 伪 token 无法调通 /api；请走 authApi 真实登录 */
 export function mockLogin() {
-  setToken(`mock-${Date.now()}`);
+  clearAuth();
 }

@@ -17,23 +17,6 @@ const EMPTY_DB = {
   assets: {},
   folders: {},
   orders: {},
-  /** 个人订阅 pending/paid 订单（轮询 status 履约） */
-  subscribeOrders: [],
-  /** 用户积分卡包 userId → packages[] */
-  creditPackages: {},
-  /** 兑换码使用记录 userId → { usedCodes, activePack } */
-  redeems: {},
-  /** 积分加购订单 */
-  creditAddonOrders: [],
-  /** 忘记密码 resetToken */
-  resetTokens: {},
-  /** 绑定手机验证码 */
-  phoneBindCodes: {},
-  /** 站内信 */
-  siteMessages: {},
-  /** 主体（Subjects）资产与创建任务 */
-  subjects: {},
-  subjectTasks: {},
   creditPrefs: {},
   pendingUploads: {},
   teamAssets: [],

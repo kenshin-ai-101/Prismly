@@ -114,8 +114,6 @@ export interface LibraryAsset {
   isTeamShared?: boolean;
   /** 团队素材是否由当前用户共享 */
   isMine?: boolean;
-  /** 来自团队共享列表时，import-to-canvas 传 fromTeam */
-  fromTeam?: boolean;
 }
 
 export interface LibraryAssetTag {

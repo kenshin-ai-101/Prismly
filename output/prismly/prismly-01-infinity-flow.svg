@@ -1,0 +1,19 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Infinity Flow</title>
+  <desc>无限循环流，象征持续不断的创意产线</desc>
+  <defs>
+    <linearGradient id="if-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="50%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#51fcb2"/>
+    </linearGradient>
+  </defs>
+  <!-- 无限符号主体 -->
+  <path d="M 25,50 C 25,35 35,35 50,35 C 65,35 75,35 75,50 C 75,65 65,65 50,65 C 35,65 25,65 25,50 C 25,35 15,35 15,50 C 15,65 25,65 25,50" fill="none" stroke="url(#if-grad)" stroke-width="4" stroke-linecap="round"/>
+  <!-- 中心节点 -->
+  <circle cx="50" cy="50" r="6" fill="#fefefe" stroke="url(#if-grad)" stroke-width="2.5"/>
+  <circle cx="50" cy="50" r="2.5" fill="#51fcb2"/>
+  <!-- 两侧节点 -->
+  <circle cx="25" cy="50" r="4" fill="#51fcb2" opacity="0.6"/>
+  <circle cx="75" cy="50" r="4" fill="#32e296" opacity="0.6"/>
+</svg>

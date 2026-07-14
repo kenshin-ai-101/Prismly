@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 db.assets/folders/teamAssetShares、resolveMediaUrl、uuid、userStore
- * [OUTPUT]: 对外提供素材/文件夹 CRUD、import/collect、ensureBoundFolderForCanvas、purgeCanvasBoundFolder
- * [POS]: server 素材域 store，对齐原站 Vn + Kl；画布绑定夹创建/永久删除级联销毁成对
+ * [INPUT]: 依赖 db.assets/folders/teamAssetShares、resolveMediaUrl、uuid
+ * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect 领域逻辑
+ * [POS]: server 素材域 store，对齐原站 Vn + Kl API 契约
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -207,7 +207,15 @@ export function collectAssetToLibrary(db, userId, assetId, { targetFolderId, tag
   return toAssetRecord(asset);
 }
 
-function toImportCanvasPayload(record) {
+/** POST /assets/:id/import-to-canvas */
+export function importAssetToCanvas(db, userId, assetId, { fromTeam } = {}) {
+  let record;
+  if (fromTeam) {
+    record = ensureTeamShares(db).find((s) => s.assetId === String(assetId));
+  } else {
+    record = findUserAsset(db, userId, assetId);
+  }
+  if (!record) throw new Error('素材不存在');
   return {
     id: record.id ?? record.assetId,
     fileName: record.fileName,
@@ -215,54 +223,6 @@ function toImportCanvasPayload(record) {
     mimeType: record.mimeType,
     fileSize: record.fileSize ?? 0,
   };
-}
-
-/**
- * POST /assets/:id/import-to-canvas — SOURCE: Vn.importToCanvas
- * 传入 canvasFolderId 时 clone 入画布绑定夹；源已在该夹则直接返回，避免重复副本。
- */
-export function importAssetToCanvas(
-  db,
-  userId,
-  assetId,
-  { canvasFolderId, fromTeam } = {},
-) {
-  const targetFolderId = String(canvasFolderId ?? '').trim();
-  if (!targetFolderId) {
-    throw new Error('缺少 canvasFolderId');
-  }
-  const folder = db.folders?.[targetFolderId];
-  if (!folder || folder.userId !== userId) {
-    throw new Error('画布素材文件夹无效');
-  }
-
-  let source;
-  if (fromTeam) {
-    source = ensureTeamShares(db).find((s) => s.assetId === String(assetId));
-    if (!source) throw new Error('团队素材不存在');
-  } else {
-    source = findUserAsset(db, userId, assetId);
-    if (!source) throw new Error('素材不存在');
-  }
-
-  // 已在绑定夹内的个人素材：直接复用，无需再 clone
-  if (
-    !fromTeam &&
-    source.userId === userId &&
-    String(source.folderId ?? '') === targetFolderId
-  ) {
-    return toImportCanvasPayload(source);
-  }
-
-  const cloned = cloneAssetRecord(source, userId, targetFolderId, {
-    fileName: source.fileName,
-    tag: source.tag ?? 'other',
-    // 保留来源线索，便于排查；不对前端契约暴露必需字段
-    importedFrom: String(source.id ?? source.assetId ?? assetId),
-    importedFromTeam: !!fromTeam,
-  });
-  ensureUserAssets(db, userId).unshift(cloned);
-  return toImportCanvasPayload(cloned);
 }
 
 /** GET /assets/team-shares */
@@ -415,7 +375,7 @@ export function listFoldersWithLatestAssets(db, userId, query = {}) {
 }
 
 /** POST /folders */
-export function createFolder(db, userId, { name, parentId, canvasId } = {}) {
+export function createFolder(db, userId, { name, parentId } = {}) {
   const folderName = String(name ?? '').trim();
   if (!folderName) throw new Error('文件夹名称不能为空');
 
@@ -429,88 +389,9 @@ export function createFolder(db, userId, { name, parentId, canvasId } = {}) {
     createdAt: now,
     updatedAt: now,
   };
-  if (canvasId) folder.canvasId = String(canvasId);
   if (!db.folders) db.folders = {};
   db.folders[id] = folder;
   return folder;
-}
-
-/**
- * GET /canvas/:id/folder — 懒创建并绑定画布素材文件夹（SOURCE: Bs.getBoundFolder）
- * data 至少含 id，供前端注入 canvasFolderId。
- * @param {Record<string, unknown>} db
- * @param {string} userId
- * @param {{ id: string, name?: string, folderId?: string }} project 会就地写入 folderId
- */
-export function ensureBoundFolderForCanvas(db, userId, project) {
-  if (!db.folders) db.folders = {};
-
-  const toRecord = (folder) => ({
-    ...folder,
-    parentId: String(folder.parentId ?? ''),
-  });
-
-  const boundId = project.folderId ? String(project.folderId) : '';
-  if (boundId && db.folders[boundId]?.userId === userId) {
-    return toRecord(db.folders[boundId]);
-  }
-
-  const byCanvas = Object.values(db.folders).find(
-    (f) => f.userId === userId && String(f.canvasId ?? '') === String(project.id),
-  );
-  if (byCanvas) {
-    project.folderId = byCanvas.id;
-    return toRecord(byCanvas);
-  }
-
-  const folder = createFolder(db, userId, {
-    name: String(project.name ?? '').trim() || '画布素材',
-    canvasId: project.id,
-  });
-  project.folderId = folder.id;
-  return toRecord(folder);
-}
-
-/**
- * 永久删除画布时级联清理绑定夹及其素材副本（软删/恢复不触发）
- * 绝不触碰用户 defaultFolderId。
- * @returns {{ folderId: string | null, deletedAssets: number }}
- */
-export function purgeCanvasBoundFolder(db, userId, project) {
-  if (!project?.id) return { folderId: null, deletedAssets: 0 };
-  if (!db.folders) db.folders = {};
-
-  const user = getUserById(userId);
-  const defaultFolderId = user?.defaultFolderId ? String(user.defaultFolderId) : '';
-
-  let folderId = project.folderId ? String(project.folderId) : '';
-  let folder = folderId ? db.folders[folderId] : null;
-
-  if (!folder || folder.userId !== userId) {
-    folder = Object.values(db.folders).find(
-      (f) => f.userId === userId && String(f.canvasId ?? '') === String(project.id),
-    );
-    folderId = folder?.id ? String(folder.id) : '';
-  }
-
-  if (!folder || folder.userId !== userId || !folderId) {
-    return { folderId: null, deletedAssets: 0 };
-  }
-  // 安全阀：禁止误删个人默认素材夹
-  if (defaultFolderId && folderId === defaultFolderId) {
-    return { folderId: null, deletedAssets: 0 };
-  }
-
-  const assets = ensureUserAssets(db, userId);
-  let deletedAssets = 0;
-  for (let i = assets.length - 1; i >= 0; i -= 1) {
-    if (String(assets[i].folderId ?? '') === folderId) {
-      assets.splice(i, 1);
-      deletedAssets += 1;
-    }
-  }
-  delete db.folders[folderId];
-  return { folderId, deletedAssets };
 }
 
 /** PUT /folders/:id */

@@ -7,7 +7,7 @@
 
 import { create } from 'zustand';
 import { mockUserApi } from '@/services/mockUserApi';
-import { isAuthenticated } from '@/services/auth';
+import { clearAuth, isAuthenticated } from '@/services/auth';
 import type { AccountDrawerTab, TeamManageTab, UserInfo } from '@/types';
 
 interface UserState {
@@ -55,6 +55,8 @@ export const useUserStore = create<UserState>((set) => ({
       const user = await mockUserApi.getUserInfo();
       set({ user, authenticated: true });
     } catch {
+      // 失效 token 须清掉，否则 RequireAuth 仍放行、创建画布等 API 全挂
+      clearAuth();
       set({ user: null, authenticated: false });
     } finally {
       set({ loading: false });

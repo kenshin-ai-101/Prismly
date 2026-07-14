@@ -1,0 +1,23 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Asterisk Star</title>
+  <desc>星号矩阵，多维能力的无限可能</desc>
+  <defs>
+    <linearGradient id="as-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="50%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- 中心星 -->
+  <polygon points="50,20 54,38 72,38 58,50 64,68 50,58 36,68 42,50 28,38 46,38" fill="url(#as-grad)"/>
+  <!-- 周围小星 -->
+  <polygon points="20,25 23,35 33,35 25,41 28,51 20,45 12,51 15,41 7,35 17,35" fill="#51fcb2" opacity="0.6"/>
+  <polygon points="80,25 83,35 93,35 85,41 88,51 80,45 72,51 75,41 67,35 77,35" fill="#32e296" opacity="0.6"/>
+  <polygon points="20,75 23,85 33,85 25,91 28,101 20,95 12,101 15,91 7,85 17,85" fill="#6366f1" opacity="0.6"/>
+  <polygon points="80,75 83,85 93,85 85,91 88,101 80,95 72,101 75,91 67,85 77,85" fill="#51fcb2" opacity="0.6"/>
+  <!-- 连接线 -->
+  <line x1="28" y1="38" x2="42" y2="42" stroke="url(#as-grad)" stroke-width="1" opacity="0.4"/>
+  <line x1="72" y1="38" x2="58" y2="42" stroke="url(#as-grad)" stroke-width="1" opacity="0.4"/>
+  <line x1="28" y1="68" x2="42" y2="58" stroke="url(#as-grad)" stroke-width="1" opacity="0.4"/>
+  <line x1="72" y1="68" x2="58" y2="58" stroke="url(#as-grad)" stroke-width="1" opacity="0.4"/>
+</svg>

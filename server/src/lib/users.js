@@ -36,14 +36,7 @@ export function toUserInfo(user) {
     teamStatusView: getTeamStatusViewForUser(user),
     memberExpireAt: user.memberExpireAt ?? null,
     defaultFolderId: user.defaultFolderId ?? '',
-    agreementFlags: (() => {
-      const f = user.agreementFlags;
-      if (typeof f === 'number') return f;
-      if (Array.isArray(f)) return f.reduce((a, v) => a | (Number(v) || 0), 0);
-      return 0;
-    })(),
-    wechatBound: Boolean(user.wechatBound),
-    onboardingCompleted: Boolean(user.onboardingCompleted),
+    agreementFlags: user.agreementFlags ?? [],
   };
 }
 
@@ -110,7 +103,7 @@ export function findOrCreateUser({ account, password, nickname }) {
         teamId: null,
         teamRole: undefined,
         memberExpireAt: null,
-        agreementFlags: 0,
+        agreementFlags: [],
         createdAt: new Date().toISOString(),
       };
       store.users[id] = existing;

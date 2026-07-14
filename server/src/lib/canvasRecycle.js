@@ -1,11 +1,9 @@
 /**
- * [INPUT]: 依赖 db.projects/canvasElements/canvasConnections、purgeCanvasBoundFolder
+ * [INPUT]: 依赖 db.projects、db.canvasElements、db.canvasConnections
  * [OUTPUT]: 对外提供 softDeleteProjects、listRecycleBin、restoreProjects、permanentlyDeleteProjects
- * [POS]: 画布项目回收站，对齐原站 Dj；永久删除时级联清绑定夹副本
+ * [POS]: 画布项目回收站，对齐原站 Dj（list / restore / permanently）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-
-import { purgeCanvasBoundFolder } from './assetStore.js';
 
 function ensureRecycleStore(db, userId) {
   if (!db.canvasRecycle || typeof db.canvasRecycle !== 'object') {
@@ -82,7 +80,7 @@ export function restoreProjects(db, userId, raw) {
   return restored;
 }
 
-/** DELETE /canvas/permanently — axios data 为 id 数组；级联清绑定夹 */
+/** DELETE /canvas/permanently — axios data 为 id 数组 */
 export function permanentlyDeleteProjects(db, userId, raw) {
   const idList = normalizeIds(raw);
   const recycle = ensureRecycleStore(db, userId);
@@ -91,9 +89,7 @@ export function permanentlyDeleteProjects(db, userId, raw) {
   for (const id of idList) {
     const idx = recycle.findIndex((p) => p.id === id);
     if (idx < 0) continue;
-    const [entry] = recycle.splice(idx, 1);
-    const { deletedAt: _deletedAt, ...project } = entry;
-    purgeCanvasBoundFolder(db, userId, { ...project, id });
+    recycle.splice(idx, 1);
     delete db.canvasElements[id];
     delete db.canvasConnections[id];
     removed.push(id);

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db.canvasElements 桶结构
- * [OUTPUT]: 对外提供 queryElementsBatch、findElementById
- * [POS]: elements 查询逻辑；batch 对齐 E2.check，单条对齐 E2.get
+ * [OUTPUT]: 对外提供 queryElementsBatch
+ * [POS]: POST /canvas/elements/batch 查询逻辑，对齐原站 E2.check 按 ids 批量取 element
  * [PROTOCOL]: 变更时更新此头部，然后检查 server/CLAUDE.md
  */
 
@@ -26,23 +26,6 @@ export function queryElementsBatch(db, canvasId, ids) {
     if (el) result.push(el);
   }
   return result;
-}
-
-/**
- * 在给定 canvasId 列表中按 element id 查找单条（跳过 isDelete）
- * SOURCE: E2.get → GET /canvas/elements/:id（路径无 canvasId）
- * @param {Record<string, unknown>} db
- * @param {string[]} canvasIds
- * @param {string} elementId
- */
-export function findElementById(db, canvasIds, elementId) {
-  const id = String(elementId);
-  for (const canvasId of canvasIds) {
-    const elList = db.canvasElements?.[canvasId] ?? [];
-    const el = elList.find((item) => String(item?.id) === id && !item?.isDelete);
-    if (el) return el;
-  }
-  return null;
 }
 
 /**

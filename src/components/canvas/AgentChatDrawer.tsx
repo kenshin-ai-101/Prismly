@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 useCanvasStore、antd、useAssetUpload、uploadValidation
  * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉（SSE 流式 + tool_calls 重生成）
- * [POS]: canvas 页 Agent 面板；参考图上传注入 canvasFolderId（SOURCE: getBoundFolder）
+ * [POS]: canvas 页 Agent 面板；POST /canvas/sessions/chat/stream 增量更新消息
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -41,9 +41,6 @@ interface AgentChatDrawerProps {
   /** SOURCE: e1e defaultOpen — 画布工作区默认 false，仅 pill */
   defaultOpen?: boolean;
   initialPrompt?: string;
-  /** 画布绑定素材文件夹（SOURCE: Bs.getBoundFolder） */
-  folderId?: string;
-  folderLoading?: boolean;
   /** 参考图上传 COS 成功后同步落到画布节点 */
   onUploadedToCanvas?: (url: string, kind: 'image' | 'video', fileName: string) => void;
 }
@@ -76,15 +73,10 @@ export function AgentChatDrawer({
   fullscreen,
   defaultOpen = false,
   initialPrompt,
-  folderId,
-  folderLoading = false,
   onUploadedToCanvas,
 }: AgentChatDrawerProps) {
   const { message } = App.useApp();
-  const { uploadMedia } = useAssetUpload(folderId, {
-    fallbackToDefault: false,
-    folderLoading,
-  });
+  const { uploadMedia } = useAssetUpload();
   const {
     messages,
     sessions,

@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 auth.getToken
- * [OUTPUT]: 对外提供 apiRequest、uploadFormToCos
- * [POS]: services 层 HTTP 基座，经 Vite proxy 转发 /api → 本地 server /api
+ * [INPUT]: 依赖 auth.getToken / clearAuth
+ * [OUTPUT]: 对外提供 apiRequest、uploadFormToCos、ApiError
+ * [POS]: services 层 HTTP 基座；网络失败与 100104 统一收成 ApiError，避免业务层掉进泛化文案
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { getToken } from '@/services/auth';
+import { clearAuth, getToken } from '@/services/auth';
 
 const API_PREFIX = '/api';
+const AUTH_EXPIRED_CODE = 100104;
 
 export interface ApiEnvelope<T> {
   code: number;
@@ -39,19 +40,33 @@ function buildHeaders(jsonBody?: Record<string, unknown> | object): HeadersInit 
   return headers;
 }
 
+function throwAuthExpired(msg?: string): never {
+  clearAuth();
+  throw new ApiError(msg || '未登录或登录已过期', AUTH_EXPIRED_CODE);
+}
+
 export async function apiRequest<T>(
   path: string,
   init: Omit<RequestInit, 'body'> & { jsonBody?: Record<string, unknown> | object } = {},
 ): Promise<ApiEnvelope<T>> {
   const { jsonBody, headers: extraHeaders, ...rest } = init;
-  const res = await fetch(`${API_PREFIX}${path}`, {
-    ...rest,
-    headers: {
-      ...buildHeaders(jsonBody),
-      ...(extraHeaders ?? {}),
-    },
-    body: jsonBody === undefined ? undefined : JSON.stringify(jsonBody),
-  });
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_PREFIX}${path}`, {
+      ...rest,
+      headers: {
+        ...buildHeaders(jsonBody),
+        ...(extraHeaders ?? {}),
+      },
+      body: jsonBody === undefined ? undefined : JSON.stringify(jsonBody),
+    });
+  } catch {
+    throw new ApiError(
+      '网络异常，请确认已运行 npm run dev 与 npm run dev:server',
+      -1,
+    );
+  }
 
   let json: ApiEnvelope<T>;
   try {
@@ -60,7 +75,12 @@ export async function apiRequest<T>(
     if (res.status >= 500) {
       throw new ApiError('后端服务不可用，请确认已运行 npm run dev:server', res.status);
     }
-    throw new ApiError(res.status === 401 ? '未登录或登录已过期' : '请求失败', res.status);
+    if (res.status === 401) throwAuthExpired();
+    throw new ApiError('请求失败', res.status);
+  }
+
+  if (json.code === AUTH_EXPIRED_CODE || res.status === 401) {
+    throwAuthExpired(json.msg);
   }
 
   if (json.code !== 200) {

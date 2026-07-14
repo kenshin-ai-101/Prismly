@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、canvas 子组件、canvasApi、useCanvasStore、useCanvasBoundFolder
+ * [INPUT]: 依赖 @xyflow/react、canvas 子组件、mockApi、useCanvasStore
  * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗
- * [POS]: pages/canvas 核心编辑器；getBoundFolder → canvasFolderId 注入上传/素材库/Agent
+ * [POS]: pages/canvas 核心编辑器；nodes/edges 以 Zustand 为单一数据源，ReactFlow 受控渲染
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -33,7 +33,6 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
 import { useCanvasUpload, CANVAS_MIXED_UPLOAD_INPUT_ID, CANVAS_IMAGE_UPLOAD_INPUT_ID, CANVAS_VIDEO_UPLOAD_INPUT_ID } from '@/hooks/useCanvasUpload';
-import { useCanvasBoundFolder } from '@/hooks/useCanvasBoundFolder';
 import { useImageTaskModal } from '@/hooks/useImageTaskModal';
 import { useCanvasCapabilities } from '@/hooks/useCanvasCapabilities';
 import { CanvasUploadContext } from '@/contexts/CanvasUploadContext';
@@ -128,7 +127,6 @@ function CanvasEditor({
 
   const refreshUser = useUserStore((s) => s.refreshUser);
   const defaultFolderId = useUserStore((s) => s.user?.defaultFolderId);
-  const { canvasFolderId, loading: canvasFolderLoading } = useCanvasBoundFolder(canvasId);
 
   useEffect(() => {
     void refreshUser();
@@ -217,8 +215,7 @@ function CanvasEditor({
     setNodes,
     screenToFlowPosition,
     pasteEnabled: !agentFullscreen,
-    folderId: canvasFolderId,
-    folderLoading: canvasFolderLoading,
+    folderId: defaultFolderId,
     sync: syncBridge,
   });
   const { taskModal, openTaskModal, closeTaskModal, setActiveTool } = useImageTaskModal();
@@ -475,8 +472,6 @@ function CanvasEditor({
         fullscreen={agentFullscreen}
         defaultOpen={false}
         initialPrompt={initialPrompt}
-        folderId={canvasFolderId}
-        folderLoading={canvasFolderLoading}
         onUploadedToCanvas={upload.addUploadedMediaToCanvas}
       />
 

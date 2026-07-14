@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport、assetStore
- * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、绑定文件夹、回收站、返利、模板、batch、elements get/batch、text/A+ 工具）
- * [POS]: server 画布域路由，对齐原站 /canvas/*、E2.get/check、Bs.getBoundFolder、templates CRUD
+ * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport
+ * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+ 工具）
+ * [POS]: server 画布域路由，对齐原站 /canvas/*、E2.check、templates CRUD + import/save/apply
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -13,7 +13,7 @@ import { getUserProjects } from '../lib/users.js';
 import { getDb, mutateDb } from '../lib/db.js';
 import { loadFixture, loadTemplateDetail } from '../lib/seeds.js';
 import { cloneTemplateElementsToCanvas } from '../lib/templateImport.js';
-import { parseElementsBatchBody, queryElementsBatch, findElementById } from '../lib/elementsBatch.js';
+import { parseElementsBatchBody, queryElementsBatch } from '../lib/elementsBatch.js';
 import { formatBatchResponse } from '../lib/batchResult.js';
 import { createImageParseTask } from './task.js';
 import {
@@ -33,9 +33,24 @@ import {
   normalizeRecycleIds,
 } from '../lib/canvasRecycle.js';
 import { listRebates, getRebateTotal, applyWithdrawal } from '../lib/canvasRebates.js';
-import { ensureBoundFolderForCanvas } from '../lib/assetStore.js';
 
 export const canvasRouter = Router();
+
+/** 禁止被 /canvas/:id 吞掉的一阶子路径（跨 router 或未先注册时的护栏） */
+const CANVAS_PATH_RESERVED = new Set([
+  'sessions',
+  'elements',
+  'connections',
+  'templates',
+  'template',
+  'batch',
+  'recycle-bin',
+  'restore',
+  'permanently',
+  'rebates',
+  'withdrawals',
+  'quick-start',
+]);
 
 function sortProjects(list) {
   return [...list].sort(
@@ -99,22 +114,6 @@ canvasRouter.post(
     ensureCanvasBuckets(db, canvasId);
     const data = queryElementsBatch(db, canvasId, ids);
     res.json(ok(data));
-  }),
-);
-
-/** GET /canvas/elements/:id — SOURCE: E2.get */
-canvasRouter.get(
-  '/canvas/elements/:id',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    const elementId = String(req.params.id ?? '').trim();
-    if (!elementId) return res.json(fail('缺少 elementId', 400));
-
-    const canvasIds = getUserProjects(req.user.id).map((p) => p.id);
-    const db = getDb();
-    const el = findElementById(db, canvasIds, elementId);
-    if (!el) return res.json(fail('元素不存在', 404));
-    res.json(ok(el));
   }),
 );
 
@@ -304,7 +303,6 @@ canvasRouter.post(
         const list = db.projects[userId];
         if (!Array.isArray(list)) db.projects[userId] = [];
         db.projects[userId].unshift(project);
-        ensureBoundFolderForCanvas(db, userId, project);
       });
     } catch (err) {
       console.error('[canvas] create project failed', err);
@@ -338,7 +336,8 @@ canvasRouter.put(
 canvasRouter.delete(
   '/canvas/:id',
   authRequired,
-  asyncHandler(async (req, res) => {
+  asyncHandler(async (req, res, next) => {
+    if (CANVAS_PATH_RESERVED.has(String(req.params.id))) return next('route');
     const deleted = mutateDb((db) =>
       softDeleteProjects(db, req.user.id, [req.params.id]),
     );
@@ -751,27 +750,11 @@ canvasRouter.post(
 canvasRouter.get(
   '/canvas/:id',
   authRequired,
-  asyncHandler(async (req, res) => {
+  asyncHandler(async (req, res, next) => {
+    if (CANVAS_PATH_RESERVED.has(String(req.params.id))) return next('route');
     const project = getUserProjects(req.user.id).find((p) => p.id === req.params.id);
     if (!project) return res.json(fail('项目不存在', 404));
     res.json(ok(project));
-  }),
-);
-
-/** GET /canvas/:id/folder — SOURCE: Bs.getBoundFolder */
-canvasRouter.get(
-  '/canvas/:id/folder',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    const canvasId = String(req.params.id ?? '').trim();
-    const folder = mutateDb((db) => {
-      const list = db.projects[req.user.id] ?? [];
-      const project = list.find((p) => p.id === canvasId);
-      if (!project) return null;
-      return ensureBoundFolderForCanvas(db, req.user.id, project);
-    });
-    if (!folder) return res.json(fail('项目不存在', 404));
-    res.json(ok(folder));
   }),
 );
 

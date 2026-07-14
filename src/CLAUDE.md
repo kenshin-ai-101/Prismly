@@ -7,17 +7,16 @@ App.tsx: 路由树与 Ant Design ConfigProvider 主题
 index.css: 全局样式与 --theme-* CSS 变量（SOURCE: 原站 index-C2owbcI1.css）
 vite-env.d.ts: Vite 类型声明
 types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
-services/httpClient.ts: fetch 基座，/api → 本地 server /api
+services/httpClient.ts: fetch 基座，/api → 本地 server /api；网络失败与 100104 清 token
 utils/passwordHash.ts: 客户端 MD5，对齐原站 bundle Pa(iP)
 services/authApi.ts: 登录注册 API，提交 MD5 密码、接收 accessToken
 services/userApi.ts: 用户/订阅/积分 API，对齐 /user/*、/subscribe/*
 services/teamApi.ts: 团队管理/配额/流水/邀请 API，对齐 /team/*（SOURCE: st）
-services/canvasApi.ts: 画布项目/模板 API，含 getBoundFolder、import/save/apply + 回收站/返利 + 用户 templates CRUD
+services/canvasApi.ts: 画布项目/模板 API，含 import/save/apply + 回收站/返利 + 用户 templates CRUD
 services/sessionsApi.ts: Agent 会话 CRUD + records + generate/regenerate IMImage/Video
 services/agentChatApi.ts: Agent SSE 流式对话，对齐 /canvas/sessions/chat/stream
 hooks/useCanvasAgentSession.ts: 画布 Agent 会话服务端同步 + records 加载
 hooks/useAgentGenerate.ts: tool_calls gen_image/gen_video → 画布节点 + regenerateFromRecord 重试
-hooks/useCanvasBoundFolder.ts: GET /canvas/:id/folder → canvasFolderId（SOURCE: Bs.getBoundFolder）
 components/workbench/RecycleBinPanel.tsx: Workbench「最近删除」回收站列表（恢复/彻底删除）
 components/workbench/UserTemplatesPanel.tsx: Workbench「我的模板」CRUD 列表
 utils/agentRetry.ts: Agent IM 重生成判定（canRegenerateMessage / getRegenerateRecordId）
@@ -34,7 +33,7 @@ services/canvasElementTaskPipeline.ts: generate/tools 通用编排（Xt → batc
 hooks/useCanvasElementTasks.ts: runGenerate + runImageToolTask，供 CanvasPage Context/Capabilities 注入
 contexts/CanvasGenerateContext.tsx: NodePromptPanel 生成动作注入（runGenerate）
 services/assetsUploadApi.ts: prepare → 腾讯云 COS 直传 → complete 三步上传链
-services/auth.ts: localStorage token 门禁
+services/auth.ts: localStorage JWT 门禁，拒绝 mock-* 伪 token
 services/mockApi.ts: 兼容重导出 canvasApi
 services/mockUserApi.ts: 兼容重导出 userApi + teamApi
 services/mockLibraryApi.ts: 兼容重导出 libraryApi
@@ -51,7 +50,7 @@ utils/canvasBatchWithHistory.ts: executeCanvasBatch 带历史 record 的 batch �
 hooks/useTemplateImportViewport.ts: 模板 import 后 fitView/center group（SOURCE: Bx centerNode）
 services/canvasPersistApi.ts: GET elements/connections、POST elements/batch check、POST batch、loadCanvas
 utils/flowPersistence.ts: connections 编解码；element 转换委托 templateFlow 保持读写对称
-store/userStore.ts: 用户信息、鉴权态、订阅/账户/团队抽屉、async logout
+store/userStore.ts: 用户信息、鉴权态、订阅/账户/团队抽屉、async logout；refresh 失败清 token
 hooks/useTeamContext.ts: inTeam/isAdmin/isMember + teamStatusView 过期/禁用/可操作判定（SOURCE: $a/LP/Jg Phase B）
 layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
 utils/teamInvite.ts: ?team= URL 捕获与 session pending token helper（SOURCE: lme/Lh）
@@ -63,7 +62,7 @@ contexts/LoginModalContext.tsx: 登录弹窗开关与 openLogin(redirect?) pendi
 utils/templateDeepLink.ts: workbenchTemplateDeepLink(templateId) 深链路径
 data/landingContent.ts: landing 文案、CDN 媒体、login_popup / 积分横幅 / 活动常量
 pages/workbench/WorkbenchPage.tsx: 工作台主页（复刻 Cfe 组件布局）
-pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉；getBoundFolder 注入 canvasFolderId（SOURCE: b1e）
+pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉（SOURCE: b1e）
 components/shared/Logo.tsx: 品牌 Logo
 components/shared/CreditIcons.tsx: 积分体系 SOURCE 图标（Ns/Sre/Zg/CO/cP），顶栏/菜单/生成按钮复用（Skild Art wordmark SVG，可配置跳转目标）
 components/landing/LoginModal.tsx: 未登录登录弹窗（SOURCE: ame；左图右表单四 Tab）
@@ -72,7 +71,6 @@ components/landing/LandingHeader.tsx: 未登录公开顶栏（首页/定价/活�
 components/landing/HeroCarousel.tsx: landing Hero 右侧轮播（SOURCE: fne/Bb）
 components/landing/LandingVideo.tsx: landing 视口内自动播放视频（SOURCE: bundle _b）
 components/auth/AuthGate.tsx: GuestOnly/RequireAuth 路由守卫
-components/workbench/PromotionBanner.tsx: 顶栏限时折扣条（SOURCE: aP；火焰 SVG + GG-香蕉/OG-Image2 文案）
 components/workbench/OfficialQrPopover.tsx: 顶栏「官方二维码」Popover（SOURCE: gV，skildart_kf.png）
 components/workbench/UserMenuPopover.tsx: 头像下拉菜单（个人中心/积分/充值/团队/登出，SOURCE: MC/JF）
 components/workbench/TeamManageDrawer.tsx: 管理员团队管理侧栏（SOURCE: KF/Th）
@@ -90,14 +88,14 @@ components/workbench/team/TeamQuotaPoolPanel.tsx: 团队配额池（SOURCE: YF�
 components/workbench/team/TeamConsumptionPanel.tsx: 团队消耗记录（SOURCE: bF）
 components/workbench/team/TeamTransactionPanel.tsx: 分配与回收记录（SOURCE: fF）
 components/workbench/WorkbenchHeader.tsx: workbench 主顶栏（Logo + 调查链接 + 官方二维码/消息/积分/头像）
-components/workbench/WorkbenchSidebar.tsx: 左侧固定浮动导航（SOURCE: O1e/F1e；.workbench-sidebar-nav-btn 盖 Ant 为 64×64）
+components/workbench/WorkbenchSidebar.tsx: 左侧固定浮动导航（SOURCE: O1e/F1e，首页/资产/画布/FAQ）
 components/workbench/WorkbenchSidebarIcons.tsx: 侧栏与顶栏 SVG 图标集（SOURCE: bundle I1e–L1e/nV/z1e）
 components/workbench/AgentPromptInput.tsx: 欢迎区 Agent 输入卡（SOURCE: H1e + ReferenceImageUpload/vM）
 components/workbench/ReferenceImageUpload.tsx: 多图参考上传叠卡（SOURCE: bundle vM + bv）
 components/workbench/WorkbenchFooterIcons.tsx: 页脚社交媒体 SVG（SOURCE: xV/bV）
 components/workbench/WorkbenchFooter.tsx: workbench 页脚（Logo + 标语 + ICP 备案链接）
-components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e；img-box 886×470）
-components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERCE_TOOLS 常量（SOURCE: U1e/wfe；`.ecommerce-tool-card` 盖 Ant height；≈195×80）
+components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
+components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERCE_TOOLS 常量
 components/workbench/QuickStartCard.tsx: 快速开始卡片（SOURCE: bundle Z1e，3/4 封面 + hover 试一试）
 components/workbench/TemplateMasonry.tsx: 灵感广场 antd Masonry 容器（SOURCE: Vx fI，columns 2-6 gutter 16）
 components/workbench/TemplateCard.tsx: 灵感广场模板大卡（SOURCE: cne；悬停展开、查看/应用按钮与跳转）
@@ -111,7 +109,7 @@ components/workbench/workbenchNavTypes.ts: WorkbenchNavItem 导航项类型
 components/workbench/ModalCloseButton.tsx: 居中弹窗关闭按钮（SOURCE: bundle $t）
 components/workbench/WorkbenchNavModal.tsx: 资产居中弹窗 Th（1268×782、左 nav w-49.5 + 右区滚动）
 components/workbench/ProjectsPanel.tsx: 我的项目面板 X1e（5 列网格 + Nv 卡片）
-utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理（Pn/en）；COS 真链直出，getShowcaseFallback 仅作 onError 兜底
+utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理 + showcase CDN 兜底（SOURCE: Pn/en）
 utils/batchResult.ts: normalizeBatchResult，客户端合成 createdItems/updatedItems（SOURCE: At）
 utils/templateFlow.ts: 原站 element ↔ React Flow 双向转换（apiElement 嵌套 round-trip，SOURCE: F3/Mh/D5/Ote）
 utils/canvasViewport.ts: 模板 import 后视口聚焦（pickTemplateImportFocusNode + fitView）
@@ -126,10 +124,10 @@ components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（b
 components/canvas/LibraryAssetsPanel.tsx: 素材库完整面板（标签/网格/预览/应用/批量删除·移动·团队共享；previewOnly 供 Workbench）
 components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉，接 SSE 流式 /canvas/sessions/chat/stream
 components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie，上传按钮触发持久化 file input（Popover 不销毁）
-hooks/useCanvasUpload.ts: 画布上传 hook（canvasFolderId + runCanvasMediaUpload + importToCanvas，SOURCE: sre/gZ）
+hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input 原生 change + runCanvasMediaUpload 全链，SOURCE: sre/gZ）
 hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts、taskApi.ts、canvasImageParseApi.ts
 hooks/useCanvasNodeContextMenu.ts: 节点右键交互 hook（onNodeContextMenu + 四项动作，SOURCE: rL/lL/cL/oL）
-hooks/useAssetUpload.ts: Agent 参考图 COS 上传；画布侧禁 defaultFolder 回退
+hooks/useAssetUpload.ts: Agent 参考图 COS 上传（含本地回退）
 contexts/CanvasUploadContext.tsx: 节点层上传动作 Context，供 FlowNodes 替换/空态上传
 services/httpClient.ts: /api 请求基座 + COS XHR 直传
 services/taskApi.ts: 任务 batch/cancel/get + pollUntilSettled，对齐 M2

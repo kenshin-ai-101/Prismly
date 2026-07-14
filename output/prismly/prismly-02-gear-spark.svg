@@ -1,0 +1,30 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Gear Spark</title>
+  <desc>齿轮与火花，精密机械与AI创意的结合</desc>
+  <defs>
+    <linearGradient id="gs-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="100%" stop-color="#32e296"/>
+    </linearGradient>
+  </defs>
+  <!-- 齿轮主体 -->
+  <circle cx="45" cy="50" r="28" fill="none" stroke="url(#gs-grad)" stroke-width="3"/>
+  <!-- 齿轮齿 -->
+  <rect x="41" y="18" width="8" height="10" rx="2" fill="url(#gs-grad)"/>
+  <rect x="41" y="72" width="8" height="10" rx="2" fill="url(#gs-grad)"/>
+  <rect x="13" y="46" width="10" height="8" rx="2" fill="url(#gs-grad)"/>
+  <rect x="67" y="46" width="10" height="8" rx="2" fill="url(#gs-grad)"/>
+  <rect x="20" y="25" width="8" height="8" rx="2" fill="url(#gs-grad)" transform="rotate(45 24 29)"/>
+  <rect x="62" y="25" width="8" height="8" rx="2" fill="url(#gs-grad)" transform="rotate(-45 66 29)"/>
+  <rect x="20" y="67" width="8" height="8" rx="2" fill="url(#gs-grad)" transform="rotate(-45 24 71)"/>
+  <rect x="62" y="67" width="8" height="8" rx="2" fill="url(#gs-grad)" transform="rotate(45 66 71)"/>
+  <!-- 齿轮中心 -->
+  <circle cx="45" cy="50" r="12" fill="#fefefe"/>
+  <circle cx="45" cy="50" r="12" fill="none" stroke="url(#gs-grad)" stroke-width="2"/>
+  <circle cx="45" cy="50" r="4" fill="#51fcb2"/>
+  <!-- 火花 -->
+  <line x1="70" y1="30" x2="78" y2="22" stroke="#51fcb2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="78" y1="30" x2="70" y2="22" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="75" y1="38" x2="82" y2="35" stroke="#32e296" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="80" cy="20" r="3" fill="#51fcb2"/>
+</svg>

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 httpClient
- * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/CRUD/团队共享/文件夹；importToCanvas 携带 canvasFolderId）
+ * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/CRUD/团队共享/文件夹）
  * [POS]: services 素材库 API，对齐原站 Vn + Kl
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -96,10 +96,9 @@ export const libraryApi = {
         items?: Array<Record<string, unknown>>;
         total: number;
       }>(`/assets/team-shares?${q}`);
-      const list = pickList(res.data).map((item) => ({
-        ...mapAssetItem(item as Parameters<typeof mapAssetItem>[0]),
-        fromTeam: true,
-      }));
+      const list = pickList(res.data).map((item) =>
+        mapAssetItem(item as Parameters<typeof mapAssetItem>[0]),
+      );
       return { list, total: res.data.total, page, pageSize };
     }
 
@@ -158,13 +157,10 @@ export const libraryApi = {
     assetId: string,
     payload: { canvasFolderId?: string; fromTeam?: boolean },
   ) {
-    const res = await apiRequest<{
-      id: string;
-      ossURL: string;
-      fileName?: string;
-      mimeType?: string;
-      fileSize?: number;
-    }>(`/assets/${assetId}/import-to-canvas`, { method: 'POST', jsonBody: payload });
+    const res = await apiRequest<{ ossURL: string; fileName?: string }>(
+      `/assets/${assetId}/import-to-canvas`,
+      { method: 'POST', jsonBody: payload },
+    );
     return res.data;
   },
 

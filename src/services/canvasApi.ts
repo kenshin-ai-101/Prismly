@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 httpClient、templateFlow、flowPersistence
- * [OUTPUT]: 对外提供 canvasApi（项目 CRUD、getBoundFolder、模板 import/save/apply、快速开始）
+ * [OUTPUT]: 对外提供 canvasApi（项目 CRUD、模板 import/save/apply、快速开始）
  * [POS]: services 画布域 API，经本地 server 对齐原站 /canvas/* 与 templates/*（含用户 CRUD）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -154,17 +154,6 @@ export const canvasApi = {
     } catch {
       return null;
     }
-  },
-
-  /** SOURCE: Bs.getBoundFolder → GET /canvas/:id/folder */
-  async getBoundFolder(canvasId: string) {
-    const res = await apiRequest<{
-      id: string;
-      name?: string;
-      parentId?: string;
-      canvasId?: string;
-    }>(`/canvas/${canvasId}/folder`);
-    return res.data;
   },
 
   async getQuickStart(): Promise<QuickStartItem[]> {
