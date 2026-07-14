@@ -27,7 +27,7 @@ export class ApiError extends Error {
   }
 }
 
-function buildHeaders(jsonBody?: Record<string, unknown>): HeadersInit {
+function buildHeaders(jsonBody?: Record<string, unknown> | object): HeadersInit {
   const headers: Record<string, string> = {
     lang: 'zh-CN',
   };
@@ -41,7 +41,7 @@ function buildHeaders(jsonBody?: Record<string, unknown>): HeadersInit {
 
 export async function apiRequest<T>(
   path: string,
-  init: Omit<RequestInit, 'body'> & { jsonBody?: Record<string, unknown> } = {},
+  init: Omit<RequestInit, 'body'> & { jsonBody?: Record<string, unknown> | object } = {},
 ): Promise<ApiEnvelope<T>> {
   const { jsonBody, headers: extraHeaders, ...rest } = init;
   const res = await fetch(`${API_PREFIX}${path}`, {

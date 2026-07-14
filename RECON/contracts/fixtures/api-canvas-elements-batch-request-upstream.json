@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-13T04:36:39.933Z",
+    "source": "upstream",
+    "base": "https://www.skildart.cn/api",
+    "tmplId": "719739167948541952",
+    "contractStatus": "harvested"
+  },
+  "body": {
+    "canvasId": "731730728253001728",
+    "ids": [
+      "731730728886341632",
+      "731730728886341633",
+      "731730728886341634"
+    ]
+  }
+}

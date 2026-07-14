@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 assetsUploadApi、mockUserApi、uploadValidation、auth
  * [OUTPUT]: 对外提供 useAssetUpload（folderId 注入 + 上传状态 + 本地回退）
- * [POS]: hooks 层素材上传编排，对齐原站 gu；API 不可用时回退 blob URL 保证演示可用
+ * [POS]: hooks 层素材上传编排，对齐原站 gu；画布侧可禁 fallback，强制用 getBoundFolder
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -31,9 +31,13 @@ interface UploadMediaOptions {
   allowLocalFallback?: boolean;
 }
 
-async function resolveFolderId(explicit?: string): Promise<string> {
-  if (explicit?.trim()) return explicit.trim();
+export interface UseAssetUploadOptions {
+  /** false 时禁止回退 defaultFolderId（画布绑定文件夹场景） */
+  fallbackToDefault?: boolean;
+  folderLoading?: boolean;
+}
 
+async function resolveDefaultFolderId(): Promise<string> {
   const cached = useUserStore.getState().user?.defaultFolderId?.trim();
   if (cached) return cached;
 
@@ -47,7 +51,9 @@ async function resolveFolderId(explicit?: string): Promise<string> {
   }
 }
 
-export function useAssetUpload(folderId?: string) {
+export function useAssetUpload(folderId?: string, options?: UseAssetUploadOptions) {
+  const fallbackToDefault = options?.fallbackToDefault !== false;
+  const folderLoading = options?.folderLoading === true;
   const [uploading, setUploading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -57,33 +63,43 @@ export function useAssetUpload(folderId?: string) {
   }, []);
 
   const uploadMedia = useCallback(
-    async (file: File, options?: UploadMediaOptions): Promise<UploadMediaResult> => {
+    async (file: File, uploadOptions?: UploadMediaOptions): Promise<UploadMediaResult> => {
       const validationError = await validateUploadFile(file);
       if (validationError) throw new Error(validationError);
 
-      const resolvedFolderId = await resolveFolderId(folderId);
+      let resolvedFolderId = folderId?.trim() ?? '';
+      if (!resolvedFolderId && fallbackToDefault) {
+        resolvedFolderId = await resolveDefaultFolderId();
+      }
+      if (!resolvedFolderId) {
+        throw new ApiError(
+          folderLoading ? '画布素材文件夹加载中，请稍候' : '未获取到画布素材文件夹，请刷新重试',
+          400,
+        );
+      }
+
       const previewUrl = URL.createObjectURL(file);
       const controller = new AbortController();
       abortRef.current = controller;
       setUploading(true);
 
       try {
-        if (!getToken() || !resolvedFolderId) {
-          throw new ApiError('未配置上传目录，使用本地预览', 401);
+        if (!getToken()) {
+          throw new ApiError('请先登录后再上传', 401);
         }
 
         const uploaded = await assetsUploadApi.uploadFile(file, {
           folderId: resolvedFolderId,
-          tag: options?.tag,
+          tag: uploadOptions?.tag,
           signal: controller.signal,
-          onProgress: options?.onProgress,
+          onProgress: uploadOptions?.onProgress,
         });
 
         URL.revokeObjectURL(previewUrl);
         return { ...uploaded, isLocalFallback: false };
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') throw err;
-        if (options?.allowLocalFallback === false) {
+        if (uploadOptions?.allowLocalFallback === false) {
           throw err instanceof Error ? err : new Error('上传失败');
         }
         return {
@@ -100,14 +116,14 @@ export function useAssetUpload(folderId?: string) {
         setUploading(false);
       }
     },
-    [folderId],
+    [fallbackToDefault, folderId, folderLoading],
   );
 
   const uploadMany = useCallback(
-    async (files: File[], options?: UploadMediaOptions) => {
+    async (files: File[], uploadOptions?: UploadMediaOptions) => {
       const results: UploadMediaResult[] = [];
       for (const file of files) {
-        results.push(await uploadMedia(file, options));
+        results.push(await uploadMedia(file, uploadOptions));
       }
       return results;
     },

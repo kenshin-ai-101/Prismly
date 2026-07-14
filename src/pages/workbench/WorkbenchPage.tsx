@@ -1,19 +1,19 @@
 /**
- * [INPUT]: 依赖 mockApi、workbench 子组件、RegisterWorkbenchHandlers
+ * [INPUT]: 依赖 react-router-dom、mockApi、workbench 子组件、RegisterWorkbenchHandlers、templateDeepLink
  * [OUTPUT]: 对外提供 WorkbenchPage 默认导出
- * [POS]: pages/workbench 核心页，对齐 Cfe 布局；「全部记录」用 WorkbenchNavModal（Th）居中弹窗
+ * [POS]: pages/workbench 核心页；复刻原站 Cfe（max-w-392 壳 + welcome/快速开始/最近/灵感）；支持 ?templateId= 深链
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Empty, Modal, Spin, message } from 'antd';
 import {
   CloseOutlined,
   RightOutlined,
   SearchOutlined,
 } from '@ant-design/icons';
-import { WorkbenchProjectNavIcon, WorkbenchAssetsNavIcon } from '@/components/workbench/WorkbenchNavIcons';
+import { WorkbenchProjectNavIcon, WorkbenchAssetsNavIcon, WorkbenchTemplatesNavIcon, WorkbenchRecycleNavIcon } from '@/components/workbench/WorkbenchNavIcons';
 import { AnimatePresence, motion } from 'framer-motion';
 import { mockApi } from '@/services/mockApi';
 import { ApiError } from '@/services/httpClient';
@@ -29,6 +29,9 @@ import {
 } from '@/components/workbench/EcommerceGuideModal';
 import { ProjectCard } from '@/components/workbench/ProjectCard';
 import { ProjectsPanel } from '@/components/workbench/ProjectsPanel';
+import { LibraryAssetsPanel } from '@/components/canvas/LibraryAssetsPanel';
+import { UserTemplatesPanel } from '@/components/workbench/UserTemplatesPanel';
+import { RecycleBinPanel } from '@/components/workbench/RecycleBinPanel';
 import { WorkbenchNavModal } from '@/components/workbench/WorkbenchNavModal';
 import { QuickStartCard } from '@/components/workbench/QuickStartCard';
 import { TemplateCard } from '@/components/workbench/TemplateCard';
@@ -40,7 +43,9 @@ import { useQuickStart } from '@/hooks/useQuickStart';
 
 export default function WorkbenchPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const promptAreaRef = useRef<AgentPromptInputHandle>(null);
+  const templateDeepLinkRef = useRef<string | null>(null);
   const isMobile = useIsMobile();
   const { list: quickStart, loading: quickStartLoading, showSection: showQuickStart, getClickHandler } =
     useQuickStart(promptAreaRef);
@@ -61,7 +66,7 @@ export default function WorkbenchPage() {
   const [showSearch, setShowSearch] = useState(false);
   const templateSearchRef = useRef<HTMLInputElement>(null);
   const [assetsModalOpen, setAssetsModalOpen] = useState(false);
-  const [assetsModalView, setAssetsModalView] = useState<'project' | 'assets'>('project');
+  const [assetsModalView, setAssetsModalView] = useState<'project' | 'assets' | 'templates' | 'recycle'>('project');
   const [faqOpen, setFaqOpen] = useState(false);
   const [ecomGuideOpen, setEcomGuideOpen] = useState(false);
   const [guideTarget, setGuideTarget] = useState<EcommerceGuideTarget | null>(null);
@@ -190,6 +195,43 @@ export default function WorkbenchPage() {
     });
   }, []);
 
+  useEffect(() => {
+    const tmplId = searchParams.get('templateId');
+    if (!tmplId || templateDeepLinkRef.current === tmplId) return;
+
+    templateDeepLinkRef.current = tmplId;
+
+    const openDeepLink = async () => {
+      try {
+        let item = templates.find((t) => t.id === tmplId);
+        if (!item) {
+          const detail = await mockApi.getTemplatePublicDetail(tmplId);
+          if (detail?.info) {
+            item = {
+              id: detail.info.id,
+              name: detail.info.name,
+              description: detail.info.description ?? '',
+              coverUrl: '',
+              coverUrls: [],
+              categoryTagIds: [],
+              userTags: [],
+            };
+          }
+        }
+        if (item) {
+          if (isMobile) showPcTip();
+          else setPreviewTemplate(item);
+        }
+      } finally {
+        const next = new URLSearchParams(searchParams);
+        next.delete('templateId');
+        setSearchParams(next, { replace: true });
+      }
+    };
+
+    void openDeepLink();
+  }, [searchParams, setSearchParams, templates, isMobile, showPcTip]);
+
   const handleQuickStartClick = useCallback(
     (item: (typeof quickStart)[number]) => {
       if (isMobile && item.type === 1) {
@@ -201,7 +243,7 @@ export default function WorkbenchPage() {
     [getClickHandler, isMobile, showPcTip],
   );
 
-  const openAssetsModal = (view: 'project' | 'assets') => {
+  const openAssetsModal = (view: 'project' | 'assets' | 'templates' | 'recycle') => {
     setAssetsModalView(view);
     setAssetsModalOpen(true);
   };
@@ -223,6 +265,17 @@ export default function WorkbenchPage() {
         title: '我的素材',
         icon: <WorkbenchAssetsNavIcon className="block text-lg" />,
       },
+      {
+        id: 'templates',
+        title: '我的模板',
+        icon: <WorkbenchTemplatesNavIcon className="block text-lg" />,
+      },
+      {
+        id: 'recycle',
+        title: '最近删除',
+        icon: <WorkbenchRecycleNavIcon className="block text-lg" />,
+        bottom: true,
+      },
     ],
     [],
   );
@@ -230,7 +283,9 @@ export default function WorkbenchPage() {
   const renderAssetsModalContent = useCallback(
     (activeId: string): ReactNode => {
       if (activeId === 'project') return <ProjectsPanel open={assetsModalOpen} />;
-      return <Empty description="素材库功能演示占位" className="py-20" />;
+      if (activeId === 'templates') return <UserTemplatesPanel open={assetsModalOpen} />;
+      if (activeId === 'recycle') return <RecycleBinPanel open={assetsModalOpen} />;
+      return <LibraryAssetsPanel previewOnly />;
     },
     [assetsModalOpen],
   );
@@ -255,7 +310,7 @@ export default function WorkbenchPage() {
       try {
         await createAndGo(
           template.name,
-          `&templateId=${template.id}`,
+          `templateId=${template.id}&openCanvas=true`,
           template.description,
         );
         setPreviewTemplate(null);
@@ -317,16 +372,17 @@ export default function WorkbenchPage() {
     <>
       <RegisterWorkbenchHandlers handlers={handlers} />
 
-      <div className="max-w-[1568px] mx-auto w-full py-5 flex flex-col gap-8 px-4 sm:px-8 xl:px-10">
+      {/* SOURCE: 原站 Cfe 内容壳 max-w-392(=1568px) h-full */}
+      <div className="max-w-392 mx-auto w-full h-full min-h-screen py-5 pb-20 sm:pb-5 flex flex-col gap-5 text-base px-4 sm:px-8 xl:px-16">
         <div className="welcome-chat">
-          <div className="mb-2.5 text-xl sm:text-2xl md:text-[32px] text-[var(--theme-text-color)] text-center px-2 leading-snug">
+          <div className="mb-2.5 text-xl sm:text-2xl md:text-[32px] text-[var(--theme-text-color)] text-center px-2">
             开启您的
-            <span className="text-[var(--theme-light-green)]">Agent模式</span>
+            <span className="text-[var(--theme-light-green)] ml-2">Agent模式</span>
             ，从灵感到成品一步完成
           </div>
           <AgentPromptInput ref={promptAreaRef} onSend={handlePromptSend} loading={sending} />
-          <div className="max-w-5xl w-full overflow-x-auto scrollbar-hide">
-            <div className="flex gap-3 min-w-max pb-1">
+          <div className="max-w-5xl w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <div className="flex gap-3 min-w-max md:min-w-0">
               {ECOMMERCE_TOOLS.map((tool) => (
                 <EcommerceToolCard
                   key={tool.seed}
@@ -531,7 +587,7 @@ export default function WorkbenchPage() {
         items={assetsNavItems}
         title="资产"
         activeId={assetsModalView}
-        onActiveChange={(id) => setAssetsModalView(id as 'project' | 'assets')}
+        onActiveChange={(id) => setAssetsModalView(id as 'project' | 'assets' | 'templates' | 'recycle')}
         renderContent={renderAssetsModalContent}
       />
 

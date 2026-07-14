@@ -30,7 +30,7 @@ import { NODE_SIZE } from '@/store/canvasStore';
 
 interface CanvasUploadApi {
   openMixedUpload: () => void;
-  applyLibraryAsset: (asset: { type: 'image' | 'video'; url: string; name: string }) => void;
+  applyLibraryAsset: (asset: LibraryAsset) => void | Promise<void>;
 }
 
 interface CanvasLeftToolbarProps {

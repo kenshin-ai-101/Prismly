@@ -1,0 +1,18 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Minimal P</title>
+  <desc>极简P字母与棱镜切割线，专业现代感</desc>
+  <defs>
+    <linearGradient id="p-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="50%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- P 字母主体 -->
+  <path d="M 35,20 L 35,80 M 35,20 L 60,20 Q 75,20 75,35 Q 75,50 60,50 L 35,50" fill="none" stroke="url(#p-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 棱镜切割线 -->
+  <line x1="50" y1="20" x2="50" y2="50" stroke="url(#p-grad)" stroke-width="2" opacity="0.5"/>
+  <line x1="35" y1="35" x2="60" y2="35" stroke="url(#p-grad)" stroke-width="1.5" opacity="0.4"/>
+  <!-- 高光点 -->
+  <circle cx="65" cy="30" r="3" fill="#51fcb2" opacity="0.9"/>
+</svg>

@@ -28,17 +28,45 @@ src/lib/auth.js: Bearer JWT 解析中间件
 src/lib/sessionStore.js: data/sessions.json 会话状态读写
 src/lib/userStore.js: data/users.json 用户注册/登录读写
 src/lib/db.js: data/db.json 业务数据读写（不含 users）
+src/lib/mediaUrl.js: 媒体 URL 归一化（失效 COS 回退 showcase CDN）
 src/lib/seeds.js: RECON/fixtures 种子加载；模板详情缺失时回源 skildart 并缓存至 RECON/network/fixtures
 src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；toUserInfo 含 teamRole
 src/lib/teams.js: 团队种子/成员/配额分配/流水/扣费/邀请；过期态 assertTeamActive 门禁（SOURCE: st API）
 src/lib/teamStatus.js: 订阅状态同步、expire 判定、subscribe 视图、filterActiveTeamPackages（SOURCE: DO/RO/Jg Phase B）
 src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
-src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅（SOURCE: st）
-src/routes/canvas.js: /canvas CRUD、模板、GET elements/connections、POST batch、POST /canvas/elements/image/parse
-src/routes/task.js: POST /task/batch、GET /task/:id（ImageParse 202 轮询 mock）
-src/routes/assets.js: /assets/upload/prepare|complete、/local-upload（COS proxy 代传）、/assets、/folders
-src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock
-src/routes/public.js: /version、/model、/activities（RECON 网络 fixture）
+src/lib/accountAuth.js: 忘记密码/改密/Google OAuth/手机微信绑定/协议位图
+src/lib/siteMessages.js: 站内信 list + unread-count
+src/lib/subjects.js: 主体 tags/list/create/task/upload prepare（商标无独立 API）
+src/lib/personalSubscribe.js: 个人订阅下单/限购状态/mock 支付履约（place → 3s status）
+src/lib/creditPackages.js: 积分卡包 list/grant（对齐卡包卡片字段与 status 筛选）
+src/lib/redeemStore.js: 兑换码 redeem + active-pack（演示码 WELCOME100/DEMO2026 等）
+src/lib/creditAddon.js: 积分加购套餐/下单/status/订单列表（snake_case 对齐 hO）
+src/routes/auth.js: /code、登录、/forgot/*、/reset、/oauth/google/login
+src/routes/user.js: /user/*（info/update/avatar/phone/wechat/agreements/onboarding/site-messages）、/credit/*、subscribe
+src/routes/redeem.js: POST /redeem、GET /redeem/active-pack
+src/routes/creditAddon.js: /credit-addon/package|order/*
+src/routes/subjects.js: /subjects/* 主体资产
+src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅/转让/购买记录（SOURCE: st）
+src/lib/batchResult.js: POST /canvas/batch 稀疏响应格式化（对齐原站 update 返 {}）
+src/lib/elementsBatch.js: POST /canvas/elements/batch + GET /canvas/elements/:id 查询（E2.check/get）
+src/lib/templateImport.js: 模板 import 克隆（element/connection ID 重映射）
+src/lib/templateImportStats.js: 灵感广场 importCount 基线+delta 合并、incrementPublicTemplateImportCount
+src/lib/templateGroupSnapshot.js: save/apply 从画布分组抽取 element 快照
+src/lib/userTemplates.js: 用户自建模板 db.userTemplates CRUD（list/update/delete + save/apply）
+src/lib/sessionRecords.js: Agent 会话 records 持久化（Gh.list/get）
+src/lib/canvasRecycle.js: 画布回收站 softDelete/list/restore/permanently（永久删除级联清绑定夹）
+src/lib/canvasRebates.js: 画布返利/提现 mock
+src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate 落画布节点
+src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus 类型
+src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
+src/routes/canvas.js: /canvas CRUD、:id/folder 绑定素材夹、回收站、返利、模板 public/import/save/apply + 用户 templates CRUD、elements get/batch、text/A+ 工具
+src/routes/task.js: POST /task/batch、POST /task/cancel、GET /task/:id、createTask/createImageParseTask（ImageParse 202 轮询 mock）
+src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
+src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
+src/lib/assetStore.js: 素材/文件夹（Vn/Kl + import-to-canvas clone + ensure/purge 画布绑定夹）
+src/routes/assets.js: /assets/* upload + CRUD + team-shares；/folders/* CRUD + assets-recursive
+src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock（含 reject 演示分支）
+src/routes/public.js: /version、/model、/activities、/activities/stats（RECON 网络 fixture）
 data/db.json: 项目/素材/文件夹等业务运行时数据（gitignore）
 data/users.json: 用户注册/登录数据（gitignore）
 data/sessions.json: 登录会话状态（gitignore）

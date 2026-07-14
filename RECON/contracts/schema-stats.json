@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-07-13T04:20:25.938Z",
+  "elementSamples": 1088,
+  "detailFixtures": 101,
+  "observedTypes": [
+    "group",
+    "image",
+    "text",
+    "video"
+  ],
+  "observedNodeStatus": [
+    0,
+    1,
+    3
+  ]
+}

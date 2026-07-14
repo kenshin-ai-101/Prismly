@@ -1,0 +1,29 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Perspective V</title>
+  <desc>透视V字，3D纵深感，速度与深度的极致表达</desc>
+  <defs>
+    <linearGradient id="pv-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+    <linearGradient id="pv-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+    <linearGradient id="pv-front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1dd085"/>
+    </linearGradient>
+  </defs>
+  <!-- 深度面：侧面 -->
+  <polygon points="50,88 75,60 75,52 50,80" fill="url(#pv-side)"/>
+  <!-- 深度面：顶面 -->
+  <polygon points="25,62 50,88 50,80 25,54" fill="url(#pv-side)" opacity="0.7"/>
+  <!-- V字正面 -->
+  <polygon points="25,18 50,88 75,18 60,18 50,65 40,18" fill="url(#pv-front)"/>
+  <!-- 高光棱 -->
+  <line x1="25" y1="18" x2="50" y2="88" stroke="white" stroke-width="1" opacity="0.3"/>
+  <line x1="40" y1="18" x2="50" y2="65" stroke="white" stroke-width="0.5" opacity="0.2"/>
+  <!-- 顶部强调 -->
+  <line x1="25" y1="18" x2="75" y2="18" stroke="white" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+</svg>

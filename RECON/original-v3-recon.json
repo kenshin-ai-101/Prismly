@@ -1,6 +1,6 @@
 {
   "label": "original-v3",
-  "url": "https://www.skildart.cn/",
+  "url": "https://www.pixflux.cn/",
   "capturedAt": "2026-07-11T12:38:51.775Z",
   "console": {
     "errors": [
@@ -82,8 +82,8 @@
       },
       "screenshot": "screenshots/original-v3-1440.png",
       "signals": {
-        "href": "https://www.skildart.cn/",
-        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "href": "https://www.pixflux.cn/",
+        "title": "VisFlow - 全球电商商家的AI视觉增长引擎",
         "lang": "zh-CN",
         "bodyTextChars": 4399,
         "scrollHeight": 9893,
@@ -152,7 +152,7 @@
             "text": "Ultimate 专业创作包"
           }
         ],
-        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "metaDescription": "VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
         "counts": {
           "links": 13,
           "images": 37,
@@ -180,13 +180,13 @@
         "scripts": [
           "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
           "https://v1.cnzz.com/z.js?id=1281479275&async=1",
-          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://www.pixflux.cn/assets/index-DrnHKJO4.js",
           "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
           "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
           "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
         ],
         "stylesheets": [
-          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+          "https://www.pixflux.cn/assets/index-C2owbcI1.css"
         ],
         "sections": [
           {
@@ -1217,8 +1217,8 @@
         ],
         "images": [
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -1229,200 +1229,200 @@
             "height": 24
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "src": "https://www.pixflux.cn/assets/hero_other-LJb2yCJU.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "src": "https://www.pixflux.cn/assets/hero_other1-DeDgvbvO.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "src": "https://www.pixflux.cn/assets/hero_other2-BsYI6ZJR.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "src": "https://www.pixflux.cn/assets/hero_other3-BKcQpBT9.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero1.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero2.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero3.png",
             "alt": "",
             "width": 680,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero4.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/product-img.png",
             "alt": "商品图原图",
             "width": 178,
             "height": 221
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/color-gadget.svg",
             "alt": "颜色 Gadget",
             "width": 101,
             "height": 93
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/aplus.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/mark.png?v=2",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "亚马逊A+套图模板 - 多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "电商主副套图模板 - 多平台多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "夏日多巴胺换妆",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "真人口播带货视频模板",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "一衣四穿模板",
             "width": 768,
             "height": 1376
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "ins出圈图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "科技出圈手机海报",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "顶级电商视觉引擎全平台通用套图",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "二次元双重人格漫画",
             "width": 1000,
             "height": 1250
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "饰品模特穿搭视频大片",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "苹果风海报模板",
             "width": 896,
             "height": 1200
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "参考排版（高级A+）",
             "width": 768,
             "height": 1024
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "服装搭配套图模板 - 一品多搭",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "珠宝首饰展示视频模板",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "颜值分析",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "宠物类目-亚马逊A+模板",
             "width": 1000,
             "height": 2869
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "音乐播放器模板",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "滑雪vlog",
             "width": 1000,
             "height": 1430
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "售卖到法国的沙发 亚马逊套图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -1433,7 +1433,7 @@
             "height": 67
           },
           {
-            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "src": "https://pixflux-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
             "alt": "",
             "width": 2160,
             "height": 2880
@@ -1449,8 +1449,8 @@
       },
       "screenshot": "screenshots/original-v3-768.png",
       "signals": {
-        "href": "https://www.skildart.cn/",
-        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "href": "https://www.pixflux.cn/",
+        "title": "VisFlow - 全球电商商家的AI视觉增长引擎",
         "lang": "zh-CN",
         "bodyTextChars": 4393,
         "scrollHeight": 11121,
@@ -1519,7 +1519,7 @@
             "text": "Ultimate 专业创作包"
           }
         ],
-        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "metaDescription": "VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
         "counts": {
           "links": 13,
           "images": 37,
@@ -1547,13 +1547,13 @@
         "scripts": [
           "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
           "https://v1.cnzz.com/z.js?id=1281479275&async=1",
-          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://www.pixflux.cn/assets/index-DrnHKJO4.js",
           "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
           "https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js",
           "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
         ],
         "stylesheets": [
-          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+          "https://www.pixflux.cn/assets/index-C2owbcI1.css"
         ],
         "sections": [
           {
@@ -2584,8 +2584,8 @@
         ],
         "images": [
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -2596,200 +2596,200 @@
             "height": 24
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "src": "https://www.pixflux.cn/assets/hero_other-LJb2yCJU.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "src": "https://www.pixflux.cn/assets/hero_other1-DeDgvbvO.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "src": "https://www.pixflux.cn/assets/hero_other2-BsYI6ZJR.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "src": "https://www.pixflux.cn/assets/hero_other3-BKcQpBT9.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero1.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero2.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero3.png",
             "alt": "",
             "width": 680,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero4.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/product-img.png",
             "alt": "商品图原图",
             "width": 178,
             "height": 221
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/color-gadget.svg",
             "alt": "颜色 Gadget",
             "width": 101,
             "height": 93
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/aplus.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/mark.png?v=2",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "亚马逊A+套图模板 - 多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "电商主副套图模板 - 多平台多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "夏日多巴胺换妆",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "真人口播带货视频模板",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "一衣四穿模板",
             "width": 768,
             "height": 1376
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "ins出圈图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "科技出圈手机海报",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "顶级电商视觉引擎全平台通用套图",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "二次元双重人格漫画",
             "width": 1000,
             "height": 1250
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "饰品模特穿搭视频大片",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "苹果风海报模板",
             "width": 896,
             "height": 1200
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "参考排版（高级A+）",
             "width": 768,
             "height": 1024
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "服装搭配套图模板 - 一品多搭",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "珠宝首饰展示视频模板",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "颜值分析",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "宠物类目-亚马逊A+模板",
             "width": 1000,
             "height": 2869
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "音乐播放器模板",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "滑雪vlog",
             "width": 1000,
             "height": 1430
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "售卖到法国的沙发 亚马逊套图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -2800,7 +2800,7 @@
             "height": 67
           },
           {
-            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "src": "https://pixflux-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
             "alt": "",
             "width": 2160,
             "height": 2880
@@ -2816,8 +2816,8 @@
       },
       "screenshot": "screenshots/original-v3-390.png",
       "signals": {
-        "href": "https://www.skildart.cn/",
-        "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+        "href": "https://www.pixflux.cn/",
+        "title": "VisFlow - 全球电商商家的AI视觉增长引擎",
         "lang": "zh-CN",
         "bodyTextChars": 4414,
         "scrollHeight": 12253,
@@ -2886,7 +2886,7 @@
             "text": "Ultimate 专业创作包"
           }
         ],
-        "metaDescription": "Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
+        "metaDescription": "VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。",
         "counts": {
           "links": 13,
           "images": 38,
@@ -2914,12 +2914,12 @@
         "scripts": [
           "https://c.cnzz.com/c.js?web_id=1281479275&t=z",
           "https://v1.cnzz.com/z.js?id=1281479275&async=1",
-          "https://www.skildart.cn/assets/index-DrnHKJO4.js",
+          "https://www.pixflux.cn/assets/index-DrnHKJO4.js",
           "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
           "https://g.alicdn.com/captcha-frontend/FeiLin/1.4.2/feilin102.3f22c6b88c5eef22881e59f003328e693f9e66d53353fe48473640da07bece92.js"
         ],
         "stylesheets": [
-          "https://www.skildart.cn/assets/index-C2owbcI1.css"
+          "https://www.pixflux.cn/assets/index-C2owbcI1.css"
         ],
         "sections": [
           {
@@ -3950,8 +3950,8 @@
         ],
         "images": [
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -3962,200 +3962,200 @@
             "height": 24
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other-LJb2yCJU.png",
+            "src": "https://www.pixflux.cn/assets/hero_other-LJb2yCJU.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other1-DeDgvbvO.png",
+            "src": "https://www.pixflux.cn/assets/hero_other1-DeDgvbvO.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other2-BsYI6ZJR.png",
+            "src": "https://www.pixflux.cn/assets/hero_other2-BsYI6ZJR.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://www.skildart.cn/assets/hero_other3-BKcQpBT9.png",
+            "src": "https://www.pixflux.cn/assets/hero_other3-BKcQpBT9.png",
             "alt": "",
             "width": 90,
             "height": 90
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero1.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero1.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero2.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero2.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero3.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero3.png",
             "alt": "",
             "width": 680,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/hero4.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/hero4.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/product-img.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/product-img.png",
             "alt": "商品图原图",
             "width": 178,
             "height": 221
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/color-gadget.svg",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/color-gadget.svg",
             "alt": "颜色 Gadget",
             "width": 101,
             "height": 93
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/aplus.png",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/aplus.png",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://cdn-static.skildart.cn/homepage_showcase/mark.png?v=2",
+            "src": "https://cdn-static.pixflux.cn/homepage_showcase/mark.png?v=2",
             "alt": "",
             "width": 604,
             "height": 604
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707848153243717632.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "亚马逊A+套图模板 - 多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707873682248306688.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "电商主副套图模板 - 多平台多类目通用",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_719597518396198912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "夏日多巴胺换妆",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709610958045188096.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "真人口播带货视频模板",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_710368076650123264.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "一衣四穿模板",
             "width": 768,
             "height": 1376
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708250582690959360.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "ins出圈图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/709713352766656512.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "科技出圈手机海报",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/717380997783621632/image/f_720313057397575680.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "顶级电商视觉引擎全平台通用套图",
             "width": 1000,
             "height": 1000
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712111908903325696.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "二次元双重人格漫画",
             "width": 1000,
             "height": 1250
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/707166116706914304.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "饰品模特穿搭视频大片",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/686042978216710144/image/f_707130346210201600.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "苹果风海报模板",
             "width": 896,
             "height": 1200
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_714315106556710912.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "参考排版（高级A+）",
             "width": 768,
             "height": 1024
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_707828997433724928.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "服装搭配套图模板 - 一品多搭",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_709667898959990784.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "珠宝首饰展示视频模板",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/images/708260057288151040.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "颜值分析",
             "width": 1000,
             "height": 1766
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/684697961791361024/image/f_721908357639835648.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "宠物类目-亚马逊A+模板",
             "width": 1000,
             "height": 2869
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/712488080917008384.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "音乐播放器模板",
             "width": 941,
             "height": 1672
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/user-storage/696553475743551488/image/f_708977618795499520.jpg?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "滑雪vlog",
             "width": 1000,
             "height": 1430
           },
           {
-            "src": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
+            "src": "https://pixflux-prod-1426452763.cos.ap-guangzhou.myqcloud.com/thirdporjects/baohuo/user-storage/714662311213797376/image/f_716927789370052608.png?imageMogr2/thumbnail/1000x%3E/quality/75/interlace/1/format/webp",
             "alt": "售卖到法国的沙发 亚马逊套图",
             "width": 1000,
             "height": 1500
           },
           {
-            "src": "https://www.skildart.cn/images/logo-skildart.svg",
-            "alt": "SkilArt-logo",
+            "src": "https://www.pixflux.cn/images/logo-pixflux.svg",
+            "alt": "VisFlow-logo",
             "width": 50,
             "height": 14
           },
@@ -4166,7 +4166,7 @@
             "height": 67
           },
           {
-            "src": "https://skildart-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
+            "src": "https://pixflux-static-1426452763.cos.accelerate.myqcloud.com/homepage_showcase/login_popup.jpg",
             "alt": "",
             "width": 2160,
             "height": 2880

@@ -1,0 +1,8 @@
+{
+  "source": "SOURCE: /api/canvas/template/user/tags/public",
+  "tags": [
+    { "id": "user-tag-1", "name": "主图模板", "sort": 0 },
+    { "id": "user-tag-2", "name": "详情页", "sort": 1 },
+    { "id": "user-tag-3", "name": "活动素材", "sort": 2 }
+  ]
+}

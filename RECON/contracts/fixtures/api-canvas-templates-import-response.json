@@ -1,0 +1,2688 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-13T04:36:37.713Z",
+    "source": "local-server",
+    "base": "http://127.0.0.1:3001/api",
+    "tmplId": "719739167948541952"
+  },
+  "envelope": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "elements": [
+        {
+          "id": "el-a26ab76dac0b",
+          "parentId": "0",
+          "type": "group",
+          "nodeStatus": 0,
+          "name": "group_2026-06-10 01:00:30",
+          "rotation": 0,
+          "x": 475.75804509814805,
+          "y": -2071.3969166842908,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originalHeight": 5761.080353025551,
+          "originalWidth": 4635.140215691856,
+          "width": 4635.140215691856,
+          "height": 5761.080353025551,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": null,
+          "data": {},
+          "tmpData": null,
+          "sources": null,
+          "targets": null,
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-16c3f39d69ca",
+          "parentId": "el-a26ab76dac0b",
+          "type": "video",
+          "nodeStatus": 0,
+          "name": "video_2026-06-10 00:07:01",
+          "rotation": 0,
+          "x": 2174.5237261196658,
+          "y": 4717.162645730674,
+          "scaleX": 0.6944444444444444,
+          "scaleY": 0.69453125,
+          "originalHeight": 1280,
+          "originalWidth": 720,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "audioGeneration": "Enabled",
+              "duration": 4,
+              "resolution": "720P"
+            },
+            "model": "kling-3.0",
+            "prompt": "角色首先进行一个2秒钟的短暂动作，该动作与当前角色的性格和气质相匹配。动作结束后，自然地引导进入身体旋转。角色绕自身纵轴旋转，如同站在白色摄影棚转台上，从正面视角转向侧面视角，并自然过渡到下一个角色。\n\n左侧黑色边框、编号方框、分隔线、产品位置以及\"1x\"数量文字始终保持正面朝向、平面呈现、稳定不动。它们不旋转、不倾斜、不翻转页面。只有每个产品格内的产品抠图在原位进行小幅独立的3D旋转，绕产品自身中心轴旋转，并在旋转过程中切换为下一个角色对应的产品。\n\n不要放大，不要缩小，不要推近镜头，不要拉远镜头，不要移动摄像机，不要旋转摄像机，不要缩放整体画面，不要产生透视变形，不要产生鱼眼变形，不要产生广角拉伸，不要让角色突然变大或变小，不要让左侧清单变大或变小，不要让标题漂移，不要改变画面裁切，不要让布局跳动，不要翻转整张左侧卡片，不要旋转边框，不要旋转文字，不要抖动镜头，不要使用动态运镜，不要使用缩放转场。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719579511330574336.png",
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719574444770725888.png"
+            ]
+          },
+          "data": {
+            "videos": [
+              {
+                "taskId": "719583346807672832",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541954.mp4"
+              }
+            ]
+          },
+          "tmpData": {
+            "videos": [
+              {
+                "taskId": "719583346807672832",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541954.mp4"
+              }
+            ]
+          },
+          "sources": [
+            "el-4733b3156088",
+            "el-98756ae03458"
+          ],
+          "targets": [
+            "el-e85faa8f8a9e"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-f7cfab75617e",
+          "parentId": "el-a26ab76dac0b",
+          "type": "image",
+          "nodeStatus": 1,
+          "name": "image_2026-06-09 22:55:25",
+          "rotation": 0,
+          "x": 119.04858906009929,
+          "y": 80,
+          "scaleX": 0.6666666666666666,
+          "scaleY": 0.6669167291822956,
+          "originalHeight": 1333,
+          "originalWidth": 750,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "imageSize": "4K",
+              "quality": "medium"
+            },
+            "model": "gpt-image-2-free",
+            "prompt": "竖屏 9:16，从上方俯拍的近景构图，纯白摄影棚背景，高亮柔光。一名明确成年的韩国超酷美女穿搭博主，深色顺滑长发，精致妆容，极简时尚穿搭，整体干净利落。镜头从她上方略微俯视拍摄，近景到半身构图。她举起一只手，伸出食指，像是突然想到了一个好主意，眼神明亮自信，脸上带一点俏皮又很酷的笑意。姿势有“满电准备营业”的能量感，聪明、轻快、适合短视频开场。画面上方有一个简洁的灯泡图标。干净时尚，真实摄影质感，皮肤自然，细节清晰，不要科幻变身，不要粒子特效，不要夸张动漫滤镜，不要杂乱背景。"
+          },
+          "data": {
+            "images": [
+              {
+                "taskId": "719565315603828736",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541955.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      206,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      206,
+                      172,
+                      856,
+                      859
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      287,
+                      362,
+                      375,
+                      622
+                    ]
+                  },
+                  {
+                    "object_name": "左眉毛 (Left Eyebrow)",
+                    "box_2d": [
+                      363,
+                      364,
+                      396,
+                      477
+                    ]
+                  },
+                  {
+                    "object_name": "右眉毛 (Right Eyebrow)",
+                    "box_2d": [
+                      346,
+                      513,
+                      383,
+                      626
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      386,
+                      403,
+                      411,
+                      503
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      363,
+                      532,
+                      393,
+                      630
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      396,
+                      483,
+                      448,
+                      574
+                    ]
+                  },
+                  {
+                    "object_name": "嘴唇 (Lips)",
+                    "box_2d": [
+                      447,
+                      486,
+                      478,
+                      599
+                    ]
+                  },
+                  {
+                    "object_name": "下巴 (Chin)",
+                    "box_2d": [
+                      471,
+                      467,
+                      516,
+                      614
+                    ]
+                  },
+                  {
+                    "object_name": "左耳 (Left Ear)",
+                    "box_2d": [
+                      387,
+                      248,
+                      452,
+                      357
+                    ]
+                  },
+                  {
+                    "object_name": "左耳环 (Left Earring)",
+                    "box_2d": [
+                      445,
+                      335,
+                      466,
+                      353
+                    ]
+                  },
+                  {
+                    "object_name": "右手 (Right Hand)",
+                    "box_2d": [
+                      259,
+                      706,
+                      469,
+                      905
+                    ]
+                  },
+                  {
+                    "object_name": "右食指 (Right Index Finger)",
+                    "box_2d": [
+                      203,
+                      694,
+                      287,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "食指戒指 (Index Finger Ring)",
+                    "box_2d": [
+                      263,
+                      737,
+                      287,
+                      783
+                    ]
+                  },
+                  {
+                    "object_name": "中指戒指 (Middle Finger Ring)",
+                    "box_2d": [
+                      283,
+                      787,
+                      307,
+                      814
+                    ]
+                  },
+                  {
+                    "object_name": "黑色西装外套 (Black Blazer)",
+                    "box_2d": [
+                      408,
+                      0,
+                      982,
+                      1000
+                    ]
+                  },
+                  {
+                    "object_name": "外套纽扣 (Blazer Button)",
+                    "box_2d": [
+                      763,
+                      876,
+                      786,
+                      903
+                    ]
+                  },
+                  {
+                    "object_name": "白色内搭背心 (White Tank Top)",
+                    "box_2d": [
+                      655,
+                      269,
+                      836,
+                      699
+                    ]
+                  },
+                  {
+                    "object_name": "项链 (Necklace)",
+                    "box_2d": [
+                      530,
+                      381,
+                      571,
+                      571
+                    ]
+                  },
+                  {
+                    "object_name": "灯泡图标 (Lightbulb Icon)",
+                    "box_2d": [
+                      35,
+                      539,
+                      179,
+                      779
+                    ]
+                  },
+                  {
+                    "object_name": "全图",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "719565315603828736",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541955.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      206,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      206,
+                      172,
+                      856,
+                      859
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      287,
+                      362,
+                      375,
+                      622
+                    ]
+                  },
+                  {
+                    "object_name": "左眉毛 (Left Eyebrow)",
+                    "box_2d": [
+                      363,
+                      364,
+                      396,
+                      477
+                    ]
+                  },
+                  {
+                    "object_name": "右眉毛 (Right Eyebrow)",
+                    "box_2d": [
+                      346,
+                      513,
+                      383,
+                      626
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      386,
+                      403,
+                      411,
+                      503
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      363,
+                      532,
+                      393,
+                      630
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      396,
+                      483,
+                      448,
+                      574
+                    ]
+                  },
+                  {
+                    "object_name": "嘴唇 (Lips)",
+                    "box_2d": [
+                      447,
+                      486,
+                      478,
+                      599
+                    ]
+                  },
+                  {
+                    "object_name": "下巴 (Chin)",
+                    "box_2d": [
+                      471,
+                      467,
+                      516,
+                      614
+                    ]
+                  },
+                  {
+                    "object_name": "左耳 (Left Ear)",
+                    "box_2d": [
+                      387,
+                      248,
+                      452,
+                      357
+                    ]
+                  },
+                  {
+                    "object_name": "左耳环 (Left Earring)",
+                    "box_2d": [
+                      445,
+                      335,
+                      466,
+                      353
+                    ]
+                  },
+                  {
+                    "object_name": "右手 (Right Hand)",
+                    "box_2d": [
+                      259,
+                      706,
+                      469,
+                      905
+                    ]
+                  },
+                  {
+                    "object_name": "右食指 (Right Index Finger)",
+                    "box_2d": [
+                      203,
+                      694,
+                      287,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "食指戒指 (Index Finger Ring)",
+                    "box_2d": [
+                      263,
+                      737,
+                      287,
+                      783
+                    ]
+                  },
+                  {
+                    "object_name": "中指戒指 (Middle Finger Ring)",
+                    "box_2d": [
+                      283,
+                      787,
+                      307,
+                      814
+                    ]
+                  },
+                  {
+                    "object_name": "黑色西装外套 (Black Blazer)",
+                    "box_2d": [
+                      408,
+                      0,
+                      982,
+                      1000
+                    ]
+                  },
+                  {
+                    "object_name": "外套纽扣 (Blazer Button)",
+                    "box_2d": [
+                      763,
+                      876,
+                      786,
+                      903
+                    ]
+                  },
+                  {
+                    "object_name": "白色内搭背心 (White Tank Top)",
+                    "box_2d": [
+                      655,
+                      269,
+                      836,
+                      699
+                    ]
+                  },
+                  {
+                    "object_name": "项链 (Necklace)",
+                    "box_2d": [
+                      530,
+                      381,
+                      571,
+                      571
+                    ]
+                  },
+                  {
+                    "object_name": "灯泡图标 (Lightbulb Icon)",
+                    "box_2d": [
+                      35,
+                      539,
+                      179,
+                      779
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sources": null,
+          "targets": [
+            "el-d10cdc84d2c5"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-4733b3156088",
+          "parentId": "el-a26ab76dac0b",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "image_2026-06-09 23:31:22",
+          "rotation": 0,
+          "x": 80,
+          "y": 3708.017130216501,
+          "scaleX": 0.6666666666666666,
+          "scaleY": 0.6669167291822956,
+          "originalHeight": 1333,
+          "originalWidth": 750,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "imageSize": "4K",
+              "quality": "medium"
+            },
+            "model": "gpt-image-2-free",
+            "prompt": "竖版9:16商品展示海报，纯白摄影棚背景。\n\n【右侧模特区 - 占画面60%】\n参考上传人物的面部特征、发色和五官风格生成全身站姿模特。\n穿搭风格：夏日多巴胺配色，随机从以下组合中选取——\n柠檬黄+珊瑚橙 / 薄荷绿+橘红 / 薰衣草紫+亮粉 / 天空蓝+荧光绿。\n服装单品随机搭配：露脐阔版上衣或一字肩衬衫 + 阔腿裤或流苏迷你裙 + 厚底凉鞋或厚底运动鞋 + 大胆撞色配饰。\n姿势：自信活泼，单手叉腰或拨发动作，目光微偏镜头外，明亮微笑。\n全身照，从头顶拍到脚底，干净商业摄影光效。\n\n【顶部标题】\n居中大号粗体衬线字体品牌名，深炭灰色，位于两侧上方。\n随机生成一个时尚英文品牌名（如 LUMIÈRE、SOLARA、VIVACE 等）。\n\n【左侧产品清单区 - 占画面40%】\n竖向产品核查卡片，圆角黑色描边，白色填充，内部分3个编号区域，用细横线分隔。\n第1区：居中数字\"1\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第2区：居中数字\"2\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第3区：居中数字\"3\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n6个产品图对应角色当前穿搭的配件和服装（眼镜/耳环/上衣/外套/半裙/鞋子）。\n所有文字、边框、数字、版式元素保持平面正面，不旋转不倾斜。\n\n整体风格：高端时尚电商海报，干净商业摄影质感，无背景元素，明亮清新。\n\n天空蓝+荧光绿",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719565315603828736.png"
+            ]
+          },
+          "data": {
+            "images": [
+              {
+                "taskId": "719579511330574336",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541956.png",
+                "data": [
+                  {
+                    "object_name": "模特女性 (Model)",
+                    "box_2d": [
+                      123,
+                      401,
+                      960,
+                      990
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      123,
+                      621,
+                      237,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "长发 (Hair)",
+                    "box_2d": [
+                      123,
+                      563,
+                      411,
+                      866
+                    ]
+                  },
+                  {
+                    "object_name": "脸部 (Face)",
+                    "box_2d": [
+                      146,
+                      626,
+                      230,
+                      775
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      193,
+                      646,
+                      207,
+                      695
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      188,
+                      715,
+                      203,
+                      765
+                    ]
+                  },
+                  {
+                    "object_name": "嘴唇 (Lips)",
+                    "box_2d": [
+                      210,
+                      676,
+                      222,
+                      725
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Earring)",
+                    "box_2d": [
+                      206,
+                      630,
+                      228,
+                      650
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Earring)",
+                    "box_2d": [
+                      215,
+                      755,
+                      235,
+                      771
+                    ]
+                  },
+                  {
+                    "object_name": "蓝色露肩上衣 (Blue Off-shoulder Top)",
+                    "box_2d": [
+                      243,
+                      428,
+                      425,
+                      935
+                    ]
+                  },
+                  {
+                    "object_name": "系带 (Drawstring)",
+                    "box_2d": [
+                      390,
+                      706,
+                      488,
+                      756
+                    ]
+                  },
+                  {
+                    "object_name": "流苏短裙 (Fringe Skirt)",
+                    "box_2d": [
+                      423,
+                      546,
+                      598,
+                      915
+                    ]
+                  },
+                  {
+                    "object_name": "绿色包包 (Green Handbag)",
+                    "box_2d": [
+                      263,
+                      526,
+                      465,
+                      606
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋 (Sandal)",
+                    "box_2d": [
+                      852,
+                      396,
+                      953,
+                      546
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋 (Sandal)",
+                    "box_2d": [
+                      875,
+                      691,
+                      963,
+                      793
+                    ]
+                  },
+                  {
+                    "object_name": "图表容器 (Chart Container)",
+                    "box_2d": [
+                      213,
+                      28,
+                      846,
+                      425
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜图片 (Sunglasses Icon)",
+                    "box_2d": [
+                      316,
+                      51,
+                      353,
+                      218
+                    ]
+                  },
+                  {
+                    "object_name": "耳环图片 (Earring Icon)",
+                    "box_2d": [
+                      300,
+                      251,
+                      358,
+                      396
+                    ]
+                  },
+                  {
+                    "object_name": "上衣图片 (Top Icon)",
+                    "box_2d": [
+                      503,
+                      38,
+                      601,
+                      233
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图片 (Shirt Icon)",
+                    "box_2d": [
+                      493,
+                      241,
+                      601,
+                      411
+                    ]
+                  },
+                  {
+                    "object_name": "短裙图片 (Skirt Icon)",
+                    "box_2d": [
+                      700,
+                      43,
+                      796,
+                      213
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋图片 (Sandals Icon)",
+                    "box_2d": [
+                      725,
+                      238,
+                      801,
+                      396
+                    ]
+                  },
+                  {
+                    "object_name": "标题文字 (Title Text)",
+                    "box_2d": [
+                      36,
+                      226,
+                      103,
+                      803
+                    ]
+                  },
+                  {
+                    "object_name": "全图",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "719579511330574336",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541956.png",
+                "data": [
+                  {
+                    "object_name": "模特女性 (Model)",
+                    "box_2d": [
+                      123,
+                      401,
+                      960,
+                      990
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      123,
+                      621,
+                      237,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "长发 (Hair)",
+                    "box_2d": [
+                      123,
+                      563,
+                      411,
+                      866
+                    ]
+                  },
+                  {
+                    "object_name": "脸部 (Face)",
+                    "box_2d": [
+                      146,
+                      626,
+                      230,
+                      775
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      193,
+                      646,
+                      207,
+                      695
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      188,
+                      715,
+                      203,
+                      765
+                    ]
+                  },
+                  {
+                    "object_name": "嘴唇 (Lips)",
+                    "box_2d": [
+                      210,
+                      676,
+                      222,
+                      725
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Earring)",
+                    "box_2d": [
+                      206,
+                      630,
+                      228,
+                      650
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Earring)",
+                    "box_2d": [
+                      215,
+                      755,
+                      235,
+                      771
+                    ]
+                  },
+                  {
+                    "object_name": "蓝色露肩上衣 (Blue Off-shoulder Top)",
+                    "box_2d": [
+                      243,
+                      428,
+                      425,
+                      935
+                    ]
+                  },
+                  {
+                    "object_name": "系带 (Drawstring)",
+                    "box_2d": [
+                      390,
+                      706,
+                      488,
+                      756
+                    ]
+                  },
+                  {
+                    "object_name": "流苏短裙 (Fringe Skirt)",
+                    "box_2d": [
+                      423,
+                      546,
+                      598,
+                      915
+                    ]
+                  },
+                  {
+                    "object_name": "绿色包包 (Green Handbag)",
+                    "box_2d": [
+                      263,
+                      526,
+                      465,
+                      606
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋 (Sandal)",
+                    "box_2d": [
+                      852,
+                      396,
+                      953,
+                      546
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋 (Sandal)",
+                    "box_2d": [
+                      875,
+                      691,
+                      963,
+                      793
+                    ]
+                  },
+                  {
+                    "object_name": "图表容器 (Chart Container)",
+                    "box_2d": [
+                      213,
+                      28,
+                      846,
+                      425
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜图片 (Sunglasses Icon)",
+                    "box_2d": [
+                      316,
+                      51,
+                      353,
+                      218
+                    ]
+                  },
+                  {
+                    "object_name": "耳环图片 (Earring Icon)",
+                    "box_2d": [
+                      300,
+                      251,
+                      358,
+                      396
+                    ]
+                  },
+                  {
+                    "object_name": "上衣图片 (Top Icon)",
+                    "box_2d": [
+                      503,
+                      38,
+                      601,
+                      233
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图片 (Shirt Icon)",
+                    "box_2d": [
+                      493,
+                      241,
+                      601,
+                      411
+                    ]
+                  },
+                  {
+                    "object_name": "短裙图片 (Skirt Icon)",
+                    "box_2d": [
+                      700,
+                      43,
+                      796,
+                      213
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋图片 (Sandals Icon)",
+                    "box_2d": [
+                      725,
+                      238,
+                      801,
+                      396
+                    ]
+                  },
+                  {
+                    "object_name": "标题文字 (Title Text)",
+                    "box_2d": [
+                      36,
+                      226,
+                      103,
+                      803
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sources": null,
+          "targets": [
+            "el-16c3f39d69ca",
+            "el-718d5bdfe097"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-e85faa8f8a9e",
+          "parentId": "el-a26ab76dac0b",
+          "type": "video",
+          "nodeStatus": 3,
+          "name": "多巴胺.mov",
+          "rotation": 0,
+          "x": 4055.1402156918552,
+          "y": 2672.5738919798296,
+          "scaleX": 0.46296296296296297,
+          "scaleY": 0.4630208333333333,
+          "originalHeight": 1920,
+          "originalWidth": 1080,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": null,
+          "data": {
+            "videos": [
+              {
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541957.mov"
+              }
+            ]
+          },
+          "tmpData": null,
+          "sources": [
+            "el-16c3f39d69ca",
+            "el-2a5c7367068a",
+            "el-718d5bdfe097",
+            "el-d10cdc84d2c5"
+          ],
+          "targets": null,
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-98756ae03458",
+          "parentId": "el-a26ab76dac0b",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "image_2026-06-09 23:31:46",
+          "rotation": 0,
+          "x": 98.50229017904371,
+          "y": 4792.080353025551,
+          "scaleX": 0.6666666666666666,
+          "scaleY": 0.6669167291822956,
+          "originalHeight": 1333,
+          "originalWidth": 750,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "imageSize": "4K",
+              "quality": "medium"
+            },
+            "model": "gpt-image-2-free",
+            "prompt": "竖版9:16商品展示海报，纯白摄影棚背景。\n\n【右侧模特区 - 占画面60%】\n参考上传人物的面部特征、发色和五官风格生成全身站姿模特。\n穿搭风格：夏日多巴胺配色，随机从以下组合中选取——\n柠檬黄+珊瑚橙 / 薄荷绿+橘红 / 薰衣草紫+亮粉 / 天空蓝+荧光绿。\n服装单品随机搭配：露脐阔版上衣或一字肩衬衫 + 阔腿裤或流苏迷你裙 + 厚底凉鞋或厚底运动鞋 + 大胆撞色配饰。\n姿势：自信活泼，单手叉腰或拨发动作，目光微偏镜头外，明亮微笑。\n全身照，从头顶拍到脚底，干净商业摄影光效。\n\n【顶部标题】\n居中大号粗体衬线字体品牌名，深炭灰色，位于两侧上方。\n随机生成一个时尚英文品牌名（如 LUMIÈRE、SOLARA、VIVACE 等）。\n\n【左侧产品清单区 - 占画面40%】\n竖向产品核查卡片，圆角黑色描边，白色填充，内部分3个编号区域，用细横线分隔。\n第1区：居中数字\"1\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第2区：居中数字\"2\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第3区：居中数字\"3\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n6个产品图对应角色当前穿搭的配件和服装（眼镜/耳环/上衣/外套/半裙/鞋子）。\n所有文字、边框、数字、版式元素保持平面正面，不旋转不倾斜。\n\n整体风格：高端时尚电商海报，干净商业摄影质感，无背景元素，明亮清新。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719565315603828736.png"
+            ]
+          },
+          "data": {
+            "images": [
+              {
+                "taskId": "719574444770725888",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541958.png",
+                "data": [
+                  {
+                    "object_name": "人物 (Person)",
+                    "box_2d": [
+                      140,
+                      467,
+                      967,
+                      966
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      142,
+                      606,
+                      275,
+                      775
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      142,
+                      608,
+                      381,
+                      866
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      168,
+                      650,
+                      208,
+                      755
+                    ]
+                  },
+                  {
+                    "object_name": "眼睛 (Eyes)",
+                    "box_2d": [
+                      203,
+                      658,
+                      222,
+                      706
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      217,
+                      677,
+                      233,
+                      712
+                    ]
+                  },
+                  {
+                    "object_name": "嘴巴 (Mouth)",
+                    "box_2d": [
+                      233,
+                      686,
+                      250,
+                      731
+                    ]
+                  },
+                  {
+                    "object_name": "黄色墨镜 (Yellow Sunglasses)",
+                    "box_2d": [
+                      136,
+                      609,
+                      184,
+                      733
+                    ]
+                  },
+                  {
+                    "object_name": "花朵耳环 (Flower Earring)",
+                    "box_2d": [
+                      214,
+                      638,
+                      264,
+                      659
+                    ]
+                  },
+                  {
+                    "object_name": "粉色短款衬衫 (Pink Cropped Shirt)",
+                    "box_2d": [
+                      250,
+                      470,
+                      422,
+                      966
+                    ]
+                  },
+                  {
+                    "object_name": "黄色吊带内搭 (Yellow Camisole)",
+                    "box_2d": [
+                      272,
+                      597,
+                      403,
+                      761
+                    ]
+                  },
+                  {
+                    "object_name": "橙色褶皱短裙 (Orange Pleated Skirt)",
+                    "box_2d": [
+                      417,
+                      545,
+                      591,
+                      875
+                    ]
+                  },
+                  {
+                    "object_name": "白色厚底凉鞋 (White Platform Sandals)",
+                    "box_2d": [
+                      859,
+                      655,
+                      969,
+                      917
+                    ]
+                  },
+                  {
+                    "object_name": "标题 VIVACE (Title VIVACE)",
+                    "box_2d": [
+                      36,
+                      203,
+                      102,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 1 (Section Box 1)",
+                    "box_2d": [
+                      180,
+                      39,
+                      403,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "墨镜图示 (Sunglasses Icon 1)",
+                    "box_2d": [
+                      267,
+                      58,
+                      323,
+                      252
+                    ]
+                  },
+                  {
+                    "object_name": "花朵耳环图示 (Flower Earring Icon 1)",
+                    "box_2d": [
+                      266,
+                      297,
+                      350,
+                      409
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 2 (Section Box 2)",
+                    "box_2d": [
+                      403,
+                      39,
+                      647,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图示 (Shirt Icon 2)",
+                    "box_2d": [
+                      486,
+                      58,
+                      600,
+                      252
+                    ]
+                  },
+                  {
+                    "object_name": "吊带图示 (Camisole Icon 2)",
+                    "box_2d": [
+                      492,
+                      294,
+                      594,
+                      409
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 3 (Section Box 3)",
+                    "box_2d": [
+                      647,
+                      39,
+                      881,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "短裙图示 (Skirt Icon 3)",
+                    "box_2d": [
+                      731,
+                      58,
+                      825,
+                      248
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋图示 (Sandals Icon 3)",
+                    "box_2d": [
+                      750,
+                      269,
+                      817,
+                      439
+                    ]
+                  },
+                  {
+                    "object_name": "全图",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "719574444770725888",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541958.png",
+                "data": [
+                  {
+                    "object_name": "人物 (Person)",
+                    "box_2d": [
+                      140,
+                      467,
+                      967,
+                      966
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      142,
+                      606,
+                      275,
+                      775
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      142,
+                      608,
+                      381,
+                      866
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      168,
+                      650,
+                      208,
+                      755
+                    ]
+                  },
+                  {
+                    "object_name": "眼睛 (Eyes)",
+                    "box_2d": [
+                      203,
+                      658,
+                      222,
+                      706
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      217,
+                      677,
+                      233,
+                      712
+                    ]
+                  },
+                  {
+                    "object_name": "嘴巴 (Mouth)",
+                    "box_2d": [
+                      233,
+                      686,
+                      250,
+                      731
+                    ]
+                  },
+                  {
+                    "object_name": "黄色墨镜 (Yellow Sunglasses)",
+                    "box_2d": [
+                      136,
+                      609,
+                      184,
+                      733
+                    ]
+                  },
+                  {
+                    "object_name": "花朵耳环 (Flower Earring)",
+                    "box_2d": [
+                      214,
+                      638,
+                      264,
+                      659
+                    ]
+                  },
+                  {
+                    "object_name": "粉色短款衬衫 (Pink Cropped Shirt)",
+                    "box_2d": [
+                      250,
+                      470,
+                      422,
+                      966
+                    ]
+                  },
+                  {
+                    "object_name": "黄色吊带内搭 (Yellow Camisole)",
+                    "box_2d": [
+                      272,
+                      597,
+                      403,
+                      761
+                    ]
+                  },
+                  {
+                    "object_name": "橙色褶皱短裙 (Orange Pleated Skirt)",
+                    "box_2d": [
+                      417,
+                      545,
+                      591,
+                      875
+                    ]
+                  },
+                  {
+                    "object_name": "白色厚底凉鞋 (White Platform Sandals)",
+                    "box_2d": [
+                      859,
+                      655,
+                      969,
+                      917
+                    ]
+                  },
+                  {
+                    "object_name": "标题 VIVACE (Title VIVACE)",
+                    "box_2d": [
+                      36,
+                      203,
+                      102,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 1 (Section Box 1)",
+                    "box_2d": [
+                      180,
+                      39,
+                      403,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "墨镜图示 (Sunglasses Icon 1)",
+                    "box_2d": [
+                      267,
+                      58,
+                      323,
+                      252
+                    ]
+                  },
+                  {
+                    "object_name": "花朵耳环图示 (Flower Earring Icon 1)",
+                    "box_2d": [
+                      266,
+                      297,
+                      350,
+                      409
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 2 (Section Box 2)",
+                    "box_2d": [
+                      403,
+                      39,
+                      647,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图示 (Shirt Icon 2)",
+                    "box_2d": [
+                      486,
+                      58,
+                      600,
+                      252
+                    ]
+                  },
+                  {
+                    "object_name": "吊带图示 (Camisole Icon 2)",
+                    "box_2d": [
+                      492,
+                      294,
+                      594,
+                      409
+                    ]
+                  },
+                  {
+                    "object_name": "分区框 3 (Section Box 3)",
+                    "box_2d": [
+                      647,
+                      39,
+                      881,
+                      461
+                    ]
+                  },
+                  {
+                    "object_name": "短裙图示 (Skirt Icon 3)",
+                    "box_2d": [
+                      731,
+                      58,
+                      825,
+                      248
+                    ]
+                  },
+                  {
+                    "object_name": "凉鞋图示 (Sandals Icon 3)",
+                    "box_2d": [
+                      750,
+                      269,
+                      817,
+                      439
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sources": null,
+          "targets": [
+            "el-16c3f39d69ca"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-f242dea37be1",
+          "parentId": "el-a26ab76dac0b",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "image_2026-06-09 23:17:20",
+          "rotation": 0,
+          "x": 210.53518884860705,
+          "y": 1333.9925966496767,
+          "scaleX": 0.6666666666666666,
+          "scaleY": 0.6669167291822956,
+          "originalHeight": 1333,
+          "originalWidth": 750,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "imageSize": "4K",
+              "quality": "medium"
+            },
+            "model": "gpt-image-2-free",
+            "prompt": "竖版9:16商品展示海报，纯白摄影棚背景。\n\n【右侧模特区 - 占画面60%】\n参考上传人物的面部特征、发色和五官风格生成全身站姿模特。\n穿搭风格：夏日多巴胺配色，随机从以下组合中选取——\n柠檬黄+珊瑚橙 / 薄荷绿+橘红 / 薰衣草紫+亮粉 / 天空蓝+荧光绿。\n服装单品随机搭配：露脐阔版上衣或一字肩衬衫 + 阔腿裤或流苏迷你裙 + 厚底凉鞋或厚底运动鞋 + 大胆撞色配饰。\n姿势：自信活泼，单手叉腰或拨发动作，目光微偏镜头外，明亮微笑。\n全身照，从头顶拍到脚底，干净商业摄影光效。\n\n【顶部标题】\n居中大号粗体衬线字体品牌名，深炭灰色，位于两侧上方。\n随机生成一个时尚英文品牌名（如 LUMIÈRE、SOLARA、VIVACE 等）。\n\n【左侧产品清单区 - 占画面40%】\n竖向产品核查卡片，圆角黑色描边，白色填充，内部分3个编号区域，用细横线分隔。\n第1区：居中数字\"1\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第2区：居中数字\"2\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第3区：居中数字\"3\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n6个产品图对应角色当前穿搭的配件和服装（眼镜/耳环/上衣/外套/半裙/鞋子）。\n所有文字、边框、数字、版式元素保持平面正面，不旋转不倾斜。\n\n整体风格：高端时尚电商海报，干净商业摄影质感，无背景元素，明亮清新。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719565315603828736.png"
+            ]
+          },
+          "data": {
+            "images": [
+              {
+                "taskId": "719571824584822784",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541959.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      133,
+                      444,
+                      959,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      133,
+                      622,
+                      252,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      133,
+                      471,
+                      404,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "面部 (Face)",
+                    "box_2d": [
+                      152,
+                      650,
+                      245,
+                      785
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜 (Sunglasses)",
+                    "box_2d": [
+                      133,
+                      642,
+                      168,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Hoop Earrings)",
+                    "box_2d": [
+                      217,
+                      642,
+                      244,
+                      663
+                    ]
+                  },
+                  {
+                    "object_name": "躯干 (Torso)",
+                    "box_2d": [
+                      272,
+                      444,
+                      495,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "淡紫色衬衫 (Purple Shirt)",
+                    "box_2d": [
+                      272,
+                      444,
+                      555,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫袖子 (Shirt Sleeve)",
+                    "box_2d": [
+                      284,
+                      444,
+                      461,
+                      575
+                    ]
+                  },
+                  {
+                    "object_name": "粉色露肩上衣 (Pink Off-shoulder Top)",
+                    "box_2d": [
+                      273,
+                      549,
+                      442,
+                      840
+                    ]
+                  },
+                  {
+                    "object_name": "裙子 (Fringe Skirt)",
+                    "box_2d": [
+                      445,
+                      552,
+                      616,
+                      856
+                    ]
+                  },
+                  {
+                    "object_name": "左腿 (Left Leg)",
+                    "box_2d": [
+                      604,
+                      523,
+                      856,
+                      742
+                    ]
+                  },
+                  {
+                    "object_name": "右腿 (Right Leg)",
+                    "box_2d": [
+                      605,
+                      625,
+                      874,
+                      847
+                    ]
+                  },
+                  {
+                    "object_name": "运动鞋 (Sneakers)",
+                    "box_2d": [
+                      857,
+                      469,
+                      957,
+                      603
+                    ]
+                  },
+                  {
+                    "object_name": "左侧列表框 (Left Selection Box)",
+                    "box_2d": [
+                      223,
+                      29,
+                      887,
+                      445
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜图标 (Sunglasses Icon)",
+                    "box_2d": [
+                      330,
+                      41,
+                      366,
+                      199
+                    ]
+                  },
+                  {
+                    "object_name": "耳环图标 (Earrings Icon)",
+                    "box_2d": [
+                      318,
+                      269,
+                      369,
+                      401
+                    ]
+                  },
+                  {
+                    "object_name": "上衣图标 (Top Icon)",
+                    "box_2d": [
+                      499,
+                      41,
+                      615,
+                      212
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图标 (Shirt Icon)",
+                    "box_2d": [
+                      499,
+                      248,
+                      614,
+                      439
+                    ]
+                  },
+                  {
+                    "object_name": "裙子图标 (Skirt Icon)",
+                    "box_2d": [
+                      731,
+                      48,
+                      815,
+                      204
+                    ]
+                  },
+                  {
+                    "object_name": "运动鞋图标 (Sneakers Icon)",
+                    "box_2d": [
+                      756,
+                      244,
+                      822,
+                      419
+                    ]
+                  },
+                  {
+                    "object_name": "标题 SOLARA (Title SOLARA)",
+                    "box_2d": [
+                      33,
+                      175,
+                      103,
+                      827
+                    ]
+                  },
+                  {
+                    "object_name": "背景 (Background)",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  },
+                  {
+                    "object_name": "全图",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "719571824584822784",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541959.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      133,
+                      444,
+                      959,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "头部 (Head)",
+                    "box_2d": [
+                      133,
+                      622,
+                      252,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      133,
+                      471,
+                      404,
+                      786
+                    ]
+                  },
+                  {
+                    "object_name": "面部 (Face)",
+                    "box_2d": [
+                      152,
+                      650,
+                      245,
+                      785
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜 (Sunglasses)",
+                    "box_2d": [
+                      133,
+                      642,
+                      168,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "耳环 (Hoop Earrings)",
+                    "box_2d": [
+                      217,
+                      642,
+                      244,
+                      663
+                    ]
+                  },
+                  {
+                    "object_name": "躯干 (Torso)",
+                    "box_2d": [
+                      272,
+                      444,
+                      495,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "淡紫色衬衫 (Purple Shirt)",
+                    "box_2d": [
+                      272,
+                      444,
+                      555,
+                      994
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫袖子 (Shirt Sleeve)",
+                    "box_2d": [
+                      284,
+                      444,
+                      461,
+                      575
+                    ]
+                  },
+                  {
+                    "object_name": "粉色露肩上衣 (Pink Off-shoulder Top)",
+                    "box_2d": [
+                      273,
+                      549,
+                      442,
+                      840
+                    ]
+                  },
+                  {
+                    "object_name": "裙子 (Fringe Skirt)",
+                    "box_2d": [
+                      445,
+                      552,
+                      616,
+                      856
+                    ]
+                  },
+                  {
+                    "object_name": "左腿 (Left Leg)",
+                    "box_2d": [
+                      604,
+                      523,
+                      856,
+                      742
+                    ]
+                  },
+                  {
+                    "object_name": "右腿 (Right Leg)",
+                    "box_2d": [
+                      605,
+                      625,
+                      874,
+                      847
+                    ]
+                  },
+                  {
+                    "object_name": "运动鞋 (Sneakers)",
+                    "box_2d": [
+                      857,
+                      469,
+                      957,
+                      603
+                    ]
+                  },
+                  {
+                    "object_name": "左侧列表框 (Left Selection Box)",
+                    "box_2d": [
+                      223,
+                      29,
+                      887,
+                      445
+                    ]
+                  },
+                  {
+                    "object_name": "太阳镜图标 (Sunglasses Icon)",
+                    "box_2d": [
+                      330,
+                      41,
+                      366,
+                      199
+                    ]
+                  },
+                  {
+                    "object_name": "耳环图标 (Earrings Icon)",
+                    "box_2d": [
+                      318,
+                      269,
+                      369,
+                      401
+                    ]
+                  },
+                  {
+                    "object_name": "上衣图标 (Top Icon)",
+                    "box_2d": [
+                      499,
+                      41,
+                      615,
+                      212
+                    ]
+                  },
+                  {
+                    "object_name": "衬衫图标 (Shirt Icon)",
+                    "box_2d": [
+                      499,
+                      248,
+                      614,
+                      439
+                    ]
+                  },
+                  {
+                    "object_name": "裙子图标 (Skirt Icon)",
+                    "box_2d": [
+                      731,
+                      48,
+                      815,
+                      204
+                    ]
+                  },
+                  {
+                    "object_name": "运动鞋图标 (Sneakers Icon)",
+                    "box_2d": [
+                      756,
+                      244,
+                      822,
+                      419
+                    ]
+                  },
+                  {
+                    "object_name": "标题 SOLARA (Title SOLARA)",
+                    "box_2d": [
+                      33,
+                      175,
+                      103,
+                      827
+                    ]
+                  },
+                  {
+                    "object_name": "背景 (Background)",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sources": null,
+          "targets": [
+            "el-2a5c7367068a",
+            "el-d10cdc84d2c5"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-6fd6367bbb77",
+          "parentId": "el-a26ab76dac0b",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "image_2026-06-09 23:30:20",
+          "rotation": 0,
+          "x": 182.82334731510218,
+          "y": 2558.8484442926,
+          "scaleX": 0.6666666666666666,
+          "scaleY": 0.6669167291822956,
+          "originalHeight": 1333,
+          "originalWidth": 750,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "imageSize": "4K",
+              "quality": "medium"
+            },
+            "model": "gpt-image-2-free",
+            "prompt": "竖版9:16商品展示海报，纯白摄影棚背景。\n\n【右侧模特区 - 占画面60%】\n参考上传人物的面部特征、发色和五官风格生成全身站姿模特。\n穿搭风格：夏日多巴胺配色，随机从以下组合中选取——\n柠檬黄+珊瑚橙 / 薄荷绿+橘红 / 薰衣草紫+亮粉 / 天空蓝+荧光绿。\n服装单品随机搭配：露脐阔版上衣或一字肩衬衫 + 阔腿裤或流苏迷你裙 + 厚底凉鞋或厚底运动鞋 + 大胆撞色配饰。\n姿势：自信活泼，单手叉腰或拨发动作，目光微偏镜头外，明亮微笑。\n全身照，从头顶拍到脚底，干净商业摄影光效。\n\n【顶部标题】\n居中大号粗体衬线字体品牌名，深炭灰色，位于两侧上方。\n随机生成一个时尚英文品牌名（如 LUMIÈRE、SOLARA、VIVACE 等）。\n\n【左侧产品清单区 - 占画面40%】\n竖向产品核查卡片，圆角黑色描边，白色填充，内部分3个编号区域，用细横线分隔。\n第1区：居中数字\"1\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第2区：居中数字\"2\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n第3区：居中数字\"3\"标题，下方并排2个产品抠图，各自下方标注\"1x\"数量。\n6个产品图对应角色当前穿搭的配件和服装（眼镜/耳环/上衣/外套/半裙/鞋子）。\n所有文字、边框、数字、版式元素保持平面正面，不旋转不倾斜。\n\n整体风格：高端时尚电商海报，干净商业摄影质感，无背景元素，明亮清新。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719565315603828736.png"
+            ]
+          },
+          "data": {
+            "images": [
+              {
+                "taskId": "719574187294986240",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541960.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      134,
+                      520,
+                      951,
+                      997
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      136,
+                      520,
+                      442,
+                      856
+                    ]
+                  },
+                  {
+                    "object_name": "黄色太阳镜 (Yellow Sunglasses)",
+                    "box_2d": [
+                      137,
+                      663,
+                      179,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "橙色耳环 (Orange Hoop Earrings)",
+                    "box_2d": [
+                      226,
+                      678,
+                      256,
+                      702
+                    ]
+                  },
+                  {
+                    "object_name": "黄色露肩上衣 (Yellow Off-shoulder Top)",
+                    "box_2d": [
+                      263,
+                      568,
+                      439,
+                      997
+                    ]
+                  },
+                  {
+                    "object_name": "系带细节 (Drawstring Detail)",
+                    "box_2d": [
+                      363,
+                      610,
+                      477,
+                      659
+                    ]
+                  },
+                  {
+                    "object_name": "橙色流苏裙 (Orange Fringe Skirt)",
+                    "box_2d": [
+                      439,
+                      522,
+                      619,
+                      839
+                    ]
+                  },
+                  {
+                    "object_name": "米白色厚底凉鞋 (Off-white Platform Sandals)",
+                    "box_2d": [
+                      813,
+                      715,
+                      937,
+                      824
+                    ]
+                  },
+                  {
+                    "object_name": "橙色单肩包 (Orange Shoulder Bag)",
+                    "box_2d": [
+                      263,
+                      841,
+                      429,
+                      912
+                    ]
+                  },
+                  {
+                    "object_name": "黄色太阳镜 (Sunglasses Category 1)",
+                    "box_2d": [
+                      334,
+                      46,
+                      366,
+                      212
+                    ]
+                  },
+                  {
+                    "object_name": "橙色圆环耳环 (Hoop Earrings Category 1)",
+                    "box_2d": [
+                      320,
+                      244,
+                      379,
+                      400
+                    ]
+                  },
+                  {
+                    "object_name": "黄色拉绳上衣 (Category 2 Top)",
+                    "box_2d": [
+                      502,
+                      44,
+                      615,
+                      234
+                    ]
+                  },
+                  {
+                    "object_name": "橙色腋下包 (Category 2 Bag)",
+                    "box_2d": [
+                      492,
+                      261,
+                      607,
+                      402
+                    ]
+                  },
+                  {
+                    "object_name": "橙色流苏短裙 (Category 3 Skirt)",
+                    "box_2d": [
+                      709,
+                      41,
+                      805,
+                      217
+                    ]
+                  },
+                  {
+                    "object_name": "白色运动凉鞋 (Category 3 Sandals)",
+                    "box_2d": [
+                      735,
+                      227,
+                      800,
+                      412
+                    ]
+                  },
+                  {
+                    "object_name": "标题 (Title SOLARA)",
+                    "box_2d": [
+                      36,
+                      171,
+                      112,
+                      839
+                    ]
+                  },
+                  {
+                    "object_name": "边框组1 (Box 1)",
+                    "box_2d": [
+                      227,
+                      29,
+                      446,
+                      420
+                    ]
+                  },
+                  {
+                    "object_name": "边框组2 (Box 2)",
+                    "box_2d": [
+                      446,
+                      29,
+                      654,
+                      420
+                    ]
+                  },
+                  {
+                    "object_name": "边框组3 (Box 3)",
+                    "box_2d": [
+                      654,
+                      32,
+                      873,
+                      420
+                    ]
+                  },
+                  {
+                    "object_name": "全图",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "719574187294986240",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541960.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      134,
+                      520,
+                      951,
+                      997
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      136,
+                      520,
+                      442,
+                      856
+                    ]
+                  },
+                  {
+                    "object_name": "黄色太阳镜 (Yellow Sunglasses)",
+                    "box_2d": [
+                      137,
+                      663,
+                      179,
+                      792
+                    ]
+                  },
+                  {
+                    "object_name": "橙色耳环 (Orange Hoop Earrings)",
+                    "box_2d": [
+                      226,
+                      678,
+                      256,
+                      702
+                    ]
+                  },
+                  {
+                    "object_name": "黄色露肩上衣 (Yellow Off-shoulder Top)",
+                    "box_2d": [
+                      263,
+                      568,
+                      439,
+                      997
+                    ]
+                  },
+                  {
+                    "object_name": "系带细节 (Drawstring Detail)",
+                    "box_2d": [
+                      363,
+                      610,
+                      477,
+                      659
+                    ]
+                  },
+                  {
+                    "object_name": "橙色流苏裙 (Orange Fringe Skirt)",
+                    "box_2d": [
+                      439,
+                      522,
+                      619,
+                      839
+                    ]
+                  },
+                  {
+                    "object_name": "米白色厚底凉鞋 (Off-white Platform Sandals)",
+                    "box_2d": [
+                      813,
+                      715,
+                      937,
+                      824
+                    ]
+                  },
+                  {
+                    "object_name": "橙色单肩包 (Orange Shoulder Bag)",
+                    "box_2d": [
+                      263,
+                      841,
+                      429,
+                      912
+                    ]
+                  },
+                  {
+                    "object_name": "黄色太阳镜 (Sunglasses Category 1)",
+                    "box_2d": [
+                      334,
+                      46,
+                      366,
+                      212
+                    ]
+                  },
+                  {
+                    "object_name": "橙色圆环耳环 (Hoop Earrings Category 1)",
+                    "box_2d": [
+                      320,
+                      244,
+                      379,
+                      400
+                    ]
+                  },
+                  {
+                    "object_name": "黄色拉绳上衣 (Category 2 Top)",
+                    "box_2d": [
+                      502,
+                      44,
+                      615,
+                      234
+                    ]
+                  },
+                  {
+                    "object_name": "橙色腋下包 (Category 2 Bag)",
+                    "box_2d": [
+                      492,
+                      261,
+                      607,
+                      402
+                    ]
+                  },
+                  {
+                    "object_name": "橙色流苏短裙 (Category 3 Skirt)",
+                    "box_2d": [
+                      709,
+                      41,
+                      805,
+                      217
+                    ]
+                  },
+                  {
+                    "object_name": "白色运动凉鞋 (Category 3 Sandals)",
+                    "box_2d": [
+                      735,
+                      227,
+                      800,
+                      412
+                    ]
+                  },
+                  {
+                    "object_name": "标题 (Title SOLARA)",
+                    "box_2d": [
+                      36,
+                      171,
+                      112,
+                      839
+                    ]
+                  },
+                  {
+                    "object_name": "边框组1 (Box 1)",
+                    "box_2d": [
+                      227,
+                      29,
+                      446,
+                      420
+                    ]
+                  },
+                  {
+                    "object_name": "边框组2 (Box 2)",
+                    "box_2d": [
+                      446,
+                      29,
+                      654,
+                      420
+                    ]
+                  },
+                  {
+                    "object_name": "边框组3 (Box 3)",
+                    "box_2d": [
+                      654,
+                      32,
+                      873,
+                      420
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "sources": null,
+          "targets": [
+            "el-2a5c7367068a",
+            "el-718d5bdfe097"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-2a5c7367068a",
+          "parentId": "el-a26ab76dac0b",
+          "type": "video",
+          "nodeStatus": 0,
+          "name": "video_2026-06-10 00:04:55",
+          "rotation": 0,
+          "x": 2208.8700041355546,
+          "y": 2280.008001519884,
+          "scaleX": 0.6944444444444444,
+          "scaleY": 0.69453125,
+          "originalHeight": 1280,
+          "originalWidth": 720,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "audioGeneration": "Enabled",
+              "duration": 4,
+              "resolution": "720P"
+            },
+            "model": "kling-3.0",
+            "prompt": "角色首先进行一个2秒钟的短暂动作，该动作与当前角色的性格和气质相匹配。动作结束后，自然地引导进入身体旋转。角色绕自身纵轴旋转，如同站在白色摄影棚转台上，从正面视角转向侧面视角，并自然过渡到下一个角色。\n\n左侧黑色边框、编号方框、分隔线、产品位置以及\"1x\"数量文字始终保持正面朝向、平面呈现、稳定不动。它们不旋转、不倾斜、不翻转页面。只有每个产品格内的产品抠图在原位进行小幅独立的3D旋转，绕产品自身中心轴旋转，并在旋转过程中切换为下一个角色对应的产品。\n\n不要放大，不要缩小，不要推近镜头，不要拉远镜头，不要移动摄像机，不要旋转摄像机，不要缩放整体画面，不要产生透视变形，不要产生鱼眼变形，不要产生广角拉伸，不要让角色突然变大或变小，不要让左侧清单变大或变小，不要让标题漂移，不要改变画面裁切，不要让布局跳动，不要翻转整张左侧卡片，不要旋转边框，不要旋转文字，不要抖动镜头，不要使用动态运镜，不要使用缩放转场。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719571824584822784.png",
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719574187294986240.png"
+            ]
+          },
+          "data": {
+            "videos": [
+              {
+                "taskId": "719583033400889344",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541961.mp4"
+              }
+            ]
+          },
+          "tmpData": {
+            "videos": [
+              {
+                "taskId": "719583033400889344",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541961.mp4"
+              }
+            ]
+          },
+          "sources": [
+            "el-f242dea37be1",
+            "el-6fd6367bbb77"
+          ],
+          "targets": [
+            "el-e85faa8f8a9e"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-718d5bdfe097",
+          "parentId": "el-a26ab76dac0b",
+          "type": "video",
+          "nodeStatus": 0,
+          "name": "video_2026-06-10 00:06:22",
+          "rotation": 0,
+          "x": 2195.2287829913457,
+          "y": 3474.972257489355,
+          "scaleX": 0.6944444444444444,
+          "scaleY": 0.69453125,
+          "originalHeight": 1280,
+          "originalWidth": 720,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "audioGeneration": "Enabled",
+              "duration": 4,
+              "resolution": "720P"
+            },
+            "model": "kling-3.0",
+            "prompt": "角色首先进行一个2秒钟的短暂动作，该动作与当前角色的性格和气质相匹配。动作结束后，自然地引导进入身体旋转。角色绕自身纵轴旋转，如同站在白色摄影棚转台上，从正面视角转向侧面视角，并自然过渡到下一个角色。\n\n左侧黑色边框、编号方框、分隔线、产品位置以及\"1x\"数量文字始终保持正面朝向、平面呈现、稳定不动。它们不旋转、不倾斜、不翻转页面。只有每个产品格内的产品抠图在原位进行小幅独立的3D旋转，绕产品自身中心轴旋转，并在旋转过程中切换为下一个角色对应的产品。\n\n不要放大，不要缩小，不要推近镜头，不要拉远镜头，不要移动摄像机，不要旋转摄像机，不要缩放整体画面，不要产生透视变形，不要产生鱼眼变形，不要产生广角拉伸，不要让角色突然变大或变小，不要让左侧清单变大或变小，不要让标题漂移，不要改变画面裁切，不要让布局跳动，不要翻转整张左侧卡片，不要旋转边框，不要旋转文字，不要抖动镜头，不要使用动态运镜，不要使用缩放转场。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719574187294986240.png",
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719579511330574336.png"
+            ]
+          },
+          "data": {
+            "videos": [
+              {
+                "taskId": "719583207724552192",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541962.mp4"
+              }
+            ]
+          },
+          "tmpData": {
+            "videos": [
+              {
+                "taskId": "719583207724552192",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541962.mp4"
+              }
+            ]
+          },
+          "sources": [
+            "el-4733b3156088",
+            "el-6fd6367bbb77"
+          ],
+          "targets": [
+            "el-e85faa8f8a9e"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        },
+        {
+          "id": "el-d10cdc84d2c5",
+          "parentId": "el-a26ab76dac0b",
+          "type": "video",
+          "nodeStatus": 0,
+          "name": "video_2026-06-09 23:57:27",
+          "rotation": 0,
+          "x": 2186.4619463554795,
+          "y": 930.145184678624,
+          "scaleX": 0.6944444444444444,
+          "scaleY": 0.69453125,
+          "originalHeight": 1280,
+          "originalWidth": 720,
+          "width": 500,
+          "height": 889,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "tmpParams": {
+            "metadata": {
+              "aspectRatio": "9:16",
+              "audioGeneration": "Enabled",
+              "duration": 4,
+              "resolution": "720P"
+            },
+            "model": "kling-3.0",
+            "prompt": "第1段视频提示词：\n0-1s：人物直视镜头，表情自信俏皮。她的手指向上指了2-3次头顶上方的标题，保持姿势，手臂向上抬一些，稍微收回，再向上点一下，提醒观众看上面的标题。\n\n1-3s：人物像站在白色摄影棚转台上一样，围绕自身垂直轴旋转。头顶标题自然淡出并消失，背景逐渐变成纯白。旋转过程中，人物顺滑移动到画面右侧，自然过渡到下一帧。",
+            "sortedImages": [
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719565315603828736.png",
+              "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719571824584822784.png"
+            ]
+          },
+          "data": {
+            "videos": [
+              {
+                "taskId": "719582321015132160",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541963.mp4"
+              }
+            ]
+          },
+          "tmpData": {
+            "videos": [
+              {
+                "taskId": "719582321015132160",
+                "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541963.mp4"
+              }
+            ]
+          },
+          "sources": [
+            "el-f7cfab75617e",
+            "el-f242dea37be1"
+          ],
+          "targets": [
+            "el-e85faa8f8a9e"
+          ],
+          "canvasId": "proj-1783917397719",
+          "templateSource": "719739167948541952",
+          "feeRate": 0
+        }
+      ],
+      "connections": [
+        {
+          "id": "conn-2b2021a7",
+          "canvasId": "proj-1783917397719",
+          "source": "el-16c3f39d69ca",
+          "target": "el-e85faa8f8a9e"
+        },
+        {
+          "id": "conn-750d01b9",
+          "canvasId": "proj-1783917397719",
+          "source": "el-f7cfab75617e",
+          "target": "el-d10cdc84d2c5"
+        },
+        {
+          "id": "conn-95d854f8",
+          "canvasId": "proj-1783917397719",
+          "source": "el-4733b3156088",
+          "target": "el-16c3f39d69ca"
+        },
+        {
+          "id": "conn-2339e1f7",
+          "canvasId": "proj-1783917397719",
+          "source": "el-4733b3156088",
+          "target": "el-718d5bdfe097"
+        },
+        {
+          "id": "conn-1544bd5d",
+          "canvasId": "proj-1783917397719",
+          "source": "el-98756ae03458",
+          "target": "el-16c3f39d69ca"
+        },
+        {
+          "id": "conn-c345d25f",
+          "canvasId": "proj-1783917397719",
+          "source": "el-f242dea37be1",
+          "target": "el-2a5c7367068a"
+        },
+        {
+          "id": "conn-b96e9e9c",
+          "canvasId": "proj-1783917397719",
+          "source": "el-f242dea37be1",
+          "target": "el-d10cdc84d2c5"
+        },
+        {
+          "id": "conn-fc5ad0ae",
+          "canvasId": "proj-1783917397719",
+          "source": "el-6fd6367bbb77",
+          "target": "el-2a5c7367068a"
+        },
+        {
+          "id": "conn-fc27777f",
+          "canvasId": "proj-1783917397719",
+          "source": "el-6fd6367bbb77",
+          "target": "el-718d5bdfe097"
+        },
+        {
+          "id": "conn-fa7a83b4",
+          "canvasId": "proj-1783917397719",
+          "source": "el-2a5c7367068a",
+          "target": "el-e85faa8f8a9e"
+        },
+        {
+          "id": "conn-26999fd8",
+          "canvasId": "proj-1783917397719",
+          "source": "el-718d5bdfe097",
+          "target": "el-e85faa8f8a9e"
+        },
+        {
+          "id": "conn-d2a0dca6",
+          "canvasId": "proj-1783917397719",
+          "source": "el-d10cdc84d2c5",
+          "target": "el-e85faa8f8a9e"
+        }
+      ]
+    }
+  }
+}

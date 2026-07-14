@@ -1,11 +1,16 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、teams、users
+ * [INPUT]: 依赖 express、multer、envelope、auth、teams、users
  * [OUTPUT]: 对外提供 teamRouter（/team/* 团队管理、配额、流水、邀请、订阅 API）
  * [POS]: server 团队域路由，对齐原站 st 对象契约
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { Router } from 'express';
+import multer from 'multer';
+import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
 import { getUserById } from '../lib/userStore.js';
@@ -34,6 +39,13 @@ import {
   getInviteDetail,
   acceptTeamInvite,
   findPendingAccountInviteForUser,
+  transferTeamAdmin,
+  listPackageMembers,
+  listMemberCreditOperations,
+  listMyTeamTransactions,
+  listTeamPurchases,
+  listTeamSubscribePackages,
+  updateTeamAvatar,
 } from '../lib/teams.js';
 import {
   getTeamPricing,
@@ -42,6 +54,10 @@ import {
   getTeamOrderStatus,
 } from '../lib/teamSubscribe.js';
 import { getUserCreditPref, setUserCreditPref, toUserInfo } from '../lib/users.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const UPLOADS_DIR = path.join(__dirname, '../../uploads');
+const upload = multer({ dest: UPLOADS_DIR });
 
 export const teamRouter = Router();
 
@@ -217,6 +233,133 @@ teamRouter.post(
     } catch (e) {
       res.json(fail(e.message, e.code ?? 400));
     }
+  }),
+);
+
+/** 对齐 bundle leaveTeam → POST /team/my/leave */
+teamRouter.post(
+  '/team/my/leave',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx) return;
+    try {
+      const result = leaveTeam(ctx.teamId, req.user.id);
+      res.json(ok(result));
+    } catch (e) {
+      res.json(fail(e.message, e.code ?? 400));
+    }
+  }),
+);
+
+teamRouter.post(
+  '/team/transfer',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx || !requireAdmin(ctx, res)) return;
+    try {
+      res.json(ok(transferTeamAdmin(ctx.teamId, req.user.id, req.body ?? {})));
+    } catch (e) {
+      res.json(fail(e.message, e.code ?? 400));
+    }
+  }),
+);
+
+teamRouter.post(
+  '/team/avatar',
+  authRequired,
+  upload.single('avatar'),
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx || !requireAdmin(ctx, res)) return;
+    if (!req.file) return res.json(fail('请上传头像文件', 400));
+    if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    const teamDir = path.join(UPLOADS_DIR, `team-${ctx.teamId}`);
+    if (!fs.existsSync(teamDir)) fs.mkdirSync(teamDir, { recursive: true });
+    const ext = path.extname(req.file.originalname) || '.png';
+    const name = `avatar-${uuidv4().slice(0, 8)}${ext}`;
+    const target = path.join(teamDir, name);
+    fs.renameSync(req.file.path, target);
+    const port = process.env.PORT ?? 3001;
+    const url = `http://127.0.0.1:${port}/uploads/team-${ctx.teamId}/${name}`;
+    const team = updateTeamAvatar(ctx.teamId, url);
+    res.json(ok(team));
+  }),
+);
+
+teamRouter.get(
+  '/team/packages/:id/members',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx) return;
+    try {
+      res.json(ok(listPackageMembers(ctx.teamId, req.params.id)));
+    } catch (e) {
+      res.json(fail(e.message, e.code ?? 400));
+    }
+  }),
+);
+
+teamRouter.get(
+  '/team/members/:id/credit/operations',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx || !requireAdmin(ctx, res)) return;
+    try {
+      res.json(
+        ok(
+          listMemberCreditOperations(ctx.teamId, req.params.id, {
+            type: req.query.type,
+            page: req.query.page,
+            page_size: req.query.page_size,
+          }),
+        ),
+      );
+    } catch (e) {
+      res.json(fail(e.message, e.code ?? 400));
+    }
+  }),
+);
+
+teamRouter.get(
+  '/team/my/transactions',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx) return;
+    try {
+      res.json(ok(listMyTeamTransactions(ctx.teamId, req.user.id, req.query ?? {})));
+    } catch (e) {
+      res.json(fail(e.message, e.code ?? 400));
+    }
+  }),
+);
+
+teamRouter.get(
+  '/team/purchases',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ctx = requireTeam(req, res);
+    if (!ctx || !requireAdmin(ctx, res)) return;
+    res.json(
+      ok(
+        listTeamPurchases(ctx.teamId, {
+          page: req.query.page,
+          page_size: req.query.page_size ?? req.query.size,
+        }),
+      ),
+    );
+  }),
+);
+
+teamRouter.get(
+  '/team/subscribe/packages',
+  authRequired,
+  asyncHandler(async (_req, res) => {
+    res.json(ok(listTeamSubscribePackages()));
   }),
 );
 

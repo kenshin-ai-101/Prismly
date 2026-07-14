@@ -1,0 +1,28 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Creative Nodes</title>
+  <desc>节点网络连接，Canvas工作流与Agent创意的交织</desc>
+  <defs>
+    <linearGradient id="node-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="50%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- 连接线 -->
+  <line x1="30" y1="70" x2="50" y2="50" stroke="url(#node-grad)" stroke-width="2" opacity="0.6"/>
+  <line x1="50" y1="50" x2="70" y2="30" stroke="url(#node-grad)" stroke-width="2" opacity="0.6"/>
+  <line x1="50" y1="50" x2="75" y2="60" stroke="url(#node-grad)" stroke-width="2" opacity="0.6"/>
+  <line x1="50" y1="50" x2="25" y2="55" stroke="url(#node-grad)" stroke-width="2" opacity="0.6"/>
+  <line x1="50" y1="50" x2="50" y2="80" stroke="url(#node-grad)" stroke-width="2" opacity="0.6"/>
+  <!-- 节点 -->
+  <circle cx="30" cy="70" r="6" fill="#51fcb2"/>
+  <circle cx="70" cy="30" r="6" fill="#6366f1"/>
+  <circle cx="75" cy="60" r="5" fill="#32e296"/>
+  <circle cx="25" cy="55" r="5" fill="#51fcb2"/>
+  <circle cx="50" cy="80" r="5" fill="#32e296"/>
+  <!-- 核心棱镜节点 -->
+  <polygon points="50,35 58,47 58,53 50,65 42,53 42,47" fill="url(#node-grad)" transform="rotate(45 50 50)"/>
+  <!-- 光晕 -->
+  <circle cx="50" cy="50" r="18" fill="none" stroke="url(#node-grad)" stroke-width="1" opacity="0.3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="url(#node-grad)" stroke-width="0.5" opacity="0.2"/>
+</svg>

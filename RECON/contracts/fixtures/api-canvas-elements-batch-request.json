@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-13T04:36:37.713Z",
+    "source": "local-server",
+    "base": "http://127.0.0.1:3001/api",
+    "tmplId": "719739167948541952",
+    "contractStatus": "harvested",
+    "note": "本地 server 已实现 POST /canvas/elements/batch"
+  },
+  "body": {
+    "canvasId": "proj-1783917397719",
+    "ids": [
+      "el-a26ab76dac0b",
+      "el-16c3f39d69ca",
+      "el-f7cfab75617e"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>Prismly - Beam Grid</title>
+  <desc>光线穿透网格，批量处理能力隐喻</desc>
+  <defs>
+    <linearGradient id="beam-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#51fcb2"/>
+      <stop offset="50%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- 背景网格 -->
+  <g opacity="0.12">
+    <line x1="20" y1="30" x2="80" y2="30" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="20" y1="45" x2="80" y2="45" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="20" y1="60" x2="80" y2="60" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="20" y1="75" x2="80" y2="75" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="30" y1="20" x2="30" y2="85" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="45" y1="20" x2="45" y2="85" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="55" y1="20" x2="55" y2="85" stroke="#195c48" stroke-width="0.5"/>
+    <line x1="70" y1="20" x2="70" y2="85" stroke="#195c48" stroke-width="0.5"/>
+  </g>
+  <!-- 光线束 -->
+  <path d="M 15,25 Q 35,45 50,50 T 85,75" fill="none" stroke="url(#beam-grad)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 15,40 Q 35,50 50,50 T 85,55" fill="none" stroke="url(#beam-grad)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 15,55 Q 35,55 50,50 T 85,35" fill="none" stroke="url(#beam-grad)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <!-- 棱镜主体 -->
+  <polygon points="50,30 65,50 65,70 50,82 35,70 35,50" fill="#fefefe" stroke="url(#beam-grad)" stroke-width="2.5"/>
+  <!-- 棱镜内部光泽 -->
+  <polygon points="50,35 60,48 60,65 50,74 40,65 40,48" fill="#51fcb2" opacity="0.2"/>
+  <!-- 高光点 -->
+  <circle cx="44" cy="42" r="3" fill="white" opacity="0.8"/>
+</svg>

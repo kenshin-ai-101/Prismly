@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、db
- * [OUTPUT]: 对外提供 taskRouter（POST /task/batch、GET /task/:id）
+ * [OUTPUT]: 对外提供 taskRouter（POST /task/batch、POST /task/cancel、GET /task/:id）
  * [POS]: server 异步任务 mock，对齐原站 M2 + ImageParse(202) 轮询
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -34,7 +34,11 @@ function ensureTasks(db) {
 function advanceTaskStatus(task) {
   const polls = (task.pollCount ?? 0) + 1;
   task.pollCount = polls;
-  if (task.status === TaskStatus.Success || task.status === TaskStatus.Failed) {
+  if (
+    task.status === TaskStatus.Success ||
+    task.status === TaskStatus.Failed ||
+    task.status === TaskStatus.Cancelled
+  ) {
     return task;
   }
   if (polls === 1) {
@@ -50,6 +54,37 @@ function advanceTaskStatus(task) {
   }
   return task;
 }
+
+taskRouter.post(
+  '/task/cancel',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter(Boolean) : [];
+    if (!ids.length) return res.json(fail('缺少任务 ids', 400));
+
+    const tasks = mutateDb((db) => {
+      const store = ensureTasks(db);
+      return ids
+        .map((id) => {
+          const task = store[id];
+          if (!task || task.userId !== req.user.id) return null;
+          if (
+            task.status === TaskStatus.Success ||
+            task.status === TaskStatus.Failed ||
+            task.status === TaskStatus.Cancelled
+          ) {
+            return task;
+          }
+          task.status = TaskStatus.Cancelled;
+          task.completedAt = new Date().toISOString();
+          return task;
+        })
+        .filter(Boolean);
+    });
+
+    res.json(ok(tasks));
+  }),
+);
 
 taskRouter.post(
   '/task/batch',
@@ -83,21 +118,31 @@ taskRouter.get(
   }),
 );
 
-/** 供 parse 路由创建 ImageParse 任务 */
-export function createImageParseTask(userId, { elementId, url }) {
+/** 通用任务创建 — 供 parse / generate / image tools 复用 */
+export function createTask(userId, { type, elementId, meta = {} }) {
   const id = `task-${uuidv4().slice(0, 8)}`;
   return mutateDb((db) => {
     const store = ensureTasks(db);
     store[id] = {
       id,
       userId,
-      type: 202,
+      type,
       status: TaskStatus.InQueue,
       elementId,
-      meta: { url, width: 1024, height: 1024 },
+      meta,
       pollCount: 0,
       createdAt: new Date().toISOString(),
     };
     return store[id];
   });
+}
+
+/** 供 parse 路由创建 ImageParse 任务 */
+export function createImageParseTask(userId, { elementId, url }) {
+  const task = createTask(userId, {
+    type: 202,
+    elementId,
+    meta: { url, sourceUrl: url, width: 1024, height: 1024 },
+  });
+  return task;
 }

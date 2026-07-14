@@ -1,24 +1,62 @@
 /**
- * [INPUT]: 依赖 react-router-dom、antd Tooltip
+ * [INPUT]: 依赖 react-router-dom、antd Tooltip/Button、WorkbenchSidebarIcons
  * [OUTPUT]: 对外提供 WorkbenchSidebar
- * [POS]: workbench 左侧固定导航：首页/资产/画布/FAQ（SOURCE: bundle sidebar items + 登录态截图）
+ * [POS]: workbench 左侧固定导航 O1e/F1e：首页/资产/画布/FAQ，垂直居中浮层；
+ *       尺寸靠 .workbench-sidebar-nav-btn 盖 Ant css-in-js（SOURCE live 64×64）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
+import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Tooltip } from 'antd';
+import { Button, Tooltip } from 'antd';
 import {
-  HomeOutlined,
-  FolderOutlined,
-  AppstoreOutlined,
-  QuestionCircleOutlined,
-} from '@ant-design/icons';
+  SidebarAssetsActiveIcon,
+  SidebarAssetsIcon,
+  SidebarCanvasActiveIcon,
+  SidebarCanvasIcon,
+  SidebarFaqActiveIcon,
+  SidebarFaqIcon,
+  SidebarHomeActiveIcon,
+  SidebarHomeIcon,
+} from '@/components/workbench/WorkbenchSidebarIcons';
 
-const NAV = [
-  { key: 'home', title: '首页', tooltip: '工作台首页', icon: HomeOutlined, path: '/' },
-  { key: 'assets', title: '资产', tooltip: '我的素材', icon: FolderOutlined, action: 'assets' as const },
-  { key: 'canvas', title: '画布', tooltip: '新建画布', icon: AppstoreOutlined, action: 'canvas' as const },
-  { key: 'faq', title: 'FAQ', tooltip: '常见问题', icon: QuestionCircleOutlined, action: 'faq' as const },
+type NavValue = 'workbench' | 'project' | 'canvas' | 'faq';
+
+const NAV: Array<{
+  value: NavValue;
+  title: string;
+  tooltip: string;
+  icon: ReactNode;
+  hoverIcon: ReactNode;
+}> = [
+  {
+    value: 'workbench',
+    title: '首页',
+    tooltip: '回到首页',
+    icon: <SidebarHomeIcon className="text-2xl" />,
+    hoverIcon: <SidebarHomeActiveIcon className="text-2xl" />,
+  },
+  {
+    value: 'project',
+    title: '资产',
+    tooltip: '资产管理',
+    icon: <SidebarAssetsIcon className="text-2xl" />,
+    hoverIcon: <SidebarAssetsActiveIcon className="text-2xl" />,
+  },
+  {
+    value: 'canvas',
+    title: '画布',
+    tooltip: '创建画布',
+    icon: <SidebarCanvasIcon className="text-2xl" />,
+    hoverIcon: <SidebarCanvasActiveIcon className="text-2xl" />,
+  },
+  {
+    value: 'faq',
+    title: 'FAQ',
+    tooltip: '常见问题',
+    icon: <SidebarFaqIcon className="text-2xl" />,
+    hoverIcon: <SidebarFaqActiveIcon className="text-2xl" />,
+  },
 ];
 
 interface WorkbenchSidebarProps {
@@ -27,41 +65,76 @@ interface WorkbenchSidebarProps {
   onFaq?: () => void;
 }
 
+function SidebarNavItem({
+  title,
+  icon,
+  hoverIcon,
+  tooltip,
+  active,
+  onClick,
+}: {
+  title: string;
+  icon: ReactNode;
+  hoverIcon: ReactNode;
+  tooltip: string;
+  active?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <Tooltip
+      title={tooltip}
+      placement="right"
+      arrow={false}
+      classNames={{
+        container: 'px-4 -ml-2 rounded-full bg-[var(--theme-bg-base)] text-[var(--theme-text-base)]',
+      }}
+    >
+      <Button
+        type="text"
+        onClick={onClick}
+        className="workbench-sidebar-nav-btn size-16 bg-transparent rounded-full flex flex-col items-center justify-center transition-all duration-200 group text-xs gap-1"
+        icon={
+          <div>
+            <span className="block group-hover:hidden">{active ? hoverIcon : icon}</span>
+            <span className="hidden group-hover:block">{hoverIcon}</span>
+          </div>
+        }
+      >
+        {title}
+      </Button>
+    </Tooltip>
+  );
+}
+
 export function WorkbenchSidebar({ onAssets, onCreateCanvas, onFaq }: WorkbenchSidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleClick = (item: (typeof NAV)[number]) => {
-    if (item.path) {
-      navigate(item.path);
+  const handleNav = (value: NavValue) => {
+    if (value === 'workbench') {
+      navigate('/workbench');
       return;
     }
-    if (item.action === 'assets') onAssets?.();
-    if (item.action === 'canvas') onCreateCanvas?.();
-    if (item.action === 'faq') onFaq?.();
+    if (value === 'project') onAssets?.();
+    if (value === 'canvas') onCreateCanvas?.();
+    if (value === 'faq') onFaq?.();
   };
 
   return (
-    <aside className="hidden sm:flex flex-col items-center w-[72px] shrink-0 py-4 gap-1 border-r border-[var(--theme-border-base)] bg-[var(--theme-bg-base)]">
-      {NAV.map((item) => {
-        const active = item.path
-          ? location.pathname === item.path || (item.path === '/' && location.pathname === '/workbench')
-          : false;
-        const Icon = item.icon;
-        return (
-          <Tooltip key={item.key} title={item.tooltip} placement="right">
-            <button
-              type="button"
-              onClick={() => handleClick(item)}
-              className={`w-14 flex flex-col items-center justify-center gap-1 py-2 rounded-xl transition-colors
-                ${active ? 'text-[var(--theme-text-color)] bg-[var(--theme-bg-gray)]' : 'text-[var(--theme-text-color-3)] hover:bg-[var(--theme-bg-gray)] hover:text-[var(--theme-text-color)]'}`}
-            >
-              <Icon className="text-xl" />
-              <span className="text-[10px] leading-none">{item.title}</span>
-            </button>
-          </Tooltip>
-        );
-      })}
-    </aside>
+    <div className="fixed top-0 left-0 bottom-0 flex flex-col justify-center z-[2] pointer-events-none hidden sm:flex">
+      <div className="flex flex-col p-2 pointer-events-auto">
+        {NAV.map((item) => (
+          <SidebarNavItem
+            key={item.value}
+            title={item.title}
+            tooltip={item.tooltip}
+            icon={item.icon}
+            hoverIcon={item.hoverIcon}
+            active={location.pathname.startsWith(`/${item.value}`) || (item.value === 'workbench' && location.pathname === '/workbench')}
+            onClick={() => handleNav(item.value)}
+          />
+        ))}
+      </div>
+    </div>
   );
 }

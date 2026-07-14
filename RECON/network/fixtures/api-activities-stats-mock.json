@@ -1,0 +1,9 @@
+{
+  "code": 200,
+  "msg": "ok",
+  "data": {
+    "totalPrize": 500000,
+    "participantCount": 12840,
+    "workCount": 5620
+  }
+}

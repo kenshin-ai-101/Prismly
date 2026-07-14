@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 useCanvasStore、antd、useAssetUpload、uploadValidation
- * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉
- * [POS]: canvas 页 Agent 面板；画布工作区默认收起 pill，展开宽 400px（SOURCE: Qhe=360/$he=900）
+ * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉（SSE 流式 + tool_calls 重生成）
+ * [POS]: canvas 页 Agent 面板；参考图上传注入 canvasFolderId（SOURCE: getBoundFolder）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -19,6 +19,13 @@ import {
 import { useCanvasStore } from '@/store/canvasStore';
 import { useAssetUpload } from '@/hooks/useAssetUpload';
 import { inferMediaKind } from '@/utils/uploadValidation';
+import type { ChatMessage } from '@/types';
+import { streamAgentChat } from '@/services/agentChatApi';
+import type { useCanvasAgentSession } from '@/hooks/useCanvasAgentSession';
+import {
+  canExecuteToolCalls,
+  canRegenerateMessage,
+} from '@/utils/agentRetry';
 
 const MIN_DRAWER_WIDTH = 360;
 const MAX_DRAWER_WIDTH = 900;
@@ -26,10 +33,17 @@ const DEFAULT_DRAWER_WIDTH = 400;
 const DRAWER_OCCUPIED_GAP = 10;
 
 interface AgentChatDrawerProps {
+  canvasId: string;
+  agentSession: ReturnType<typeof useCanvasAgentSession>;
+  onExecuteToolCalls?: (message: ChatMessage) => Promise<boolean>;
+  onRegenerateRecord?: (message: ChatMessage) => Promise<boolean>;
   fullscreen: boolean;
   /** SOURCE: e1e defaultOpen — 画布工作区默认 false，仅 pill */
   defaultOpen?: boolean;
   initialPrompt?: string;
+  /** 画布绑定素材文件夹（SOURCE: Bs.getBoundFolder） */
+  folderId?: string;
+  folderLoading?: boolean;
   /** 参考图上传 COS 成功后同步落到画布节点 */
   onUploadedToCanvas?: (url: string, kind: 'image' | 'video', fileName: string) => void;
 }
@@ -55,24 +69,36 @@ function ChatEmptyView() {
 }
 
 export function AgentChatDrawer({
+  canvasId,
+  agentSession,
+  onExecuteToolCalls,
+  onRegenerateRecord,
   fullscreen,
   defaultOpen = false,
   initialPrompt,
+  folderId,
+  folderLoading = false,
   onUploadedToCanvas,
 }: AgentChatDrawerProps) {
   const { message } = App.useApp();
-  const { uploadMedia } = useAssetUpload();
+  const { uploadMedia } = useAssetUpload(folderId, {
+    fallbackToDefault: false,
+    folderLoading,
+  });
   const {
     messages,
     sessions,
     selectedSessionId,
     addMessage,
     updateMessage,
-    addSession,
-    selectSession,
   } = useCanvasStore();
 
-  // SOURCE: e1e — 画布工作区 defaultOpen=false，仅 drawer-info-pill
+  const {
+    ensureActiveSession,
+    handleSelectSession,
+    handleNewSession,
+    refreshCurrentRecords,
+  } = agentSession;
   const [open, setOpen] = useState(defaultOpen);
   const [width, setWidth] = useState(DEFAULT_DRAWER_WIDTH);
   const [resizing, setResizing] = useState(false);
@@ -80,19 +106,17 @@ export function AgentChatDrawer({
   const [images, setImages] = useState<string[]>([]);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [executingToolMsgId, setExecutingToolMsgId] = useState<string | null>(null);
+  const [regeneratingMsgId, setRegeneratingMsgId] = useState<string | null>(null);
+  const [executedToolMsgIds, setExecutedToolMsgIds] = useState<Set<string>>(() => new Set());
   const [sessionPanelOpen, setSessionPanelOpen] = useState(fullscreen);
   const drawerRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const streamAbortRef = useRef<AbortController | null>(null);
 
   const activeSession = sessions.find((s) => s.id === selectedSessionId);
   const sessionTitle = activeSession?.name ?? '未命名会话';
-
-  const ensureActiveSession = () => {
-    if (selectedSessionId && sessions.some((s) => s.id === selectedSessionId)) return;
-    const id = addSession('未命名会话');
-    selectSession(id);
-  };
 
   useEffect(() => {
     const occupied = fullscreen ? 0 : open ? width + DRAWER_OCCUPIED_GAP : 0;
@@ -129,18 +153,26 @@ export function AgentChatDrawer({
   useEffect(() => {
     if (!initialPrompt?.trim()) return;
     setOpen(true);
-    ensureActiveSession();
-    addMessage({
-      id: `init-${Date.now()}`,
-      sender: 'user',
-      content: initialPrompt,
-      createdAt: Date.now(),
-    });
-  }, [initialPrompt, addMessage, addSession, selectSession, sessions, selectedSessionId]);
+    void (async () => {
+      await ensureActiveSession();
+      addMessage({
+        id: `init-${Date.now()}`,
+        sender: 'user',
+        content: initialPrompt,
+        createdAt: Date.now(),
+      });
+    })();
+  }, [initialPrompt, addMessage, ensureActiveSession]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
+
+  useEffect(() => {
+    return () => {
+      streamAbortRef.current?.abort();
+    };
+  }, []);
 
   const handleReferenceUpload = useCallback(
     async (file: File) => {
@@ -179,7 +211,9 @@ export function AgentChatDrawer({
   const handleSend = async () => {
     const text = input.trim();
     if (!text && images.length === 0) return;
-    ensureActiveSession();
+
+    const sessionId = await ensureActiveSession();
+    const sentImages = [...images];
     setInput('');
     setImages([]);
     addMessage({
@@ -189,28 +223,164 @@ export function AgentChatDrawer({
       createdAt: Date.now(),
     });
 
+    streamAbortRef.current?.abort();
     setLoading(true);
     const assistantId = `a-${Date.now()}`;
     addMessage({
       id: assistantId,
       sender: 'assistant',
-      content: '正在思考...',
+      content: '',
       createdAt: Date.now(),
     });
 
-    await new Promise((r) => setTimeout(r, 800));
-    updateMessage(
-      assistantId,
-      `收到您的需求：「${text || '参考图上传'}」。\n\n本复刻版为本地演示，已为您在画布上准备好工作流节点。连接真实后端后可触发 /canvas/sessions/chat/stream 流式生成。`,
+    let content = '';
+    let assistantRecordId = '';
+    const toolBuf: Record<number, { id: string; name: string; arguments: string }> = {};
+
+    streamAbortRef.current = streamAgentChat(
+      {
+        content: text,
+        sessionId,
+        canvasId,
+        images: sentImages.filter((url) => url.startsWith('http')),
+      },
+      {
+        onChunk: (raw) => {
+          try {
+            const parsed = JSON.parse(raw) as {
+              assistantRecordId?: string;
+              choices?: Array<{
+                delta?: {
+                  content?: string;
+                  tool_calls?: Array<{
+                    index?: number;
+                    id?: string;
+                    function?: { name?: string; arguments?: string };
+                  }>;
+                };
+              }>;
+            };
+            if (parsed.assistantRecordId) assistantRecordId = parsed.assistantRecordId;
+            const delta = parsed.choices?.[0]?.delta;
+            if (!delta) return;
+            if (delta.content) {
+              content += delta.content;
+              updateMessage(assistantId, { content });
+            }
+            const chunks = delta.tool_calls;
+            if (!chunks?.length) return;
+            for (const tc of chunks) {
+              const idx = tc.index ?? 0;
+              if (!toolBuf[idx]) toolBuf[idx] = { id: tc.id ?? '', name: '', arguments: '' };
+              if (tc.function?.name) toolBuf[idx].name += tc.function.name;
+              if (tc.function?.arguments) toolBuf[idx].arguments += tc.function.arguments;
+            }
+          } catch {
+            content += raw;
+            updateMessage(assistantId, { content });
+          }
+        },
+        onDone: () => {
+          const toolCalls = Object.values(toolBuf)
+            .filter((t) => t.name)
+            .map((t) => ({
+              id: t.id,
+              function: { name: t.name, arguments: t.arguments },
+            }));
+          updateMessage(assistantId, {
+            ...(content.trim() ? {} : { content: '（无回复内容）' }),
+            toolCalls: toolCalls.length ? toolCalls : undefined,
+            assistantRecordId: assistantRecordId || assistantId,
+          });
+          setLoading(false);
+          void refreshCurrentRecords();
+        },
+        onError: (err) => {
+          updateMessage(assistantId, {
+            content: err.message || '请求处理失败，请稍后重试',
+          });
+          setLoading(false);
+          message.error(err.message || 'Agent 请求失败');
+        },
+      },
     );
-    setLoading(false);
   };
 
-  const handleNewSession = () => {
-    const id = addSession(`会话 ${sessions.length + 1}`);
-    selectSession(id);
+  const handleRunToolCalls = async (msg: ChatMessage) => {
+    if (!onExecuteToolCalls || !msg.toolCalls?.length) return;
+    setExecutingToolMsgId(msg.id);
+    try {
+      const ok = await onExecuteToolCalls(msg);
+      if (ok) {
+        setExecutedToolMsgIds((prev) => new Set(prev).add(msg.id));
+      }
+      void refreshCurrentRecords();
+    } finally {
+      setExecutingToolMsgId(null);
+    }
+  };
+
+  const handleRegenerate = async (msg: ChatMessage) => {
+    if (!onRegenerateRecord) return;
+    setRegeneratingMsgId(msg.id);
+    try {
+      await onRegenerateRecord(msg);
+      void refreshCurrentRecords();
+    } finally {
+      setRegeneratingMsgId(null);
+    }
+  };
+
+  const renderMessageActions = (m: ChatMessage) => {
+    const busy = executingToolMsgId !== null || regeneratingMsgId !== null;
+    const wasExecuted = executedToolMsgIds.has(m.id);
+    const showGenerate = canExecuteToolCalls(m) && onExecuteToolCalls && !wasExecuted;
+    const showRegenerate =
+      onRegenerateRecord && (canRegenerateMessage(m) || (wasExecuted && !!m.toolCalls?.length));
+
+    if (!showGenerate && !showRegenerate) return null;
+
+    return (
+      <div className="chat-tool-actions mt-2 flex flex-wrap gap-2">
+        {showGenerate && m.toolCalls?.some((tc) => tc.function.name === 'gen_image') ? (
+          <Button
+            size="small"
+            type="primary"
+            loading={executingToolMsgId === m.id}
+            disabled={busy && executingToolMsgId !== m.id && regeneratingMsgId !== m.id}
+            onClick={() => void handleRunToolCalls(m)}
+          >
+            生成图片
+          </Button>
+        ) : null}
+        {showGenerate && m.toolCalls?.some((tc) => tc.function.name === 'gen_video') ? (
+          <Button
+            size="small"
+            loading={executingToolMsgId === m.id}
+            disabled={busy && executingToolMsgId !== m.id && regeneratingMsgId !== m.id}
+            onClick={() => void handleRunToolCalls(m)}
+          >
+            生成视频
+          </Button>
+        ) : null}
+        {showRegenerate ? (
+          <Button
+            size="small"
+            type={showGenerate ? 'default' : 'primary'}
+            loading={regeneratingMsgId === m.id}
+            disabled={busy && regeneratingMsgId !== m.id && executingToolMsgId !== m.id}
+            onClick={() => void handleRegenerate(m)}
+          >
+            重新生成
+          </Button>
+        ) : null}
+      </div>
+    );
+  };
+
+  const handleNewSessionClick = () => {
+    void handleNewSession();
     if (!fullscreen) setSessionPanelOpen(false);
-    message.success('已创建新会话');
   };
 
   const startResize = useCallback((e: React.MouseEvent) => {
@@ -325,6 +495,7 @@ export function AgentChatDrawer({
                 className={`chat-bubble ${m.sender === 'user' ? 'is-user' : 'is-assistant'}`}
               >
                 {m.content}
+                {renderMessageActions(m)}
               </div>
             ))
           )}
@@ -372,7 +543,7 @@ export function AgentChatDrawer({
                   type="text"
                   className="drawer-header-btn"
                   icon={<PlusOutlined className="block" />}
-                  onClick={handleNewSession}
+                  onClick={handleNewSessionClick}
                   title="新建会话"
                 />
               )}
@@ -420,7 +591,7 @@ export function AgentChatDrawer({
                 type="text"
                 className="session-sidebar-new-btn"
                 icon={<CommentOutlined />}
-                onClick={handleNewSession}
+                onClick={handleNewSessionClick}
               >
                 新对话
               </Button>
@@ -437,7 +608,7 @@ export function AgentChatDrawer({
                           ? 'bg-[var(--theme-light-green-transparent)] text-[var(--theme-text-base)]'
                           : 'bg-transparent text-[var(--theme-text-color-2)] hover:bg-[var(--theme-bg-gray)]'
                       }`}
-                      onClick={() => selectSession(s.id)}
+                      onClick={() => void handleSelectSession(s.id)}
                     >
                       {s.name}
                     </button>
@@ -469,7 +640,7 @@ export function AgentChatDrawer({
                       : 'hover:bg-[var(--theme-bg-gray)]'
                   }`}
                   onClick={() => {
-                    selectSession(s.id);
+                    void handleSelectSession(s.id);
                     setSessionPanelOpen(false);
                   }}
                 >

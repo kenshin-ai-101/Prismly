@@ -38,7 +38,8 @@ publicRouter.get(
 publicRouter.get(
   '/activities/stats',
   asyncHandler(async (_req, res) => {
-    res.json(ok({ total: 1, joined: 0 }));
+    const fixture = loadNetworkFixture('api-activities-stats-mock.json');
+    res.json(fixture ?? ok({ totalPrize: 500000, participantCount: 12840, workCount: 5620 }));
   }),
 );
 

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 canvasPersistApi、useCanvasStore
- * [OUTPUT]: 对外提供 useCanvasSync（load + debounce batch + syncBridge 供上传链复用 knownIds）
- * [POS]: hooks 层画布同步，对齐原站 At.batchUpdate 1s debounce
+ * [INPUT]: 依赖 canvasPersistApi、executeCanvasBatch、useCanvasStore、canvasHistoryManager
+ * [OUTPUT]: 对外提供 useCanvasSync（load + debounce batch + syncBridge 供上传/undo 复用 knownIds）
+ * [POS]: hooks 层画布同步，对齐原站 At 1s debounce；flush 经 executeCanvasBatch 写入 undo 历史
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,6 +10,15 @@ import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { canvasPersistApi } from '@/services/canvasPersistApi';
 import { useCanvasStore } from '@/store/canvasStore';
+import {
+  collectBatchOldStates,
+  type BatchOldStates,
+} from '@/utils/canvasHistoryRecord';
+import {
+  defaultGetConnection,
+  executeCanvasBatch,
+} from '@/utils/canvasBatchWithHistory';
+import { canvasHistoryManager } from '@/utils/canvasHistoryManager';
 
 const DEBOUNCE_MS = 1000;
 
@@ -19,6 +28,14 @@ interface UseCanvasSyncOptions {
   enabled?: boolean;
 }
 
+function cloneNodes(nodes: Node<CanvasNodeData>[]) {
+  return structuredClone(nodes);
+}
+
+function cloneEdges(edges: Edge[]) {
+  return structuredClone(edges);
+}
+
 export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions) {
   const nodes = useCanvasStore((s) => s.nodes);
   const edges = useCanvasStore((s) => s.edges);
@@ -26,10 +43,29 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
 
   const knownElementIds = useRef(new Set<string>());
   const knownConnectionIds = useRef(new Set<string>());
+  const syncedNodesRef = useRef<Node<CanvasNodeData>[]>([]);
+  const syncedEdgesRef = useRef<Edge[]>([]);
   const hydratingRef = useRef(false);
   const skipNextFlushRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef(false);
+
+  const getOldNode = useCallback((id: string) => {
+    return syncedNodesRef.current.find((n) => n.id === id);
+  }, []);
+
+  const getOldConnection = useCallback(
+    (id: string) => defaultGetConnection(canvasId, syncedEdgesRef.current)(id),
+    [canvasId],
+  );
+
+  const replaceSyncedSnapshot = useCallback(
+    (nextNodes: Node<CanvasNodeData>[], nextEdges: Edge[]) => {
+      syncedNodesRef.current = cloneNodes(nextNodes);
+      syncedEdgesRef.current = cloneEdges(nextEdges);
+    },
+    [],
+  );
 
   const applyIdMap = (idMap: Map<string, string>) => {
     if (idMap.size === 0) return;
@@ -52,25 +88,90 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
   const flush = async (snapshotNodes: Node<CanvasNodeData>[], snapshotEdges: Edge[]) => {
     if (!canvasId || hydratingRef.current) return;
     pendingRef.current = false;
-    try {
-      const syncResult = await canvasPersistApi.syncCanvas(
-        canvasId,
-        snapshotNodes,
-        snapshotEdges,
-        knownElementIds.current,
-        knownConnectionIds.current,
-      );
-      if (!syncResult) return;
 
-      if (syncResult.idMap.size > 0) {
-        applyIdMap(syncResult.idMap);
+    let payload = canvasPersistApi.buildSyncBatchPayload(
+      canvasId,
+      snapshotNodes,
+      snapshotEdges,
+      knownElementIds.current,
+      knownConnectionIds.current,
+    );
+    if (!payload) return;
+
+    if (payload.elements?.update?.length) {
+      try {
+        const fresh = await canvasPersistApi.checkElements(
+          canvasId,
+          payload.elements.update.map((el) => el.id),
+        );
+        const freshIds = new Set(fresh.map((el) => el.id));
+        payload = {
+          ...payload,
+          elements: {
+            ...payload.elements,
+            update: payload.elements?.update?.filter((el) => freshIds.has(el.id)),
+          },
+        };
+        const hasOps =
+          (payload.elements?.create?.length ?? 0) +
+            (payload.elements?.update?.length ?? 0) +
+            (payload.elements?.delete?.length ?? 0) +
+            (payload.connections?.create?.length ?? 0) +
+            (payload.connections?.update?.length ?? 0) +
+            (payload.connections?.delete?.length ?? 0) >
+          0;
+        if (!hasOps) return;
+      } catch {
+        // check 失败不阻断
       }
-      knownElementIds.current = syncResult.nextKnownElementIds;
-      knownConnectionIds.current = syncResult.nextKnownConnectionIds;
+    }
+
+    const oldStates: BatchOldStates = collectBatchOldStates(
+      payload,
+      getOldNode,
+      getOldConnection,
+    );
+
+    try {
+      const result = await executeCanvasBatch(payload, {
+        getNode: (id) => useCanvasStore.getState().nodes.find((n) => n.id === id),
+        getConnection: (id) => defaultGetConnection(canvasId, snapshotEdges)(id),
+        oldStates,
+      });
+
+      const idMap = new Map<string, string>();
+      result.elements?.createdItems?.forEach((item) => {
+        if (item.tempId && item.id) idMap.set(item.tempId, item.id);
+      });
+
+      if (idMap.size > 0) {
+        applyIdMap(idMap);
+      }
+
+      const afterNodes = useCanvasStore.getState().nodes;
+      const afterEdges = useCanvasStore.getState().edges;
+      const syncMeta = canvasPersistApi.computeSyncAfterBatch(
+        afterNodes,
+        afterEdges,
+        result,
+        idMap,
+      );
+
+      knownElementIds.current = syncMeta.nextKnownElementIds;
+      knownConnectionIds.current = syncMeta.nextKnownConnectionIds;
+      replaceSyncedSnapshot(afterNodes, afterEdges);
     } catch (err) {
       console.error('[useCanvasSync] 保存失败', err);
     }
   };
+
+  const cancelPendingFlush = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    pendingRef.current = false;
+  }, []);
 
   const scheduleFlush = () => {
     if (!enabled || !canvasId || hydratingRef.current) return;
@@ -98,6 +199,14 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
     skipNextFlushRef.current = true;
   }, []);
 
+  const replaceKnownIds = useCallback(
+    (elementIds: Set<string>, connectionIds: Set<string>) => {
+      knownElementIds.current = new Set(elementIds);
+      knownConnectionIds.current = new Set(connectionIds);
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!canvasId) return;
     let cancelled = false;
@@ -112,6 +221,8 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
         useCanvasStore.getState().setEdges(loadedEdges);
         knownElementIds.current = new Set(loadedNodes.map((n) => n.id));
         knownConnectionIds.current = new Set(loadedEdges.map((e) => e.id));
+        replaceSyncedSnapshot(loadedNodes, loadedEdges);
+        canvasHistoryManager.clear();
         useCanvasStore.getState().markProjectLoaded(canvasId);
         skipNextFlushRef.current = true;
       } catch (err) {
@@ -121,6 +232,8 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
           useCanvasStore.getState().setEdges([]);
           knownElementIds.current = new Set();
           knownConnectionIds.current = new Set();
+          replaceSyncedSnapshot([], []);
+          canvasHistoryManager.clear();
           useCanvasStore.getState().markProjectLoaded(canvasId);
         }
       } finally {
@@ -134,12 +247,12 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
 
     return () => {
       cancelled = true;
-      if (timerRef.current) clearTimeout(timerRef.current);
+      cancelPendingFlush();
       if (pendingRef.current && canvasId) {
         void flush(useCanvasStore.getState().nodes, useCanvasStore.getState().edges);
       }
     };
-  }, [canvasId]);
+  }, [canvasId, cancelPendingFlush, replaceSyncedSnapshot]);
 
   useEffect(() => {
     scheduleFlush();
@@ -148,6 +261,13 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
 
   return {
     flushNow: () => flush(nodes, edges),
-    syncBridge: { registerElementId, remapElementId, skipNextFlush },
+    syncBridge: {
+      registerElementId,
+      remapElementId,
+      skipNextFlush,
+      cancelPendingFlush,
+      replaceKnownIds,
+      replaceSyncedSnapshot,
+    },
   };
 }

@@ -5,8 +5,4 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-export {
-  canvasElementsApi,
-  mockCanvasElementsApi,
-  type CanvasTaskResult,
-} from '@/services/canvasElementsApi';
+export { canvasElementsApi, mockCanvasElementsApi } from '@/services/canvasElementsApi';

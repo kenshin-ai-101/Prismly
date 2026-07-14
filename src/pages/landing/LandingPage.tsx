@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 landing 子组件、mockApi、TemplateCard、PricingPlans、useLoginModal
- * [OUTPUT]: 对外提供 LandingPage 未登录营销首页
+ * [INPUT]: 依赖 landing 子组件、mockApi、TemplateCard、TemplatePreviewModal、PricingPlans、useLoginModal
+ * [OUTPUT]: 对外提供 LandingPage 未登录营销首页（模板区只读预览 + 登录深链）
  * [POS]: / 默认页，对齐原站 pne 落地页（Hero + 双模式 + 五大功能 + 模板 + 定价）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -15,13 +15,24 @@ import { useLoginModal } from '@/contexts/LoginModalContext';
 import { PricingPlans } from '@/components/workbench/PricingPlans';
 import { TemplateCard } from '@/components/workbench/TemplateCard';
 import { TemplateMasonry } from '@/components/workbench/TemplateMasonry';
+import { TemplatePreviewModal } from '@/components/workbench/TemplatePreviewModal';
 import { mockApi } from '@/services/mockApi';
 import type { TemplateItem } from '@/types';
+import { workbenchTemplateDeepLink } from '@/utils/templateDeepLink';
 
 export default function LandingPage() {
   const { openLogin } = useLoginModal();
   const [templates, setTemplates] = useState<TemplateItem[]>([]);
   const [loadingTemplates, setLoadingTemplates] = useState(true);
+  const [previewTemplate, setPreviewTemplate] = useState<TemplateItem | null>(null);
+
+  const openLoginForTemplate = useCallback(
+    (template: TemplateItem) => {
+      setPreviewTemplate(null);
+      openLogin(workbenchTemplateDeepLink(template.id));
+    },
+    [openLogin],
+  );
 
   const loadTemplates = useCallback(async () => {
     setLoadingTemplates(true);
@@ -144,8 +155,8 @@ export default function LandingPage() {
                   activeItemId={null}
                   applyingId={null}
                   onToggleActive={() => openLogin()}
-                  onView={() => openLogin()}
-                  onApply={() => openLogin()}
+                  onView={() => setPreviewTemplate(template)}
+                  onApply={() => openLoginForTemplate(template)}
                 />
               )}
             />
@@ -160,6 +171,15 @@ export default function LandingPage() {
       <section id="hm-pricing" className="hm-pricing">
         <PricingPlans showTitle guestMode onGuestSubscribe={openLogin} />
       </section>
+
+      <TemplatePreviewModal
+        open={!!previewTemplate}
+        tmplId={previewTemplate?.id ?? null}
+        onClose={() => setPreviewTemplate(null)}
+        onApply={() => {
+          if (previewTemplate) openLoginForTemplate(previewTemplate);
+        }}
+      />
     </div>
   );
 }

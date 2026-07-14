@@ -260,7 +260,7 @@ export function TeamSubscribeModal({ open, onClose, onSubscribeSuccess }: TeamSu
         <ModalCloseButton onClick={handleClose} />
         <div className="team-pricing-modal px-6 pb-6 pt-2">
           <h2 className="team-pricing-modal__title text-2xl font-semibold text-center mb-4">
-            Skild Art 团队版
+            SkildArt 团队版
           </h2>
 
           <div className="flex justify-center mb-6">
@@ -426,7 +426,7 @@ export function TeamSubscribeModal({ open, onClose, onSubscribeSuccess }: TeamSu
 
       <TeamPayQrModal
         open={payOpen}
-        title={`Skild Art 团队版${orderKindRef.current === 'renew' ? '续费' : ''}`}
+        title={`SkildArt 团队版${orderKindRef.current === 'renew' ? '续费' : ''}`}
         mode={orderKindRef.current}
         billingCycle={billingCycle}
         unitPrice={unitPrice}

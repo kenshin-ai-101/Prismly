@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-13T04:36:37.713Z",
+    "source": "local-server",
+    "base": "http://127.0.0.1:3001/api",
+    "tmplId": "719739167948541952"
+  },
+  "body": {
+    "canvasId": "proj-1783917397719",
+    "elements": {
+      "create": [
+        {
+          "tempId": "temp_contract_harvest",
+          "id": "temp_contract_harvest",
+          "type": "text",
+          "parentId": "0",
+          "name": "contract-harvest-create",
+          "x": 100,
+          "y": 100,
+          "width": 200,
+          "height": 80,
+          "data": {
+            "contents": [
+              {
+                "text": "contract"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

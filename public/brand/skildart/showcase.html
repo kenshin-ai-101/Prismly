@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图流 SkildArt — Logo 方案展示</title>
+  <style>
+    :root {
+      --brand: #32e296;
+      --brand-2: #1ad4ff;
+      --ink: #0e1b10;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --muted: #5f6b63;
+      --border: rgba(14, 27, 16, 0.08);
+      --shadow: 0 18px 50px rgba(14, 27, 16, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.dark {
+      --bg: #0b1210;
+      --card: #121a16;
+      --ink: #edf7f0;
+      --muted: #9bb0a4;
+      --border: rgba(50, 226, 150, 0.12);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(50, 226, 150, 0.12);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(50, 226, 150, 0.35);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, rgba(50, 226, 150, 0.18), rgba(26, 212, 255, 0.12));
+      border-color: rgba(50, 226, 150, 0.45);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(50, 226, 150, 0.28);
+    }
+
+    .preview {
+      position: relative;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(50, 226, 150, 0.12), transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(26, 212, 255, 0.1), transparent 38%),
+        var(--card);
+    }
+
+    .preview.dark-stage {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(50, 226, 150, 0.16), transparent 45%),
+        #0a100d;
+    }
+
+    .icon-wrap {
+      width: 96px;
+      height: 96px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .icon-wrap {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .icon-wrap img, .icon-wrap object {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover .lockup {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lockup-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .wordmark-cn {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .wordmark-en {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meta {
+      padding: 20px 22px 22px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(50, 226, 150, 0.1);
+      color: var(--brand);
+    }
+
+    .meta h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .meta p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .actions a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .actions a:hover {
+      border-color: rgba(50, 226, 150, 0.45);
+      color: var(--brand);
+    }
+
+    .footer-note {
+      margin-top: 36px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .hero { flex-direction: column; }
+      .lockup { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">SkildArt Brand System</div>
+        <h1><span>图流</span> SkildArt Logo 方案</h1>
+        <p class="lead">
+          5 套差异化图形标，围绕「视觉之流」与画布工作流语义展开。主色沿用站点
+          <code>#32e296</code>，辅以 <code>#1ad4ff</code> 渐变动感，适配 SaaS 顶栏、App Icon 与跨境传播场景。
+        </p>
+      </div>
+      <div class="toolbar">
+        <button class="btn active" id="bg-light" type="button">浅色预览</button>
+        <button class="btn" id="bg-dark" type="button">深色预览</button>
+        <button class="btn" id="toggle-page" type="button">切换页面主题</button>
+      </div>
+    </header>
+
+    <main class="grid" id="logo-grid"></main>
+
+    <p class="footer-note">
+      使用建议：V1 最贴画布节点拓扑；V2 动感与传播力最强；V3 最适合国际化字标联动；V4 强调电商批量流水线；V5 偏平台级生态叙事。选定方向后可做字标细化、Favicon 与动效版。
+    </p>
+  </div>
+
+  <script>
+    const logos = [
+      {
+        id: 'v1',
+        file: 'logo-v1-node-flow.svg',
+        title: 'Node Flow · 节点之流',
+        tags: ['画布拓扑', '专业', '推荐首选'],
+        rationale: '三枚圆角节点 + 贝塞尔连线，中间嵌入取景框，直接映射 React Flow 画布与「图」的产出物，专业且语义最准。',
+        darkStage: false,
+      },
+      {
+        id: 'v2',
+        file: 'logo-v2-stream-ribbon.svg',
+        title: 'Stream Ribbon · 丝带之流',
+        tags: ['动感', '传播力强', '国际化'],
+        rationale: '渐变丝带贯穿三点，象征 Agent 创意流与批量出图_pipeline。曲线张力强，缩略图辨识度高。',
+        darkStage: false,
+      },
+      {
+        id: 'v3',
+        file: 'logo-v3-v-mark.svg',
+        title: 'V Mark · 字母之流',
+        tags: ['SkildArt', 'App Icon', '品牌符号'],
+        rationale: '双渐变流汇聚成 V 字，中心节点锚定。与英文名同构，适合 favicon、社交媒体头像与极简字标组合。',
+        darkStage: true,
+      },
+      {
+        id: 'v4',
+        file: 'logo-v4-batch-pipeline.svg',
+        title: 'Batch Pipeline · 批量之流',
+        tags: ['电商', '效率', 'SaaS'],
+        rationale: '多图输入 → 箭头管道 → 成品帧，对应多 SKU 换色、套图批量上架。偏工具感，适合工作台场景。',
+        darkStage: false,
+      },
+      {
+        id: 'v5',
+        file: 'logo-v5-orbit-flux.svg',
+        title: 'Orbit Flux · 轨道之流',
+        tags: ['平台感', '生态', '科技'],
+        rationale: '轨道虚线 + 实线加速段，表达持续产出与增长引擎。适合融资叙事、团队版与企业官网。',
+        darkStage: true,
+      },
+    ];
+
+    const grid = document.getElementById('logo-grid');
+    let previewDark = false;
+
+    function renderCards() {
+      grid.innerHTML = logos.map((logo) => `
+        <article class="card">
+          <div class="preview ${previewDark || logo.darkStage ? 'dark-stage' : ''}">
+            <div>
+              <div class="icon-wrap">
+                <img src="${logo.file}" alt="${logo.title}" />
+              </div>
+              <div class="lockup">
+                <img class="lockup-icon" src="${logo.file}" alt="" />
+                <div>
+                  <div class="wordmark-cn">图流</div>
+                  <div class="wordmark-en">SkildArt</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div class="tag-row">${logo.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+            <h2>${logo.title}</h2>
+            <p>${logo.rationale}</p>
+            <div class="actions">
+              <a href="${logo.file}" download>下载 SVG</a>
+              <a href="${logo.file}" target="_blank" rel="noreferrer">新窗口预览</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('bg-light').addEventListener('click', () => {
+      previewDark = false;
+      document.getElementById('bg-light').classList.add('active');
+      document.getElementById('bg-dark').classList.remove('active');
+      renderCards();
+    });
+
+    document.getElementById('bg-dark').addEventListener('click', () => {
+      previewDark = true;
+      document.getElementById('bg-dark').classList.add('active');
+      document.getElementById('bg-light').classList.remove('active');
+      renderCards();
+    });
+
+    document.getElementById('toggle-page').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

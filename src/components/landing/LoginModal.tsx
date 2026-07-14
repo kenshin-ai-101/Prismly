@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Modal/Tabs、authApi、landingContent
  * [OUTPUT]: 对外提供 LoginModal 登录弹窗（微信/手机/账号/邮箱 Tab）
- * [POS]: landing 默认弹层，对齐原站 ame；左侧仅展示 login_popup 图，权益说明在 CreditsClaimPopover
+ * [POS]: landing 默认弹层，对齐原站 ame；登录后支持 pendingRedirect 深链至 workbench?templateId=
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -13,6 +13,7 @@ import { LOGIN_POPUP_IMAGE } from '@/data/landingContent';
 import { authApi } from '@/services/authApi';
 import { useUserStore } from '@/store/userStore';
 import { ModalCloseButton } from '@/components/workbench/ModalCloseButton';
+import { useLoginModal } from '@/contexts/LoginModalContext';
 
 interface LoginModalProps {
   open: boolean;
@@ -29,6 +30,7 @@ const LOGIN_TABS = [
 export function LoginModal({ open, onClose }: LoginModalProps) {
   const navigate = useNavigate();
   const { message } = App.useApp();
+  const { pendingRedirect, clearPendingRedirect } = useLoginModal();
   const refreshUser = useUserStore((s) => s.refreshUser);
   const [tab, setTab] = useState('wechat');
   const [agreed, setAgreed] = useState(false);
@@ -65,7 +67,8 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
       await refreshUser();
       onClose();
       const params = new URLSearchParams(window.location.search);
-      const redirect = params.get('redirect') || '/workbench';
+      const redirect = pendingRedirect ?? params.get('redirect') ?? '/workbench';
+      clearPendingRedirect();
       navigate(redirect, { replace: true });
     } catch (err) {
       message.error(err instanceof Error ? err.message : '登录失败');

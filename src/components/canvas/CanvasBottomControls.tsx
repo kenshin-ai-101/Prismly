@@ -66,7 +66,9 @@ export function CanvasBottomControls({
       <button
         type="button"
         className="view-ctrl-help-menu-item"
-        onClick={() => message.info('快捷键：V 选择 / H 平移 / A 标注（演示）')}
+        onClick={() =>
+          message.info('快捷键：Ctrl+Z 撤销 / Ctrl+Shift+Z 重做 / V 选择 / H 平移')
+        }
       >
         <CompressOutlined />
         <span>快捷键</span>

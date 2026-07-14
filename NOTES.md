@@ -5,9 +5,9 @@
 | 项 | 值 |
 |---|---|
 | 原站 URL | https://www.skildart.cn/workbench |
-| 品牌 | Skild Art（深圳思故得科技） |
+| 品牌 | VisFlow（深圳思故得科技） |
 | 技术栈 | React + Vite SPA、Ant Design、React Flow、Tailwind CSS、Framer Motion、ProseMirror |
-| 部署 | nginx 静态 + CDN（cdn-static.skildart.cn） |
+| 部署 | nginx 静态 + CDN（cdn-static.pixflux.cn） |
 | 源码 | 未找到公开 GitHub 仓库；从 `index-DrnHKJO4.js` bundle 逆向 |
 | License | 专有商业产品，本仓库仅本地学习/演示 |
 
@@ -28,6 +28,23 @@
 | /canvas/:id | React Flow 四节点 + Agent 流式对话 | ✅ 简化版节点流 + mock 对话 | ~60% |
 | 登录/auth | token loader 拦截 | ❌ 跳过，直接进 workbench | N/A |
 | AI 生成 | /canvas/elements/* 等 30+ API | ❌ localStorage mock | N/A |
+
+## 复刻评分（自评 · v7 workbench 1:1 回修）
+
+| 维度 | v3 | v7 |
+|------|----|----|
+| 结构保真（/workbench） | 4/5 | **5/5**（max-w-392 壳 + 四区块 + 侧栏对齐原站 live DOM） |
+| 视觉保真（/workbench） | 4/5（diff 16.5%） | **4/5**（viewport diff 12.9%，visualScore 3；残差主要来自账号积分/最近项目数据差） |
+| 素材保真 | showcase 错替 COS | **SOURCE COS 真链**（quick-start/模板封面不再被 homepage_showcase 改写） |
+| 促销条 | emoji + 错文案 | **SOURCE 火焰 SVG + GG-香蕉 / OG-Image2 原站文案** |
+
+### v7 验证产物（2026-07-14）
+
+| 产物 | 路径 |
+|------|------|
+| 原站 workbench 截图 | `RECON/screenshots/original-workbench-v7-1440.png` |
+| 克隆 workbench 截图 | `RECON/screenshots/clone-workbench-v7-1440.png` |
+| 像素 diff | `RECON/visual-diff-workbench-v7.json`（diff 12.9%） |
 
 ## 复刻评分（自评 · v3 web-clone 验证流水线）
 
@@ -70,8 +87,8 @@ npm run dev
 
 | 原站元素 | 替换为 |
 |---------|--------|
-| Skild Art / MartSkill | 你的品牌名 |
-| cdn-static.skildart.cn 图片 | 自有 CDN 或本地 assets |
+| VisFlow / MartSkill | 你的品牌名 |
+| cdn-static.pixflux.cn 图片 | 自有 CDN 或本地 assets |
 | mockApi localStorage | 真实 REST API |
 
 ## 已知缺口

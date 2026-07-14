@@ -1,18 +1,12 @@
 /**
  * [INPUT]: 依赖 react、Workbench 子组件
  * [OUTPUT]: 对外提供 WorkbenchLayout、RegisterWorkbenchHandlers；挂载 SubscribeModal/AccountDrawer
- * [POS]: workbench/canvas 共用壳层（促销条+顶栏+侧栏），促销条 fixed 时顶栏下移不遮挡
+ * [POS]: workbench 共用壳层（促销条+顶栏+内容区+页脚），对齐原站 app-layout SV；content 为 min-h-screen pt-16
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import {
-  HomeOutlined,
-  FolderOutlined,
-  AppstoreOutlined,
-  QuestionCircleOutlined,
-} from '@ant-design/icons';
+import { Outlet, useLocation } from 'react-router-dom';
 import { PromotionBanner } from '@/components/workbench/PromotionBanner';
 import { WorkbenchHeader } from '@/components/workbench/WorkbenchHeader';
 import { WorkbenchSidebar } from '@/components/workbench/WorkbenchSidebar';
@@ -83,18 +77,16 @@ export function WorkbenchLayout() {
         <div className="workbench-layout app-layout app-layout-promotion-visible min-h-screen flex flex-col bg-[var(--theme-bg-ui)]">
           <PromotionBanner />
           <WorkbenchHeader />
-          <div className="workbench-shell flex flex-1 min-h-0 pb-14 sm:pb-0">
-            <WorkbenchSidebar
-              onAssets={actions.openAssets}
-              onCreateCanvas={actions.createCanvas}
-              onFaq={actions.openFaq}
-            />
-            <main className="flex-1 min-w-0 flex flex-col overflow-y-auto">
-              <Outlet />
-              {!isCanvas && <WorkbenchFooter />}
-            </main>
-          </div>
-          <MobileBottomNav actions={actions} />
+          <WorkbenchSidebar
+            onAssets={actions.openAssets}
+            onCreateCanvas={actions.createCanvas}
+            onFaq={actions.openFaq}
+          />
+          {/* SOURCE: 原站 ant-layout-content app-layout-content … min-h-screen pt-16；促销态 padding-top 由 landing.css 叠 112px */}
+          <main className="app-layout-content flex flex-col flex-1 min-h-screen pt-16">
+            <Outlet />
+            {!isCanvas && <WorkbenchFooter />}
+          </main>
           <SubscribeModal />
           <AccountDrawer />
           <TeamManageDrawer />
@@ -104,37 +96,6 @@ export function WorkbenchLayout() {
         </div>
       </HandlersContext.Provider>
     </ActionsContext.Provider>
-  );
-}
-
-function MobileBottomNav({ actions }: { actions: WorkbenchActions }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const items = [
-    { key: 'home', label: '首页', icon: HomeOutlined, onClick: () => navigate('/workbench') },
-    { key: 'assets', label: '资产', icon: FolderOutlined, onClick: actions.openAssets },
-    { key: 'canvas', label: '画布', icon: AppstoreOutlined, onClick: actions.createCanvas },
-    { key: 'faq', label: 'FAQ', icon: QuestionCircleOutlined, onClick: actions.openFaq },
-  ];
-
-  return (
-    <nav className="sm:hidden fixed bottom-0 inset-x-0 z-50 flex justify-around items-center h-14 bg-[var(--theme-bg-base)] border-t border-[var(--theme-border-base)]">
-      {items.map((item) => {
-        const Icon = item.icon;
-        const active = item.key === 'home' && (location.pathname === '/' || location.pathname === '/workbench');
-        return (
-          <button
-            key={item.key}
-            type="button"
-            onClick={item.onClick}
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] ${active ? 'text-[var(--theme-text-color)]' : 'text-[var(--theme-text-color-3)]'}`}
-          >
-            <Icon className="text-lg" />
-            {item.label}
-          </button>
-        );
-      })}
-    </nav>
   );
 }
 

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prismly 棱视 - Logo Design Variants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #51fcb2;
+      --brand-light: #32e296;
+      --accent: #6366f1;
+      --deep-green: #195c48;
+      --dark: #0f1419;
+      --bg-base: #fefefe;
+      --bg-ui: #f8f9fa;
+      --bg-gray: #f1f1f1;
+      --border: #ebeced;
+      --text-base: #0f1419;
+      --text-color: #171717;
+      --text-2: #818898;
+      --text-3: #9ca6ad;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-base);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: var(--text-2);
+      font-weight: 300;
+    }
+
+    .concept-note {
+      max-width: 600px;
+      margin: 32px auto 0;
+      padding: 20px 28px;
+      background: linear-gradient(135deg, rgba(81, 252, 178, 0.08), rgba(50, 226, 150, 0.05));
+      border: 1px solid rgba(81, 252, 178, 0.2);
+      border-radius: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .concept-note strong {
+      color: var(--deep-green);
+    }
+
+    .color-palette {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+    }
+
+    .color-swatch.brand { background: var(--brand); }
+    .color-swatch.brand-light { background: var(--brand-light); }
+    .color-swatch.accent { background: var(--accent); }
+    .color-swatch.deep { background: var(--deep-green); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 32px;
+    }
+
+    .logo-card {
+      background: linear-gradient(145deg, #ffffff, #f8f9fa);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .logo-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--brand);
+      box-shadow: 0 24px 48px rgba(81, 252, 178, 0.15);
+    }
+
+    .logo-preview {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      background: radial-gradient(circle at center, rgba(81, 252, 178, 0.06) 0%, transparent 70%);
+      border-radius: 16px;
+    }
+
+    .logo-preview svg {
+      width: 120px;
+      height: 120px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-card:hover .logo-preview svg {
+      transform: scale(1.08);
+    }
+
+    .logo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .logo-number {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-light);
+      letter-spacing: 2px;
+    }
+
+    .logo-badge {
+      font-size: 10px;
+      padding: 4px 12px;
+      background: rgba(81, 252, 178, 0.12);
+      border: 1px solid rgba(81, 252, 178, 0.25);
+      border-radius: 20px;
+      color: var(--deep-green);
+      font-weight: 600;
+    }
+
+    .logo-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-base);
+      margin-bottom: 8px;
+    }
+
+    .logo-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    .logo-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .keyword {
+      font-size: 11px;
+      padding: 4px 10px;
+      background: var(--bg-gray);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-2);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 100px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .footer-text span {
+      color: var(--brand);
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 20px; }
+      h1 { font-size: 36px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="brand-name">Prismly · 棱视</p>
+      <h1>10 Logo Variants</h1>
+      <p class="tagline">「把商品放进棱镜里」— 多维创意，精准分光</p>
+      <div class="concept-note">
+        <strong>核心双核：</strong>Canvas（精确工作流）× Agent（爆发创意）<br>
+        <strong>能力簇：</strong>主图/海报/换景/试穿/换色 · 虚拟实拍 · 多 SKU 批量 · A+ 套图 · 商品 TVC<br>
+        <strong>哲学：</strong>把美工从「手作」变成「可编排产线」
+      </div>
+      <div class="color-palette">
+        <div class="color-swatch brand" title="#51fcb2"></div>
+        <div class="color-swatch brand-light" title="#32e296"></div>
+        <div class="color-swatch accent" title="#6366f1"></div>
+        <div class="color-swatch deep" title="#195c48"></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 01 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g01" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#51fcb2"/>
+                <stop offset="100%" stop-color="#32e296"/>
+              </linearGradient>
+            </defs>
+            <polygon points="50,15 75,45 75,75 50,90 25,75 25,45" fill="none" stroke="url(#g01)" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="15" y1="35" x2="28" y2="42" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+            <line x1="72" y1="55" x2="85" y2="50" stroke="#32e296" stroke-width="2" stroke-linecap="round"/>
+            <line x1="72" y1="65" x2="88" y2="65" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="78" x2="82" y2="85" stroke="#32e296" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="15" x2="50" y2="52" stroke="url(#g01)" stroke-width="1.5" stroke-opacity="0.6"/>
+            <line x1="25" y1="45" x2="50" y2="52" stroke="url(#g01)" stroke-width="1.5" stroke-opacity="0.6"/>
+            <line x1="75" y1="45" x2="50" y2="52" stroke="url(#g01)" stroke-width="1.5" stroke-opacity="0.6"/>
+            <circle cx="50" cy="52" r="4" fill="url(#g01)" opacity="0.9"/>
+            <circle cx="50" cy="52" r="6" fill="none" stroke="url(#g01)" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">01</span>
+          <span class="logo-badge">经典</span>
+        </div>
+        <h3 class="logo-title">Prism Core · 棱镜核心</h3>
+        <p class="logo-desc">经典棱镜形态，光线穿透折射。AI 精准分光的视觉隐喻，薄荷绿品牌色专业呈现。</p>
+        <div class="logo-keywords">
+          <span class="keyword">棱镜</span>
+          <span class="keyword">折射</span>
+          <span class="keyword">精准</span>
+          <span class="keyword">分光</span>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="l1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2" stop-opacity="0.4"/><stop offset="100%" stop-color="#32e296" stop-opacity="0.4"/></linearGradient>
+              <linearGradient id="l2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#195c48"/></linearGradient>
+              <linearGradient id="l3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="100%" stop-color="#32e296"/></linearGradient>
+            </defs>
+            <polygon points="50,20 70,40 70,70 50,85 30,70 30,40" fill="url(#l1)" stroke="#51fcb2" stroke-width="2" opacity="0.5" transform="rotate(15 50 50)"/>
+            <polygon points="50,22 68,40 68,68 50,82 32,68 32,40" fill="none" stroke="#32e296" stroke-width="2" opacity="0.7" transform="rotate(-8 50 50)"/>
+            <polygon points="50,25 66,42 66,66 50,78 34,66 34,42" fill="none" stroke="url(#l3)" stroke-width="2.5" transform="rotate(3 50 50)"/>
+            <circle cx="50" cy="50" r="8" fill="url(#l3)" opacity="0.9"/>
+            <circle cx="50" cy="50" r="12" fill="none" stroke="#51fcb2" stroke-width="1" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">02</span>
+          <span class="logo-badge">层次</span>
+        </div>
+        <h3 class="logo-title">Layered Prisms · 层叠棱镜</h3>
+        <p class="logo-desc">多层棱镜旋转堆叠，代表 Canvas × Agent 的能力簇叠加，多维创意的视觉化表达。</p>
+        <div class="logo-keywords">
+          <span class="keyword">层叠</span>
+          <span class="keyword">多维</span>
+          <span class="keyword">能力簇</span>
+          <span class="keyword">旋转</span>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="n01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+            </defs>
+            <line x1="30" y1="70" x2="50" y2="50" stroke="url(#n01)" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="50" x2="70" y2="30" stroke="url(#n01)" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="50" x2="75" y2="60" stroke="url(#n01)" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="50" x2="25" y2="55" stroke="url(#n01)" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="50" x2="50" y2="80" stroke="url(#n01)" stroke-width="2" opacity="0.6"/>
+            <circle cx="30" cy="70" r="6" fill="#51fcb2"/>
+            <circle cx="70" cy="30" r="6" fill="#6366f1"/>
+            <circle cx="75" cy="60" r="5" fill="#32e296"/>
+            <circle cx="25" cy="55" r="5" fill="#51fcb2"/>
+            <circle cx="50" cy="80" r="5" fill="#32e296"/>
+            <polygon points="50,35 58,47 58,53 50,65 42,53 42,47" fill="url(#n01)" transform="rotate(45 50 50)"/>
+            <circle cx="50" cy="50" r="18" fill="none" stroke="url(#n01)" stroke-width="1" opacity="0.3"/>
+            <circle cx="50" cy="50" r="25" fill="none" stroke="url(#n01)" stroke-width="0.5" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">03</span>
+          <span class="logo-badge">网络</span>
+        </div>
+        <h3 class="logo-title">Creative Nodes · 创意节点</h3>
+        <p class="logo-desc">节点网络连接，象征 Canvas 工作流与 Agent 创意的交织。产线式协作的拓扑表达。</p>
+        <div class="logo-keywords">
+          <span class="keyword">节点</span>
+          <span class="keyword">网络</span>
+          <span class="keyword">工作流</span>
+          <span class="keyword">连接</span>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="b01" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+            </defs>
+            <g opacity="0.12">
+              <line x1="20" y1="30" x2="80" y2="30" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="20" y1="45" x2="80" y2="45" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="20" y1="60" x2="80" y2="60" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="20" y1="75" x2="80" y2="75" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="30" y1="20" x2="30" y2="85" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="45" y1="20" x2="45" y2="85" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="55" y1="20" x2="55" y2="85" stroke="#195c48" stroke-width="0.5"/>
+              <line x1="70" y1="20" x2="70" y2="85" stroke="#195c48" stroke-width="0.5"/>
+            </g>
+            <path d="M 15,25 Q 35,45 50,50 T 85,75" fill="none" stroke="url(#b01)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 15,40 Q 35,50 50,50 T 85,55" fill="none" stroke="url(#b01)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <path d="M 15,55 Q 35,55 50,50 T 85,35" fill="none" stroke="url(#b01)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <polygon points="50,30 65,50 65,70 50,82 35,70 35,50" fill="#fefefe" stroke="url(#b01)" stroke-width="2.5"/>
+            <polygon points="50,35 60,48 60,65 50,74 40,65 40,48" fill="#51fcb2" opacity="0.2"/>
+            <circle cx="44" cy="42" r="3" fill="white" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">04</span>
+          <span class="logo-badge">精准</span>
+        </div>
+        <h3 class="logo-title">Beam Grid · 光束网格</h3>
+        <p class="logo-desc">光线穿透网格，象征 AI 精准分光与批量处理能力。多 SKU 批量产线的视觉隐喻。</p>
+        <div class="logo-keywords">
+          <span class="keyword">网格</span>
+          <span class="keyword">批量</span>
+          <span class="keyword">光束</span>
+          <span class="keyword">精准</span>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="f01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+              <linearGradient id="s01" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#51fcb2" stop-opacity="0"/><stop offset="50%" stop-color="#32e296" stop-opacity="0.8"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M 10,50 Q 25,30 40,50 T 70,50 T 95,50" fill="none" stroke="url(#s01)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 10,60 Q 25,40 40,60 T 70,60 T 95,60" fill="none" stroke="url(#s01)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            <path d="M 10,70 Q 25,50 40,70 T 70,70 T 95,70" fill="none" stroke="url(#s01)" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            <polygon points="50,20 72,50 50,80 28,50" fill="#51fcb2" opacity="0.15"/>
+            <polygon points="50,25 68,50 50,75 32,50" fill="none" stroke="url(#f01)" stroke-width="2.5"/>
+            <line x1="32" y1="50" x2="18" y2="50" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="50" x2="82" y2="40" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="50" x2="82" y2="50" stroke="#32e296" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="50" x2="82" y2="60" stroke="#51fcb2" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="6" fill="url(#f01)"/>
+            <circle cx="50" cy="50" r="10" fill="none" stroke="url(#f01)" stroke-width="1" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">05</span>
+          <span class="logo-badge">灵动</span>
+        </div>
+        <h3 class="logo-title">Fluid Prism · 流动棱镜</h3>
+        <p class="logo-desc">流动线条与棱镜结合，体现灵动创意的爆发感。Agent 爆发的视觉隐喻。</p>
+        <div class="logo-keywords">
+          <span class="keyword">流动</span>
+          <span class="keyword">灵动</span>
+          <span class="keyword">创意</span>
+          <span class="keyword">爆发</span>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="p01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+            </defs>
+            <path d="M 35,20 L 35,80 M 35,20 L 60,20 Q 75,20 75,35 Q 75,50 60,50 L 35,50" fill="none" stroke="url(#p01)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="50" y1="20" x2="50" y2="50" stroke="url(#p01)" stroke-width="2" opacity="0.5"/>
+            <line x1="35" y1="35" x2="60" y2="35" stroke="url(#p01)" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="65" cy="30" r="3" fill="#51fcb2" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">06</span>
+          <span class="logo-badge">极简</span>
+        </div>
+        <h3 class="logo-title">Minimal P · 极简 P</h3>
+        <p class="logo-desc">极简 P 字母与棱镜切割线结合，传达专业性与现代感。适合国际传播的简洁表达。</p>
+        <div class="logo-keywords">
+          <span class="keyword">极简</span>
+          <span class="keyword">字母</span>
+          <span class="keyword">现代</span>
+          <span class="keyword">专业</span>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="o01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#51fcb2" stroke-width="1" opacity="0.3"/>
+            <circle cx="50" cy="50" r="22" fill="none" stroke="#32e296" stroke-width="1" opacity="0.5"/>
+            <polygon points="50,15 55,25 45,25" fill="#51fcb2" transform="rotate(0 50 50)"/>
+            <polygon points="50,15 55,25 45,25" fill="#32e296" transform="rotate(72 50 50)" opacity="0.8"/>
+            <polygon points="50,15 55,25 45,25" fill="#6366f1" transform="rotate(144 50 50)" opacity="0.6"/>
+            <polygon points="50,15 55,25 45,25" fill="#32e296" transform="rotate(216 50 50)" opacity="0.8"/>
+            <polygon points="50,15 55,25 45,25" fill="#51fcb2" transform="rotate(288 50 50)" opacity="0.6"/>
+            <polygon points="50,38 62,50 50,62 38,50" fill="url(#o01)" opacity="0.9"/>
+            <polygon points="50,42 58,50 50,58 42,50" fill="#fefefe"/>
+            <polygon points="50,42 58,50 50,58 42,50" fill="none" stroke="url(#o01)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">07</span>
+          <span class="logo-badge">环绕</span>
+        </div>
+        <h3 class="logo-title">Circular Prisms · 环形棱镜</h3>
+        <p class="logo-desc">圆形轨道上的棱镜碎片环绕，象征多 SKU 批量处理的协调感与系统性。</p>
+        <div class="logo-keywords">
+          <span class="keyword">环形</span>
+          <span class="keyword">协调</span>
+          <span class="keyword">系统</span>
+          <span class="keyword">批量</span>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sp01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+              <radialGradient id="gl01" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#51fcb2" stop-opacity="0.4"/><stop offset="100%" stop-color="#51fcb2" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="35" cy="50" r="20" fill="url(#gl01)"/>
+            <line x1="10" y1="50" x2="30" y2="50" stroke="url(#sp01)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="35" cy="50" r="6" fill="url(#sp01)"/>
+            <path d="M 41,50 Q 55,35 75,25" fill="none" stroke="url(#sp01)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 41,50 Q 60,50 80,50" fill="none" stroke="url(#sp01)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 41,50 Q 55,65 75,75" fill="none" stroke="url(#sp01)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="75" cy="25" r="4" fill="#6366f1" opacity="0.7"/>
+            <circle cx="80" cy="50" r="5" fill="#32e296"/>
+            <circle cx="75" cy="75" r="4" fill="#51fcb2" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">08</span>
+          <span class="logo-badge">分光</span>
+        </div>
+        <h3 class="logo-title">Split Flow · 分叉流</h3>
+        <p class="logo-desc">光线从一点分散为多点，代表分光与多维输出的能力。一输入多输出的产线表达。</p>
+        <div class="logo-keywords">
+          <span class="keyword">分散</span>
+          <span class="keyword">多维</span>
+          <span class="keyword">输出</span>
+          <span class="keyword">分光</span>
+        </div>
+      </div>
+
+      <!-- 09 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="py1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="100%" stop-color="#32e296"/></linearGradient>
+              <linearGradient id="py2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#195c48"/></linearGradient>
+            </defs>
+            <polygon points="20,75 50,75 35,55" fill="#51fcb2" opacity="0.2"/>
+            <polygon points="50,75 80,75 65,55" fill="#32e296" opacity="0.2"/>
+            <polygon points="20,75 50,75 35,55" fill="none" stroke="url(#py1)" stroke-width="2"/>
+            <polygon points="50,75 80,75 65,55" fill="none" stroke="url(#py2)" stroke-width="2"/>
+            <polygon points="30,55 50,55 40,38" fill="#51fcb2" opacity="0.4"/>
+            <polygon points="50,55 70,55 60,38" fill="#32e296" opacity="0.4"/>
+            <polygon points="30,55 50,55 40,38" fill="none" stroke="url(#py1)" stroke-width="2"/>
+            <polygon points="50,55 70,55 60,38" fill="none" stroke="url(#py2)" stroke-width="2"/>
+            <polygon points="40,38 60,38 50,20" fill="#51fcb2" opacity="0.7"/>
+            <polygon points="40,38 60,38 50,20" fill="none" stroke="url(#py1)" stroke-width="2.5"/>
+            <line x1="42" y1="30" x2="48" y2="36" stroke="white" stroke-width="1.5" opacity="0.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">09</span>
+          <span class="logo-badge">产线</span>
+        </div>
+        <h3 class="logo-title">Geometric Pyramid · 几何棱锥</h3>
+        <p class="logo-desc">三角棱锥体堆叠，象征产线式生产的专业感与结构美学。上升阶梯的视觉隐喻。</p>
+        <div class="logo-keywords">
+          <span class="keyword">棱锥</span>
+          <span class="keyword">产线</span>
+          <span class="keyword">结构</span>
+          <span class="keyword">上升</span>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="logo-card">
+        <div class="logo-preview">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="d01" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#51fcb2"/><stop offset="50%" stop-color="#32e296"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+              <radialGradient id="spk01" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="white" stop-opacity="0.9"/><stop offset="30%" stop-color="#51fcb2" stop-opacity="0.6"/><stop offset="100%" stop-color="#32e296" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="50" cy="42" r="25" fill="url(#spk01)"/>
+            <polygon points="50,15 75,42 50,85 25,42" fill="#51fcb2" opacity="0.15"/>
+            <polygon points="50,15 75,42 50,85 25,42" fill="none" stroke="url(#d01)" stroke-width="2.5"/>
+            <polygon points="50,15 62,30 50,42 38,30" fill="#51fcb2" opacity="0.4"/>
+            <polygon points="25,42 50,42 50,85 25,70" fill="#32e296" opacity="0.2"/>
+            <polygon points="75,42 50,42 50,85 75,70" fill="#6366f1" opacity="0.15"/>
+            <line x1="25" y1="42" x2="50" y2="42" stroke="url(#d01)" stroke-width="2"/>
+            <line x1="75" y1="42" x2="50" y2="42" stroke="url(#d01)" stroke-width="2"/>
+            <circle cx="50" cy="30" r="4" fill="white" opacity="0.95"/>
+            <circle cx="50" cy="30" r="6" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+            <line x1="50" y1="15" x2="50" y2="8" stroke="#51fcb2" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+            <line x1="75" y1="42" x2="82" y2="38" stroke="#32e296" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+            <line x1="25" y1="42" x2="18" y2="38" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="logo-meta">
+          <span class="logo-number">10</span>
+          <span class="logo-badge">高端</span>
+        </div>
+        <h3 class="logo-title">Diamond Spark · 钻石闪耀</h3>
+        <p class="logo-desc">钻石切面棱镜，中心发光，体现高端品质感与视觉爆发力。品牌溢价与品质感。</p>
+        <div class="logo-keywords">
+          <span class="keyword">钻石</span>
+          <span class="keyword">高端</span>
+          <span class="keyword">闪耀</span>
+          <span class="keyword">品质</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p class="footer-text">Prismly · 棱视 <span>|</span> AI 电商设计产线</p>
+    </footer>
+  </div>
+</body>
+</html>

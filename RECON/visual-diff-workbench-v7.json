@@ -1,0 +1,26 @@
+{
+  "original": {
+    "width": 3840,
+    "height": 2160
+  },
+  "clone": {
+    "width": 3840,
+    "height": 2160
+  },
+  "comparedCanvas": {
+    "width": 3840,
+    "height": 2160
+  },
+  "threshold": 0.08,
+  "changedPixels": 1071923,
+  "totalPixels": 8294400,
+  "diffPixelRatio": 0.12923454378858024,
+  "meanAbsDiff": 0.04904730169821613,
+  "rmse": 0.1271322321405939,
+  "visualScore": 3,
+  "files": {
+    "original": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/original-workbench-v7-1440.png",
+    "clone": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/clone-workbench-v7-1440.png",
+    "diff": "/Users/kenshin/Projects/MartSkill/RECON/screenshots/visual-diff-workbench-v7.png"
+  }
+}

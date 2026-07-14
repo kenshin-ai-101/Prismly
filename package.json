@@ -7,7 +7,12 @@
     "dev": "vite",
     "dev:server": "npm run dev --prefix server",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "harvest:template-details": "node scripts/harvest-template-details.mjs",
+    "harvest:canvas-contracts": "node scripts/harvest-canvas-contracts.mjs",
+    "generate:element-schema": "node scripts/generate-element-schema.mjs",
+    "verify:template-roundtrip": "npx tsx scripts/verify-template-roundtrip.ts",
+    "verify:canvas-contracts": "npx tsx scripts/verify-canvas-contracts.ts"
   },
   "dependencies": {
     "@ant-design/icons": "^6.0.0",

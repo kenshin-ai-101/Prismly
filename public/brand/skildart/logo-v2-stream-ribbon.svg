@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="SkildArt logo variant 2 - Stream Ribbon">
+  <defs>
+    <linearGradient id="v2-ribbon" x1="20" y1="50" x2="80" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#32e296" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#32e296"/>
+      <stop offset="1" stop-color="#1ad4ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 62 C34 38, 46 38, 58 50 S82 62, 82 38" stroke="url(#v2-ribbon)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M18 62 C34 38, 46 38, 58 50 S82 62, 82 38" stroke="#0e1b10" stroke-width="2.2" stroke-linecap="round" opacity="0.12"/>
+  <circle cx="22" cy="58" r="5" fill="#32e296"/>
+  <circle cx="58" cy="50" r="6" fill="#32e296"/>
+  <circle cx="80" cy="40" r="5" fill="#1ad4ff"/>
+  <rect x="54" y="46" width="8" height="8" rx="2" fill="#fff" opacity="0.9"/>
+</svg>

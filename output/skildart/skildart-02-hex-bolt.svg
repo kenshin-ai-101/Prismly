@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Hex Bolt</title>
+  <desc>六边形主体+闪电V字负空间，科技感与能量感并存</desc>
+  <defs>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+    <linearGradient id="hexInner" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d8a5c"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+  </defs>
+  <!-- 六边形外框 -->
+  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="url(#hexGrad)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 内部V形负空间 -->
+  <polygon points="40,28 50,60 60,28 54,28 50,48 46,28" fill="url(#hexInner)"/>
+  <!-- 两侧能量条 -->
+  <rect x="18" y="38" width="6" height="24" rx="3" fill="#32e296" opacity="0.6"/>
+  <rect x="76" y="38" width="6" height="24" rx="3" fill="#32e296" opacity="0.6"/>
+  <!-- 顶部高光 -->
+  <line x1="28" y1="24" x2="72" y2="24" stroke="white" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <!-- 中心V发光 -->
+  <circle cx="50" cy="50" r="30" fill="none" stroke="#32e296" stroke-width="0.5" opacity="0.2"/>
+</svg>

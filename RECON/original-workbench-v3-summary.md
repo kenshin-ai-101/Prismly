@@ -1,7 +1,7 @@
 # original-workbench-v3 recon
 
-- URL: https://www.skildart.cn/workbench
-- Title: Skild Art - 全球电商商家的AI视觉增长引擎
+- URL: https://www.pixflux.cn/workbench
+- Title: VisFlow - 全球电商商家的AI视觉增长引擎
 - Lang: zh-CN
 - Viewports: 1440, 768, 390
 - Framework signals: none

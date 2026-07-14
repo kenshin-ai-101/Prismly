@@ -1,7 +1,7 @@
 # Canvas 页面深度分析 · 原站 vs 本地
 
 > 证据等级：布局/样式/交互结论均标 **SOURCE**（`index-DrnHKJO4.js` / `index-C2owbcI1.css` / 运行时 CDP）  
-> 侦察 URL：`https://www.skildart.cn/canvas/:id?openCanvas=true`（2026-07-11，已登录）
+> 侦察 URL：`https://www.pixflux.cn/canvas/:id?openCanvas=true`（2026-07-11，已登录）
 
 ## 复杂度定级
 

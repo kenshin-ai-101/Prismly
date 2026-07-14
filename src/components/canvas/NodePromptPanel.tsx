@@ -10,8 +10,8 @@ import { App, Button, Input, Select } from 'antd';
 import { CreditFilledIcon } from '@/components/shared/CreditIcons';
 import { IconPromptSubmit } from '@/components/canvas/CanvasToolbarIcons';
 import { modelApi } from '@/services/modelApi';
-import { canvasElementsApi } from '@/services/canvasElementsApi';
 import type { CanvasModelRecord, NodeGenerateSettings } from '@/types/canvasModels';
+import { useCanvasGenerateContext } from '@/contexts/CanvasGenerateContext';
 import {
   buildDefaultParams,
   filterModelsByMedia,
@@ -46,6 +46,7 @@ export function NodePromptPanel({
 }: NodePromptPanelProps) {
   const { message } = App.useApp();
   const { chargeCredits } = useCreditCharge();
+  const { runGenerate } = useCanvasGenerateContext() ?? {};
   const [models, setModels] = useState<CanvasModelRecord[]>([]);
   const [loadingModels, setLoadingModels] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -186,21 +187,26 @@ export function NodePromptPanel({
 
     setGenerating(true);
     try {
-      const body = {
-        elementId: nodeId,
+      if (!runGenerate) {
+        message.error('生成服务未就绪');
+        return;
+      }
+      const ok = await runGenerate({
+        nodeId,
+        mediaType,
         prompt: text,
         model: selectedModel.modelName,
         count,
         params,
-        ...(mediaType === 'image'
-          ? { images: imageUrl ? [imageUrl] : [] }
-          : { videos: videoUrl ? [videoUrl] : [], images: imageUrl ? [imageUrl] : [] }),
-      };
-      const res =
-        mediaType === 'image'
-          ? await canvasElementsApi.generateImage(body)
-          : await canvasElementsApi.generateVideo(body);
-      message.success(res.message || '生成任务已提交');
+        imageUrl,
+        videoUrl,
+        genSettings: {
+          model: selectedModel.modelName,
+          count,
+          params,
+        },
+      });
+      if (!ok) return;
     } catch {
       message.error('生成失败，请稍后重试');
     } finally {

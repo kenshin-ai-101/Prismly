@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 httpClient、task 类型
- * [OUTPUT]: 对外提供 taskApi.checkBatch、pollUntilSettled
+ * [OUTPUT]: 对外提供 taskApi.checkBatch、cancel、getTask、pollUntilSettled
  * [POS]: services 层任务轮询，对齐原站 M2 POST /task/batch 5s 间隔
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -20,22 +20,57 @@ export const taskApi = {
     return Array.isArray(res.data) ? res.data : [];
   },
 
+  async cancel(ids: string[]): Promise<CanvasTask[]> {
+    if (!ids.length) return [];
+    const res = await apiRequest<CanvasTask[]>('/task/cancel', {
+      method: 'POST',
+      jsonBody: { ids },
+    });
+    return Array.isArray(res.data) ? res.data : [];
+  },
+
+  async getTask(id: string): Promise<CanvasTask | null> {
+    const res = await apiRequest<CanvasTask>(`/task/${encodeURIComponent(id)}`);
+    return res.data ?? null;
+  },
+
   async pollUntilSettled(
     ids: string[],
     onTick?: (tasks: CanvasTask[]) => void,
+    signal?: AbortSignal,
   ): Promise<CanvasTask[]> {
     if (!ids.length) return [];
 
     for (let i = 0; i < MAX_POLLS; i += 1) {
+      if (signal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
+
       const tasks = await this.checkBatch(ids);
       onTick?.(tasks);
 
       const allDone = tasks.every(
-        (t) => t.status === TaskStatus.Success || t.status === TaskStatus.Failed,
+        (t) =>
+          t.status === TaskStatus.Success ||
+          t.status === TaskStatus.Failed ||
+          t.status === TaskStatus.Cancelled,
       );
       if (allDone) return tasks;
 
-      await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(resolve, POLL_INTERVAL_MS);
+        if (signal) {
+          const onAbort = () => {
+            clearTimeout(timer);
+            reject(new DOMException('Aborted', 'AbortError'));
+          };
+          if (signal.aborted) {
+            onAbort();
+            return;
+          }
+          signal.addEventListener('abort', onAbort, { once: true });
+        }
+      });
     }
 
     return this.checkBatch(ids);

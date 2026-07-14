@@ -18,12 +18,12 @@ export function Logo({ height = 28, vertical = false, to = '/workbench' }: LogoP
     <Link
       to={to}
       className={`inline-flex items-center gap-2 ${vertical ? 'flex-col gap-2.5' : ''}`}
-      aria-label="SkilArt-logo"
+      aria-label="SkildArt-logo"
     >
       <img
         style={{ height }}
         src="/images/logo-skildart.svg"
-        alt="SkilArt-logo"
+        alt="SkildArt-logo"
         draggable={false}
         className="block"
       />

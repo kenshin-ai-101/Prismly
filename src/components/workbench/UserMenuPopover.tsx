@@ -1,13 +1,13 @@
 /**
  * [INPUT]: 依赖 useUserStore、useLogout、useIsMobile、antd Popover/Button、CreditIcons
- * [OUTPUT]: 对外提供 UserMenuPopover 头像下拉菜单（SOURCE: MC/JF/L4 组件）
- * [POS]: workbench/canvas 顶栏头像区，承载个人中心/积分记录/积分充值/退出登录
+ * [OUTPUT]: 对外提供 UserMenuPopover 头像下拉菜单（SOURCE: MC/JF/L4）
+ * [POS]: workbench/canvas 顶栏头像区；菜单项 hover 对齐原站 group-hover 图标变色 + 灰底过渡
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import type { ReactNode, SVGProps } from 'react';
 import { useState } from 'react';
-import { Avatar, Button, Popover } from 'antd';
+import { Avatar, Popover } from 'antd';
 import { TeamOutlined, UserOutlined } from '@ant-design/icons';
 import {
   CreditHistoryIcon,
@@ -105,7 +105,7 @@ function UserAvatar({ avatarUrl, className = '' }: { avatarUrl?: string; classNa
   );
 }
 
-/** SOURCE: L4 — 菜单项 */
+/** SOURCE: L4 — 菜单项（group-hover 图标变色 + 灰底过渡） */
 function MenuItem({
   icon,
   label,
@@ -116,15 +116,16 @@ function MenuItem({
   onClick: () => void;
 }) {
   return (
-    <Button
-      block
-      type="text"
-      className="user-menu-item"
+    <button
+      type="button"
+      className="user-menu-item group flex h-10 w-full cursor-pointer items-center gap-3 rounded-xl border-none bg-transparent px-2 text-left text-xs text-[var(--theme-text-base)]"
       onClick={onClick}
-      icon={<span className="user-menu-item__icon">{icon}</span>}
     >
-      {label}
-    </Button>
+      <span className="user-menu-item__icon grid h-6 w-6 shrink-0 place-items-center text-[var(--theme-text-color-2)] transition-colors duration-150 group-hover:text-[var(--theme-text-base)]">
+        {icon}
+      </span>
+      <span className="min-w-0 truncate">{label}</span>
+    </button>
   );
 }
 
@@ -146,7 +147,7 @@ export function UserMenuPopover() {
       <div className="p-2 pb-0">
         <button
           type="button"
-          className="flex items-center gap-1.5 px-2 mt-1 w-full text-left cursor-pointer border-none bg-transparent"
+          className="flex w-full cursor-pointer items-center gap-1.5 border-none bg-transparent px-2 mt-1 text-left"
           onClick={() => {
             close();
             openAccount('profile');
@@ -240,10 +241,10 @@ export function UserMenuPopover() {
       }}
     >
       <Avatar
-        size={32}
+        size={44}
         src={user?.avatar || undefined}
         icon={<UserOutlined />}
-        className="bg-[var(--theme-bg-gray)] cursor-pointer"
+        className="!size-8 md:!size-11 bg-[var(--theme-bg-gray)] cursor-pointer"
       />
     </Popover>
   );

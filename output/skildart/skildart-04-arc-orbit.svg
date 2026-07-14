@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Arc Orbit</title>
+  <desc>同心弧线轨道，V字母悬浮其中，动感而克制</desc>
+  <defs>
+    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+  </defs>
+  <!-- 外层大弧 -->
+  <path d="M 50 8 A 42 42 0 0 1 92 50" fill="none" stroke="url(#arcGrad)" stroke-width="4" stroke-linecap="round"/>
+  <!-- 中弧 -->
+  <path d="M 50 18 A 32 32 0 0 1 82 50" fill="none" stroke="#32e296" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- 内弧 -->
+  <path d="M 50 28 A 22 22 0 0 1 72 50" fill="none" stroke="#1aad7a" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <!-- V字母 -->
+  <path d="M 40 38 L 50 68 L 60 38" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 轨道终端点 -->
+  <circle cx="92" cy="50" r="4" fill="#32e296"/>
+  <circle cx="82" cy="50" r="3" fill="#32e296" opacity="0.7"/>
+  <circle cx="72" cy="50" r="2.5" fill="#1aad7a" opacity="0.5"/>
+  <!-- 起点 -->
+  <circle cx="50" cy="8" r="3" fill="white" opacity="0.6"/>
+  <circle cx="50" cy="18" r="2" fill="white" opacity="0.4"/>
+</svg>

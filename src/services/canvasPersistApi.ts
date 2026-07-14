@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 httpClient、templateFlow、flowPersistence
- * [OUTPUT]: 对外提供 canvasPersistApi（GET elements/connections、POST batch、loadCanvas）
- * [POS]: services 画布拓扑持久化，对齐原站 E2/Rj + POST /canvas/batch；媒体 URL 指向 COS
+ * [OUTPUT]: 对外提供 canvasPersistApi（GET elements/connections、POST batch、buildSyncBatchPayload、loadCanvas）
+ * [POS]: services 画布拓扑持久化，对齐原站 E2.check + E2.batch；媒体 URL 指向 COS
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -16,6 +16,7 @@ import {
   flowToElements,
   type CanvasConnectionRecord,
 } from '@/utils/flowPersistence';
+import { normalizeBatchResult } from '@/utils/batchResult';
 
 export interface CanvasBatchPayload {
   canvasId: string;
@@ -37,6 +38,7 @@ export interface CanvasBatchResult {
     updated?: string[];
     deleted?: string[];
     createdItems?: Array<TemplateApiElement & { tempId?: string }>;
+    updatedItems?: TemplateApiElement[];
   };
   connections?: {
     created?: string[];
@@ -61,12 +63,22 @@ export const canvasPersistApi = {
     return Array.isArray(res.data) ? res.data : [];
   },
 
+  /** 原站 E2.check — flush 前按 id 批量拉取服务端 element 真值 */
+  async checkElements(canvasId: string, ids: string[]) {
+    if (!ids.length) return [];
+    const res = await apiRequest<TemplateApiElement[]>('/canvas/elements/batch', {
+      method: 'POST',
+      jsonBody: { canvasId, ids },
+    });
+    return Array.isArray(res.data) ? res.data : [];
+  },
+
   async batchUpdate(payload: CanvasBatchPayload) {
     const res = await apiRequest<CanvasBatchResult>('/canvas/batch', {
       method: 'POST',
       jsonBody: payload as unknown as Record<string, unknown>,
     });
-    return res.data;
+    return normalizeBatchResult(payload, res.data);
   },
 
   /** 从服务端加载画布拓扑 → React Flow */
@@ -80,14 +92,14 @@ export const canvasPersistApi = {
     return { nodes: flow.nodes, edges };
   },
 
-  /** 计算增量 batch 并提交（debounce 调用方负责节流） */
-  async syncCanvas(
+  /** 计算增量 batch payload（不提交） */
+  buildSyncBatchPayload(
     canvasId: string,
     nodes: Node<CanvasNodeData>[],
     edges: Edge[],
     knownElementIds: Set<string>,
     knownConnectionIds: Set<string>,
-  ) {
+  ): CanvasBatchPayload | null {
     const nextElements = flowToElements(nodes, edges);
     const nextConnections = flowToConnections(canvasId, edges);
     const nextElementIds = new Set(nextElements.map((el) => el.id));
@@ -127,6 +139,70 @@ export const canvasPersistApi = {
       if (connectionsUpdate.length) payload.connections.update = connectionsUpdate;
       if (connectionsDelete.length) payload.connections.delete = connectionsDelete;
     }
+    return payload;
+  },
+
+  computeSyncAfterBatch(
+    nodes: Node<CanvasNodeData>[],
+    edges: Edge[],
+    result: CanvasBatchResult,
+    idMap: Map<string, string>,
+  ) {
+    const nextElements = flowToElements(nodes, edges);
+    const nextConnections = flowToConnections('', edges);
+    const nextKnownElementIds = new Set(
+      nextElements.map((el) => idMap.get(el.id) ?? el.id),
+    );
+    const nextKnownConnectionIds = new Set(nextConnections.map((c) => c.id));
+    return { result, idMap, nextKnownElementIds, nextKnownConnectionIds };
+  },
+
+  /** 计算增量 batch 并提交（debounce 调用方负责节流） */
+  async syncCanvas(
+    canvasId: string,
+    nodes: Node<CanvasNodeData>[],
+    edges: Edge[],
+    knownElementIds: Set<string>,
+    knownConnectionIds: Set<string>,
+  ) {
+    let payload = this.buildSyncBatchPayload(
+      canvasId,
+      nodes,
+      edges,
+      knownElementIds,
+      knownConnectionIds,
+    );
+    if (!payload) return null;
+
+    if (payload.elements?.update?.length) {
+      try {
+        const fresh = await this.checkElements(
+          canvasId,
+          payload.elements.update.map((el) => el.id),
+        );
+        const freshIds = new Set(fresh.map((el) => el.id));
+        payload = {
+          ...payload,
+          elements: {
+            ...payload.elements,
+            update: payload.elements?.update?.filter((el) => freshIds.has(el.id)),
+          },
+        };
+        const hasElementOps =
+          (payload.elements?.create?.length ?? 0) +
+            (payload.elements?.update?.length ?? 0) +
+            (payload.elements?.delete?.length ?? 0) >
+          0;
+        const hasConnectionOps =
+          (payload.connections?.create?.length ?? 0) +
+            (payload.connections?.update?.length ?? 0) +
+            (payload.connections?.delete?.length ?? 0) >
+          0;
+        if (!hasElementOps && !hasConnectionOps) return null;
+      } catch {
+        // check 失败不阻断 batch
+      }
+    }
 
     const result = await this.batchUpdate(payload);
 
@@ -135,11 +211,6 @@ export const canvasPersistApi = {
       if (item.tempId && item.id) idMap.set(item.tempId, item.id);
     });
 
-    const nextKnownElementIds = new Set(
-      nextElements.map((el) => idMap.get(el.id) ?? el.id),
-    );
-    const nextKnownConnectionIds = new Set(nextConnections.map((c) => c.id));
-
-    return { result, idMap, nextKnownElementIds, nextKnownConnectionIds };
+    return this.computeSyncAfterBatch(nodes, edges, result, idMap);
   },
 };

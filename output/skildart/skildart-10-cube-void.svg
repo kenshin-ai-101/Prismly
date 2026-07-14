@@ -1,0 +1,35 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Cube Void</title>
+  <desc>等轴测方块，V字负空间贯穿，3D秩序感强烈</desc>
+  <defs>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#2dd889"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+  </defs>
+  <!-- 等轴测方块：顶面 -->
+  <polygon points="50,18 80,36 50,54 20,36" fill="url(#cubeTop)"/>
+  <!-- 等轴测方块：左面 -->
+  <polygon points="20,36 50,54 50,82 20,64" fill="url(#cubeLeft)"/>
+  <!-- 等轴测方块：右面 -->
+  <polygon points="80,36 50,54 50,82 80,64" fill="url(#cubeRight)" opacity="0.9"/>
+  <!-- V字负空间穿透 -->
+  <polygon points="40,30 50,50 60,30 55,30 50,42 45,30" fill="#0a0f14"/>
+  <!-- V字负空间底部 -->
+  <polygon points="45,50 50,58 55,50 50,42" fill="#0a0f14" opacity="0.8"/>
+  <!-- 边缘高光 -->
+  <line x1="20" y1="36" x2="50" y2="18" stroke="white" stroke-width="1" opacity="0.4"/>
+  <line x1="20" y1="36" x2="20" y2="64" stroke="white" stroke-width="0.5" opacity="0.25"/>
+  <!-- 顶部光泽 -->
+  <polygon points="50,18 65,27 50,36 35,27" fill="white" opacity="0.12"/>
+  <!-- 内部V字高光 -->
+  <path d="M 42 32 L 50 40 L 58 32" fill="none" stroke="#32e296" stroke-width="1" opacity="0.5"/>
+</svg>

@@ -6,7 +6,8 @@ React 19 + Vite 6 + TypeScript + Ant Design 6 + Tailwind CSS 4 + @xyflow/react +
 src/ - 应用源码 (4子目录: components, pages, services, store)
 server/ - 统一后端服务 (Express，对齐原站 /api 契约)
 public/ - 静态资源
-RECON/ - 逆向侦察产物（原站 bundle/CSS/截图）
+RECON/ - 逆向侦察产物（原站 bundle/CSS/截图、contracts 契约）
+scripts/ - 维护脚本（harvest、verify 契约与 round-trip）
 </directory>
 
 <config>
@@ -37,6 +38,10 @@ npm run build
 素材上传走腾讯云 COS：默认 `COS_UPLOAD_MODE=proxy`（prepare → `/api/local-upload` → server 代传 COS → complete）；设 `direct` 时浏览器直传 bucket。未配置密钥时回退本地落盘。
 
 画布拓扑（节点/连线）经 `GET /canvas/elements|connections` 加载、`POST /canvas/batch` 防抖保存至 server/db.json；节点内媒体 URL 指向 COS。
+
+## 契约（Phase 0）
+
+`RECON/contracts/`：element JSON Schema + import/batch fixture；Phase 1 `elements/batch`；Phase 2 稀疏 batch 响应 + import `templateSource`/`feeRate`。
 
 ## 复刻模式
 

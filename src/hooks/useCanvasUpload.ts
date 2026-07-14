@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、uploadValidation、triggerFileInput
+ * [INPUT]: 依赖 @xyflow/react、antd App、libraryApi、canvasUploadPipeline、uploadValidation、triggerFileInput
  * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
- * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 原生 change 监听 + runCanvasMediaUpload 全链
+ * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 原生 change 监听 + runCanvasMediaUpload；folderId 来自 getBoundFolder
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,14 +9,13 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import type { DragEvent } from 'react';
 import { App } from 'antd';
 import type { Node } from '@xyflow/react';
-import type { CanvasNodeData } from '@/types';
+import type { CanvasNodeData, LibraryAsset } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
+import { libraryApi } from '@/services/libraryApi';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
-import { mockUserApi } from '@/services/mockUserApi';
 import { runCanvasMediaUpload } from '@/services/canvasUploadPipeline';
 import { ApiError } from '@/services/httpClient';
 import { getToken } from '@/services/auth';
-import { useUserStore } from '@/store/userStore';
 import { inferMediaKind } from '@/utils/uploadValidation';
 import { triggerFileInput } from '@/utils/triggerFileInput';
 
@@ -49,26 +48,16 @@ function mediaTag(kind: 'image' | 'video') {
   return kind === 'video' ? 'video' : 'image';
 }
 
-async function resolveFolderId(explicit?: string): Promise<string> {
-  if (explicit?.trim()) return explicit.trim();
-
-  const cached = useUserStore.getState().user?.defaultFolderId?.trim();
-  if (cached) return cached;
-
-  if (!getToken()) return '';
-  try {
-    const user = await mockUserApi.getUserInfo();
-    useUserStore.setState({ user, authenticated: true });
-    return user.defaultFolderId?.trim() ?? '';
-  } catch {
-    return '';
-  }
-}
-
 export interface CanvasSyncBridge {
   registerElementId: (id: string) => void;
   remapElementId: (tempId: string, serverId: string) => void;
   skipNextFlush: () => void;
+  cancelPendingFlush: () => void;
+  replaceKnownIds: (elementIds: Set<string>, connectionIds: Set<string>) => void;
+  replaceSyncedSnapshot: (
+    nodes: Node<CanvasNodeData>[],
+    edges: import('@xyflow/react').Edge[],
+  ) => void;
 }
 
 interface UseCanvasUploadOptions {
@@ -76,12 +65,22 @@ interface UseCanvasUploadOptions {
   setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>;
   screenToFlowPosition: (pos: { x: number; y: number }) => { x: number; y: number };
   pasteEnabled?: boolean;
+  /** SOURCE: Bs.getBoundFolder → canvasFolderId */
   folderId?: string;
+  folderLoading?: boolean;
   sync?: CanvasSyncBridge;
 }
 
 export function useCanvasUpload(options: UseCanvasUploadOptions) {
-  const { canvasId, setNodes, screenToFlowPosition, pasteEnabled = true, folderId, sync } = options;
+  const {
+    canvasId,
+    setNodes,
+    screenToFlowPosition,
+    pasteEnabled = true,
+    folderId,
+    folderLoading = false,
+    sync,
+  } = options;
   const { message } = App.useApp();
   const [uploading, setUploading] = useState(false);
 
@@ -185,12 +184,14 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     if (!canvasId?.trim()) {
       throw new ApiError('画布 ID 无效', 400);
     }
-    const resolvedFolderId = await resolveFolderId(folderId);
-    if (!resolvedFolderId) {
-      throw new ApiError('上传目录未就绪，请稍候重试', 400);
+    if (!folderId?.trim()) {
+      throw new ApiError(
+        folderLoading ? '画布素材文件夹加载中，请稍候' : '未获取到画布素材文件夹，请刷新重试',
+        400,
+      );
     }
-    return resolvedFolderId;
-  }, [canvasId, folderId]);
+    return folderId.trim();
+  }, [canvasId, folderId, folderLoading]);
 
   const uploadAndBindNode = useCallback(
     async (
@@ -306,7 +307,6 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     [
       canvasId,
       ensureUploadReady,
-      folderId,
       message,
       patchNode,
       persistUploadedAsset,
@@ -410,12 +410,29 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   }, []);
 
   const applyLibraryAsset = useCallback(
-    (asset: { type: 'image' | 'video'; url: string; name: string }) => {
-      const pos = resolveUploadPosition();
-      createNodeFromUrl(asset.url, asset.type, pos, asset.name);
-      message.success('已应用素材到画布');
+    async (asset: LibraryAsset) => {
+      if (!folderId?.trim()) {
+        message.warning(
+          folderLoading ? '画布素材文件夹加载中，请稍候' : '未获取到画布素材文件夹，请刷新重试',
+        );
+        return;
+      }
+      try {
+        const imported = await libraryApi.importToCanvas(asset.id, {
+          canvasFolderId: folderId,
+          fromTeam: asset.fromTeam === true ? true : undefined,
+        });
+        const url = imported.ossURL || asset.url;
+        const kind =
+          asset.type === 'video' || isVideoUrl(url) ? ('video' as const) : ('image' as const);
+        const pos = resolveUploadPosition();
+        createNodeFromUrl(url, kind, pos, imported.fileName ?? asset.name);
+        message.success('已应用素材到画布');
+      } catch (err) {
+        message.error(err instanceof Error ? err.message : '导入到画布失败');
+      }
     },
-    [createNodeFromUrl, message, resolveUploadPosition],
+    [createNodeFromUrl, folderId, folderLoading, message, resolveUploadPosition],
   );
 
   const onDragOver = useCallback((e: DragEvent) => {

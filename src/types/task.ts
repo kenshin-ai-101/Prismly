@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 无外部依赖
- * [OUTPUT]: 对外提供 TaskStatus、CanvasTask、ImageParseResult 类型
+ * [OUTPUT]: 对外提供 TaskStatus、ElementTaskRef、ELEMENT_STATUS_*、CanvasTask、提交响应类型
  * [POS]: types 层异步任务契约，对齐原站 ge 枚举 + M2 /task/batch
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -11,7 +11,13 @@ export enum TaskStatus {
   Processing = 2,
   Success = 3,
   Failed = 4,
+  Cancelled = 6,
 }
+
+/** 原站 element.status（ge 子集，D5 顶层字段） */
+export const ELEMENT_STATUS_PROCESSING = 2;
+export const ELEMENT_STATUS_SUCCESS = 3;
+export const ELEMENT_STATUS_FAILED = 4;
 
 export interface CanvasTask {
   id: string;
@@ -25,6 +31,19 @@ export interface CanvasTask {
   };
 }
 
+/** 原站 element.tasks 条目（D5 顶层字段） */
+export interface ElementTaskRef {
+  id?: string;
+  type: number;
+  status: TaskStatus;
+}
+
 export interface ImageParseResponse {
   taskIds: string[];
+  tasks?: ElementTaskRef[];
+}
+
+export interface CanvasTaskSubmitResult {
+  taskIds: string[];
+  tasks?: ElementTaskRef[];
 }

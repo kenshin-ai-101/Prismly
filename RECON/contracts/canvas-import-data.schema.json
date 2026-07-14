@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://martskill.local/schemas/canvas-import-data.json",
+  "title": "CanvasTemplateImportData",
+  "type": "object",
+  "required": [
+    "elements",
+    "connections"
+  ],
+  "properties": {
+    "canvasId": {
+      "type": "string",
+      "description": "MartSkill 本地 import 额外返回；原站仅 elements+connections"
+    },
+    "tmplId": {
+      "type": "string",
+      "description": "MartSkill 本地 import 额外返回"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "canvas-element.schema.json"
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "canvasId",
+          "source",
+          "target"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "canvasId": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "importCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "MartSkill 本地 import 回写：public 模板应用次数（fixture 基线 + delta）"
+    }
+  }
+}

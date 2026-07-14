@@ -17,9 +17,28 @@ const EMPTY_DB = {
   assets: {},
   folders: {},
   orders: {},
+  /** 个人订阅 pending/paid 订单（轮询 status 履约） */
+  subscribeOrders: [],
+  /** 用户积分卡包 userId → packages[] */
+  creditPackages: {},
+  /** 兑换码使用记录 userId → { usedCodes, activePack } */
+  redeems: {},
+  /** 积分加购订单 */
+  creditAddonOrders: [],
+  /** 忘记密码 resetToken */
+  resetTokens: {},
+  /** 绑定手机验证码 */
+  phoneBindCodes: {},
+  /** 站内信 */
+  siteMessages: {},
+  /** 主体（Subjects）资产与创建任务 */
+  subjects: {},
+  subjectTasks: {},
   creditPrefs: {},
   pendingUploads: {},
   teamAssets: [],
+  /** 团队素材共享快照 */
+  teamAssetShares: [],
   teams: {},
   teamMembers: {},
   teamPackages: {},
@@ -33,6 +52,22 @@ const EMPTY_DB = {
   canvasConnections: {},
   /** 异步任务（ImageParse 等） */
   tasks: {},
+  /** 用户自建模板（save/apply） */
+  userTemplates: {},
+  /** Agent 会话（/canvas/sessions） */
+  canvasSessions: {},
+  /** Agent 会话消息 records（Gh.list） */
+  canvasSessionRecords: {},
+  /** 灵感广场 public 模板 importCount 运行时增量 */
+  templateImportDeltas: {},
+  /** 画布项目回收站（软删快照） */
+  canvasRecycle: {},
+  /** 画布返利/提现 mock */
+  canvasRebates: {},
+  /** 活动参与 / 每日积分 / 分享码 */
+  activityParticipations: {},
+  /** 合规校验 job 队列 */
+  complianceJobs: {},
 };
 
 function ensureDir() {

@@ -1,0 +1,544 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-13T04:36:37.713Z",
+    "source": "local-server",
+    "base": "http://127.0.0.1:3001/api",
+    "tmplId": "719739167948541952",
+    "contractStatus": "harvested",
+    "note": "本地 server 已实现 POST /canvas/elements/batch"
+  },
+  "envelope": {
+    "code": 200,
+    "msg": "ok",
+    "data": [
+      {
+        "id": "el-a26ab76dac0b",
+        "parentId": "0",
+        "type": "group",
+        "nodeStatus": 0,
+        "name": "contract-harvest-rename",
+        "rotation": 0,
+        "x": 475.75804509814805,
+        "y": -2071.3969166842908,
+        "scaleX": 1,
+        "scaleY": 1,
+        "originalHeight": 5761.080353025551,
+        "originalWidth": 4635.140215691856,
+        "width": 4635.140215691856,
+        "height": 5761.080353025551,
+        "zIndex": 0,
+        "visible": true,
+        "isDelete": false,
+        "tmpParams": null,
+        "data": {},
+        "tmpData": null,
+        "sources": null,
+        "targets": null,
+        "canvasId": "proj-1783917397719",
+        "templateSource": "719739167948541952",
+        "feeRate": 0
+      },
+      {
+        "id": "el-16c3f39d69ca",
+        "parentId": "el-a26ab76dac0b",
+        "type": "video",
+        "nodeStatus": 0,
+        "name": "video_2026-06-10 00:07:01",
+        "rotation": 0,
+        "x": 2174.5237261196658,
+        "y": 4717.162645730674,
+        "scaleX": 0.6944444444444444,
+        "scaleY": 0.69453125,
+        "originalHeight": 1280,
+        "originalWidth": 720,
+        "width": 500,
+        "height": 889,
+        "zIndex": 0,
+        "visible": true,
+        "isDelete": false,
+        "tmpParams": {
+          "metadata": {
+            "aspectRatio": "9:16",
+            "audioGeneration": "Enabled",
+            "duration": 4,
+            "resolution": "720P"
+          },
+          "model": "kling-3.0",
+          "prompt": "角色首先进行一个2秒钟的短暂动作，该动作与当前角色的性格和气质相匹配。动作结束后，自然地引导进入身体旋转。角色绕自身纵轴旋转，如同站在白色摄影棚转台上，从正面视角转向侧面视角，并自然过渡到下一个角色。\n\n左侧黑色边框、编号方框、分隔线、产品位置以及\"1x\"数量文字始终保持正面朝向、平面呈现、稳定不动。它们不旋转、不倾斜、不翻转页面。只有每个产品格内的产品抠图在原位进行小幅独立的3D旋转，绕产品自身中心轴旋转，并在旋转过程中切换为下一个角色对应的产品。\n\n不要放大，不要缩小，不要推近镜头，不要拉远镜头，不要移动摄像机，不要旋转摄像机，不要缩放整体画面，不要产生透视变形，不要产生鱼眼变形，不要产生广角拉伸，不要让角色突然变大或变小，不要让左侧清单变大或变小，不要让标题漂移，不要改变画面裁切，不要让布局跳动，不要翻转整张左侧卡片，不要旋转边框，不要旋转文字，不要抖动镜头，不要使用动态运镜，不要使用缩放转场。",
+          "sortedImages": [
+            "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719579511330574336.png",
+            "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/images/0/719574444770725888.png"
+          ]
+        },
+        "data": {
+          "videos": [
+            {
+              "taskId": "719583346807672832",
+              "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541954.mp4"
+            }
+          ]
+        },
+        "tmpData": {
+          "videos": [
+            {
+              "taskId": "719583346807672832",
+              "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/video/0/719739167948541954.mp4"
+            }
+          ]
+        },
+        "sources": [
+          "el-4733b3156088",
+          "el-98756ae03458"
+        ],
+        "targets": [
+          "el-e85faa8f8a9e"
+        ],
+        "canvasId": "proj-1783917397719",
+        "templateSource": "719739167948541952",
+        "feeRate": 0
+      },
+      {
+        "id": "el-f7cfab75617e",
+        "parentId": "el-a26ab76dac0b",
+        "type": "image",
+        "nodeStatus": 1,
+        "name": "image_2026-06-09 22:55:25",
+        "rotation": 0,
+        "x": 119.04858906009929,
+        "y": 80,
+        "scaleX": 0.6666666666666666,
+        "scaleY": 0.6669167291822956,
+        "originalHeight": 1333,
+        "originalWidth": 750,
+        "width": 500,
+        "height": 889,
+        "zIndex": 0,
+        "visible": true,
+        "isDelete": false,
+        "tmpParams": {
+          "metadata": {
+            "aspectRatio": "9:16",
+            "imageSize": "4K",
+            "quality": "medium"
+          },
+          "model": "gpt-image-2-free",
+          "prompt": "竖屏 9:16，从上方俯拍的近景构图，纯白摄影棚背景，高亮柔光。一名明确成年的韩国超酷美女穿搭博主，深色顺滑长发，精致妆容，极简时尚穿搭，整体干净利落。镜头从她上方略微俯视拍摄，近景到半身构图。她举起一只手，伸出食指，像是突然想到了一个好主意，眼神明亮自信，脸上带一点俏皮又很酷的笑意。姿势有“满电准备营业”的能量感，聪明、轻快、适合短视频开场。画面上方有一个简洁的灯泡图标。干净时尚，真实摄影质感，皮肤自然，细节清晰，不要科幻变身，不要粒子特效，不要夸张动漫滤镜，不要杂乱背景。"
+        },
+        "data": {
+          "images": [
+            {
+              "taskId": "719565315603828736",
+              "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541955.png",
+              "data": [
+                {
+                  "object_name": "女士 (Woman)",
+                  "box_2d": [
+                    206,
+                    0,
+                    1000,
+                    1000
+                  ]
+                },
+                {
+                  "object_name": "头发 (Hair)",
+                  "box_2d": [
+                    206,
+                    172,
+                    856,
+                    859
+                  ]
+                },
+                {
+                  "object_name": "额头 (Forehead)",
+                  "box_2d": [
+                    287,
+                    362,
+                    375,
+                    622
+                  ]
+                },
+                {
+                  "object_name": "左眉毛 (Left Eyebrow)",
+                  "box_2d": [
+                    363,
+                    364,
+                    396,
+                    477
+                  ]
+                },
+                {
+                  "object_name": "右眉毛 (Right Eyebrow)",
+                  "box_2d": [
+                    346,
+                    513,
+                    383,
+                    626
+                  ]
+                },
+                {
+                  "object_name": "左眼 (Left Eye)",
+                  "box_2d": [
+                    386,
+                    403,
+                    411,
+                    503
+                  ]
+                },
+                {
+                  "object_name": "右眼 (Right Eye)",
+                  "box_2d": [
+                    363,
+                    532,
+                    393,
+                    630
+                  ]
+                },
+                {
+                  "object_name": "鼻子 (Nose)",
+                  "box_2d": [
+                    396,
+                    483,
+                    448,
+                    574
+                  ]
+                },
+                {
+                  "object_name": "嘴唇 (Lips)",
+                  "box_2d": [
+                    447,
+                    486,
+                    478,
+                    599
+                  ]
+                },
+                {
+                  "object_name": "下巴 (Chin)",
+                  "box_2d": [
+                    471,
+                    467,
+                    516,
+                    614
+                  ]
+                },
+                {
+                  "object_name": "左耳 (Left Ear)",
+                  "box_2d": [
+                    387,
+                    248,
+                    452,
+                    357
+                  ]
+                },
+                {
+                  "object_name": "左耳环 (Left Earring)",
+                  "box_2d": [
+                    445,
+                    335,
+                    466,
+                    353
+                  ]
+                },
+                {
+                  "object_name": "右手 (Right Hand)",
+                  "box_2d": [
+                    259,
+                    706,
+                    469,
+                    905
+                  ]
+                },
+                {
+                  "object_name": "右食指 (Right Index Finger)",
+                  "box_2d": [
+                    203,
+                    694,
+                    287,
+                    786
+                  ]
+                },
+                {
+                  "object_name": "食指戒指 (Index Finger Ring)",
+                  "box_2d": [
+                    263,
+                    737,
+                    287,
+                    783
+                  ]
+                },
+                {
+                  "object_name": "中指戒指 (Middle Finger Ring)",
+                  "box_2d": [
+                    283,
+                    787,
+                    307,
+                    814
+                  ]
+                },
+                {
+                  "object_name": "黑色西装外套 (Black Blazer)",
+                  "box_2d": [
+                    408,
+                    0,
+                    982,
+                    1000
+                  ]
+                },
+                {
+                  "object_name": "外套纽扣 (Blazer Button)",
+                  "box_2d": [
+                    763,
+                    876,
+                    786,
+                    903
+                  ]
+                },
+                {
+                  "object_name": "白色内搭背心 (White Tank Top)",
+                  "box_2d": [
+                    655,
+                    269,
+                    836,
+                    699
+                  ]
+                },
+                {
+                  "object_name": "项链 (Necklace)",
+                  "box_2d": [
+                    530,
+                    381,
+                    571,
+                    571
+                  ]
+                },
+                {
+                  "object_name": "灯泡图标 (Lightbulb Icon)",
+                  "box_2d": [
+                    35,
+                    539,
+                    179,
+                    779
+                  ]
+                },
+                {
+                  "object_name": "全图",
+                  "box_2d": [
+                    0,
+                    0,
+                    1000,
+                    1000
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "tmpData": {
+          "images": [
+            {
+              "taskId": "719565315603828736",
+              "url": "https://skildart-prod-1426452763.cos.ap-guangzhou.myqcloud.com/g/image/0/719739167948541955.png",
+              "data": [
+                {
+                  "object_name": "女士 (Woman)",
+                  "box_2d": [
+                    206,
+                    0,
+                    1000,
+                    1000
+                  ]
+                },
+                {
+                  "object_name": "头发 (Hair)",
+                  "box_2d": [
+                    206,
+                    172,
+                    856,
+                    859
+                  ]
+                },
+                {
+                  "object_name": "额头 (Forehead)",
+                  "box_2d": [
+                    287,
+                    362,
+                    375,
+                    622
+                  ]
+                },
+                {
+                  "object_name": "左眉毛 (Left Eyebrow)",
+                  "box_2d": [
+                    363,
+                    364,
+                    396,
+                    477
+                  ]
+                },
+                {
+                  "object_name": "右眉毛 (Right Eyebrow)",
+                  "box_2d": [
+                    346,
+                    513,
+                    383,
+                    626
+                  ]
+                },
+                {
+                  "object_name": "左眼 (Left Eye)",
+                  "box_2d": [
+                    386,
+                    403,
+                    411,
+                    503
+                  ]
+                },
+                {
+                  "object_name": "右眼 (Right Eye)",
+                  "box_2d": [
+                    363,
+                    532,
+                    393,
+                    630
+                  ]
+                },
+                {
+                  "object_name": "鼻子 (Nose)",
+                  "box_2d": [
+                    396,
+                    483,
+                    448,
+                    574
+                  ]
+                },
+                {
+                  "object_name": "嘴唇 (Lips)",
+                  "box_2d": [
+                    447,
+                    486,
+                    478,
+                    599
+                  ]
+                },
+                {
+                  "object_name": "下巴 (Chin)",
+                  "box_2d": [
+                    471,
+                    467,
+                    516,
+                    614
+                  ]
+                },
+                {
+                  "object_name": "左耳 (Left Ear)",
+                  "box_2d": [
+                    387,
+                    248,
+                    452,
+                    357
+                  ]
+                },
+                {
+                  "object_name": "左耳环 (Left Earring)",
+                  "box_2d": [
+                    445,
+                    335,
+                    466,
+                    353
+                  ]
+                },
+                {
+                  "object_name": "右手 (Right Hand)",
+                  "box_2d": [
+                    259,
+                    706,
+                    469,
+                    905
+                  ]
+                },
+                {
+                  "object_name": "右食指 (Right Index Finger)",
+                  "box_2d": [
+                    203,
+                    694,
+                    287,
+                    786
+                  ]
+                },
+                {
+                  "object_name": "食指戒指 (Index Finger Ring)",
+                  "box_2d": [
+                    263,
+                    737,
+                    287,
+                    783
+                  ]
+                },
+                {
+                  "object_name": "中指戒指 (Middle Finger Ring)",
+                  "box_2d": [
+                    283,
+                    787,
+                    307,
+                    814
+                  ]
+                },
+                {
+                  "object_name": "黑色西装外套 (Black Blazer)",
+                  "box_2d": [
+                    408,
+                    0,
+                    982,
+                    1000
+                  ]
+                },
+                {
+                  "object_name": "外套纽扣 (Blazer Button)",
+                  "box_2d": [
+                    763,
+                    876,
+                    786,
+                    903
+                  ]
+                },
+                {
+                  "object_name": "白色内搭背心 (White Tank Top)",
+                  "box_2d": [
+                    655,
+                    269,
+                    836,
+                    699
+                  ]
+                },
+                {
+                  "object_name": "项链 (Necklace)",
+                  "box_2d": [
+                    530,
+                    381,
+                    571,
+                    571
+                  ]
+                },
+                {
+                  "object_name": "灯泡图标 (Lightbulb Icon)",
+                  "box_2d": [
+                    35,
+                    539,
+                    179,
+                    779
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sources": null,
+        "targets": [
+          "el-d10cdc84d2c5"
+        ],
+        "canvasId": "proj-1783917397719",
+        "templateSource": "719739167948541952",
+        "feeRate": 0
+      }
+    ]
+  }
+}

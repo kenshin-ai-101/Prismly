@@ -36,7 +36,14 @@ interface CanvasStore {
   setEdges: (edges: Edge[]) => void;
   updateEdges: (updater: SetStateAction<Edge[]>) => void;
   addMessage: (msg: ChatMessage) => void;
-  updateMessage: (id: string, content: string) => void;
+  updateMessage: (id: string, patch: string | Partial<ChatMessage>) => void;
+  setMessages: (messages: ChatMessage[]) => void;
+  setSessions: (sessions: ChatSession[]) => void;
+  replaceAgentState: (payload: {
+    sessions: ChatSession[];
+    selectedSessionId: string;
+    messages: ChatMessage[];
+  }) => void;
   addSession: (name: string) => string;
   selectSession: (id: string) => void;
   renameSession: (id: string, name: string) => void;
@@ -66,10 +73,20 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       edges: typeof updater === 'function' ? updater(s.edges) : updater,
     })),
   addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
-  updateMessage: (id, content) =>
+  updateMessage: (id, patch) =>
     set((s) => ({
-      messages: s.messages.map((m) => (m.id === id ? { ...m, content } : m)),
+      messages: s.messages.map((m) =>
+        m.id === id
+          ? typeof patch === 'string'
+            ? { ...m, content: patch }
+            : { ...m, ...patch }
+          : m,
+      ),
     })),
+  setMessages: (messages) => set({ messages }),
+  setSessions: (sessions) => set({ sessions }),
+  replaceAgentState: ({ sessions, selectedSessionId, messages }) =>
+    set({ sessions, selectedSessionId, messages }),
   addSession: (name) => {
     const id = `session-${Date.now()}`;
     set((s) => ({
@@ -81,7 +98,7 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
   },
   selectSession: (id) => {
     if (id === get().selectedSessionId) return;
-    set({ selectedSessionId: id, messages: [] });
+    set({ selectedSessionId: id });
   },
   renameSession: (id, name) =>
     set((s) => ({

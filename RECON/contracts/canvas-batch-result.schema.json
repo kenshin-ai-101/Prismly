@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://martskill.local/schemas/canvas-batch-result.json",
+  "title": "CanvasBatchResult",
+  "description": "原站 POST /canvas/batch 稀疏响应；update 仅返 {}，create 返 created id 列表",
+  "type": "object",
+  "required": ["elements", "connections"],
+  "properties": {
+    "elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created": { "type": "array", "items": { "type": "string" } },
+        "deleted": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "connections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created": { "type": "array", "items": { "type": "string" } },
+        "deleted": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

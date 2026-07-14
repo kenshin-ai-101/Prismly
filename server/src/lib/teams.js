@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 db、userStore、users、uuid
- * [OUTPUT]: 对外提供团队种子、成员/配额/流水/扣费/邀请等业务逻辑（SOURCE: st API 客户端）
+ * [OUTPUT]: 对外提供团队种子、成员/配额/流水/邀请/转让/购买记录等业务逻辑（SOURCE: st API）
  * [POS]: server 团队域核心，支撑 /team/* 路由与创作积分扣减；依赖 teamStatus 做过期门禁
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -9,6 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { getDb, mutateDb } from './db.js';
 import { getUserById, findUserByAccount, mutateUsers } from './userStore.js';
 import { getUserCreditPref } from './users.js';
+import { loadFixture } from './seeds.js';
 import {
   assertTeamActive,
   buildTeamSubscribeView,
@@ -959,4 +960,176 @@ export function findPendingAccountInviteForUser(userId) {
   );
   if (!inv) return null;
   return formatInviteDetail(inv, db);
+}
+
+/** 转让管理员：body { member_id | user_id } */
+export function transferTeamAdmin(teamId, adminUserId, body = {}) {
+  const targetMemberId = String(body.member_id ?? body.memberId ?? '').trim();
+  const targetUserId = String(body.user_id ?? body.userId ?? '').trim();
+
+  return mutateDb((db) => {
+    assertTeamActive(teamId, db);
+    const team = db.teams[teamId];
+    if (!team || team.adminUserId !== adminUserId) {
+      throw Object.assign(new Error('仅管理员可转让权限'), { code: 403 });
+    }
+
+    const members = db.teamMembers[teamId] ?? [];
+    const adminMember = members.find((m) => m.user_id === adminUserId);
+    const target = members.find(
+      (m) =>
+        (targetMemberId && m.id === targetMemberId) ||
+        (targetUserId && m.user_id === targetUserId),
+    );
+    if (!target) throw Object.assign(new Error('目标成员不存在'), { code: 404 });
+    if (target.user_id === adminUserId) {
+      throw Object.assign(new Error('不能转让给自己'), { code: 400 });
+    }
+
+    if (adminMember) adminMember.role = 2;
+    target.role = 1;
+    team.adminUserId = target.user_id;
+
+    mutateUsers((store) => {
+      const from = store.users[adminUserId];
+      const to = store.users[target.user_id];
+      if (from) from.teamRole = 2;
+      if (to) to.teamRole = 1;
+    });
+
+    return { ok: true, admin_user_id: target.user_id };
+  });
+}
+
+/** GET /team/packages/:id/members → { members: [{ user_id, nickname, avatar, consumed_quota }] } */
+export function listPackageMembers(teamId, packageId) {
+  ensureTeamSeed();
+  const db = getDb();
+  const pkg = (db.teamPackages[teamId] ?? []).find((p) => p.package_id === packageId);
+  if (!pkg) throw Object.assign(new Error('配额包不存在'), { code: 404 });
+
+  const members = (db.teamMembers[teamId] ?? [])
+    .filter((m) => (db.memberQuotas[m.id]?.[packageId]?.member_available_quota ?? 0) >= 0)
+    .map((m) => {
+      const enriched = enrichMember(m);
+      const available = db.memberQuotas[m.id]?.[packageId]?.member_available_quota ?? 0;
+      return {
+        user_id: m.user_id,
+        member_id: m.id,
+        nickname: enriched.nickname || m.real_name || m.user_id,
+        avatar: enriched.avatar ?? '',
+        consumed_quota: Math.max(0, (m.remaining_credit ?? 0) === available ? 0 : Math.max(0, 50 - available)),
+        remaining_quota: available,
+      };
+    });
+
+  return { members, package_id: packageId, package_name: pkg.package_name };
+}
+
+/** GET /team/members/:id/credit/operations */
+export function listMemberCreditOperations(teamId, memberId, { type = 'all', page = 1, page_size = 20 } = {}) {
+  ensureTeamSeed();
+  const db = getDb();
+  const member = findMember(teamId, memberId);
+  if (!member) throw Object.assign(new Error('成员不存在'), { code: 404 });
+
+  let records = (db.teamTransactions ?? []).filter(
+    (r) => r.team_id === teamId && r.member_id === memberId,
+  );
+  if (type === 'allocate') records = records.filter((r) => r.record_type === TX_TYPE.ALLOCATE);
+  if (type === 'revoke') records = records.filter((r) => r.record_type === TX_TYPE.REVOKE);
+
+  const p = Math.max(1, Number(page) || 1);
+  const size = Math.max(1, Math.min(50, Number(page_size) || 20));
+  const total = records.length;
+  const start = (p - 1) * size;
+
+  return { list: records.slice(start, start + size), total, page: p, page_size: size };
+}
+
+/** GET /team/my/transactions — 当前成员视角流水 */
+export function listMyTeamTransactions(teamId, userId, query = {}) {
+  ensureTeamSeed();
+  const db = getDb();
+  const member = (db.teamMembers[teamId] ?? []).find((m) => m.user_id === userId);
+  if (!member) throw Object.assign(new Error('不在该团队中'), { code: 404 });
+
+  const page = Math.max(1, Number(query.page) || 1);
+  const size = Math.max(1, Math.min(50, Number(query.size ?? query.page_size) || 20));
+
+  let records = (db.teamTransactions ?? []).filter(
+    (r) => r.team_id === teamId && r.member_id === member.id,
+  );
+
+  if (query.inflow === 'true' || query.inflow === true) {
+    records = records.filter((r) => Number(r.amount) > 0 && r.record_type === TX_TYPE.ALLOCATE);
+  } else if (query.inflow === 'false' || query.inflow === false) {
+    records = records.filter((r) => r.record_type !== TX_TYPE.ALLOCATE);
+  }
+
+  const total = records.length;
+  const start = (page - 1) * size;
+  return { list: records.slice(start, start + size), total, page, size };
+}
+
+/** GET /team/purchases — 订阅订单购买记录 */
+export function listTeamPurchases(teamId, { page = 1, page_size = 20 } = {}) {
+  ensureTeamSeed();
+  const db = getDb();
+  const orders = (db.teamOrders ?? []).filter(
+    (o) => o.team_id === teamId || (o.kind === 'place' && o.status === 1),
+  );
+  // 宽松：当前团队相关 + 历史 place（模拟）
+  const related = (db.teamOrders ?? []).filter((o) => o.team_id === teamId);
+  const list = (related.length ? related : orders).map((o) => ({
+    id: o.id,
+    kind: o.kind,
+    status: o.status,
+    seats: o.seats,
+    billing_cycle: o.billing_cycle,
+    total_price: o.total_price,
+    payment: o.payment,
+    created_at: o.created_at,
+    paid_at: o.paid_at ?? null,
+  }));
+
+  const p = Math.max(1, Number(page) || 1);
+  const size = Math.max(1, Math.min(50, Number(page_size) || 20));
+  const total = list.length;
+  const start = (p - 1) * size;
+  return { list: list.slice(start, start + size), total, page: p, page_size: size };
+}
+
+/** GET /team/subscribe/packages — 可购团队订阅套餐（与定价同源视图） */
+export function listTeamSubscribePackages() {
+  const pricing = loadFixture('team-pricing.json');
+  return {
+    packages: [
+      {
+        id: 'team-monthly',
+        name: '团队版 · 月付',
+        billing_cycle: 0,
+        price_per_seat: pricing.monthly?.price_per_seat ?? 0,
+        credits_per_seat: pricing.monthly?.credits_per_seat ?? 1000,
+        duration_days: 30,
+      },
+      {
+        id: 'team-annual',
+        name: '团队版 · 年付',
+        billing_cycle: 1,
+        price_per_seat: pricing.annual?.price_per_seat ?? 0,
+        credits_per_seat: pricing.annual?.credits_per_seat ?? 12000,
+        duration_days: 365,
+      },
+    ],
+  };
+}
+
+export function updateTeamAvatar(teamId, avatarUrl) {
+  return mutateDb((db) => {
+    const team = db.teams[teamId];
+    if (!team) throw Object.assign(new Error('团队不存在'), { code: 404 });
+    team.avatar = avatarUrl;
+    return team;
+  });
 }

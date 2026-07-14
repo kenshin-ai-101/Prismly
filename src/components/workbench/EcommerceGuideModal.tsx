@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 antd Modal/Checkbox/Button
+ * [INPUT]: 依赖 antd Modal/Checkbox/Button；引导图走本地 /images/ecom_guide
  * [OUTPUT]: 对外提供 EcommerceGuideModal、shouldShowEcommerceGuide
- * [POS]: workbench 电商工具引导弹窗（SOURCE: B1e 组件），点击五工具后展示
+ * [POS]: workbench 电商工具引导弹窗（SOURCE: B1e）；桌面 img-box 886×470，container≈934×583
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useState } from 'react';
 import { Button, Checkbox, Modal } from 'antd';
+import { resolveMediaUrl } from '@/utils/mediaUrl';
 
 const GUIDE_DISMISS_KEY = 'guide-modal-dont-show';
 
@@ -28,6 +29,7 @@ export function shouldShowEcommerceGuide() {
   return localStorage.getItem(GUIDE_DISMISS_KEY) !== 'true';
 }
 
+/** SOURCE: bundle B1e — width=auto centered guide-modal */
 export function EcommerceGuideModal({
   open,
   title,
@@ -55,7 +57,9 @@ export function EcommerceGuideModal({
     <Modal
       open={open}
       title={null}
+      onOk={handleConfirm}
       onCancel={handleCancel}
+      cancelText="下次再看"
       width="auto"
       centered
       className="guide-modal"
@@ -64,7 +68,7 @@ export function EcommerceGuideModal({
     >
       <div className="guide-content">
         <div className="guide-img-box">
-          <img src={image} alt="" className="block select-none pointer-events-none" />
+          <img src={resolveMediaUrl(image)} alt="" className="block select-none pointer-events-none" />
         </div>
         <div className="flex items-center pt-5 guide-checkbox-row">
           <div className="mr-auto">
@@ -85,7 +89,7 @@ export function EcommerceGuideModal({
           </Button>
           <Button
             type="primary"
-            className="h-9 px-4 text-sm hover:opacity-90 rounded-full border-0"
+            className="h-9 px-4 text-sm hover:opacity-90 hover:text-white rounded-full border-0"
             onClick={handleConfirm}
           >
             立即体验：AI {title}

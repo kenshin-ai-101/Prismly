@@ -8,7 +8,7 @@
 - 未发现
 
 ## 原站品牌残留
-- CLAUDE.md:1 · brand residue: Skild Art · `Skild Art`
+- CLAUDE.md:1 · brand residue: VisFlow · `VisFlow`
 
 ## 日文残留
 - 未发现

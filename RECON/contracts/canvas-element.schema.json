@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://martskill.local/schemas/canvas-element.json",
+  "title": "CanvasElement",
+  "description": "原站 /canvas/elements 与 template public detail 的 element 条目；归纳自 101 个 RECON detail fixture + import 响应",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "parentId",
+    "type",
+    "nodeStatus",
+    "name",
+    "rotation",
+    "x",
+    "y",
+    "scaleX",
+    "scaleY",
+    "originalHeight",
+    "originalWidth",
+    "width",
+    "height",
+    "zIndex",
+    "visible",
+    "isDelete",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parentId": {
+      "type": "string"
+    },
+    "canvasId": {
+      "type": "string",
+      "description": "画布实例 element 专有；template detail 无此字段"
+    },
+    "tmplId": {
+      "type": "string",
+      "description": "模板 public detail 专有"
+    },
+    "templateSource": {
+      "type": "string",
+      "description": "画布 import 后原站字段，指向来源模板 id"
+    },
+    "feeRate": {
+      "type": "number",
+      "description": "画布 import 后原站费率字段"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "text",
+        "group"
+      ]
+    },
+    "nodeStatus": {
+      "type": "integer",
+      "description": "原站 rn：0 默认 / 1 InitializingInput / 3 InitializingOutput；运行时另有 2 Processing 等"
+    },
+    "name": {
+      "type": "string"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "x": {
+      "type": "number"
+    },
+    "y": {
+      "type": "number"
+    },
+    "scaleX": {
+      "type": "number"
+    },
+    "scaleY": {
+      "type": "number"
+    },
+    "originalHeight": {
+      "type": "number"
+    },
+    "originalWidth": {
+      "type": "number"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "zIndex": {
+      "type": "integer"
+    },
+    "visible": {
+      "type": "boolean"
+    },
+    "isDelete": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "integer",
+      "description": "运行时处理态（ge 枚举），template fixture 未出现"
+    },
+    "tmpParams": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tmpData": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "targets": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

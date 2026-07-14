@@ -6,42 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Skild Art - 全球电商商家的AI视觉增长引擎</title>
-    <meta name="title" content="Skild Art - AI 智能图像创作与电商设计平台" />
+    <title>VisFlow - 全球电商商家的AI视觉增长引擎</title>
+    <meta name="title" content="VisFlow - AI 智能图像创作与电商设计平台" />
     <meta
       name="description"
-      content="Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
+      content="VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
     />
     <meta
       name="keywords"
-      content="AI图像生成,电商设计,产品图制作,营销海报,智能画布,图像编辑,AI创作工具,Skild Art"
+      content="AI图像生成,电商设计,产品图制作,营销海报,智能画布,图像编辑,AI创作工具,VisFlow"
     />
-    <meta name="author" content="Skild Art" />
+    <meta name="author" content="VisFlow" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://skildart.com/" />
-    <meta property="og:title" content="Skild Art - AI 智能图像创作与电商设计平台" />
+    <meta property="og:url" content="https://pixflux.com/" />
+    <meta property="og:title" content="VisFlow - AI 智能图像创作与电商设计平台" />
     <meta
       property="og:description"
-      content="Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
+      content="VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
     />
     <meta property="og:image" content="/images/logo.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://skildart.com/" />
-    <meta property="twitter:title" content="Skild Art - AI 智能图像创作与电商设计平台" />
+    <meta property="twitter:url" content="https://pixflux.com/" />
+    <meta property="twitter:title" content="VisFlow - AI 智能图像创作与电商设计平台" />
     <meta
       property="twitter:description"
-      content="Skild Art 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
+      content="VisFlow 是一款强大的 AI 驱动的图像创作和电商设计工具，提供智能画布、产品图生成、营销海报制作等功能，助力电商卖家快速创作高质量视觉内容。"
     />
     <meta property="twitter:image" content="/images/logo.png" />
 
     <!-- Additional SEO -->
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://skildart.com/" />
+    <link rel="canonical" href="https://pixflux.com/" />
     <script type="module" crossorigin src="/assets/index-DrnHKJO4.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-antd-BJqnq-K7.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-reactflow-xoZgvPRl.js">

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、canvas 子组件、mockApi、useCanvasStore
+ * [INPUT]: 依赖 @xyflow/react、canvas 子组件、canvasApi、useCanvasStore、useCanvasBoundFolder
  * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗
- * [POS]: pages/canvas 核心编辑器；nodes/edges 以 Zustand 为单一数据源，ReactFlow 受控渲染
+ * [POS]: pages/canvas 核心编辑器；getBoundFolder → canvasFolderId 注入上传/素材库/Agent
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -25,6 +25,7 @@ import {
 import '@xyflow/react/dist/style.css';
 import { Spin, message } from 'antd';
 import { mockApi } from '@/services/mockApi';
+import { canvasElementsApi } from '@/services/canvasElementsApi';
 import { useCanvasStore } from '@/store/canvasStore';
 import { useUserStore } from '@/store/userStore';
 import type { CanvasNodeData, CanvasTool } from '@/types';
@@ -32,9 +33,17 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
 import { useCanvasUpload, CANVAS_MIXED_UPLOAD_INPUT_ID, CANVAS_IMAGE_UPLOAD_INPUT_ID, CANVAS_VIDEO_UPLOAD_INPUT_ID } from '@/hooks/useCanvasUpload';
+import { useCanvasBoundFolder } from '@/hooks/useCanvasBoundFolder';
 import { useImageTaskModal } from '@/hooks/useImageTaskModal';
 import { useCanvasCapabilities } from '@/hooks/useCanvasCapabilities';
 import { CanvasUploadContext } from '@/contexts/CanvasUploadContext';
+import { CanvasGenerateContext } from '@/contexts/CanvasGenerateContext';
+import { useCanvasElementTasks } from '@/hooks/useCanvasElementTasks';
+import { useCanvasGroupTemplate } from '@/hooks/useCanvasGroupTemplate';
+import { useGroupRecolor } from '@/hooks/useGroupRecolor';
+import { CanvasGroupToolbar } from '@/components/canvas/CanvasGroupToolbar';
+import { GroupTemplateModal } from '@/components/canvas/GroupTemplateModal';
+import { GroupRecolorModal } from '@/components/canvas/GroupRecolorModal';
 import { CanvasNodeActionsContext, type CanvasMediaPreviewPayload } from '@/contexts/CanvasNodeActionsContext';
 import { CanvasMediaPreviewOverlay } from '@/components/canvas/CanvasMediaPreviewOverlay';
 import { ImageTaskModal } from '@/components/canvas/ImageTaskModal';
@@ -45,8 +54,12 @@ import { CanvasBottomControls } from '@/components/canvas/CanvasBottomControls';
 import { CanvasNodeContextMenu } from '@/components/canvas/CanvasNodeContextMenu';
 import { AddToLibraryModal } from '@/components/canvas/AddToLibraryModal';
 import { AgentChatDrawer } from '@/components/canvas/AgentChatDrawer';
+import { useCanvasAgentSession } from '@/hooks/useCanvasAgentSession';
+import { useAgentGenerate } from '@/hooks/useAgentGenerate';
 import { useCanvasNodeContextMenu } from '@/hooks/useCanvasNodeContextMenu';
 import { useCanvasSync } from '@/hooks/useCanvasSync';
+import { useCanvasUndoRedo } from '@/hooks/useCanvasUndoRedo';
+import { useTemplateImportViewport } from '@/hooks/useTemplateImportViewport';
 import { APlusModal } from '@/components/canvas/APlusModal';
 import { edgeTypes } from '@/components/canvas/CustomEdge';
 import { nodeTypes } from '@/components/canvas/FlowNodes';
@@ -68,6 +81,8 @@ function CanvasEditor({
   aplusOpen,
   setAplusOpen,
   ecommerceSeed,
+  focusImportedTemplate,
+  onImportedTemplateFocused,
 }: {
   canvasId: string;
   agentFullscreen: boolean;
@@ -76,14 +91,20 @@ function CanvasEditor({
   aplusOpen: boolean;
   setAplusOpen: (v: boolean) => void;
   ecommerceSeed?: string;
+  focusImportedTemplate?: boolean;
+  onImportedTemplateFocused?: () => void;
 }) {
   const nodes = useCanvasStore((s) => s.nodes);
   const edges = useCanvasStore((s) => s.edges);
+  const selectedSessionId = useCanvasStore((s) => s.selectedSessionId);
   const updateNodes = useCanvasStore((s) => s.updateNodes);
   const updateEdges = useCanvasStore((s) => s.updateEdges);
 
   const flowRef = useRef<ReactFlowInstance<Node<CanvasNodeData>, Edge> | null>(null);
   const screenToFlowPositionRef = useRef(fallbackFlowPosition);
+  const flowToScreenPositionRef = useRef(fallbackFlowPosition);
+  const [flowReady, setFlowReady] = useState(false);
+  const [selectedNodeIds, setSelectedNodeIds] = useState<string[]>([]);
 
   const setNodes = useCallback<Dispatch<SetStateAction<Node<CanvasNodeData>[]>>>(
     (updater) => updateNodes(updater),
@@ -95,6 +116,11 @@ function CanvasEditor({
     [],
   );
 
+  const flowToScreenPosition = useCallback(
+    (pos: { x: number; y: number }) => flowToScreenPositionRef.current(pos),
+    [],
+  );
+
   const [selectedTool, setSelectedTool] = useState<CanvasTool>('select');
   // SOURCE: [Ms,Vf]=useState(!1) — 小地图默认关闭
   const [showMinimap, setShowMinimap] = useState(false);
@@ -102,6 +128,7 @@ function CanvasEditor({
 
   const refreshUser = useUserStore((s) => s.refreshUser);
   const defaultFolderId = useUserStore((s) => s.user?.defaultFolderId);
+  const { canvasFolderId, loading: canvasFolderLoading } = useCanvasBoundFolder(canvasId);
 
   useEffect(() => {
     void refreshUser();
@@ -109,13 +136,89 @@ function CanvasEditor({
 
   const { syncBridge } = useCanvasSync({ canvasId, enabled: true });
 
+  const undoRedo = useCanvasUndoRedo({
+    canvasId,
+    syncBridge,
+    setNodes: (updater) => updateNodes(updater),
+    setEdges: (updater) => updateEdges(updater),
+    getNodes: () => useCanvasStore.getState().nodes,
+    getEdges: () => useCanvasStore.getState().edges,
+  });
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey)) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest('input, textarea, [contenteditable="true"]')
+      ) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        void undoRedo.undo();
+      } else if (key === 'z' && event.shiftKey) {
+        event.preventDefault();
+        void undoRedo.redo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [undoRedo.redo, undoRedo.undo]);
+
+  const { runGenerate, runImageToolTask } = useCanvasElementTasks({
+    canvasId,
+    setNodes,
+    sync: syncBridge,
+  });
+
+  const agentSession = useCanvasAgentSession(canvasId);
+  const { executeToolCalls, regenerateFromRecord } = useAgentGenerate({
+    canvasId,
+    sessionId: selectedSessionId,
+    setNodes,
+    sync: syncBridge,
+    onRecordsAppended: agentSession.refreshCurrentRecords,
+    getSessionId: agentSession.ensureActiveSession,
+  });
+
+  const groupTemplate = useCanvasGroupTemplate({
+    canvasId,
+    nodes,
+    selectedNodeIds,
+    flowToScreenPosition,
+  });
+
+  const groupRecolor = useGroupRecolor({
+    canvasId,
+    nodes,
+    selectedNodeIds,
+    setNodes,
+    sync: syncBridge,
+  });
+
+  useEffect(() => {
+    if (!groupTemplate.isGroupSelected) return;
+    groupTemplate.updateToolbarPosition();
+  }, [groupTemplate.isGroupSelected, groupTemplate.updateToolbarPosition, nodes, selectedNodeIds]);
+
+  useTemplateImportViewport({
+    enabled: !!focusImportedTemplate,
+    nodes,
+    flowInstance: flowReady ? flowRef.current : null,
+    onComplete: onImportedTemplateFocused,
+  });
+
   const addNode = useAddCanvasNode(setNodes, screenToFlowPosition);
   const upload = useCanvasUpload({
     canvasId,
     setNodes,
     screenToFlowPosition,
     pasteEnabled: !agentFullscreen,
-    folderId: defaultFolderId,
+    folderId: canvasFolderId,
+    folderLoading: canvasFolderLoading,
     sync: syncBridge,
   });
   const { taskModal, openTaskModal, closeTaskModal, setActiveTool } = useImageTaskModal();
@@ -134,10 +237,11 @@ function CanvasEditor({
     setCropModal({ open: false, nodeId: '', imageUrl: '', nodeLabel: '' });
   }, []);
 
-  const { actions: baseActions, submitTaskModal } = useCanvasCapabilities({
+  const { actions: baseActions, runModalToolTask } = useCanvasCapabilities({
     openTaskModal,
     openImageCrop,
     swapImage: upload.openImageUpload,
+    runImageToolTask,
   });
 
   const [mediaPreview, setMediaPreview] = useState<CanvasMediaPreviewPayload | null>(null);
@@ -160,19 +264,13 @@ function CanvasEditor({
   const handleTaskSubmit = useCallback(
     async (payload: ImageToolSubmitPayload) => {
       try {
-        const res = await submitTaskModal(taskModal.nodeId, taskModal.imageUrl, payload);
-        if (res.success) {
-          message.success(res.message);
-          return true;
-        }
-        message.error('任务提交失败');
-        return false;
+        return await runModalToolTask(taskModal.nodeId, taskModal.imageUrl, payload);
       } catch {
         message.error('任务提交失败');
         return false;
       }
     },
-    [submitTaskModal, taskModal.imageUrl, taskModal.nodeId],
+    [runModalToolTask, taskModal.imageUrl, taskModal.nodeId],
   );
 
   const panOnDrag = selectedTool === 'hand';
@@ -220,14 +318,30 @@ function CanvasEditor({
   const handleFlowInit = useCallback((instance: ReactFlowInstance<Node<CanvasNodeData>, Edge>) => {
     flowRef.current = instance;
     screenToFlowPositionRef.current = instance.screenToFlowPosition.bind(instance);
+    flowToScreenPositionRef.current = instance.flowToScreenPosition.bind(instance);
+    setFlowReady(true);
   }, []);
 
-  const handleAPlusGenerate = useCallback(async (_form: APlusFormState) => {
-    message.success('套图生成任务已提交（演示）');
-    return true;
-  }, []);
+  const onSelectionChange = useCallback(
+    ({ nodes: selectedNodes }: { nodes: Node<CanvasNodeData>[] }) => {
+      setSelectedNodeIds(selectedNodes.map((n) => n.id));
+    },
+    [],
+  );
+
+  const handleAPlusGenerate = useCallback(async (form: APlusFormState) => {
+    try {
+      await canvasElementsApi.generateAPlus({ canvasId, ...form });
+      message.success('套图生成任务已提交');
+      return true;
+    } catch {
+      message.error('套图生成失败');
+      return false;
+    }
+  }, [canvasId]);
 
   return (
+    <CanvasGenerateContext.Provider value={{ runGenerate }}>
     <CanvasUploadContext.Provider
       value={{
         openImageUpload: upload.openImageUpload,
@@ -252,6 +366,7 @@ function CanvasEditor({
             onInit={handleFlowInit}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
+            onSelectionChange={onSelectionChange}
             onConnect={onConnect}
             onNodeContextMenu={nodeContextMenu.onNodeContextMenu}
             onPaneClick={nodeContextMenu.onPaneClick}
@@ -353,9 +468,15 @@ function CanvasEditor({
       />
 
       <AgentChatDrawer
+        canvasId={canvasId}
+        agentSession={agentSession}
+        onExecuteToolCalls={executeToolCalls}
+        onRegenerateRecord={regenerateFromRecord}
         fullscreen={agentFullscreen}
         defaultOpen={false}
         initialPrompt={initialPrompt}
+        folderId={canvasFolderId}
+        folderLoading={canvasFolderLoading}
         onUploadedToCanvas={upload.addUploadedMediaToCanvas}
       />
 
@@ -375,9 +496,34 @@ function CanvasEditor({
         defaultFolderId={defaultFolderId}
         onClose={nodeContextMenu.closeLibraryModal}
       />
+      <CanvasGroupToolbar
+        visible={groupTemplate.isGroupSelected && !agentFullscreen}
+        position={groupTemplate.toolbarPos}
+        busy={groupTemplate.busy || groupRecolor.busy}
+        onSaveTemplate={groupTemplate.openSaveModal}
+        onApplyTemplate={groupTemplate.openApplyModal}
+        onGroupRecolor={groupRecolor.openModal}
+      />
+      <GroupTemplateModal
+        open={groupTemplate.modalMode !== null}
+        mode={groupTemplate.modalMode ?? 'save'}
+        loading={groupTemplate.busy}
+        defaultName={groupTemplate.defaultTemplateName}
+        userTemplates={groupTemplate.userTemplates}
+        onClose={groupTemplate.closeModal}
+        onSubmit={groupTemplate.submitModal}
+      />
+      <GroupRecolorModal
+        open={groupRecolor.modalOpen}
+        groupLabel={groupRecolor.groupLabel}
+        loading={groupRecolor.busy}
+        onClose={groupRecolor.closeModal}
+        onSubmit={groupRecolor.submitRecolor}
+      />
     </div>
       </CanvasNodeActionsContext.Provider>
     </CanvasUploadContext.Provider>
+    </CanvasGenerateContext.Provider>
   );
 }
 
@@ -389,6 +535,7 @@ export default function CanvasPage() {
   const isMobile = useIsMobile();
 
   const [loading, setLoading] = useState(true);
+  const [focusImportedTemplate, setFocusImportedTemplate] = useState(false);
   const [aplusOpen, setAplusOpen] = useState(false);
   const [agentFullscreen, setAgentFullscreen] = useState(
     () => searchParams.get('openCanvas') === 'false',
@@ -407,11 +554,12 @@ export default function CanvasPage() {
       if (!p && !cancelled) message.warning('项目不存在，使用演示画布');
 
       const tmplId = searchParams.get('templateId');
+      let importedTemplate = false;
       if (tmplId && openEcommerce !== 'true') {
         useCanvasStore.getState().resetCanvas();
         try {
           await mockApi.importTemplate(id, tmplId);
-          useCanvasStore.getState().markProjectLoaded(id);
+          importedTemplate = true;
           if (!cancelled) {
             message.success('模板已克隆');
             const next = new URLSearchParams(searchParams);
@@ -424,7 +572,10 @@ export default function CanvasPage() {
         }
       }
 
-      if (!cancelled) setLoading(false);
+      if (!cancelled) {
+        setFocusImportedTemplate(importedTemplate);
+        setLoading(false);
+      }
     };
 
     void init();
@@ -472,6 +623,8 @@ export default function CanvasPage() {
       aplusOpen={aplusOpen}
       setAplusOpen={setAplusOpen}
       ecommerceSeed={ecommerceSeed}
+      focusImportedTemplate={focusImportedTemplate}
+      onImportedTemplateFocused={() => setFocusImportedTemplate(false)}
     />
   );
 }

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 mockUserApi、antd、useUserStore
+ * [INPUT]: 依赖 mockUserApi、antd、useUserStore、subscriptionLevels 的 isSamePackageTier
  * [OUTPUT]: 对外提供 PricingPlans 定价套餐区（SOURCE: Sj）；含月/年切换与团队版入口
  * [POS]: 订阅弹窗/landing 定价区；团队版按钮对齐原站，与月年切换同排展示
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -10,6 +10,7 @@ import { Button, Modal, Spin, message } from 'antd';
 import { ReloadOutlined, TeamOutlined } from '@ant-design/icons';
 import { mockUserApi } from '@/services/mockUserApi';
 import { useUserStore } from '@/store/userStore';
+import { isSamePackageTier } from '@/utils/subscriptionLevels';
 import type { SubscriptionPackage } from '@/types';
 
 interface PricingPlansProps {
@@ -70,7 +71,7 @@ export function PricingPlans({
       onGuestSubscribe?.();
       return;
     }
-    if (user?.level === pkg.level) return;
+    if (isSamePackageTier(user?.level, pkg.level)) return;
     setActivePkg(pkg);
     setPayOpen(true);
     setPaying(true);
@@ -79,7 +80,8 @@ export function PricingPlans({
       setQrUrl(order.qrCodeUrl);
       setPaying(false);
       setTimeout(async () => {
-        await mockUserApi.completeOrder(pkg.id);
+        const updated = await mockUserApi.completeOrder(pkg.id);
+        useUserStore.setState({ user: updated });
         await refreshUser();
         message.success('支付成功');
         setPayOpen(false);
@@ -92,13 +94,16 @@ export function PricingPlans({
     }
   };
 
+  const isCurrentTier = (pkg: SubscriptionPackage) =>
+    isSamePackageTier(user?.level, pkg.level);
+
   const btnState = (pkg: SubscriptionPackage) => {
-    if (user?.level === pkg.level) return 'current';
+    if (isCurrentTier(pkg)) return 'current';
     return 'upgrade';
   };
 
   const btnLabel = (pkg: SubscriptionPackage) => {
-    if (user?.level === pkg.level) return '当前套餐';
+    if (isCurrentTier(pkg)) return '当前套餐';
     return pkg.duration_days === 7 ? '订阅' : '立即升级';
   };
 

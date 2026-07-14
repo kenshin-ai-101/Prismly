@@ -1,0 +1,27 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Impossible Frame</title>
+  <desc>不可能的框架，视错觉结构，极简而惊人</desc>
+  <defs>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+  </defs>
+  <!-- 外框架 -->
+  <rect x="18" y="18" width="64" height="64" rx="4" fill="none" stroke="url(#frameGrad)" stroke-width="5"/>
+  <!-- 内层错位矩形 -->
+  <rect x="28" y="28" width="44" height="44" rx="3" fill="none" stroke="#32e296" stroke-width="3" opacity="0.5"/>
+  <!-- 不可能连接：左→右上 -->
+  <line x1="18" y1="30" x2="64" y2="18" stroke="#32e296" stroke-width="5" stroke-linecap="round"/>
+  <!-- 不可能连接：右→左下 -->
+  <line x1="82" y1="70" x2="36" y2="82" stroke="#1aad7a" stroke-width="5" stroke-linecap="round"/>
+  <!-- 对角连接 -->
+  <line x1="18" y1="82" x2="82" y2="18" stroke="#32e296" stroke-width="2" opacity="0.3"/>
+  <!-- V字中心嵌入 -->
+  <path d="M 40 45 L 50 68 L 60 45" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 顶点装饰 -->
+  <circle cx="18" cy="18" r="4" fill="#32e296"/>
+  <circle cx="82" cy="18" r="4" fill="#32e296"/>
+  <circle cx="82" cy="82" r="4" fill="#1aad7a"/>
+  <circle cx="18" cy="82" r="4" fill="#1aad7a"/>
+</svg>

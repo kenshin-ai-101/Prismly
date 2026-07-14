@@ -80,7 +80,7 @@ export interface CanvasNodeData extends Record<string, unknown> {
   videoUrl?: string;
   width?: number;
   height?: number;
-  nodeStatus?: 'input' | 'output';
+  nodeStatus?: 'input' | 'inputted' | 'output' | 'outputted';
   /** COS 直传进行中（原站 isFileUploading） */
   isUploading?: boolean;
   uploadProgress?: number;
@@ -90,6 +90,14 @@ export interface CanvasNodeData extends Record<string, unknown> {
   complianceCheckingUrl?: string;
   /** 节点生成参数（模型/宽高比/分辨率/画质/张数） */
   genSettings?: NodeGenerateSettings;
+  /** 异步生成/工具任务进行中（UI 层） */
+  isGenerating?: boolean;
+  /** 原站 element.status — Processing/Success/Failed */
+  status?: number;
+  /** 原站 element.tasks — M2 轮询写回 */
+  tasks?: import('@/types/task').ElementTaskRef[];
+  /** 原站 API element 完整快照，供 batch 写回 round-trip（tmpData/sources/rotation 等） */
+  apiElement?: Record<string, unknown>;
 }
 
 /** 素材库条目，对齐原站 _3 列表项 */
@@ -102,6 +110,12 @@ export interface LibraryAsset {
   ownerName?: string;
   ownerAvatar?: string;
   updatedAt: string;
+  /** 个人素材是否已共享到团队 */
+  isTeamShared?: boolean;
+  /** 团队素材是否由当前用户共享 */
+  isMine?: boolean;
+  /** 来自团队共享列表时，import-to-canvas 传 fromTeam */
+  fromTeam?: boolean;
 }
 
 export interface LibraryAssetTag {
@@ -109,17 +123,31 @@ export interface LibraryAssetTag {
   value: string;
 }
 
+export interface AgentToolCall {
+  id: string;
+  function: {
+    name: string;
+    arguments: string;
+  };
+}
+
 export interface ChatMessage {
   id: string;
-  sender: 'user' | 'assistant';
+  sender: 'user' | 'assistant' | 'api';
   content: string;
   createdAt: number;
+  toolCalls?: AgentToolCall[];
+  assistantRecordId?: string;
+  tasks?: Array<{ id?: string; type?: number; status: number }>;
+  messageType?: 0 | 100 | 200 | 300;
+  error?: string;
 }
 
 export interface ChatSession {
   id: string;
   name: string;
   createdAt: number;
+  canvasId?: string;
 }
 
 export interface UserInfo {

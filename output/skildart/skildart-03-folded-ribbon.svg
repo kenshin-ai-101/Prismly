@@ -1,0 +1,32 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Folded Ribbon</title>
+  <desc>折叠丝带形成V字，光泽过渡体现品质感</desc>
+  <defs>
+    <linearGradient id="ribbonL" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#1aad7a"/>
+    </linearGradient>
+    <linearGradient id="ribbonR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+    <linearGradient id="ribbonShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="40%" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- 左侧丝带 -->
+  <path d="M 50 90 L 20 20 L 48 20 L 50 35 L 50 90 Z" fill="url(#ribbonL)"/>
+  <!-- 右侧丝带 -->
+  <path d="M 50 90 L 80 20 L 52 20 L 50 35 L 50 90 Z" fill="url(#ribbonR)"/>
+  <!-- 折叠处光泽 -->
+  <path d="M 48 20 L 50 35 L 52 20 L 50 5 Z" fill="url(#ribbonShine)"/>
+  <!-- 高光线 -->
+  <line x1="24" y1="22" x2="48" y2="75" stroke="white" stroke-width="1" opacity="0.2"/>
+  <line x1="76" y1="22" x2="52" y2="75" stroke="white" stroke-width="1" opacity="0.15"/>
+  <!-- 顶部圆角过渡 -->
+  <ellipse cx="35" cy="20" rx="15" ry="3" fill="#32e296" opacity="0.3"/>
+  <ellipse cx="65" cy="20" rx="15" ry="3" fill="#1aad7a" opacity="0.3"/>
+</svg>

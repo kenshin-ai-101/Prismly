@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 express、multer、envelope、auth、db、cos
- * [OUTPUT]: 对外提供 assetsRouter（prepare/local-upload/complete、collect-from-url、assets、folders）
+ * [OUTPUT]: 对外提供 assetsRouter（upload、assets CRUD、team-shares、folders 全量对齐 Vn/Kl）
  * [POS]: server 素材上传路由，对齐原站 COS 三步链；proxy 模式经 local-upload 代传 COS，direct 需 bucket CORS
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -20,6 +20,24 @@ import {
   shouldUseBrowserCosUpload,
   uploadFileToCos,
 } from '../lib/cos.js';
+import {
+  batchCancelTeamShares,
+  batchDeleteAssets,
+  batchDeleteFolders,
+  batchMoveAssets,
+  batchShareAssetsToTeam,
+  collectAssetToLibrary,
+  createFolder,
+  getAssetsOverview,
+  importAssetToCanvas,
+  listAssets,
+  listFolderAssetsRecursive,
+  listFolders,
+  listFoldersWithLatestAssets,
+  listTeamAssetShares,
+  updateAsset,
+  updateFolder,
+} from '../lib/assetStore.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS_DIR = path.join(__dirname, '../../uploads');
@@ -141,6 +159,24 @@ assetsRouter.post(
       return res.json(fail('上传会话不存在', 404));
     }
 
+    const resolvedUrl = fileURL ?? pending.fileUrl;
+    if (pending.storage === 'cos' && resolvedUrl?.startsWith('http')) {
+      try {
+        const head = await fetch(resolvedUrl, { method: 'HEAD' });
+        const len = Number(head.headers.get('content-length') ?? 0);
+        if (!head.ok || len < 128) {
+          return res.json(
+            fail(
+              '素材上传不完整，请改用 COS_UPLOAD_MODE=proxy 后重新上传',
+              400,
+            ),
+          );
+        }
+      } catch {
+        return res.json(fail('素材上传校验失败，请稍后重试', 400));
+      }
+    }
+
     const assetId = `asset-${uuidv4().slice(0, 8)}`;
     const ext = path.extname(fileName ?? pending.fileName).replace('.', '') || 'bin';
     const asset = {
@@ -154,7 +190,9 @@ assetsRouter.post(
       mimeType: mimeType ?? pending.mimeType,
       tag: tag ?? 'other',
       type: (mimeType ?? pending.mimeType)?.startsWith('video/') ? 'video' : 'image',
+      isTeamShared: false,
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
 
     mutateDb((db) => {
@@ -176,33 +214,141 @@ assetsRouter.post(
 );
 
 assetsRouter.get(
+  '/assets/overview',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const overview = mutateDb((db) => getAssetsOverview(db, req.user.id));
+    res.json(ok(overview));
+  }),
+);
+
+assetsRouter.get(
+  '/assets/team-shares',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const result = mutateDb((db) => listTeamAssetShares(db, req.user.id, req.query));
+    res.json(ok(result));
+  }),
+);
+
+assetsRouter.post(
+  '/assets/batch-delete',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const assetIds = req.body?.assetIds ?? req.body?.ids ?? [];
+    const result = mutateDb((db) => batchDeleteAssets(db, req.user.id, assetIds));
+    res.json(ok(result));
+  }),
+);
+
+assetsRouter.post(
+  '/assets/batch-move',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const result = mutateDb((db) =>
+        batchMoveAssets(db, req.user.id, {
+          assetIds: req.body?.assetIds ?? req.body?.ids ?? [],
+          folderId: req.body?.folderId,
+        }),
+      );
+      res.json(ok(result));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '移动失败', 400));
+    }
+  }),
+);
+
+assetsRouter.post(
+  '/assets/team-shares',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const result = mutateDb((db) =>
+        batchShareAssetsToTeam(db, req.user.id, req.body?.assetIds ?? req.body?.ids ?? []),
+      );
+      res.json(ok(result));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '共享失败', 400));
+    }
+  }),
+);
+
+assetsRouter.post(
+  '/assets/team-shares/batch-cancel',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const result = mutateDb((db) =>
+        batchCancelTeamShares(db, req.user.id, req.body?.assetIds ?? req.body?.ids ?? []),
+      );
+      res.json(ok(result));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '取消共享失败', 400));
+    }
+  }),
+);
+
+assetsRouter.get(
   '/assets',
   authRequired,
   asyncHandler(async (req, res) => {
-    const page = Math.max(1, Number(req.query.page ?? 1));
-    const size = Math.max(1, Number(req.query.size ?? req.query.pageSize ?? 15));
-    const tag = String(req.query.tag ?? 'all');
-    let list = mutateDb((db) => db.assets[req.user.id] ?? []);
+    const result = mutateDb((db) => listAssets(db, req.user.id, req.query));
+    res.json(ok(result));
+  }),
+);
 
-    if (tag !== 'all') {
-      if (tag === 'image' || tag === 'video') {
-        list = list.filter((a) => a.type === tag);
-      } else {
-        list = list.filter((a) => a.tag === tag);
-      }
+assetsRouter.put(
+  '/assets/:id',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const updated = mutateDb((db) =>
+        updateAsset(db, req.user.id, req.params.id, req.body ?? {}),
+      );
+      res.json(ok(updated));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '更新失败', 404));
     }
+  }),
+);
 
-    const start = (page - 1) * size;
-    const slice = list.slice(start, start + size).map((a) => ({
-      id: a.id,
-      name: a.fileName.replace(/\.[^.]+$/, '') || '未命名素材',
-      type: a.type,
-      url: a.ossURL,
-      tag: a.tag,
-      updatedAt: a.createdAt,
-    }));
+assetsRouter.post(
+  '/assets/:id/import-to-canvas',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const data = mutateDb((db) =>
+        importAssetToCanvas(db, req.user.id, req.params.id, req.body ?? {}),
+      );
+      res.json(ok(data));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '导入失败', 404));
+    }
+  }),
+);
 
-    res.json(ok({ data: slice, total: list.length, page, size }));
+assetsRouter.post(
+  '/assets/:id/collect-to-library',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const data = mutateDb((db) =>
+        collectAssetToLibrary(db, req.user.id, req.params.id, req.body ?? {}),
+      );
+      res.json(ok(data));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '收藏失败', 400));
+    }
+  }),
+);
+
+assetsRouter.get(
+  '/folders/with-latest-assets',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const result = mutateDb((db) => listFoldersWithLatestAssets(db, req.user.id, req.query));
+    res.json(ok(result));
   }),
 );
 
@@ -210,10 +356,61 @@ assetsRouter.get(
   '/folders',
   authRequired,
   asyncHandler(async (req, res) => {
-    const folders = mutateDb((db) =>
-      Object.values(db.folders).filter((f) => f.userId === req.user.id),
-    );
-    res.json(ok({ data: folders, total: folders.length }));
+    const result = mutateDb((db) => listFolders(db, req.user.id, req.query));
+    res.json(ok(result));
+  }),
+);
+
+assetsRouter.post(
+  '/folders',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const folder = mutateDb((db) => createFolder(db, req.user.id, req.body ?? {}));
+      res.json(ok(folder));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '创建失败', 400));
+    }
+  }),
+);
+
+assetsRouter.post(
+  '/folders/batch-delete',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    const folderIds = req.body?.folderIds ?? req.body?.ids ?? [];
+    const result = mutateDb((db) => batchDeleteFolders(db, req.user.id, folderIds));
+    res.json(ok(result));
+  }),
+);
+
+assetsRouter.put(
+  '/folders/:id',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const folder = mutateDb((db) =>
+        updateFolder(db, req.user.id, req.params.id, req.body ?? {}),
+      );
+      res.json(ok(folder));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '更新失败', 404));
+    }
+  }),
+);
+
+assetsRouter.get(
+  '/folders/:id/assets-recursive',
+  authRequired,
+  asyncHandler(async (req, res) => {
+    try {
+      const result = mutateDb((db) =>
+        listFolderAssetsRecursive(db, req.user.id, req.params.id, req.query),
+      );
+      res.json(ok(result));
+    } catch (err) {
+      res.json(fail(err instanceof Error ? err.message : '文件夹不存在', 404));
+    }
   }),
 );
 
@@ -244,7 +441,9 @@ assetsRouter.post(
       mimeType: isVideo ? 'video/mp4' : `image/${fileExt === 'jpg' ? 'jpeg' : fileExt}`,
       tag,
       type: isVideo ? 'video' : 'image',
+      isTeamShared: false,
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
 
     mutateDb((db) => {
@@ -260,14 +459,5 @@ assetsRouter.post(
         ossURL: asset.ossURL,
       }),
     );
-  }),
-);
-
-assetsRouter.get(
-  '/folders/with-latest-assets',
-  authRequired,
-  asyncHandler(async (req, res) => {
-    const assets = mutateDb((db) => (db.assets[req.user.id] ?? []).slice(0, 6));
-    res.json(ok({ data: assets }));
   }),
 );

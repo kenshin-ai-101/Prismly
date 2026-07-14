@@ -1,7 +1,7 @@
 # original-workbench-v3 vs clone-v3 · 克隆评估报告
 
 ## 结论
-- 原站 URL: https://www.skildart.cn/workbench
+- 原站 URL: https://www.pixflux.cn/workbench
 - 克隆 URL: http://localhost:5176/workbench
 - 自动推断复杂度: L4
 - 复刻模式建议: 视觉复刻 / 内容爆改
@@ -10,7 +10,7 @@
 ## 技术信号
 | 项目 | 原站 | 克隆站 |
 |---|---|---|
-| title | Skild Art - 全球电商商家的AI视觉增长引擎 | MartSkill - AI 视觉工作台 |
+| title | VisFlow - 全球电商商家的AI视觉增长引擎 | MartSkill - AI 视觉工作台 |
 | lang | zh-CN | zh-CN |
 | frameworks | none | react |
 | scrollHeight | 9893 | 2322 |

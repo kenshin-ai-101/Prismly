@@ -1,0 +1,33 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <title>SkildArt - Diamond Morph</title>
+  <desc>钻石切割面，V字融合于切面结构，顶级质感</desc>
+  <defs>
+    <linearGradient id="dTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32e296"/>
+      <stop offset="100%" stop-color="#2dd889"/>
+    </linearGradient>
+    <linearGradient id="dLeft" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+    <linearGradient id="dRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1aad7a"/>
+      <stop offset="100%" stop-color="#0d8a5c"/>
+    </linearGradient>
+  </defs>
+  <!-- 顶面 -->
+  <polygon points="50,15 80,35 50,50 20,35" fill="url(#dTop)" opacity="0.9"/>
+  <!-- 左面 -->
+  <polygon points="20,35 50,50 50,88" fill="url(#dLeft)"/>
+  <!-- 右面 -->
+  <polygon points="80,35 50,50 50,88" fill="url(#dRight)" opacity="0.85"/>
+  <!-- V字凹槽（左）-->
+  <polygon points="32,36 42,58 50,50 50,88" fill="#0d8a5c" opacity="0.6"/>
+  <!-- V字凹槽（右）-->
+  <polygon points="68,36 58,58 50,50" fill="#0d8a5c" opacity="0.5"/>
+  <!-- 顶面V字 -->
+  <path d="M 35 35 L 50 22 L 65 35" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <!-- 高光 -->
+  <polygon points="50,15 65,27 50,50 35,27" fill="white" opacity="0.15"/>
+  <line x1="50" y1="15" x2="50" y2="50" stroke="white" stroke-width="0.5" opacity="0.3"/>
+</svg>

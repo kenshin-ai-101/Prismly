@@ -1,19 +1,26 @@
 /**
- * [INPUT]: 依赖 assetsUploadApi、canvasPersistApi、canvasImageParseApi、taskApi、flowPersistence
- * [OUTPUT]: 对外提供 runCanvasMediaUpload（prepare→complete→batch→parse→task/batch 全链）
+ * [INPUT]: 依赖 assetsUploadApi、canvasPersistApi、canvasImageParseApi、taskApi、flowPersistence、elementTasks
+ * [OUTPUT]: 对外提供 runCanvasMediaUpload（prepare→complete→batch→parse→task/batch→status+tasks 写回）
  * [POS]: canvas 素材上传编排，对齐原站 sre/gZ/E2/Xt/M2 调用顺序
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import type { Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
+import type { ElementTaskRef } from '@/types/task';
+import { ELEMENT_STATUS_PROCESSING, ELEMENT_STATUS_SUCCESS, TaskStatus } from '@/types/task';
 import { assetsUploadApi } from '@/services/assetsUploadApi';
 import { canvasPersistApi } from '@/services/canvasPersistApi';
 import { canvasImageParseApi } from '@/services/canvasImageParseApi';
 import { taskApi } from '@/services/taskApi';
 import { nodeToApiElement } from '@/utils/flowPersistence';
+import { nodeStatusPatchAfterUpload } from '@/utils/nodeStatus';
+import {
+  buildTasksInQueue,
+  ElementTaskType,
+  mergeTasksFromPoll,
+} from '@/utils/elementTasks';
 import type { UploadedAsset } from '@/types/upload';
-import { TaskStatus } from '@/types/task';
 
 export interface CanvasUploadPipelineResult {
   tempNodeId: string;
@@ -32,6 +39,28 @@ export interface RunCanvasMediaUploadParams {
   onProgress?: (percent: number) => void;
   signal?: AbortSignal;
   onServerElementId?: (tempId: string, serverId: string) => void;
+}
+
+function elementWithTaskState(
+  node: Node<CanvasNodeData>,
+  patch: Partial<CanvasNodeData>,
+  status: number,
+  tasks?: ElementTaskRef[],
+) {
+  const resolvedTasks = tasks ?? (patch.tasks as ElementTaskRef[] | undefined);
+  const merged: Node<CanvasNodeData> = {
+    ...node,
+    data: {
+      ...node.data,
+      ...patch,
+      status,
+      ...(resolvedTasks !== undefined ? { tasks: resolvedTasks } : {}),
+    },
+  };
+  const el = nodeToApiElement(merged, null);
+  el.status = status;
+  if (resolvedTasks !== undefined) el.tasks = resolvedTasks;
+  return el;
 }
 
 export async function runCanvasMediaUpload(
@@ -63,18 +92,22 @@ export async function runCanvasMediaUpload(
   });
 
   // 3) 更新 element URL — POST /canvas/batch update
+  const statusPatch = nodeStatusPatchAfterUpload(node);
+  const mergedData = {
+    ...node.data,
+    isUploading: false,
+    uploadProgress: undefined,
+    ...statusPatch,
+    ...(kind === 'video'
+      ? { videoUrl: asset.ossURL, imageUrl: undefined }
+      : { imageUrl: asset.ossURL, videoUrl: undefined }),
+  };
+
   const updated = nodeToApiElement(
     {
       ...node,
       id: serverElementId,
-      data: {
-        ...node.data,
-        isUploading: false,
-        uploadProgress: undefined,
-        ...(kind === 'video'
-          ? { videoUrl: asset.ossURL, imageUrl: undefined }
-          : { imageUrl: asset.ossURL, videoUrl: undefined }),
-      },
+      data: mergedData,
     },
     null,
   );
@@ -86,28 +119,61 @@ export async function runCanvasMediaUpload(
     },
   });
 
-  // 4) 图片解析 + 任务轮询 — parse → task/batch
+  // 4) 图片解析 + 任务轮询 — parse → batch(Processing+tasks) → task/batch → batch(Success+tasks)
   let taskIds: string[] = [];
+  let finalTasks: ElementTaskRef[] | undefined;
+
   if (kind === 'image') {
     const parseRes = await canvasImageParseApi.parseImage(serverElementId, asset.ossURL);
     taskIds = parseRes.taskIds ?? [];
     if (taskIds.length) {
-      await taskApi.pollUntilSettled(taskIds);
+      const initialTasks = buildTasksInQueue(parseRes, ElementTaskType.ImageParse);
+      const processingEl = elementWithTaskState(
+        { ...node, id: serverElementId, data: mergedData },
+        { status: ELEMENT_STATUS_PROCESSING, tasks: initialTasks },
+        ELEMENT_STATUS_PROCESSING,
+        initialTasks,
+      );
+      await canvasPersistApi.batchUpdate({
+        canvasId,
+        elements: { update: [processingEl] },
+      });
+
+      const polled = await taskApi.pollUntilSettled(taskIds, undefined, signal);
+      const failed = polled.some((t) => t.status === TaskStatus.Failed);
+      if (failed) {
+        throw new Error('图片解析任务失败');
+      }
+      finalTasks = mergeTasksFromPoll(initialTasks, polled);
     }
   }
 
   // 5) 解析完成后再 batch 一次（对齐原站终态落库）
+  const terminalStatus = finalTasks?.length ? ELEMENT_STATUS_SUCCESS : undefined;
+  const terminalEl = elementWithTaskState(
+    { ...node, id: serverElementId, data: mergedData },
+    {
+      ...statusPatch,
+      ...(terminalStatus !== undefined ? { status: terminalStatus, tasks: finalTasks } : {}),
+    },
+    terminalStatus ?? 0,
+    finalTasks,
+  );
+
   await canvasPersistApi.batchUpdate({
     canvasId,
     elements: {
-      update: [{ ...updated, id: serverElementId, status: taskIds.length ? 3 : undefined }],
+      update: [{ ...terminalEl, id: serverElementId }],
     },
   });
 
   return { tempNodeId, serverElementId, asset, taskIds };
 }
 
-export function isTaskPipelineSuccess(taskIds: string[], tasks: Awaited<ReturnType<typeof taskApi.checkBatch>>) {
+export function isTaskPipelineSuccess(
+  taskIds: string[],
+  tasks: Awaited<ReturnType<typeof taskApi.checkBatch>>,
+) {
   if (!taskIds.length) return true;
   return tasks.every((t) => t.status === TaskStatus.Success);
 }

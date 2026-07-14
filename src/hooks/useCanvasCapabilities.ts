@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 antd App、mockCanvasElementsApi、CanvasUploadContext、useCreditCharge、toolCreditCost
+ * [INPUT]: 依赖 antd App、mockCanvasElementsApi、CanvasUploadContext、useCreditCharge、toolCreditCost、CanvasTaskSubmitResult
  * [OUTPUT]: 对外提供 useCanvasCapabilities（节点 AI 工具 handler + 下载/裁剪状态）
- * [POS]: canvas 图片节点能力中枢，对齐原站 One hook
+ * [POS]: canvas 图片节点能力中枢，对齐原站 One hook；工具提交经 runImageToolTask 走 task pipeline
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -23,11 +23,14 @@ import type { CanvasNodeActionsValue } from '@/contexts/CanvasNodeActionsContext
 import { useCreditCharge } from '@/contexts/CreditChargeContext';
 import { IMAGE_CROP_FEATURE_KEY } from '@/constants/canvasTools';
 import { getDirectToolCost, getToolConsumeLabel, getToolSubmitCost } from '@/utils/toolCreditCost';
+import { ElementTaskType } from '@/utils/elementTasks';
+import type { RunImageToolTaskParams } from '@/hooks/useCanvasElementTasks';
 
 interface UseCanvasCapabilitiesOptions {
   openTaskModal: (nodeId: string, imageUrl: string, nodeLabel: string, tool: ModalImageToolKey) => void;
   openImageCrop: (nodeId: string, imageUrl: string, nodeLabel: string) => void;
   swapImage: (nodeId: string) => void;
+  runImageToolTask?: (params: RunImageToolTaskParams) => Promise<boolean>;
 }
 
 function toolLoadingKey(nodeId: string, tool: ImageToolKey) {
@@ -38,6 +41,7 @@ export function useCanvasCapabilities({
   openTaskModal,
   openImageCrop,
   swapImage,
+  runImageToolTask,
 }: UseCanvasCapabilitiesOptions) {
   const { message } = App.useApp();
   const { chargeCredits } = useCreditCharge();
@@ -80,23 +84,32 @@ export function useCanvasCapabilities({
 
       setLoading(nodeId, tool, true);
       try {
-        const api = tool === 'matting' ? mockCanvasElementsApi.matting : mockCanvasElementsApi.optimize;
-        const res = await api({ elementId: nodeId, images: [imageUrl] });
-        message.success(res.message);
+        const taskType = tool === 'matting' ? ElementTaskType.Matting : ElementTaskType.Optimize;
+        const submit =
+          tool === 'matting'
+            ? () => mockCanvasElementsApi.matting({ elementId: nodeId, images: [imageUrl] })
+            : () => mockCanvasElementsApi.optimize({ elementId: nodeId, images: [imageUrl] });
+
+        if (runImageToolTask) {
+          await runImageToolTask({ nodeId, imageUrl, taskType, submit });
+        } else {
+          const res = await submit();
+          if (res.taskIds.length) message.success('任务已提交');
+        }
       } catch {
         message.error('处理失败，请稍后重试');
       } finally {
         setLoading(nodeId, tool, false);
       }
     },
-    [chargeCredits, message, setLoading],
+    [chargeCredits, message, runImageToolTask, setLoading],
   );
 
   const submitTaskModal = useCallback(
     async (nodeId: string, imageUrl: string, payload: ImageToolSubmitPayload) => {
       const cost = getToolSubmitCost(payload);
       const paid = await chargeCredits(cost, getToolConsumeLabel(payload));
-      if (!paid) return { success: false, message: '积分不足' };
+      if (!paid) return { success: false, taskIds: [] as string[] };
 
       const bodyBase = { elementId: nodeId, images: [imageUrl] };
       switch (payload.tool) {
@@ -146,10 +159,40 @@ export function useCanvasCapabilities({
           return mockCanvasElementsApi.superResolution({ ...bodyBase, resolution: d.resolution });
         }
         default:
-          return { success: false, message: '未知工具' };
+          return { taskIds: [] };
       }
     },
     [chargeCredits],
+  );
+
+  const runModalToolTask = useCallback(
+    async (nodeId: string, imageUrl: string, payload: ImageToolSubmitPayload) => {
+      const submitRes = await submitTaskModal(nodeId, imageUrl, payload);
+      if (!submitRes.taskIds.length) return false;
+
+      const taskTypeByTool: Partial<Record<ImageToolSubmitPayload['tool'], number>> = {
+        productColor: ElementTaskType.EcomRecolor,
+        backgroundReplace: ElementTaskType.EcomBgSwap,
+        ecomMainImage: ElementTaskType.EcomMain,
+        modelFit: ElementTaskType.EcomModelFit,
+        marketingPoster: ElementTaskType.EcomMarketingPoster,
+        hdUpscale: ElementTaskType.SuperResolution,
+      };
+      const taskType = taskTypeByTool[payload.tool] ?? ElementTaskType.Matting;
+
+      if (!runImageToolTask) {
+        message.success('任务已提交');
+        return true;
+      }
+
+      return runImageToolTask({
+        nodeId,
+        imageUrl,
+        taskType,
+        submit: async () => submitRes,
+      });
+    },
+    [message, runImageToolTask, submitTaskModal],
   );
 
   const markCropFeatureViewed = useCallback(() => {
@@ -180,5 +223,5 @@ export function useCanvasCapabilities({
     ],
   );
 
-  return { actions, submitTaskModal, isToolLoading, setLoading };
+  return { actions, submitTaskModal, runModalToolTask, isToolLoading, setLoading };
 }

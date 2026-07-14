@@ -68,46 +68,18 @@
   box-shadow: var(--shadow-ui-base);
 }
 
-.user-menu-item.ant-btn {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 40px;
-  gap: 12px;
-  padding-inline: 8px;
-  border: none;
-  border-radius: 12px;
-  font-size: 12px;
-  color: var(--theme-text-base);
-  box-shadow: none;
+.user-menu-item {
+  transition: background-color 0.15s ease;
 }
 
-.user-menu-item.ant-btn:hover,
-.user-menu-item.ant-btn:focus-visible {
-  background: var(--theme-bg-gray) !important;
-  color: var(--theme-text-base) !important;
-}
-
-.user-menu-item.ant-btn .ant-btn-icon {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  margin: 0;
+.user-menu-item:hover,
+.user-menu-item:focus-visible {
+  background-color: var(--theme-bg-gray);
 }
 
 .user-menu-item__icon {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  color: var(--theme-text-color-2);
-  transition: color 0.2s;
-}
-
-.user-menu-item.ant-btn:hover .user-menu-item__icon,
-.user-menu-item.ant-btn:focus-visible .user-menu-item__icon {
-  color: var(--theme-text-base);
 }
 
 .credits-claim-popover {
@@ -251,12 +223,13 @@
   --theme-bg-base: #fefefe;
   --theme-bg-ui: #f8f9fa;
   --theme-bg-gray: #f1f1f1;
-  --theme-bg-canvas-1: #e8e8e8;
+  /* SOURCE: 原站 live :root（2026-07-14 workbench CDP） */
+  --theme-bg-canvas-1: #f1f2f4;
   --theme-border-base: #ebeced;
   --theme-text-base: #0f1419;
   --theme-text-color: #171717;
-  --theme-text-color-2: #5d5d5d;
-  --theme-text-color-3: #969696;
+  --theme-text-color-2: #818898;
+  --theme-text-color-3: #9ca6ad;
   --theme-brand: #51fcb2;
   --theme-light-green: #32e296;
   --theme-light-green-transparent: #32e29633;
@@ -359,29 +332,7 @@ body {
   }
 }
 
-/* ── workbench 促销条 + 顶栏叠层（SOURCE: app-layout-promotion-visible） ── */
-.workbench-layout.app-layout-promotion-visible .workbench-header {
-  position: fixed;
-  top: 48px;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  width: 100%;
-}
-
-.workbench-layout.app-layout-promotion-visible .workbench-shell {
-  padding-top: calc(48px + 3.5rem);
-}
-
-@media (max-width: 768px) {
-  .workbench-layout.app-layout-promotion-visible .workbench-header {
-    top: 56px;
-  }
-
-  .workbench-layout.app-layout-promotion-visible .workbench-shell {
-    padding-top: calc(56px + 3.5rem);
-  }
-}
+/* ── workbench 促销条叠层已由 landing.css app-layout-promotion-visible 承担 ── */
 
 /* ── Workbench 欢迎区（SOURCE: .welcome-chat） ── */
 .welcome-chat {
@@ -648,64 +599,138 @@ body {
   color: var(--theme-bg-base);
 }
 
-/* ── 电商工具引导弹窗（SOURCE: .guide-modal / B1e） ── */
+/* ── workbench 左侧导航（SOURCE: F1e/O1e；live size-16=64×64、text-xs、gap-1、rounded-full）
+   本地 Ant css-in-js 后注入会把 height 锁回 32px、font-size 14、radius 10、gap 8 — 显式盖住。 */
+.workbench-sidebar-nav-btn.ant-btn {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  gap: 4px;
+  border-radius: 9999px;
+  font-size: 12px;
+  line-height: 1.2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  color: var(--theme-text-color);
+}
+
+.workbench-sidebar-nav-btn.ant-btn .ant-btn-icon {
+  margin-inline-end: 0;
+  line-height: 0;
+}
+
+/* ── 电商快捷工具卡（SOURCE: U1e；live≈195×80）
+   原站生产包把 size-auto/p-4/rounded-[20px] 与 ant-btn 打进同一 CSS，后声明胜出。
+   本地 Vite 下 Ant css-in-js 后注入，会把 height 锁回 32px / radius 10 — 显式盖住。
+   hover 边框留给 Ant（brand #5bf0aa），勿在此锁死 border-color。 */
+.ecommerce-tool-card.ant-btn {
+  height: auto;
+  padding: 16px;
+  gap: 10px;
+  border-radius: 20px;
+  border-color: var(--theme-border-base);
+  background: var(--theme-bg-base);
+  box-shadow: none;
+  color: var(--theme-text-color);
+}
+
+/* ── 电商工具引导弹窗（SOURCE: index-C2owbcI1.css .guide-modal / B1e；live: img-box 886×470） ── */
+.guide-modal .ant-modal-container {
+  background: var(--theme-bg-base);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px #0f141914;
+}
+
 .guide-modal .ant-modal-content {
   background: var(--theme-bg-base);
   border: 1px solid var(--theme-border-base);
   border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(15, 20, 25, 0.08);
+}
+
+.guide-modal .ant-modal-title {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--theme-text-base);
+}
+
+.guide-modal .ant-modal-close {
+  color: var(--theme-text-color-2);
+}
+
+.guide-modal .ant-modal-close:hover {
+  color: var(--theme-text-base);
 }
 
 .guide-content {
   margin-top: -10px;
   padding: 20px 0 0;
+  -webkit-user-select: none;
   user-select: none;
 }
 
-.guide-img-box {
-  width: min(886px, calc(100vw - 80px));
-  min-height: 200px;
+.guide-content .guide-img-box {
+  width: 886px;
+  min-height: 470px;
   overflow: hidden;
 }
 
-.guide-img-box img {
+.guide-content .guide-img-box img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.guide-checkbox-row {
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 20px;
-}
-
-.guide-checkbox-row .ant-checkbox + span {
+.guide-modal .guide-checkbox-row .ant-checkbox + span {
   color: var(--theme-text-color-2);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .guide-modal .ant-modal-content {
+    border-radius: 16px;
+    margin: 0 12px;
+  }
+
   .guide-content {
     padding: 12px 0 0;
   }
 
-  .guide-img-box {
+  .guide-content .guide-img-box {
     width: 100%;
     min-height: unset;
   }
 
-  .guide-checkbox-row {
+  .guide-modal .guide-checkbox-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px !important;
+  }
+
+  .guide-modal .guide-checkbox-row .ant-checkbox-wrapper {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-modal .ant-modal-content {
+    border-radius: 12px;
+    padding: 16px 12px 12px;
+  }
+
+  .guide-modal .guide-checkbox-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    padding-top: 12px;
   }
 
-  .guide-checkbox-row > div {
+  .guide-modal .guide-checkbox-row > div {
     margin-right: 0 !important;
   }
 
-  .guide-checkbox-row .ant-btn {
+  .guide-modal .guide-checkbox-row .ant-btn {
     width: 100%;
     justify-content: center;
   }
@@ -1266,8 +1291,85 @@ body {
 .library-tag-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
   padding: 12px;
+}
+
+.library-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.library-manage-btn {
+  height: 24px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+  color: var(--theme-text-color-2) !important;
+  flex-shrink: 0;
+}
+
+.library-batch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 12px 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--theme-bg-gray);
+}
+
+.library-batch-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.library-batch-count {
+  font-size: 12px;
+  color: var(--theme-text-color-2);
+  white-space: nowrap;
+}
+
+.library-batch-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.library-batch-actions .ant-btn {
+  height: 24px !important;
+  padding: 0 6px !important;
+  font-size: 12px !important;
+}
+
+.library-batch-done {
+  color: var(--theme-text-base) !important;
+  font-weight: 600;
+}
+
+.library-move-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.library-move-label {
+  font-size: 12px;
+  color: var(--theme-text-color-2);
+}
+
+.library-move-select {
+  width: 100%;
 }
 
 .library-tag-btn {
@@ -1310,6 +1412,15 @@ body {
   min-width: 0;
 }
 
+.library-asset-card.selectable {
+  cursor: pointer;
+}
+
+.library-asset-card.selected .library-asset-thumb {
+  outline: 2px solid var(--theme-brand, #6366f1);
+  outline-offset: 0;
+}
+
 .library-asset-thumb {
   position: relative;
   width: 100%;
@@ -1341,6 +1452,41 @@ body {
 
 .library-asset-thumb:hover .library-asset-overlay {
   opacity: 1;
+}
+
+.library-asset-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 10px;
+}
+
+.library-asset-check.checked {
+  background: var(--theme-brand, #6366f1);
+  border-color: var(--theme-brand, #6366f1);
+}
+
+.library-asset-team-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  padding: 0 6px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 999px;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .library-asset-overlay-btn {
@@ -2315,6 +2461,17 @@ body {
 .group-node:hover {
   border-color: #969696cc;
   background: #6464641f;
+}
+
+.canvas-group-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .custom-edge-button-wrapper {

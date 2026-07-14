@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkildArt Logo Collection — 2nd Round</title>
+  <style>
+    :root {
+      --mint: #32e296;
+      --mint-dark: #1aad7a;
+      --mint-deep: #0d8a5c;
+      --bg: #0a0f14;
+      --surface: #111820;
+      --surface2: #161f2a;
+      --border: rgba(50, 226, 150, 0.15);
+      --text: #e8f8f0;
+      --text-dim: rgba(232, 248, 240, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 60px 24px 100px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--mint);
+      opacity: 0.5;
+    }
+    h1 {
+      font-size: clamp(38px, 7vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #e8f8f0 20%, #32e296 60%, #1aad7a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--text-dim);
+      font-weight: 400;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .tag-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+    .tag.primary {
+      border-color: rgba(50,226,150,0.4);
+      color: var(--mint);
+      background: rgba(50,226,150,0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.3s,
+                  box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(50,226,150,0.45);
+      box-shadow: 0 32px 80px rgba(50,226,150,0.12), 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .preview {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 48px;
+      min-height: 240px;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 30% 30%, rgba(50,226,150,0.04) 0%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(26,173,122,0.04) 0%, transparent 60%);
+    }
+    .preview svg {
+      width: 130px;
+      height: 130px;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .card:hover .preview svg { transform: scale(1.1); }
+    .idx {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--mint);
+      opacity: 0.5;
+    }
+    .info {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .info p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .info .kw {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 9px;
+      background: rgba(50,226,150,0.07);
+      border-radius: 5px;
+      font-size: 10.5px;
+      color: var(--mint);
+      letter-spacing: 0.04em;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+      background: rgba(50,226,150,0.06);
+    }
+    .btn.dl { background: var(--mint); border-color: var(--mint); color: #0a0f14; font-weight: 600; }
+    .btn.dl:hover { background: var(--mint-dark); border-color: var(--mint-dark); color: #0a0f14; }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+    }
+    .modal-bg.on { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(50,226,150,0.2);
+      border-radius: 24px;
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      animation: mIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes mIn {
+      from { transform: scale(0.9) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-prev {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px;
+      min-height: 340px;
+    }
+    .modal-prev svg { width: 200px; height: 200px; }
+    .modal-x {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-dim);
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .modal-x:hover { background: rgba(255,255,255,0.12); }
+    .modal-bd { padding: 26px 30px 30px; }
+    .modal-bd h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .modal-bd p { font-size: 13.5px; color: var(--text-dim); line-height: 1.65; margin-bottom: 18px; }
+    .palette { display: flex; gap: 8px; align-items: center; }
+    .sw { width: 26px; height: 26px; border-radius: 7px; }
+    .sw.a { background: var(--mint); box-shadow: 0 0 14px rgba(50,226,150,0.5); }
+    .sw.b { background: var(--mint-dark); }
+    .sw.c { background: var(--mint-deep); }
+    .sw.l { background: #0a0f14; border: 1px solid var(--border); }
+    .palette span { font-size: 11px; color: var(--text-dim); margin-left: 4px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 18px; }
+
+    footer {
+      text-align: center;
+      margin-top: 88px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    footer b { color: var(--mint); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Round 2 — 重新设计</div>
+  <h1>SkildArt Logo Collection</h1>
+  <p class="subtitle">全球电商商家的 AI 视觉生产力平台 · 10 个高冲击方案</p>
+  <div class="tag-row">
+    <span class="tag primary">#32e296 Mint</span>
+    <span class="tag">Canvas + Agent</span>
+    <span class="tag">节点流 · 流水线</span>
+    <span class="tag">虚拟棚拍</span>
+    <span class="tag">批量出图</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- 01 -->
+  <div class="card" onclick="open(1)">
+    <div class="preview">
+      <span class="idx">01</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pv-top" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+          <linearGradient id="pv-side" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+          <linearGradient id="pv-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1dd085"/></linearGradient>
+        </defs>
+        <polygon points="50,88 75,60 75,52 50,80" fill="url(#pv-side)"/>
+        <polygon points="25,62 50,88 50,80 25,54" fill="url(#pv-side)" opacity="0.7"/>
+        <polygon points="25,18 50,88 75,18 60,18 50,65 40,18" fill="url(#pv-front)"/>
+        <line x1="25" y1="18" x2="50" y2="88" stroke="white" stroke-width="1" opacity="0.3"/>
+        <line x1="40" y1="18" x2="50" y2="65" stroke="white" stroke-width="0.5" opacity="0.2"/>
+        <line x1="25" y1="18" x2="75" y2="18" stroke="white" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Perspective V</h3>
+      <p>透视3D V字，纵深感极强，速度与深度并存。厚重的渐变面传达分量感。</p>
+      <span class="kw">3D透视 · 动感</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-01-perspective-v.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(1)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="card" onclick="open(2)">
+    <div class="preview">
+      <span class="idx">02</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+          <linearGradient id="hi" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0d8a5c"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+        </defs>
+        <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="40,28 50,60 60,28 54,28 50,48 46,28" fill="url(#hi)"/>
+        <rect x="18" y="38" width="6" height="24" rx="3" fill="#32e296" opacity="0.6"/>
+        <rect x="76" y="38" width="6" height="24" rx="3" fill="#32e296" opacity="0.6"/>
+        <line x1="28" y1="24" x2="72" y2="24" stroke="white" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#32e296" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Hex Bolt</h3>
+      <p>六边形主体框住 V 字负空间，两侧能量条传递工业级精准感与科技力量。</p>
+      <span class="kw">六边形 · 科技</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-02-hex-bolt.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(2)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="card" onclick="open(3)">
+    <div class="preview">
+      <span class="idx">03</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rL" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+          <linearGradient id="rR" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+          <linearGradient id="rS" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="white" stop-opacity="0"/><stop offset="40%" stop-color="white" stop-opacity="0.25"/><stop offset="60%" stop-color="white" stop-opacity="0.25"/><stop offset="100%" stop-color="white" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M 50 90 L 20 20 L 48 20 L 50 35 L 50 90 Z" fill="url(#rL)"/>
+        <path d="M 50 90 L 80 20 L 52 20 L 50 35 L 50 90 Z" fill="url(#rR)"/>
+        <path d="M 48 20 L 50 35 L 52 20 L 50 5 Z" fill="url(#rS)"/>
+        <line x1="24" y1="22" x2="48" y2="75" stroke="white" stroke-width="1" opacity="0.2"/>
+        <line x1="76" y1="22" x2="52" y2="75" stroke="white" stroke-width="1" opacity="0.15"/>
+        <ellipse cx="35" cy="20" rx="15" ry="3" fill="#32e296" opacity="0.3"/>
+        <ellipse cx="65" cy="20" rx="15" ry="3" fill="#1aad7a" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Folded Ribbon</h3>
+      <p>折叠丝带形成 V 字，光泽过渡体现高端质感与精致工艺感。</p>
+      <span class="kw">折叠 · 品质</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-03-folded-ribbon.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(3)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="card" onclick="open(4)">
+    <div class="preview">
+      <span class="idx">04</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+        </defs>
+        <path d="M 50 8 A 42 42 0 0 1 92 50" fill="none" stroke="url(#ag)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 50 18 A 32 32 0 0 1 82 50" fill="none" stroke="#32e296" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M 50 28 A 22 22 0 0 1 72 50" fill="none" stroke="#1aad7a" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <path d="M 40 38 L 50 68 L 60 38" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="92" cy="50" r="4" fill="#32e296"/>
+        <circle cx="82" cy="50" r="3" fill="#32e296" opacity="0.7"/>
+        <circle cx="72" cy="50" r="2.5" fill="#1aad7a" opacity="0.5"/>
+        <circle cx="50" cy="8" r="3" fill="white" opacity="0.6"/>
+        <circle cx="50" cy="18" r="2" fill="white" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Arc Orbit</h3>
+      <p>同心弧线轨道包裹 V 字母，动感克制而富有韵律，极简而不简单。</p>
+      <span class="kw">弧线 · 极简</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-04-arc-orbit.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(4)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="card" onclick="open(5)">
+    <div class="preview">
+      <span class="idx">05</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+        </defs>
+        <rect x="18" y="18" width="64" height="64" rx="4" fill="none" stroke="url(#fg)" stroke-width="5"/>
+        <rect x="28" y="28" width="44" height="44" rx="3" fill="none" stroke="#32e296" stroke-width="3" opacity="0.5"/>
+        <line x1="18" y1="30" x2="64" y2="18" stroke="#32e296" stroke-width="5" stroke-linecap="round"/>
+        <line x1="82" y1="70" x2="36" y2="82" stroke="#1aad7a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="18" y1="82" x2="82" y2="18" stroke="#32e296" stroke-width="2" opacity="0.3"/>
+        <path d="M 40 45 L 50 68 L 60 45" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="4" fill="#32e296"/>
+        <circle cx="82" cy="18" r="4" fill="#32e296"/>
+        <circle cx="82" cy="82" r="4" fill="#1aad7a"/>
+        <circle cx="18" cy="82" r="4" fill="#1aad7a"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Impossible Frame</h3>
+      <p>视错觉框架结构，极简而惊人，打破物理常识的第一印象。</p>
+      <span class="kw">视错觉 · 几何</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-05-impossible-frame.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(5)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="card" onclick="open(6)">
+    <div class="preview">
+      <span class="idx">06</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sc" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#0d8a5c"/></radialGradient>
+          <linearGradient id="sa" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296" stop-opacity="0.9"/><stop offset="100%" stop-color="#1aad7a" stop-opacity="0.3"/></linearGradient>
+        </defs>
+        <path d="M 50 50 Q 30 30, 15 45 Q 5 55, 20 70" fill="none" stroke="url(#sa)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 50 50 Q 70 30, 85 45 Q 95 55, 80 70" fill="none" stroke="url(#sa)" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M 50 50 Q 50 25, 35 15" fill="none" stroke="#32e296" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="50" cy="50" r="10" fill="url(#sc)"/>
+        <circle cx="50" cy="50" r="5" fill="white" opacity="0.4"/>
+        <path d="M 43 16 L 50 30 L 57 16" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="15" cy="45" r="3" fill="#32e296"/>
+        <circle cx="85" cy="45" r="2.5" fill="#32e296" opacity="0.8"/>
+        <circle cx="20" cy="70" r="2" fill="#1aad7a"/>
+        <circle cx="80" cy="70" r="2" fill="#1aad7a" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Swirl Composition</h3>
+      <p>旋涡构图，V 字隐于旋臂顶端，高级感与神秘感并存，视觉驻留感强。</p>
+      <span class="kw">旋涡 · 高端</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-06-swirl-composition.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(6)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="card" onclick="open(7)">
+    <div class="preview">
+      <span class="idx">07</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sA" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#1aad7a"/></linearGradient>
+          <linearGradient id="sB" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+          <clipPath id="vC"><polygon points="20,15 50,85 80,15 65,15 50,60 35,15"/></clipPath>
+        </defs>
+        <g clip-path="url(#vC)">
+          <rect x="0" y="10" width="100" height="7" fill="url(#sA)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="22" width="100" height="7" fill="url(#sB)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="34" width="100" height="7" fill="url(#sA)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="46" width="100" height="7" fill="url(#sB)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="58" width="100" height="7" fill="url(#sA)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="70" width="100" height="7" fill="url(#sB)" transform="rotate(-45 50 50)"/>
+          <rect x="0" y="82" width="100" height="7" fill="url(#sA)" transform="rotate(-45 50 50)"/>
+        </g>
+        <polygon points="20,15 50,85 80,15 65,15 50,60 35,15" fill="none" stroke="white" stroke-width="1.5" opacity="0.4"/>
+        <line x1="20" y1="15" x2="80" y2="15" stroke="white" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Diagonal Stripe</h3>
+      <p>45° 斜条纹被 V 字裁切，动感斜切线条极具现代感与运动感。</p>
+      <span class="kw">斜切 · 动感</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-07-diagonal-stripe.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(7)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="card" onclick="open(8)">
+    <div class="preview">
+      <span class="idx">08</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dT" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#2dd889"/></linearGradient>
+          <linearGradient id="dLv" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+          <linearGradient id="dRv" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+        </defs>
+        <polygon points="50,15 80,35 50,50 20,35" fill="url(#dT)" opacity="0.9"/>
+        <polygon points="20,35 50,50 50,88" fill="url(#dLv)"/>
+        <polygon points="80,35 50,50 50,88" fill="url(#dRv)" opacity="0.85"/>
+        <polygon points="32,36 42,58 50,50 50,88" fill="#0d8a5c" opacity="0.6"/>
+        <polygon points="68,36 58,58 50,50" fill="#0d8a5c" opacity="0.5"/>
+        <path d="M 35 35 L 50 22 L 65 35" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <polygon points="50,15 65,27 50,50 35,27" fill="white" opacity="0.15"/>
+        <line x1="50" y1="15" x2="50" y2="50" stroke="white" stroke-width="0.5" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Diamond Morph</h3>
+      <p>钻石切割 V 字，光泽过渡与切面层次传达顶级品质感与奢侈品美学。</p>
+      <span class="kw">钻石 · 顶级</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-08-diamond-morph.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(8)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="card" onclick="open(9)">
+    <div class="preview">
+      <span class="idx">09</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0d8a5c"/><stop offset="100%" stop-color="#32e296"/></linearGradient>
+          <linearGradient id="w2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#32e296"/></linearGradient>
+          <linearGradient id="w3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#32e296" stop-opacity="0.8"/><stop offset="100%" stop-color="#2dd889" stop-opacity="0.6"/></linearGradient>
+        </defs>
+        <path d="M 0 70 Q 15 60, 25 70 Q 40 82, 50 72 Q 65 60, 75 70 Q 88 82, 100 72 L 100 100 L 0 100 Z" fill="url(#w1)"/>
+        <path d="M 0 60 Q 15 50, 25 60 Q 40 72, 50 62 Q 65 50, 75 60 Q 88 72, 100 62 L 100 75 L 0 75 Z" fill="url(#w2)"/>
+        <path d="M 0 50 Q 15 40, 25 50 Q 40 62, 50 52 Q 65 40, 75 50 Q 88 62, 100 52 L 100 65 L 0 65 Z" fill="url(#w3)"/>
+        <path d="M 38 52 L 50 30 L 62 52" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 42 52 L 50 38 L 58 52 L 55 52 L 50 44 L 45 52 Z" fill="white" opacity="0.2"/>
+        <circle cx="25" cy="50" r="2.5" fill="white" opacity="0.5"/>
+        <circle cx="75" cy="50" r="2.5" fill="white" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Wavescape</h3>
+      <p>浪涌构图，V 字从波峰中破出，视觉张力最强，最具冲击力。</p>
+      <span class="kw">波浪 · 冲击力</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-09-wavescape.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(9)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card" onclick="open(10)">
+    <div class="preview">
+      <span class="idx">10</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cT" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#32e296"/><stop offset="100%" stop-color="#2dd889"/></linearGradient>
+          <linearGradient id="cLf" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+          <linearGradient id="cRt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1aad7a"/><stop offset="100%" stop-color="#0d8a5c"/></linearGradient>
+        </defs>
+        <polygon points="50,18 80,36 50,54 20,36" fill="url(#cT)"/>
+        <polygon points="20,36 50,54 50,82 20,64" fill="url(#cLf)"/>
+        <polygon points="80,36 50,54 50,82 80,64" fill="url(#cRt)" opacity="0.9"/>
+        <polygon points="40,30 50,50 60,30 55,30 50,42 45,30" fill="#0a0f14"/>
+        <polygon points="45,50 50,58 55,50 50,42" fill="#0a0f14" opacity="0.8"/>
+        <line x1="20" y1="36" x2="50" y2="18" stroke="white" stroke-width="1" opacity="0.4"/>
+        <line x1="20" y1="36" x2="20" y2="64" stroke="white" stroke-width="0.5" opacity="0.25"/>
+        <polygon points="50,18 65,27 50,36 35,27" fill="white" opacity="0.12"/>
+        <path d="M 42 32 L 50 40 L 58 32" fill="none" stroke="#32e296" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="info">
+      <h3>Cube Void</h3>
+      <p>等轴测方块，V 字负空间贯穿，3D 秩序感与科技感达到极致平衡。</p>
+      <span class="kw">等轴测 · 3D</span>
+      <div class="actions">
+        <a class="btn dl" href="skildart-10-cube-void.svg" download>SVG ↓</a>
+        <button class="btn" onclick="event.stopPropagation(); open(10)">Preview</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal" onclick="close(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="close()">✕</button>
+    <div class="modal-prev" id="mp"></div>
+    <div class="modal-bd">
+      <h2 id="mt"></h2>
+      <p id="md"></p>
+      <div class="palette">
+        <div class="sw a"></div>
+        <div class="sw b"></div>
+        <div class="sw c"></div>
+        <div class="sw l"></div>
+        <span>#32e296 — #1aad7a — #0d8a5c — #0a0f14</span>
+      </div>
+      <div class="modal-actions" id="ma"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  SkildArt · 图流 &copy; 2026 &nbsp;|&nbsp; All variants use <b>#32e296</b> mint palette &nbsp;|&nbsp; SVG vector files downloadable
+</footer>
+
+<script>
+  const d = [
+    { t:'Perspective V', p:'透视3D V字，纵深感极强，速度与深度并存。厚重的渐变面传达分量感，适合需要强烈视觉冲击力的场景。', f:'skildart-01-perspective-v.svg' },
+    { t:'Hex Bolt', p:'六边形主体框住V字负空间，两侧能量条传递工业级精准感与科技力量。适合强调技术实力的AI工具品牌。', f:'skildart-02-hex-bolt.svg' },
+    { t:'Folded Ribbon', p:'折叠丝带形成V字，光泽过渡体现高端质感与精致工艺感。适合走高端品牌路线的视觉平台。', f:'skildart-03-folded-ribbon.svg' },
+    { t:'Arc Orbit', p:'同心弧线轨道包裹V字母，动感克制而富有韵律。极简而不简单，适合追求简约美的国际化品牌。', f:'skildart-04-arc-orbit.svg' },
+    { t:'Impossible Frame', p:'视错觉框架结构，极简而惊人，打破物理常识的第一印象。最容易让人停下来多看两秒的设计。', f:'skildart-05-impossible-frame.svg' },
+    { t:'Swirl Composition', p:'旋涡构图，V字隐于旋臂顶端，高级感与神秘感并存，视觉驻留感强。适合走高端差异化路线的品牌。', f:'skildart-06-swirl-composition.svg' },
+    { t:'Diagonal Stripe', p:'45°斜条纹被V字裁切，动感斜切线条极具现代感与运动感。斜线是传达速度与能量的经典手法。', f:'skildart-07-diagonal-stripe.svg' },
+    { t:'Diamond Morph', p:'钻石切割V字，光泽过渡与切面层次传达顶级品质感与奢侈品美学。适合高客单价电商工具定位。', f:'skildart-08-diamond-morph.svg' },
+    { t:'Wavescape', p:'浪涌构图，V字从波峰中破出，视觉张力最强，最具冲击力。最能传达"批量"与"爆发"的力量感。', f:'skildart-09-wavescape.svg' },
+    { t:'Cube Void', p:'等轴测方块，V字负空间贯穿，3D秩序感与科技感达到极致平衡。几何秩序传达专业与可信赖感。', f:'skildart-10-cube-void.svg' },
+  ];
+
+  function open(i) {
+    const x = d[i-1];
+    document.getElementById('mt').textContent = x.t;
+    document.getElementById('md').textContent = x.p;
+    const svgs = document.querySelectorAll('.preview svg');
+    const clone = svgs[i-1].cloneNode(true);
+    clone.style.width='200px'; clone.style.height='200px';
+    document.getElementById('mp').innerHTML=''; document.getElementById('mp').appendChild(clone);
+    document.getElementById('ma').innerHTML = `<a class="btn dl" href="${x.f}" download>SVG ↓</a><button class="btn" onclick="close()">Close</button>`;
+    document.getElementById('modal').classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function close(e) {
+    if (e && e.target!==e.currentTarget) return;
+    document.getElementById('modal').classList.remove('on');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 userStore、db、seeds、uuid
+ * [INPUT]: 依赖 userStore、db、seeds、uuid、subscriptionLevels 的 levelNameFromLevel
  * [OUTPUT]: 对外提供 findOrCreateUser、toUserInfo、ensureUserFolder、seedUserProjects
  * [POS]: server 用户域业务逻辑，注册/登录读写 data/users.json
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -11,14 +11,7 @@ import { getUserById, mutateUsers } from './userStore.js';
 import { loadProjectSeed } from './seeds.js';
 import { normalizeStoredPassword, passwordMatches } from './password.js';
 import { getTeamStatusViewForUser } from './teamStatus.js';
-
-const LEVEL_NAMES = {
-  0: '免费版',
-  1: 'Starter',
-  2: 'Basic',
-  3: 'Pro',
-  4: 'Ultimate',
-};
+import { levelNameFromLevel } from './subscriptionLevels.js';
 
 function maskPhone(phone) {
   if (phone.length < 7) return phone;
@@ -33,7 +26,7 @@ export function toUserInfo(user) {
     username: user.username,
     avatar: user.avatar ?? '',
     level: user.level ?? 0,
-    levelName: LEVEL_NAMES[user.level ?? 0] ?? '免费版',
+    levelName: levelNameFromLevel(user.level),
     score: (user.personalScore ?? 0) + (user.teamScore ?? 0),
     personalScore: user.personalScore ?? 0,
     teamScore: user.teamScore ?? 0,
@@ -43,7 +36,14 @@ export function toUserInfo(user) {
     teamStatusView: getTeamStatusViewForUser(user),
     memberExpireAt: user.memberExpireAt ?? null,
     defaultFolderId: user.defaultFolderId ?? '',
-    agreementFlags: user.agreementFlags ?? [],
+    agreementFlags: (() => {
+      const f = user.agreementFlags;
+      if (typeof f === 'number') return f;
+      if (Array.isArray(f)) return f.reduce((a, v) => a | (Number(v) || 0), 0);
+      return 0;
+    })(),
+    wechatBound: Boolean(user.wechatBound),
+    onboardingCompleted: Boolean(user.onboardingCompleted),
   };
 }
 
@@ -110,7 +110,7 @@ export function findOrCreateUser({ account, password, nickname }) {
         teamId: null,
         teamRole: undefined,
         memberExpireAt: null,
-        agreementFlags: [],
+        agreementFlags: 0,
         createdAt: new Date().toISOString(),
       };
       store.users[id] = existing;

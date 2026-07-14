@@ -58,8 +58,13 @@ complianceRouter.get(
       ensureComplianceJobs(db)[jobId] = job;
     });
 
-    // 前两次轮询返回 checking，第三次起 mock 成功（演示链路）
-    const status = job.polls < 2 ? 'checking' : 'succeeded';
+    // 前两次轮询 checking；URL/name 含 compliance-reject 时 mock 失败
+    const shouldFail =
+      /compliance-reject/i.test(job.url ?? '') || /compliance-reject/i.test(job.name ?? '');
+    let status = 'checking';
+    if (job.polls >= 2) {
+      status = shouldFail ? 'failed' : 'succeeded';
+    }
     const assetId = `asset-${jobId.slice(4)}`;
 
     res.json(
