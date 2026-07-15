@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、nodeDisplaySize(Ra)、uploadValidation、triggerFileInput
  * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
- * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 量图 Ra 定显示尺寸 + runCanvasMediaUpload 全链
+ * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 量图 Ra 定显示尺寸 + runCanvasMediaUpload；onAssetReady 摘遮罩，进度双写 temp/server id
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -122,9 +122,10 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   }, [screenToFlowPosition]);
 
   const patchNode = useCallback(
-    (nodeId: string, patch: Partial<CanvasNodeData>) => {
+    (nodeId: string, patch: Partial<CanvasNodeData>, altIds?: string[]) => {
+      const ids = new Set([nodeId, ...(altIds ?? [])].filter(Boolean));
       setNodes((nds) =>
-        nds.map((n) => (n.id === nodeId ? { ...n, data: { ...n.data, ...patch } } : n)),
+        nds.map((n) => (ids.has(n.id) ? { ...n, data: { ...n.data, ...patch } } : n)),
       );
     },
     [setNodes],
@@ -263,6 +264,14 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
       }
 
       let activeNodeId = nodeId;
+      let assetReady = false;
+      let revokedPreview = false;
+
+      const revokePreview = () => {
+        if (revokedPreview) return;
+        revokedPreview = true;
+        URL.revokeObjectURL(previewUrl);
+      };
 
       try {
         setUploading(true);
@@ -273,13 +282,32 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
           kind,
           tag: mediaTag(kind),
           node: targetNodeId ? { ...draftNode, id: targetNodeId } : draftNode,
-          onProgress: (percent) => patchNode(activeNodeId, { uploadProgress: percent }),
+          onProgress: (percent) =>
+            // tempId↔serverId 换号窗口内双写，避免进度打空
+            patchNode(activeNodeId, { uploadProgress: percent }, [nodeId]),
           onServerElementId: (tempId, serverId) => {
             activeNodeId = serverId;
             sync?.registerElementId(serverId);
             if (tempId !== serverId) {
               replaceNodeId(tempId, serverId);
             }
+          },
+          onAssetReady: ({ serverElementId, asset, statusPatch }) => {
+            assetReady = true;
+            activeNodeId = serverElementId;
+            const readyData: Partial<CanvasNodeData> = {
+              isUploading: false,
+              uploadProgress: undefined,
+              label: asset.fileName.replace(/\.[^.]+$/, '') || label,
+              ...statusPatch,
+              ...(kind === 'video'
+                ? { videoUrl: asset.ossURL, imageUrl: undefined }
+                : { imageUrl: asset.ossURL, videoUrl: undefined }),
+            };
+            patchNode(serverElementId, readyData, [nodeId]);
+            revokePreview();
+            void persistUploadedAsset(file, asset.ossURL, asset.assetId);
+            sync?.skipNextFlush();
           },
         });
 
@@ -293,11 +321,15 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         };
 
         const activeId = result.serverElementId;
-        patchNode(activeId, finalData);
-        URL.revokeObjectURL(previewUrl);
-
-        await persistUploadedAsset(file, result.asset.ossURL, result.asset.assetId);
-        sync?.skipNextFlush();
+        // ImageParse 结束后再兜底一次（onAssetReady 已清过上传态）
+        if (!assetReady) {
+          patchNode(activeId, finalData, [nodeId]);
+          revokePreview();
+          await persistUploadedAsset(file, result.asset.ossURL, result.asset.assetId);
+          sync?.skipNextFlush();
+        } else {
+          patchNode(activeId, finalData, [nodeId]);
+        }
 
         return {
           id: activeId,
@@ -306,11 +338,13 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
           data: { ...optimistic, ...finalData },
         } as Node<CanvasNodeData>;
       } catch (err) {
-        URL.revokeObjectURL(previewUrl);
-        if (targetNodeId) {
-          patchNode(nodeId, { isUploading: false, uploadProgress: undefined });
+        revokePreview();
+        if (targetNodeId || assetReady) {
+          // 替换节点 / 文件已落库后解析失败：只摘遮罩，保留媒体
+          patchNode(activeNodeId, { isUploading: false, uploadProgress: undefined }, [nodeId]);
         } else {
-          removeNode(nodeId);
+          removeNode(activeNodeId);
+          if (activeNodeId !== nodeId) removeNode(nodeId);
         }
         const msg = err instanceof Error ? err.message : '上传失败';
         message.error(msg);
@@ -349,6 +383,7 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         const node = await uploadAndBindNode(list[i], basePos, i);
         if (node) created += 1;
       }
+      // 成功态与节点遮罩清理由 onAssetReady 对齐；此处仅汇总提示
       if (created > 0) message.success(`已上传 ${created} 个文件到画布`);
     },
     [message, resolveUploadPosition, uploadAndBindNode, uploading],

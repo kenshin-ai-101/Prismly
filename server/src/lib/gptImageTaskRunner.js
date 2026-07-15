@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 db.mutateDb、task.js TaskStatus、gptImage.generateGptImage/generateGptImageFromRefs/editGptImage/persistGeneratedImage
+ * [INPUT]: 依赖 db.mutateDbAndFlush、task.js TaskStatus、gptImage.generateGptImage/generateGptImageFromRefs/editGptImage/persistGeneratedImage
  * [OUTPUT]: 对外提供 scheduleGptImageTask、shouldUseOpenAiImageGen
- * [POS]: server 图片任务异步执行器；Success 后 persist + 索引画布历史 folder（_j）
+ * [POS]: server 图片任务异步执行器；Success 后 persist + 索引画布历史 folder（_j）；
+ *        无 HTTP res.end，故用 mutateDbAndFlush 强制写穿 assets/folders
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { mutateDb } from './db.js';
+import { mutateDbAndFlush } from './db.js';
 import { TaskStatus } from '../routes/task.js';
 import { indexGeneratedImageToCanvasHistory } from './assetStore.js';
 import {
@@ -28,8 +29,8 @@ export function shouldUseOpenAiImageGen(model) {
   return isOpenAiConfigured() && isOpenAiImageModel(model);
 }
 
-function patchTask(taskId, patch) {
-  mutateDb((db) => {
+async function patchTask(taskId, patch) {
+  await mutateDbAndFlush((db) => {
     if (!db.tasks?.[taskId]) return;
     const task = db.tasks[taskId];
     if (task.status === TaskStatus.Cancelled) return;
@@ -65,7 +66,7 @@ export function scheduleGptImageTask(taskId) {
     } catch (err) {
       const message = formatOpenAiImageError(err);
       console.error(`[gpt-image] task ${id} failed:`, message);
-      patchTask(id, (task) => {
+      await patchTask(id, (task) => {
         if (task.status === TaskStatus.Cancelled) return null;
         return {
           status: TaskStatus.Failed,
@@ -90,7 +91,7 @@ function collectReferenceUrls(meta = {}) {
 }
 
 async function runGptImageTask(taskId) {
-  const snapshot = mutateDb((db) => {
+  const snapshot = await mutateDbAndFlush((db) => {
     const task = db.tasks?.[taskId];
     if (!task) return null;
     if (
@@ -158,7 +159,7 @@ async function runGptImageTask(taskId) {
     );
   }
 
-  patchTask(taskId, (task, db) => {
+  await patchTask(taskId, (task, db) => {
     if (task.status === TaskStatus.Cancelled) return null;
     if (!task.meta) task.meta = {};
     task.meta.url = url;

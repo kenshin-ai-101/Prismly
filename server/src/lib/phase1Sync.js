@@ -4,18 +4,30 @@
  *           applyPhase1Overlay、extractPhase1FromDb、installPhase1FlushMiddleware、
  *           syncUsersCacheFromStore、readUsersFromCacheOrNull、syncSessionsCacheFromStore、
  *           readSessionsFromCacheOrNull
- * [POS]: JSON↔ms_* 行映射与水合/刷盘；Phase1 结构化表 + Phase2 文档/拓扑表
+ * [POS]: JSON↔ms_* 行映射与水合/刷盘；脏键+脏 id 增量 flush；middleware 先回包再异步刷 SB
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { getSupabaseAdmin } from './supabaseAdmin.js';
-import { getPhase1Cache, replacePhase1Cache, consumePhase1Dirty, markPhase1Dirty } from './phase1Cache.js';
 import {
-  isSupabaseStore,
-  PHASE1_DB_KEYS,
-  PHASE2_DB_KEYS,
-  SUPABASE_DB_KEYS,
-} from './storeBackend.js';
+  getPhase1Cache,
+  replacePhase1Cache,
+  consumePhase1Dirty,
+  markPhase1Dirty,
+  markDirtyCanvasIds,
+  consumeDirtyCanvasIds,
+  markDirtyUserIds,
+  consumeDirtyUserIds,
+  markDirtySessionTokens,
+  markRemovedSessionTokens,
+  consumeDirtySessionTokens,
+  consumeRemovedSessionTokens,
+} from './phase1Cache.js';
+import { isSupabaseStore } from './storeBackend.js';
+
+function jsonEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
 
 function rowUser(u) {
   return {
@@ -413,33 +425,71 @@ export function applyPhase1Overlay(db) {
   return db;
 }
 
-/** 从 db 写回缓存（mutate 后） */
+/** 从 db 写回缓存（mutate 后）；仅标脏实际变更桶，禁止整表 flush */
 export function extractPhase1FromDb(db) {
   if (!isSupabaseStore()) return;
   const c = getPhase1Cache();
-  c.projects = structuredClone(db.projects ?? {});
-  c.folders = structuredClone(db.folders ?? {});
-  c.assets = structuredClone(db.assets ?? {});
-  c.orders = structuredClone(db.orders ?? {});
-  c.creditPrefs = structuredClone(db.creditPrefs ?? {});
-  c.teams = structuredClone(db.teams ?? {});
-  c.teamMembers = structuredClone(db.teamMembers ?? {});
-  c.teamPackages = structuredClone(db.teamPackages ?? {});
-  c.memberQuotas = structuredClone(db.memberQuotas ?? {});
-  c.teamTransactions = structuredClone(db.teamTransactions ?? []);
-  c.teamConsumption = structuredClone(db.teamConsumption ?? []);
-  c.teamInvitations = structuredClone(db.teamInvitations ?? []);
-  c.teamOrders = structuredClone(db.teamOrders ?? []);
-  c.canvasElements = structuredClone(db.canvasElements ?? {});
-  c.canvasConnections = structuredClone(db.canvasConnections ?? {});
-  markPhase1Dirty(SUPABASE_DB_KEYS);
+  const dirtyKeys = [];
+
+  const assignIfChanged = (key, nextVal) => {
+    if (jsonEqual(c[key], nextVal)) return;
+    c[key] = structuredClone(nextVal);
+    dirtyKeys.push(key);
+  };
+
+  assignIfChanged('projects', db.projects ?? {});
+  assignIfChanged('folders', db.folders ?? {});
+  assignIfChanged('assets', db.assets ?? {});
+  assignIfChanged('orders', db.orders ?? {});
+  assignIfChanged('creditPrefs', db.creditPrefs ?? {});
+  assignIfChanged('teams', db.teams ?? {});
+  assignIfChanged('teamMembers', db.teamMembers ?? {});
+  assignIfChanged('teamPackages', db.teamPackages ?? {});
+  assignIfChanged('memberQuotas', db.memberQuotas ?? {});
+  assignIfChanged('teamTransactions', db.teamTransactions ?? []);
+  assignIfChanged('teamConsumption', db.teamConsumption ?? []);
+  assignIfChanged('teamInvitations', db.teamInvitations ?? []);
+  assignIfChanged('teamOrders', db.teamOrders ?? []);
+
+  const nextEl = db.canvasElements ?? {};
+  const nextConn = db.canvasConnections ?? {};
+  const canvasIds = new Set([
+    ...Object.keys(c.canvasElements ?? {}),
+    ...Object.keys(nextEl),
+    ...Object.keys(c.canvasConnections ?? {}),
+    ...Object.keys(nextConn),
+  ]);
+  const changedCanvasIds = [];
+  for (const id of canvasIds) {
+    if (
+      !jsonEqual(c.canvasElements?.[id], nextEl[id]) ||
+      !jsonEqual(c.canvasConnections?.[id], nextConn[id])
+    ) {
+      changedCanvasIds.push(id);
+    }
+  }
+  if (changedCanvasIds.length) {
+    c.canvasElements = structuredClone(nextEl);
+    c.canvasConnections = structuredClone(nextConn);
+    dirtyKeys.push('canvasElements', 'canvasConnections');
+    markDirtyCanvasIds(changedCanvasIds);
+  }
+
+  if (dirtyKeys.length) markPhase1Dirty(dirtyKeys);
 }
 
 export function syncUsersCacheFromStore(usersMap) {
   if (!isSupabaseStore()) return;
   const c = getPhase1Cache();
-  c.users = structuredClone(usersMap ?? {});
+  const next = usersMap ?? {};
+  const changedIds = [];
+  for (const id of new Set([...Object.keys(c.users), ...Object.keys(next)])) {
+    if (!jsonEqual(c.users[id], next[id])) changedIds.push(id);
+  }
+  if (!changedIds.length) return;
+  c.users = structuredClone(next);
   markPhase1Dirty(['users']);
+  markDirtyUserIds(changedIds.filter((id) => next[id]));
 }
 
 export function readUsersFromCacheOrNull() {
@@ -451,8 +501,20 @@ export function readUsersFromCacheOrNull() {
 export function syncSessionsCacheFromStore(sessionsMap) {
   if (!isSupabaseStore()) return;
   const c = getPhase1Cache();
-  c.sessions = structuredClone(sessionsMap ?? {});
+  const next = sessionsMap ?? {};
+  const upsertTokens = [];
+  const removedTokens = [];
+  for (const token of Object.keys(next)) {
+    if (!jsonEqual(c.sessions[token], next[token])) upsertTokens.push(token);
+  }
+  for (const token of Object.keys(c.sessions)) {
+    if (!(token in next)) removedTokens.push(token);
+  }
+  if (!upsertTokens.length && !removedTokens.length) return;
+  c.sessions = structuredClone(next);
   markPhase1Dirty(['sessions']);
+  markDirtySessionTokens(upsertTokens);
+  markRemovedSessionTokens(removedTokens);
 }
 
 export function readSessionsFromCacheOrNull() {
@@ -492,19 +554,45 @@ export async function flushPhase1ToSupabase() {
   const now = new Date().toISOString();
 
   if (dirtyKeys.includes('users')) {
-    const rows = Object.values(c.users).map(dbUser);
+    let userIds = consumeDirtyUserIds();
+    const rows = (
+      userIds.length
+        ? userIds.map((id) => c.users[id]).filter(Boolean)
+        : Object.values(c.users)
+    ).map(dbUser);
     await upsertRows(sb, PHASE1_TABLES.users, rows, 'id');
     flushed.push('users');
   }
 
   if (dirtyKeys.includes('sessions')) {
-    const rows = Object.entries(c.sessions).map(([access_token, s]) => ({
-      access_token,
-      user_id: s.userId,
-      created_at: s.createdAt ?? now,
-    }));
-    await upsertRows(sb, PHASE2_TABLES.sessions, rows, 'access_token');
-    await deleteIdsNotInSet(sb, PHASE2_TABLES.sessions, 'access_token', Object.keys(c.sessions));
+    // 增量：只 upsert 变更 token、delete 显式移除；禁止 login 热路径全表 fetch+orphan delete
+    let upsertTokens = consumeDirtySessionTokens();
+    const removedTokens = consumeRemovedSessionTokens();
+    if (!upsertTokens.length && !removedTokens.length) {
+      upsertTokens = Object.keys(c.sessions);
+    }
+    if (upsertTokens.length) {
+      const rows = upsertTokens
+        .map((access_token) => {
+          const s = c.sessions[access_token];
+          if (!s) return null;
+          return {
+            access_token,
+            user_id: s.userId,
+            created_at: s.createdAt ?? now,
+          };
+        })
+        .filter(Boolean);
+      await upsertRows(sb, PHASE2_TABLES.sessions, rows, 'access_token');
+    }
+    if (removedTokens.length) {
+      const chunkSize = 200;
+      for (let i = 0; i < removedTokens.length; i += chunkSize) {
+        const chunk = removedTokens.slice(i, i + chunkSize);
+        const { error } = await sb.from(PHASE2_TABLES.sessions).delete().in('access_token', chunk);
+        if (error) throw error;
+      }
+    }
     flushed.push('sessions');
   }
 
@@ -607,36 +695,44 @@ export async function flushPhase1ToSupabase() {
   }
 
   if (dirtyKeys.includes('canvasElements') || dirtyKeys.includes('canvasConnections')) {
-    const canvasIds = collectCanvasIds(c.canvasElements, c.canvasConnections);
-    const rows = [...canvasIds].map((canvas_id) => ({
-      canvas_id,
-      elements: Array.isArray(c.canvasElements[canvas_id]) ? c.canvasElements[canvas_id] : [],
-      connections: Array.isArray(c.canvasConnections[canvas_id]) ? c.canvasConnections[canvas_id] : [],
-      updated_at: now,
-    }));
-    await upsertRows(sb, PHASE2_TABLES.canvasTopology, rows, 'canvas_id');
-    flushed.push('canvasTopology');
+    // 优先增量：仅 upsert 变更过的 canvas；无增量记录时回退全量（兼容旧标脏路径）
+    let canvasIdList = consumeDirtyCanvasIds();
+    if (!canvasIdList.length) {
+      canvasIdList = [...collectCanvasIds(c.canvasElements, c.canvasConnections)];
+    }
+    if (canvasIdList.length) {
+      const rows = canvasIdList.map((canvas_id) => ({
+        canvas_id,
+        elements: Array.isArray(c.canvasElements[canvas_id]) ? c.canvasElements[canvas_id] : [],
+        connections: Array.isArray(c.canvasConnections[canvas_id])
+          ? c.canvasConnections[canvas_id]
+          : [],
+        updated_at: now,
+      }));
+      await upsertRows(sb, PHASE2_TABLES.canvasTopology, rows, 'canvas_id');
+      flushed.push('canvasTopology');
+    }
   }
 
   return { flushed };
 }
 
-/** Express：在响应结束前刷盘 */
+/** Express：先回包再异步 flush —— 内存 cache 已是进程内 SoT，避免登录/删除被 SB RTT 卡住 */
 export function installPhase1FlushMiddleware(app) {
   app.use((req, res, next) => {
     if (!isSupabaseStore()) return next();
     const originalEnd = res.end.bind(res);
-    let flushed = false;
+    let scheduled = false;
     res.end = function phase1FlushEnd(...args) {
-      if (flushed) return originalEnd(...args);
-      flushed = true;
+      if (scheduled) return originalEnd(...args);
+      scheduled = true;
+      const result = originalEnd(...args);
       Promise.resolve()
         .then(() => flushPhase1ToSupabase())
         .catch((err) => {
           console.error('[phase1] flush failed', err?.message ?? err);
-        })
-        .finally(() => originalEnd(...args));
-      return res;
+        });
+      return result;
     };
     next();
   });

@@ -7,7 +7,7 @@ src/ - 应用源码 (4子目录: components, pages, services, store)
 server/ - 统一后端服务 (Express，对齐原站 /api 契约)
 public/ - 静态资源
 RECON/ - 逆向侦察产物（原站 bundle/CSS/截图、contracts 契约）
-scripts/ - 维护脚本（harvest、verify、拓扑 dedupe）
+scripts/ - 维护脚本（harvest、verify、拓扑 dedupe、业务域 API 耗时探针 bench-domain-apis）
 </directory>
 
 <config>

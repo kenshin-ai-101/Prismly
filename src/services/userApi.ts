@@ -1,13 +1,15 @@
 /**
  * [INPUT]: 依赖 httpClient、auth
- * [OUTPUT]: 对外提供 userApi（用户信息、积分、订阅、订单、logout）
- * [POS]: services 用户域 API，经本地 server 对齐原站 /user/*、/subscribe/*、/team/*
+ * [OUTPUT]: 对外提供 userApi（用户信息、积分卡包/流水、订阅履约、订单、logout）
+ * [POS]: services 用户域 API；积分记录走 /credit/packages|/transactions，订阅 complete 与账本同构
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import type {
   CreditConsumptionRecord,
+  CreditPackageRecord,
   CreditStatus,
+  CreditTransactionRecord,
   SubscriptionPackage,
   UserInfo,
 } from '@/types';
@@ -80,6 +82,70 @@ export const userApi = {
       `/team/credit/consumption${q}`,
     );
     return { list: res.data.data, total: res.data.total };
+  },
+
+  /** 积分卡包（SOURCE: $P /credit/packages） */
+  async listCreditPackages(opts: {
+    page?: number;
+    size?: number;
+    scope?: 'personal' | 'team' | string;
+    status?: string;
+  } = {}) {
+    const params = new URLSearchParams();
+    params.set('page', String(opts.page ?? 1));
+    params.set('size', String(opts.size ?? 8));
+    params.set('scope', opts.scope ?? 'personal');
+    const status = opts.status ?? 'available';
+    // 对齐原站：仅可用 → expired=active；其余 → status=
+    if (status === 'available') params.set('expired', 'active');
+    else if (status && status !== 'all') params.set('status', status);
+    const res = await apiRequest<{
+      list?: CreditPackageRecord[];
+      data?: CreditPackageRecord[];
+      total: number;
+      page?: number;
+      size?: number;
+    }>(`/credit/packages?${params}`);
+    const list = res.data.list ?? res.data.data ?? [];
+    return {
+      list,
+      total: res.data.total ?? list.length,
+      page: res.data.page ?? opts.page ?? 1,
+      size: res.data.size ?? opts.size ?? 8,
+    };
+  },
+
+  /** 积分流水（SOURCE: $P /credit/transactions） */
+  async listCreditTransactions(opts: {
+    search?: string;
+    page?: number;
+    size?: number;
+    scope?: 'personal' | 'team' | string;
+    inflow?: boolean | null;
+    orderDir?: 'asc' | 'desc';
+  } = {}) {
+    const params = new URLSearchParams();
+    params.set('page', String(opts.page ?? 1));
+    params.set('size', String(opts.size ?? 20));
+    params.set('scope', opts.scope ?? 'personal');
+    params.set('orderDir', opts.orderDir ?? 'desc');
+    if (opts.search?.trim()) params.set('search', opts.search.trim());
+    if (opts.inflow === true) params.set('inflow', 'true');
+    if (opts.inflow === false) params.set('inflow', 'false');
+    const res = await apiRequest<{
+      list?: CreditTransactionRecord[];
+      data?: CreditTransactionRecord[];
+      total: number;
+      page?: number;
+      size?: number;
+    }>(`/credit/transactions?${params}`);
+    const list = res.data.list ?? res.data.data ?? [];
+    return {
+      list,
+      total: res.data.total ?? list.length,
+      page: res.data.page ?? opts.page ?? 1,
+      size: res.data.size ?? opts.size ?? 20,
+    };
   },
 
   async logout() {

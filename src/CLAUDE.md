@@ -10,7 +10,7 @@ types/index.ts: CanvasProject、TemplateItem、CanvasNodeData 等核心类型
 services/httpClient.ts: fetch 基座，/api → 本地 server；仅 401/100104 清 token，导出 isAuthExpiredError
 utils/passwordHash.ts: 客户端 MD5，对齐原站 bundle Pa(iP)
 services/authApi.ts: 登录注册 API，提交 MD5 密码、接收 accessToken；微信演示码固定 demo（稳定 wx_demo）
-services/userApi.ts: 用户/订阅/积分 API，对齐 /user/*、/subscribe/*
+services/userApi.ts: 用户/订阅/积分卡包·流水 API，对齐 /user/*、/subscribe/*、/credit/packages|/transactions
 services/teamApi.ts: 团队管理/配额/流水/邀请 API，对齐 /team/*（SOURCE: st）
 services/canvasApi.ts: 画布项目/模板 API，含 getBoundFolder + import/save/apply + 回收站/返利 + 用户 templates CRUD
 services/sessionsApi.ts: Agent 会话 CRUD + records + generate/regenerate IMImage/Video
@@ -24,7 +24,7 @@ utils/templateGroupRoles.ts: 分组 inputIds/outputIds 推导
 utils/groupExecution.ts: 整组执行拓扑分层 + generate 请求组装（Yie/Wie/Gie）
 hooks/useCanvasGroupTemplate.ts: 分组 Die save/apply + flushNow 防抖落库 + 工具条定位
 hooks/useCanvasUngroup.ts: 解散分组（子节点绝对坐标 + delete group）
-hooks/useCanvasDeleteElements.ts: 节点/边删除（SOURCE iL/oL/Gu 即时 batch；group 级联子节点）
+hooks/useCanvasDeleteElements.ts: 节点/边删除（SOURCE iL/oL/Gu；乐观摘点 + 后台 batch；group 级联子节点）
 hooks/useGroupExecution.ts: 整组执行 runGroupChain（对齐 Xie）
 hooks/useGroupDownload.ts: 分组批量下载（对齐 Kne.handleDownloadGroup）
 hooks/useNodeGenerateFailed.ts: 节点失败占位「返回修改/重试」（zq）；套图重试走 reGenerateAPlus
@@ -84,7 +84,8 @@ components/workbench/OfficialQrPopover.tsx: 顶栏「官方二维码」Popover�
 components/workbench/UserMenuPopover.tsx: 头像下拉菜单（个人中心/积分/充值/团队/登出，SOURCE: MC/JF）
 components/workbench/AccountDrawer.tsx: 账户管理居中弹窗（SOURCE: W1/Th；复用 WorkbenchNavModal）
 components/workbench/ProfilePanel.tsx: 个人中心面板（SOURCE: s4）
-components/workbench/CreditHistoryPanel.tsx: 积分消耗记录面板（SOURCE: $P/bF）
+components/workbench/CreditHistoryPanel.tsx: 积分明细 $P（个人/团队 + 卡包/流水双视图）
+components/workbench/CreditPackageCard.tsx: 积分卡包卡片 FP（状态色/进度/生效到期）
 components/workbench/OrdersPanel.tsx: 我的订单面板（SOURCE: sO）
 components/workbench/TeamManageDrawer.tsx: 管理员团队管理侧栏（SOURCE: KF/Th）
 components/workbench/TeamMyDrawer.tsx: 成员「我的团队」抽屉（SOURCE: xC member）
@@ -144,8 +145,8 @@ components/canvas/MultiSourceImageUpload.tsx: 多图三源上传（SOURCE: Gs；
 components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉，接 SSE 流式 /canvas/sessions/chat/stream
 components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie；素材 _3 / 模板 xie / 历史 _j 均为 click Popover
 hooks/useCanvasBoundFolder.ts: GET /canvas/:id/folder 绑定文件夹（SOURCE: b1e Me(Bs.getBoundFolder)）
-hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input 原生 change + runCanvasMediaUpload 全链，SOURCE: sre/gZ）
-hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts、taskApi.ts、canvasImageParseApi.ts
+hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input + runCanvasMediaUpload；onAssetReady 摘「上传中」遮罩，SOURCE: sre/gZ）
+hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts（COS 后 onAssetReady→ImageParse）、taskApi.ts、canvasImageParseApi.ts
 hooks/useCanvasNodeContextMenu.ts: 节点右键交互 hook（onNodeContextMenu + 四项动作，SOURCE: rL/lL/cL/oL）
 hooks/useAssetUpload.ts: Agent 参考图 COS 上传（含本地回退）
 contexts/CanvasUploadContext.tsx: 节点层上传动作 Context，供 FlowNodes 替换/空态上传

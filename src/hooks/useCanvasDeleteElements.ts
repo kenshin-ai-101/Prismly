@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 executeCanvasBatch、canvasStore、CanvasSyncBridge、antd message、ELEMENT_STATUS_PROCESSING
+ * [INPUT]: 依赖 executeCanvasBatch、collectBatchOldStates、canvasStore、CanvasSyncBridge、antd message、ELEMENT_STATUS_PROCESSING
  * [OUTPUT]: 对外提供 useCanvasDeleteElements（onBeforeDelete + deleteNodes）
- * [POS]: 对齐原站 iL / oL / Gu — 拦截 RF 默认删除，即时 POST /canvas/batch delete；groupNode 级联子节点
+ * [POS]: 对齐原站 iL / oL / Gu — 拦截 RF 默认删除；乐观摘节点后即时 POST /canvas/batch delete；groupNode 级联子节点
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -15,6 +15,7 @@ import {
   defaultGetConnection,
   executeCanvasBatch,
 } from '@/utils/canvasBatchWithHistory';
+import { collectBatchOldStates } from '@/utils/canvasHistoryRecord';
 import type { CanvasSyncBridge } from '@/hooks/useCanvasUpload';
 
 interface UseCanvasDeleteElementsOptions {
@@ -76,41 +77,55 @@ export function useCanvasDeleteElements({ canvasId, sync }: UseCanvasDeleteEleme
         }
       }
       const edgesToDelete = [...edgeById.values()];
+      const edgeIds = new Set(edgesToDelete.map((e) => e.id));
+      const nextNodes = storeNodes.filter((n) => !nodeIds.has(n.id));
+      const nextEdges = storeEdges.filter((e) => !edgeIds.has(e.id));
+
+      const payload = {
+        canvasId,
+        ...(expanded.length
+          ? { elements: { delete: expanded.map((n) => ({ id: n.id })) } }
+          : {}),
+        ...(edgesToDelete.length
+          ? { connections: { delete: edgesToDelete.map((e) => ({ id: e.id })) } }
+          : {}),
+      };
+
+      // 先抓 oldStates，再乐观摘 UI —— batch 成功后写入 undo；失败则回滚
+      const getConnection = defaultGetConnection(canvasId, storeEdges);
+      const oldStates = collectBatchOldStates(
+        payload,
+        (id) => storeNodes.find((n) => n.id === id),
+        getConnection,
+      );
 
       sync?.cancelPendingFlush();
+      useCanvasStore.getState().setNodes(nextNodes);
+      useCanvasStore.getState().setEdges(nextEdges);
+      sync?.replaceKnownIds(
+        new Set(nextNodes.map((n) => n.id)),
+        new Set(nextEdges.map((e) => e.id)),
+      );
+      sync?.replaceSyncedSnapshot(nextNodes, nextEdges);
+      // nodes + edges 各可能触发一次 scheduleFlush
+      sync?.skipNextFlush(2);
 
       try {
-        await executeCanvasBatch(
-          {
-            canvasId,
-            ...(expanded.length
-              ? { elements: { delete: expanded.map((n) => ({ id: n.id })) } }
-              : {}),
-            ...(edgesToDelete.length
-              ? { connections: { delete: edgesToDelete.map((e) => ({ id: e.id })) } }
-              : {}),
-          },
-          {
-            getNode: (id) => useCanvasStore.getState().nodes.find((n) => n.id === id),
-            getConnection: defaultGetConnection(canvasId, storeEdges),
-          },
-        );
-
-        const edgeIds = new Set(edgesToDelete.map((e) => e.id));
-        const nextNodes = storeNodes.filter((n) => !nodeIds.has(n.id));
-        const nextEdges = storeEdges.filter((e) => !edgeIds.has(e.id));
-
-        useCanvasStore.getState().setNodes(nextNodes);
-        useCanvasStore.getState().setEdges(nextEdges);
-        sync?.replaceKnownIds(
-          new Set(nextNodes.map((n) => n.id)),
-          new Set(nextEdges.map((e) => e.id)),
-        );
-        sync?.replaceSyncedSnapshot(nextNodes, nextEdges);
-        // nodes + edges 各可能触发一次 scheduleFlush
-        sync?.skipNextFlush(2);
+        await executeCanvasBatch(payload, {
+          getNode: (id) => storeNodes.find((n) => n.id === id),
+          getConnection,
+          oldStates,
+        });
         return true;
       } catch {
+        useCanvasStore.getState().setNodes(storeNodes);
+        useCanvasStore.getState().setEdges(storeEdges);
+        sync?.replaceKnownIds(
+          new Set(storeNodes.map((n) => n.id)),
+          new Set(storeEdges.map((e) => e.id)),
+        );
+        sync?.replaceSyncedSnapshot(storeNodes, storeEdges);
+        sync?.skipNextFlush(2);
         message.error('删除失败');
         return false;
       }
@@ -137,7 +152,8 @@ export function useCanvasDeleteElements({ canvasId, sync }: UseCanvasDeleteEleme
       }
 
       if (rfNodes.length > 0 || rfEdges.length > 0) {
-        await commitDelete(rfNodes, rfEdges);
+        // 不 await：乐观 UI 已同步摘点；batch 失败由 commitDelete 回滚 + toast
+        void commitDelete(rfNodes, rfEdges);
       }
       return false;
     },

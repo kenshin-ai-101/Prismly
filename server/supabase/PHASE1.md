@@ -83,5 +83,7 @@ npm run dev
 ## 读写路径
 
 - 业务代码仍走 `mutateDb` / `mutateUsers`（契约不变）
-- `dual`/`supabase`：`phase1Cache` 水合 → 请求内同步 mutate → `res.end` 前 `flushPhase1ToSupabase`
+- `dual`/`supabase`：`phase1Cache` 水合 → 请求内同步 mutate → `res.end` **后**异步 `flushPhase1ToSupabase`（增量脏键；登录只 upsert 新 session）
+- 后台 / boot（无 `res.end`）：`mutateDbAndFlush`（`gptImageTaskRunner`、启动拓扑卫生）
+- `STORE_BACKEND=supabase`：`db.json` **删除** Phase1/Phase2 键（非写空壳）；仅留 Phase3（tasks/模板等）
 - 拓扑 / sessions 在 `STORE_BACKEND=supabase` 时亦落 Supabase（Phase 2）；`tasks` 等待 Phase 3

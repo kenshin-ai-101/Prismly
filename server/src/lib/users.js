@@ -65,15 +65,15 @@ export function ensureUserFolder(userId) {
 }
 
 export function seedUserProjects(userId) {
+  const existing = getDb().projects[userId];
+  if (existing?.length) return;
   mutateDb((db) => {
-    if (!db.projects[userId]?.length) {
-      const seed = loadProjectSeed().map((p) => ({
-        ...p,
-        userId,
-        id: p.id.startsWith('seed-') ? p.id : `seed-${p.id}`,
-      }));
-      db.projects[userId] = seed;
-    }
+    const seed = loadProjectSeed().map((p) => ({
+      ...p,
+      userId,
+      id: p.id.startsWith('seed-') ? p.id : `seed-${p.id}`,
+    }));
+    db.projects[userId] = seed;
   });
 }
 

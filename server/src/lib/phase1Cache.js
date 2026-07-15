@@ -1,7 +1,10 @@
 /**
  * [INPUT]: 无外部依赖（纯内存）
- * [OUTPUT]: 对外提供 getPhase1Cache、replacePhase1Cache、markPhase1Dirty、consumePhase1Dirty、peekPhase1Dirty
- * [POS]: Supabase 写穿缓存——Phase1/Phase2 桶 + sessions；hydrate 清 dirty，请求末尾 flush
+ * [OUTPUT]: 对外提供 getPhase1Cache、replacePhase1Cache、markPhase1Dirty、consumePhase1Dirty、
+ *           peekPhase1Dirty、markDirtyCanvasIds、consumeDirtyCanvasIds、
+ *           markDirtyUserIds、consumeDirtyUserIds、
+ *           markDirtySessionTokens、markRemovedSessionTokens、consumeDirtySessionTokens、consumeRemovedSessionTokens
+ * [POS]: Supabase 写穿缓存；hydrate 清 dirty；请求末尾按脏键/脏 id 增量 flush
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -46,6 +49,18 @@ const dirty = {
   canvasConnections: false,
 };
 
+const dirtyCanvasIds = new Set();
+const dirtyUserIds = new Set();
+const dirtySessionTokens = new Set();
+const removedSessionTokens = new Set();
+
+function clearIncrementalDirt() {
+  dirtyCanvasIds.clear();
+  dirtyUserIds.clear();
+  dirtySessionTokens.clear();
+  removedSessionTokens.clear();
+}
+
 export function getPhase1Cache() {
   return cache;
 }
@@ -69,14 +84,62 @@ export function replacePhase1Cache(next) {
   cache.canvasElements = next.canvasElements ?? {};
   cache.canvasConnections = next.canvasConnections ?? {};
   cache.hydrated = true;
-  // 水合后清脏：避免启动拓扑卫生把“刚灌入的 SB 视图”立刻整表 flush
   for (const key of Object.keys(dirty)) dirty[key] = false;
+  clearIncrementalDirt();
 }
 
 export function markPhase1Dirty(keys) {
   for (const key of keys) {
     if (key in dirty) dirty[key] = true;
   }
+}
+
+export function markDirtyCanvasIds(ids) {
+  for (const id of ids) {
+    if (id != null && id !== '') dirtyCanvasIds.add(String(id));
+  }
+}
+
+export function consumeDirtyCanvasIds() {
+  const ids = [...dirtyCanvasIds];
+  dirtyCanvasIds.clear();
+  return ids;
+}
+
+export function markDirtyUserIds(ids) {
+  for (const id of ids) {
+    if (id != null && id !== '') dirtyUserIds.add(String(id));
+  }
+}
+
+export function consumeDirtyUserIds() {
+  const ids = [...dirtyUserIds];
+  dirtyUserIds.clear();
+  return ids;
+}
+
+export function markDirtySessionTokens(tokens) {
+  for (const t of tokens) {
+    if (t) dirtySessionTokens.add(String(t));
+  }
+}
+
+export function markRemovedSessionTokens(tokens) {
+  for (const t of tokens) {
+    if (t) removedSessionTokens.add(String(t));
+  }
+}
+
+export function consumeDirtySessionTokens() {
+  const tokens = [...dirtySessionTokens];
+  dirtySessionTokens.clear();
+  return tokens;
+}
+
+export function consumeRemovedSessionTokens() {
+  const tokens = [...removedSessionTokens];
+  removedSessionTokens.clear();
+  return tokens;
 }
 
 export function consumePhase1Dirty() {

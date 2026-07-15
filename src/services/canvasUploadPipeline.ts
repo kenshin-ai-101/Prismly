@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 assetsUploadApi、canvasPersistApi、canvasImageParseApi、taskApi、flowPersistence、elementTasks
- * [OUTPUT]: 对外提供 runCanvasMediaUpload（prepare→complete→batch→parse→task/batch→status+tasks 写回）
- * [POS]: canvas 素材上传编排，对齐原站 sre/gZ/E2/Xt/M2 调用顺序
+ * [OUTPUT]: 对外提供 runCanvasMediaUpload（prepare→complete→batch→onAssetReady→parse→task/batch→status+tasks 写回）
+ * [POS]: canvas 素材上传编排，对齐原站 sre/gZ/E2/Xt/M2；onAssetReady 在 COS complete 后立即回调，上传 UI 不阻塞 ImageParse
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -39,6 +39,12 @@ export interface RunCanvasMediaUploadParams {
   onProgress?: (percent: number) => void;
   signal?: AbortSignal;
   onServerElementId?: (tempId: string, serverId: string) => void;
+  /** COS complete 成功后立刻回调，勿等 ImageParse 轮询；供 UI 清除「上传中」 */
+  onAssetReady?: (info: {
+    serverElementId: string;
+    asset: UploadedAsset;
+    statusPatch: Partial<CanvasNodeData>;
+  }) => void;
 }
 
 function elementWithTaskState(
@@ -66,8 +72,18 @@ function elementWithTaskState(
 export async function runCanvasMediaUpload(
   params: RunCanvasMediaUploadParams,
 ): Promise<CanvasUploadPipelineResult> {
-  const { canvasId, file, folderId, kind, tag, node, onProgress, signal, onServerElementId } =
-    params;
+  const {
+    canvasId,
+    file,
+    folderId,
+    kind,
+    tag,
+    node,
+    onProgress,
+    signal,
+    onServerElementId,
+    onAssetReady,
+  } = params;
   const tempNodeId = node.id;
 
   // 1) 乐观节点落库 — POST /canvas/batch create
@@ -90,6 +106,8 @@ export async function runCanvasMediaUpload(
     signal,
     onProgress,
   });
+  // proxy 直传/小文件时常无中间 progress 事件，complete 后强制 100%
+  onProgress?.(100);
 
   // 3) 更新 element URL — POST /canvas/batch update
   const statusPatch = nodeStatusPatchAfterUpload(node);
@@ -118,6 +136,9 @@ export async function runCanvasMediaUpload(
       update: [{ ...updated, id: serverElementId, status: 0 }],
     },
   });
+
+  // 文件已入库：先通知 UI 摘掉「上传中」，ImageParse 在后台继续
+  onAssetReady?.({ serverElementId, asset, statusPatch });
 
   // 4) 图片解析 + 任务轮询 — parse → batch(Processing+tasks) → task/batch → batch(Success+tasks)
   let taskIds: string[] = [];

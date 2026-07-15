@@ -48,8 +48,9 @@ cd server && npm run phase2:verify
 
 与 Phase 1 共用 `STORE_BACKEND=dual|supabase`。`supabase` 主存时：
 
-- `db.json` 剥离 Phase1 + Phase2 桶
+- `db.json` **删除** Phase1 + Phase2 键（非写 `{}`/`[]` 空壳）；仅留 Phase3
 - `sessions.json` 默认不写；可选 `PHASE2_MIRROR_SESSIONS_JSON=1` 保留镜像
+- 无 HTTP 响应的 mutate（boot 拓扑卫生、GPT 异步任务）走 `mutateDbAndFlush`
 
 ## 刷盘策略摘要
 
@@ -57,3 +58,4 @@ cd server && npm run phase2:verify
 - **teams / members / packages / quotas**：jsonb upsert
 - **流水表**：数组非空时 upsert + 删孤儿 id；空数组不 wipe
 - **拓扑**：合并 `canvasElements`/`canvasConnections` 的 canvas_id 集合，每 id 一行 upsert（可空数组）
+- **HTTP**：`res.end` 前 flush；**后台**：`mutateDbAndFlush`

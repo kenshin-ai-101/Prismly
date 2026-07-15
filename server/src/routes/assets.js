@@ -26,6 +26,7 @@ import {
   batchDeleteFolders,
   batchMoveAssets,
   batchShareAssetsToTeam,
+  collectAssetFromUrl,
   collectAssetToLibrary,
   createFolder,
   getAssetsOverview,
@@ -419,45 +420,28 @@ assetsRouter.post(
   authRequired,
   asyncHandler(async (req, res) => {
     const { ossUrl, tag, targetFolderId, fileName } = req.body ?? {};
-    if (!ossUrl) return res.json(fail('缺少 ossUrl', 400));
-    if (!tag) return res.json(fail('缺少 tag', 400));
     const folderId = targetFolderId ?? req.user.defaultFolderId;
-    if (!folderId) return res.json(fail('文件夹 ID 不存在', 400));
-
-    const assetId = `asset-${uuidv4().slice(0, 8)}`;
-    const resolvedName = (fileName ?? '画布素材').trim() || '画布素材';
-    const extMatch = String(ossUrl).match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
-    const fileExt = extMatch?.[1]?.toLowerCase() ?? 'png';
-    const isVideo = ['mp4', 'mov', 'webm'].includes(fileExt);
-
-    const asset = {
-      id: assetId,
-      userId: req.user.id,
-      folderId,
-      fileName: resolvedName.includes('.') ? resolvedName : `${resolvedName}.${fileExt}`,
-      ossURL: ossUrl,
-      fileSize: 0,
-      fileExt,
-      mimeType: isVideo ? 'video/mp4' : `image/${fileExt === 'jpg' ? 'jpeg' : fileExt}`,
-      tag,
-      type: isVideo ? 'video' : 'image',
-      isTeamShared: false,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    mutateDb((db) => {
-      if (!db.assets[req.user.id]) db.assets[req.user.id] = [];
-      const exists = db.assets[req.user.id].some((item) => item.ossURL === ossUrl);
-      if (!exists) db.assets[req.user.id].unshift(asset);
-    });
-
-    res.json(
-      ok({
-        id: assetId,
-        fileName: asset.fileName,
-        ossURL: asset.ossURL,
-      }),
-    );
+    try {
+      const asset = mutateDb((db) =>
+        collectAssetFromUrl(db, req.user.id, {
+          ossUrl,
+          tag,
+          targetFolderId: folderId,
+          fileName,
+        }),
+      );
+      res.json(
+        ok({
+          id: asset.id,
+          fileName: asset.fileName,
+          ossURL: asset.ossURL,
+        }),
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '添加失败';
+      const code =
+        msg.includes('缺少') || msg.includes('无效') ? 400 : 500;
+      res.json(fail(msg, code));
+    }
   }),
 );

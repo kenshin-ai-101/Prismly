@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db.assets/folders/teamAssetShares/projects、resolveMediaUrl、uuid、users.ensureUserProject
- * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect、ensureCanvasBoundFolder、indexGeneratedImageToCanvasHistory
- * [POS]: server 素材域 store；生成成功图入画布历史 folder；ensureCanvasBoundFolder 先物化项目
+ * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect（含 collectAssetFromUrl）、ensureCanvasBoundFolder、indexGeneratedImageToCanvasHistory
+ * [POS]: server 素材域 store；生成成功图入画布历史 folder；ensureCanvasBoundFolder 先物化项目；collect-from-url 与 collect-to-library 同语义（库副本独立，不按全局 ossURL 去重）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -329,6 +329,63 @@ export function collectAssetToLibrary(db, userId, assetId, { targetFolderId, tag
     fileName: source.fileName,
   });
   ensureUserAssets(db, userId).unshift(asset);
+  return toAssetRecord(asset);
+}
+
+/**
+ * POST /assets/collect-from-url
+ * 库 ≠ 历史：全局 ossURL 去重会吞掉入库；仅对「同目标 folder + 同 URL」幂等更新 tag。
+ */
+export function collectAssetFromUrl(
+  db,
+  userId,
+  { ossUrl, tag, targetFolderId, fileName } = {},
+) {
+  const url = String(ossUrl ?? '').trim();
+  const resolvedTag = String(tag ?? '').trim();
+  const folderId = String(targetFolderId ?? '').trim();
+  if (!url) throw new Error('缺少 ossUrl');
+  if (!resolvedTag) throw new Error('缺少 tag');
+  if (!folderId || !db.folders[folderId] || db.folders[folderId].userId !== userId) {
+    throw new Error('目标文件夹无效');
+  }
+
+  const list = ensureUserAssets(db, userId);
+  const existing = list.find(
+    (item) => item.folderId === folderId && resolveMediaUrl(item.ossURL) === resolveMediaUrl(url),
+  );
+  if (existing) {
+    existing.tag = resolvedTag;
+    if (fileName) {
+      const name = String(fileName).trim();
+      if (name) {
+        existing.fileName = name.includes('.') ? name : `${name}.${existing.fileExt ?? 'png'}`;
+      }
+    }
+    existing.updatedAt = new Date().toISOString();
+    return toAssetRecord(existing);
+  }
+
+  const resolvedName = (String(fileName ?? '').trim() || '画布素材');
+  const extMatch = url.match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
+  const fileExt = extMatch?.[1]?.toLowerCase() ?? 'png';
+  const isVideo = ['mp4', 'mov', 'webm'].includes(fileExt);
+  const asset = {
+    id: `asset-${uuidv4().slice(0, 8)}`,
+    userId,
+    folderId,
+    fileName: resolvedName.includes('.') ? resolvedName : `${resolvedName}.${fileExt}`,
+    ossURL: url,
+    fileSize: 0,
+    fileExt,
+    mimeType: isVideo ? 'video/mp4' : `image/${fileExt === 'jpg' ? 'jpeg' : fileExt}`,
+    tag: resolvedTag,
+    type: isVideo ? 'video' : 'image',
+    isTeamShared: false,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  list.unshift(asset);
   return toAssetRecord(asset);
 }
 

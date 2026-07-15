@@ -1,0 +1,528 @@
+{
+  "meta": {
+    "source": "scripts/.bench-domain-apis-last.json",
+    "base": "http://127.0.0.1:3001/api",
+    "startedAt": "2026-07-15T14:12:07.679Z",
+    "totalCalls": 71,
+    "note": "读=GET；写=POST/PUT/PATCH/DELETE。write_app 排除直传 COS URL。"
+  },
+  "overall": {
+    "read": {
+      "n": 31,
+      "avg": 19.1,
+      "p50": 13.0,
+      "p90": 32.4,
+      "p95": 42.5,
+      "min": 1.4,
+      "max": 60.6,
+      "sum": 592.0
+    },
+    "write_all_ok": {
+      "n": 39,
+      "avg": 25.6,
+      "p50": 13.9,
+      "p90": 41.8,
+      "p95": 69.7,
+      "min": 1.1,
+      "max": 224.6,
+      "sum": 997.2
+    },
+    "write_app_ok": {
+      "n": 38,
+      "avg": 20.3,
+      "p50": 13.8,
+      "p90": 34.6,
+      "p95": 67.2,
+      "min": 1.1,
+      "max": 69.9,
+      "sum": 772.6
+    },
+    "write_app_all_incl_fail": {
+      "n": 39,
+      "avg": 24.4,
+      "p50": 13.9,
+      "p90": 41.8,
+      "p95": 69.7,
+      "min": 1.1,
+      "max": 180.8,
+      "sum": 953.4
+    },
+    "fail_write": [
+      {
+        "name": "上传complete",
+        "ms": 180.8,
+        "path": "/assets/upload/complete",
+        "msg": "素材上传不完整，请改用 COS_UPLOAD_MODE=proxy 后重新上传"
+      }
+    ],
+    "ratios": {
+      "avg_write_app_over_read": 1.06,
+      "p50_write_app_over_read": 1.06,
+      "p90_write_app_over_read": 1.07
+    }
+  },
+  "byDomain": [
+    {
+      "domain": "团队",
+      "read_n": 10,
+      "read_ok": 10,
+      "write_n": 7,
+      "write_ok": 7,
+      "read_avg": 25.2,
+      "read_p50": 28.2,
+      "read_p90": 31.3,
+      "read_max": 37.4,
+      "write_app_avg": 27.2,
+      "write_app_p50": 26.6,
+      "write_app_p90": 32.9,
+      "write_app_max": 35.5
+    },
+    {
+      "domain": "文件夹",
+      "read_n": 3,
+      "read_ok": 3,
+      "write_n": 3,
+      "write_ok": 3,
+      "read_avg": 11.0,
+      "read_p50": 10.9,
+      "read_p90": 11.3,
+      "read_max": 11.4,
+      "write_app_avg": 11.2,
+      "write_app_p50": 11.2,
+      "write_app_p90": 11.5,
+      "write_app_max": 11.6
+    },
+    {
+      "domain": "用户",
+      "read_n": 2,
+      "read_ok": 2,
+      "write_n": 2,
+      "write_ok": 2,
+      "read_avg": 7.2,
+      "read_p50": 7.2,
+      "read_p90": 10.3,
+      "read_max": 11.1,
+      "write_app_avg": 3.7,
+      "write_app_p50": 3.7,
+      "write_app_p90": 4.2,
+      "write_app_max": 4.3
+    },
+    {
+      "domain": "登录会话",
+      "read_n": 0,
+      "read_ok": 0,
+      "write_n": 9,
+      "write_ok": 9,
+      "read_avg": null,
+      "read_p50": null,
+      "read_p90": null,
+      "read_max": null,
+      "write_app_avg": 32.2,
+      "write_app_p50": 28.8,
+      "write_app_p90": 69.7,
+      "write_app_max": 69.9
+    },
+    {
+      "domain": "积分",
+      "read_n": 5,
+      "read_ok": 5,
+      "write_n": 2,
+      "write_ok": 2,
+      "read_avg": 33.6,
+      "read_p50": 32.4,
+      "read_p90": 55.4,
+      "read_max": 60.6,
+      "write_app_avg": 28.6,
+      "write_app_p50": 28.6,
+      "write_app_p90": 30.0,
+      "write_app_max": 30.4
+    },
+    {
+      "domain": "素材",
+      "read_n": 3,
+      "read_ok": 3,
+      "write_n": 11,
+      "write_ok": 10,
+      "read_avg": 11.5,
+      "read_p50": 10.8,
+      "read_p90": 12.6,
+      "read_max": 13,
+      "write_app_avg": 13.5,
+      "write_app_p50": 13.4,
+      "write_app_p90": 14.4,
+      "write_app_max": 15.1
+    },
+    {
+      "domain": "订单",
+      "read_n": 4,
+      "read_ok": 4,
+      "write_n": 2,
+      "write_ok": 2,
+      "read_avg": 12.9,
+      "read_p50": 12.4,
+      "read_p90": 22.5,
+      "read_max": 23.4,
+      "write_app_avg": 11.8,
+      "write_app_p50": 11.8,
+      "write_app_p90": 20.3,
+      "write_app_max": 22.4
+    },
+    {
+      "domain": "项目",
+      "read_n": 4,
+      "read_ok": 4,
+      "write_n": 4,
+      "write_ok": 4,
+      "read_avg": 9.7,
+      "read_p50": 11.3,
+      "read_p90": 11.8,
+      "read_max": 11.9,
+      "write_app_avg": 12.3,
+      "write_app_p50": 12.3,
+      "write_app_p90": 13.5,
+      "write_app_max": 13.6
+    }
+  ],
+  "readKinds": [
+    {
+      "kind": "credit_read",
+      "n": 5,
+      "avg": 33.6,
+      "p50": 32.4,
+      "p90": 55.4,
+      "p95": 58.0,
+      "min": 10.3,
+      "max": 60.6,
+      "sum": 167.9
+    },
+    {
+      "kind": "team_read",
+      "n": 11,
+      "avg": 24.1,
+      "p50": 28.0,
+      "p90": 30.6,
+      "p95": 34.0,
+      "min": 1.4,
+      "max": 37.4,
+      "sum": 264.8
+    },
+    {
+      "kind": "order_read",
+      "n": 4,
+      "avg": 12.9,
+      "p50": 12.4,
+      "p90": 22.5,
+      "p95": 23.0,
+      "min": 3.6,
+      "max": 23.4,
+      "sum": 51.8
+    },
+    {
+      "kind": "asset_folder_read",
+      "n": 5,
+      "avg": 10.9,
+      "p50": 10.8,
+      "p90": 11.2,
+      "p95": 11.3,
+      "min": 10.6,
+      "max": 11.4,
+      "sum": 54.4
+    },
+    {
+      "kind": "project_read",
+      "n": 4,
+      "avg": 9.7,
+      "p50": 11.3,
+      "p90": 11.8,
+      "p95": 11.8,
+      "min": 4.3,
+      "max": 11.9,
+      "sum": 38.8
+    },
+    {
+      "kind": "user_read",
+      "n": 2,
+      "avg": 7.2,
+      "p50": 7.2,
+      "p90": 10.3,
+      "p95": 10.7,
+      "min": 3.2,
+      "max": 11.1,
+      "sum": 14.3
+    }
+  ],
+  "writeKinds": [
+    {
+      "kind": "auth_session",
+      "n": 9,
+      "avg": 32.2,
+      "p50": 28.8,
+      "p90": 69.7,
+      "p95": 69.8,
+      "min": 1.1,
+      "max": 69.9,
+      "sum": 289.8
+    },
+    {
+      "kind": "asset_folder_mutate",
+      "n": 13,
+      "avg": 29.2,
+      "p50": 13.4,
+      "p90": 14.9,
+      "p95": 98.9,
+      "min": 10.8,
+      "max": 224.6,
+      "sum": 379.9
+    },
+    {
+      "kind": "credit_mutate",
+      "n": 2,
+      "avg": 28.6,
+      "p50": 28.6,
+      "p90": 30.0,
+      "p95": 30.2,
+      "min": 26.8,
+      "max": 30.4,
+      "sum": 57.2
+    },
+    {
+      "kind": "order_mutate",
+      "n": 4,
+      "avg": 22.6,
+      "p50": 26.8,
+      "p90": 34.2,
+      "p95": 34.8,
+      "min": 1.3,
+      "max": 35.5,
+      "sum": 90.3
+    },
+    {
+      "kind": "team_user_mutate",
+      "n": 7,
+      "avg": 18.7,
+      "p50": 23.8,
+      "p90": 26.8,
+      "p95": 27.0,
+      "min": 3.1,
+      "max": 27.1,
+      "sum": 130.9
+    },
+    {
+      "kind": "project_mutate",
+      "n": 4,
+      "avg": 12.3,
+      "p50": 12.3,
+      "p90": 13.5,
+      "p95": 13.6,
+      "min": 10.9,
+      "max": 13.6,
+      "sum": 49.1
+    }
+  ],
+  "slowReads": [
+    {
+      "ms": 60.6,
+      "name": "积分偏好状态",
+      "method": "GET",
+      "path": "/team/my/credit-status",
+      "domain": "积分"
+    },
+    {
+      "ms": 47.7,
+      "name": "团队消耗记录",
+      "method": "GET",
+      "path": "/team/credit/consumption?page=1&page_size=20",
+      "domain": "积分"
+    },
+    {
+      "ms": 37.4,
+      "name": "待处理账号邀请",
+      "method": "GET",
+      "path": "/team/my/pending-invite",
+      "domain": "团队"
+    },
+    {
+      "ms": 32.4,
+      "name": "团队积分流水",
+      "method": "GET",
+      "path": "/team/credit/transactions?record_type=all&page=1&page_size=20",
+      "domain": "积分"
+    },
+    {
+      "ms": 30.6,
+      "name": "我的团队",
+      "method": "GET",
+      "path": "/team/my",
+      "domain": "团队"
+    },
+    {
+      "ms": 28.9,
+      "name": "团队总览",
+      "method": "GET",
+      "path": "/team/overview",
+      "domain": "团队"
+    },
+    {
+      "ms": 28.6,
+      "name": "成员列表",
+      "method": "GET",
+      "path": "/team/members?page=1&page_size=20",
+      "domain": "团队"
+    },
+    {
+      "ms": 28.5,
+      "name": "成员列表(含入队)",
+      "method": "GET",
+      "path": "/team/members?page=1&page_size=20",
+      "domain": "团队"
+    },
+    {
+      "ms": 28,
+      "name": "团队设置",
+      "method": "GET",
+      "path": "/team/settings",
+      "domain": "团队"
+    },
+    {
+      "ms": 27.7,
+      "name": "邀请列表",
+      "method": "GET",
+      "path": "/team/invitations",
+      "domain": "团队"
+    }
+  ],
+  "slowWrites": [
+    {
+      "ms": 224.6,
+      "name": "local-upload代传",
+      "method": "POST",
+      "path": "https://martskill-1307094887.cos.ap-shanghai.myqcloud.com",
+      "domain": "素材",
+      "ok": true
+    },
+    {
+      "ms": 180.8,
+      "name": "上传complete",
+      "method": "POST",
+      "path": "/assets/upload/complete",
+      "domain": "素材",
+      "ok": false
+    },
+    {
+      "ms": 69.9,
+      "name": "微信登录(旁路账号)",
+      "method": "POST",
+      "path": "/user/wechat/login",
+      "domain": "登录会话",
+      "ok": true
+    },
+    {
+      "ms": 69.7,
+      "name": "验证码登录",
+      "method": "POST",
+      "path": "/user/code/login",
+      "domain": "登录会话",
+      "ok": true
+    },
+    {
+      "ms": 66.8,
+      "name": "账号密码登录",
+      "method": "POST",
+      "path": "/user/login",
+      "domain": "登录会话",
+      "ok": true
+    },
+    {
+      "ms": 35.5,
+      "name": "团队续费下单",
+      "method": "POST",
+      "path": "/team/subscribe/order/renew",
+      "domain": "团队",
+      "ok": true
+    },
+    {
+      "ms": 34.2,
+      "name": "发送验证码",
+      "method": "POST",
+      "path": "/code",
+      "domain": "登录会话",
+      "ok": true
+    },
+    {
+      "ms": 31.1,
+      "name": "团队开通下单",
+      "method": "POST",
+      "path": "/team/subscribe/order/place",
+      "domain": "团队",
+      "ok": true
+    },
+    {
+      "ms": 30.4,
+      "name": "设置积分偏好",
+      "method": "PUT",
+      "path": "/team/my/preference",
+      "domain": "积分",
+      "ok": true
+    },
+    {
+      "ms": 28.8,
+      "name": "成员账号登录",
+      "method": "POST",
+      "path": "/user/code/login",
+      "domain": "登录会话",
+      "ok": true
+    }
+  ],
+  "readBands": [
+    {
+      "label": "0-10",
+      "count": 5
+    },
+    {
+      "label": "10-20",
+      "count": 13
+    },
+    {
+      "label": "20-40",
+      "count": 11
+    },
+    {
+      "label": "40-80",
+      "count": 2
+    },
+    {
+      "label": "80-200",
+      "count": 0
+    },
+    {
+      "label": "200+",
+      "count": 0
+    }
+  ],
+  "writeBands": [
+    {
+      "label": "0-10",
+      "count": 7
+    },
+    {
+      "label": "10-20",
+      "count": 16
+    },
+    {
+      "label": "20-40",
+      "count": 12
+    },
+    {
+      "label": "40-80",
+      "count": 3
+    },
+    {
+      "label": "80-200",
+      "count": 0
+    },
+    {
+      "label": "200+",
+      "count": 0
+    }
+  ]
+}

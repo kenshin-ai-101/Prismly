@@ -1,15 +1,16 @@
 /**
- * [INPUT]: 依赖 fs、path、storeBackend、phase1Sync.applyPhase1Overlay/extractPhase1FromDb
- * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb、DB_PATH、EMPTY_DB 形状
- * [POS]: server 业务 JSON 持久化；Phase1/Phase2 桶在 supabase/dual 模式下与写穿缓存叠加
+ * [INPUT]: 依赖 fs、path、storeBackend、phase1Sync.applyPhase1Overlay/extractPhase1FromDb/flushPhase1ToSupabase
+ * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb、mutateDbAndFlush、DB_PATH、EMPTY_DB 形状
+ * [POS]: server 业务 JSON 持久化；supabase 主存时 Phase1/Phase2 键从磁盘删除（非空壳），
+ *        后台路径用 mutateDbAndFlush 强制写穿；creditPackages/creditTransactions 为 Phase3 本地账本
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { isSupabasePrimary, isSupabaseStore, PHASE1_DB_KEYS, PHASE2_DB_KEYS } from './storeBackend.js';
-import { applyPhase1Overlay, extractPhase1FromDb } from './phase1Sync.js';
+import { isSupabasePrimary, isSupabaseStore, SUPABASE_DB_KEYS } from './storeBackend.js';
+import { applyPhase1Overlay, extractPhase1FromDb, flushPhase1ToSupabase } from './phase1Sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DB_PATH = path.join(__dirname, '../../data/db.json');
@@ -20,6 +21,10 @@ const EMPTY_DB = {
   folders: {},
   orders: {},
   creditPrefs: {},
+  /** 个人积分包（订阅赠送等；Phase3 本地） */
+  creditPackages: {},
+  /** 个人积分流水（入账正数 / 出账负数；Phase3 本地） */
+  creditTransactions: [],
   pendingUploads: {},
   teamAssets: [],
   /** 团队素材共享快照 */
@@ -66,30 +71,15 @@ function stripLegacyUserFields(db) {
   return db;
 }
 
-/** supabase 主存时本地文件只留非 Supabase 桶（tasks/模板等） */
-function stripPhase1ForDisk(db) {
+/**
+ * supabase 主存：磁盘只留 Phase3 本地桶；Phase1/Phase2 键整键删除（非写空壳）。
+ * dual：仍全量镜像落盘。
+ */
+function stripSupabaseBucketsForDisk(db) {
   const out = stripLegacyUserFields(structuredClone(db));
   if (!isSupabasePrimary()) return out;
-  for (const key of PHASE1_DB_KEYS) {
-    if (key === 'projects') out.projects = {};
-    else if (key === 'assets') out.assets = {};
-    else if (key === 'folders') out.folders = {};
-    else if (key === 'orders') out.orders = {};
-    else if (key === 'creditPrefs') out.creditPrefs = {};
-  }
-  for (const key of PHASE2_DB_KEYS) {
-    if (key === 'teams' || key === 'teamMembers' || key === 'teamPackages' || key === 'memberQuotas') {
-      out[key] = {};
-    } else if (
-      key === 'teamTransactions' ||
-      key === 'teamConsumption' ||
-      key === 'teamInvitations' ||
-      key === 'teamOrders'
-    ) {
-      out[key] = [];
-    } else if (key === 'canvasElements' || key === 'canvasConnections') {
-      out[key] = {};
-    }
+  for (const key of SUPABASE_DB_KEYS) {
+    delete out[key];
   }
   return out;
 }
@@ -99,7 +89,7 @@ export function getDb() {
   let db;
   if (!fs.existsSync(DB_PATH)) {
     db = structuredClone(EMPTY_DB);
-    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
+    fs.writeFileSync(DB_PATH, JSON.stringify(stripSupabaseBucketsForDisk(db), null, 2));
   } else {
     try {
       const raw = fs.readFileSync(DB_PATH, 'utf8');
@@ -118,12 +108,21 @@ export function getDb() {
 export function saveDb(db) {
   ensureDir();
   if (isSupabaseStore()) extractPhase1FromDb(db);
-  fs.writeFileSync(DB_PATH, JSON.stringify(stripPhase1ForDisk(db), null, 2));
+  fs.writeFileSync(DB_PATH, JSON.stringify(stripSupabaseBucketsForDisk(db), null, 2));
 }
 
 export function mutateDb(mutator) {
   const db = getDb();
   const result = mutator(db);
   saveDb(db);
+  return result;
+}
+
+/** 后台 / boot 等无 res.end flush 的路径：mutate 后立即刷脏桶到 Supabase */
+export async function mutateDbAndFlush(mutator) {
+  const result = mutateDb(mutator);
+  if (isSupabaseStore()) {
+    await flushPhase1ToSupabase();
+  }
   return result;
 }

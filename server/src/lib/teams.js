@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 db、userStore、users、uuid
- * [OUTPUT]: 对外提供团队种子、成员/配额/流水/扣费/邀请、getTeamSettings/updateTeamSettings 等业务逻辑（SOURCE: st API 客户端）
- * [POS]: server 团队域核心，支撑 /team/* 路由与创作积分扣减；依赖 teamStatus 做过期门禁
+ * [INPUT]: 依赖 db、userStore、users、uuid、creditLedger
+ * [OUTPUT]: 对外提供团队种子、成员/配额/流水/扣费/邀请、listMyTeamCreditPackageSources/listMyTeamCreditTransactions、settings 等
+ * [POS]: server 团队域核心；个人扣费同步 creditLedger；team scope 积分卡包/流水映射供 $P 复用
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,6 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { getDb, mutateDb } from './db.js';
 import { getUserById, findUserByAccount, mutateUsers } from './userStore.js';
 import { getUserCreditPref } from './users.js';
+import { consumePersonalCredits } from './creditLedger.js';
 import {
   assertTeamActive,
   buildTeamSubscribeView,
@@ -328,6 +329,67 @@ export function getMyTeam(teamId, userId) {
     my_packages: myPackages,
     remaining_credit: me?.remaining_credit ?? 0,
     subscribe: buildTeamSubscribeView(team, packages),
+  };
+}
+
+/** 当前用户团队分配包 → /credit/packages?scope=team 卡片列表原料 */
+export function listMyTeamCreditPackageSources(userId, teamId) {
+  ensureTeamSeed();
+  if (!teamId) return [];
+  const mine = getMyTeam(teamId, userId).my_packages ?? [];
+  return mine.map((pkg) => ({
+    id: `tm-${pkg.package_id}`,
+    package_id: pkg.package_id,
+    scope: 'team',
+    credit_scope: 'team',
+    credit_scope_name: pkg.credit_scope_name ?? '团队分配',
+    package_name: pkg.package_name,
+    purchase_name: pkg.package_name,
+    source_text: pkg.package_name,
+    total_credit: pkg.member_available_quota ?? 0,
+    remaining_credit: pkg.member_available_quota ?? 0,
+    purchased_at: pkg.purchased_at,
+    effective_end_at: pkg.effective_end_at,
+  }));
+}
+
+/** 当前用户团队消耗 → /credit/transactions?scope=team 流水同构 */
+export function listMyTeamCreditTransactions(userId, teamId, { page = 1, size = 20, inflow = null } = {}) {
+  ensureTeamSeed();
+  if (!teamId) return { list: [], total: 0, page: 1, size };
+  const db = getDb();
+  const member = (db.teamMembers[teamId] ?? []).find((m) => m.user_id === userId);
+  const user = getUserById(userId);
+  let rows = (db.teamConsumption ?? []).filter((r) => {
+    if (r.team_id !== teamId) return false;
+    if (member?.id && r.member_id === member.id) return true;
+    return !!user && (r.member_account === user.username || r.member_name === user.nickname);
+  });
+
+  let list = rows.map((r) => ({
+    id: r.id,
+    user_id: userId,
+    scope: 'team',
+    detail: r.consume_type || '创作消耗',
+    time: r.created_at,
+    amount: -Math.abs(Number(r.amount) || 0),
+    package_id: null,
+    package_name: r.package_name,
+    type: 'consume',
+  }));
+
+  if (inflow === true) list = list.filter((r) => r.amount > 0);
+  if (inflow === false) list = list.filter((r) => r.amount < 0);
+
+  const total = list.length;
+  const pageNum = Math.max(1, Number(page) || 1);
+  const pageSize = Math.min(50, Math.max(1, Number(size) || 20));
+  const start = (pageNum - 1) * pageSize;
+  return {
+    list: list.slice(start, start + pageSize),
+    total,
+    page: pageNum,
+    size: pageSize,
   };
 }
 
@@ -669,6 +731,8 @@ export function deductCredits(user, amount, consumeType = '图片生成') {
 
     mutateDb((db) => {
       ensureTeamCollections(db);
+      // 个人账本：扣包余额 + 写出账流水（「积分记录」）
+      const ledger = consumePersonalCredits(db, user.id, cost, consumeType);
       if (ctx.inTeam) {
         db.teamConsumption.unshift({
           id: `cons-${uuidv4().slice(0, 8)}`,
@@ -680,7 +744,7 @@ export function deductCredits(user, amount, consumeType = '图片生成') {
           member_role: ctx.member?.role === 1 ? '管理员' : '个人',
           consume_type: consumeType,
           credit_scope: '个人',
-          package_name: '个人积分',
+          package_name: ledger.package_name || '个人积分',
           amount: cost,
         });
         db.teamConsumption = db.teamConsumption.slice(0, 500);

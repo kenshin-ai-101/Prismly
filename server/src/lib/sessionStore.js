@@ -102,7 +102,9 @@ export function saveSessionStore(store) {
 
 export function mutateSessions(mutator) {
   const store = getSessionStore();
+  const before = JSON.stringify(store.sessions);
   const result = mutator(store);
+  if (JSON.stringify(store.sessions) === before) return result;
   saveSessionStore(store);
   return result;
 }

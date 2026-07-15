@@ -221,6 +221,37 @@ export interface CreditConsumptionRecord {
   amount: number;
 }
 
+/** 个人积分流水（SOURCE: $P /credit/transactions；amount 正=入账 负=出账） */
+export interface CreditTransactionRecord {
+  id: string;
+  user_id?: string;
+  scope?: string;
+  detail: string;
+  time: string;
+  amount: number;
+  package_id?: string | null;
+  package_name?: string;
+  type?: string;
+}
+
+/** 积分卡包卡片（SOURCE: $P /credit/packages · FP） */
+export interface CreditPackageRecord {
+  id: string;
+  user_id?: string;
+  scope?: 'personal' | 'team' | string;
+  credit_scope_name: string;
+  purchase_name: string;
+  source_text?: string;
+  total_credit: number;
+  remaining_credit: number;
+  status: 'active' | 'pending' | 'used_up' | 'expired' | 'returned' | string;
+  status_text?: string;
+  effect_start_time?: string;
+  create_time?: string;
+  expired_time?: string | null;
+  order_id?: string | null;
+}
+
 /** 团队配额包（SOURCE: YF/getOverview） */
 export interface TeamCreditPackage {
   package_id: string;

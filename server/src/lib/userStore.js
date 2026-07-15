@@ -92,7 +92,9 @@ export function saveUserStore(store) {
 
 export function mutateUsers(mutator) {
   const store = getUserStore();
+  const before = JSON.stringify(store.users);
   const result = mutator(store);
+  if (JSON.stringify(store.users) === before) return result;
   saveUserStore(store);
   return result;
 }
