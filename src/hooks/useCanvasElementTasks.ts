@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 canvasElementsApi、canvasElementTaskPipeline、useCanvasStore、elementTasks、CanvasGenerateRequest
- * [OUTPUT]: 对外提供 useCanvasElementTasks（runGenerate + runImageToolTask）
- * [POS]: canvas 生成/工具任务编排 hook，供 CanvasPage 注入 Context 与 Capabilities
+ * [OUTPUT]: 对外提供 useCanvasElementTasks（runGenerate(silent?) + runImageToolTask）
+ * [POS]: canvas 生成/工具任务编排 hook；silent 供整组执行抑制逐节点 toast
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -79,10 +79,14 @@ export function useCanvasElementTasks({ canvasId, setNodes, sync }: UseCanvasEle
   );
 
   const runGenerate = useCallback(
-    async (request: CanvasGenerateRequest): Promise<boolean> => {
+    async (
+      request: CanvasGenerateRequest,
+      options?: { silent?: boolean },
+    ): Promise<boolean> => {
+      const silent = options?.silent === true;
       const node = getNode(request.nodeId);
       if (!node) {
-        message.error('节点不存在');
+        if (!silent) message.error('节点不存在');
         return false;
       }
 
@@ -125,10 +129,10 @@ export function useCanvasElementTasks({ canvasId, setNodes, sync }: UseCanvasEle
           onNodePatch: patchNode,
           sync,
         });
-        message.success('生成完成');
+        if (!silent) message.success('生成完成');
         return true;
       } catch {
-        message.error('生成失败，请稍后重试');
+        if (!silent) message.error('生成失败，请稍后重试');
         return false;
       }
     },

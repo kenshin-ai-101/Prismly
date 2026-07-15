@@ -1,16 +1,19 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、users
  * [OUTPUT]: 对外提供 authRouter（/code、/user/code/login、/user/login、/user/wechat/login）
- * [POS]: server 鉴权路由，mock 短信/邮箱验证，登录后签发 Bearer token
+ * [POS]: server 鉴权路由，mock 短信/邮箱验证，登录后签发 Bearer token；微信演示账号固定 wx_demo
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { Router } from 'express';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { createAccessToken } from '../lib/auth.js';
-import { findOrCreateUser } from '../lib/users.js';
+import { findOrCreateUser, reclaimDemoOrphanProjects } from '../lib/users.js';
 
 export const authRouter = Router();
+
+/** 演示微信扫码默认账号；禁止用 Date.now 生成，否则刷新重登后项目「消失」 */
+const DEMO_WECHAT_ACCOUNT = 'wx_demo';
 
 /** POST /api/code — mock 发送验证码，不对接阿里云/短信网关 */
 authRouter.post(
@@ -76,13 +79,20 @@ authRouter.post(
   }),
 );
 
-/** POST /api/user/wechat/login — mock 微信扫码 */
+/** POST /api/user/wechat/login — mock 微信扫码；无 code / demo 码 → 固定 wx_demo */
 authRouter.post(
   '/user/wechat/login',
   asyncHandler(async (req, res) => {
     const { code } = req.body ?? {};
-    const account = code?.trim() ? `wx_${code.trim()}` : `wx_demo_${Date.now()}`;
+    const trimmed = String(code ?? '').trim();
+    const account =
+      !trimmed || trimmed === 'demo' || trimmed.startsWith('demo-')
+        ? DEMO_WECHAT_ACCOUNT
+        : `wx_${trimmed}`;
     const user = findOrCreateUser({ account, nickname: '微信用户' });
+    if (account === DEMO_WECHAT_ACCOUNT) {
+      reclaimDemoOrphanProjects(user.id);
+    }
     loginSuccess(res, user);
   }),
 );

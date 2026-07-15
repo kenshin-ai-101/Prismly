@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 mockUserApi、useUserStore、useLogout、antd
  * [OUTPUT]: 对外提供 ProfilePanel 个人中心面板（SOURCE: s4 组件简化版）
- * [POS]: 账户抽屉「个人中心」Tab 内容，展示昵称/等级/会员信息
+ * [POS]: 账户居中弹窗「个人中心」Tab 内容，展示昵称/等级/会员信息
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

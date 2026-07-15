@@ -53,12 +53,19 @@ export const canvasElementsApi = {
     submit('/canvas/elements/video/generate', body),
   generateText: (body: Record<string, unknown>) =>
     submit('/canvas/elements/text/generate', body),
-  generateAPlus: (body: Record<string, unknown>) =>
-    submit('/canvas/elements/image/ecom/set-generate', body),
+  /** SOURCE: 返回 { elements }（image.tasks 内含 type=220），非顶层 taskIds */
+  generateAPlus: async (body: Record<string, unknown>) => {
+    const res = await apiRequest<{ elements?: unknown[] }>(
+      '/canvas/elements/image/ecom/set-generate',
+      { method: 'POST', jsonBody: body },
+    );
+    return res.data ?? { elements: [] };
+  },
   reGenerateAPlus: (body: Record<string, unknown>) =>
     submit('/canvas/elements/image/amazon-plus', body),
-  generateAPlusParams: async (body: Record<string, unknown>) => {
-    const res = await apiRequest<Record<string, unknown>>(
+  /** SOURCE: body={productTitle,images} → data={coreSellingPoints} */
+  generateAPlusParams: async (body: { productTitle: string; images: string[] }) => {
+    const res = await apiRequest<{ coreSellingPoints?: string; sellingPoints?: string } | string>(
       '/canvas/elements/image/amazon-plus/params',
       { method: 'POST', jsonBody: body },
     );

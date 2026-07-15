@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 react、Workbench 子组件
- * [OUTPUT]: 对外提供 WorkbenchLayout、RegisterWorkbenchHandlers；挂载 SubscribeModal/AccountDrawer
+ * [OUTPUT]: 对外提供 WorkbenchLayout、RegisterWorkbenchHandlers；挂载 SubscribeModal/Account 居中弹窗
  * [POS]: workbench 共用壳层（促销条+顶栏+内容区+页脚），对齐原站 app-layout SV；content 为 min-h-screen pt-16
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */

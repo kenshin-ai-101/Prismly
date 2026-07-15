@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、db
+ * [INPUT]: 依赖 express、envelope、auth、db、assetStore.indexGeneratedImageToCanvasHistory
  * [OUTPUT]: 对外提供 taskRouter（POST /task/batch、POST /task/cancel、GET /task/:id）
- * [POS]: server 异步任务 mock，对齐原站 M2 + ImageParse(202) 轮询
+ * [POS]: server 异步任务轮询；Success 时索引生成图到画布历史 folder；externalProvider 由 runner 写终态
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,6 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
 import { mutateDb } from '../lib/db.js';
+import { indexGeneratedImageToCanvasHistory } from '../lib/assetStore.js';
 
 export const taskRouter = Router();
 
@@ -31,7 +32,24 @@ function ensureTasks(db) {
   return db.tasks;
 }
 
-function advanceTaskStatus(task) {
+function indexTaskResultToHistory(db, task) {
+  const url = task?.result?.url || task?.meta?.url;
+  if (!url) return;
+  const type = Number(task.type);
+  // 图片生成 / 套图 / 出新图的工具；视频另议
+  const IMAGE_TYPES = new Set([100, 208, 220, 210, 211, 212, 213, 214, 215, 216, 217]);
+  if (!IMAGE_TYPES.has(type)) return;
+  indexGeneratedImageToCanvasHistory(db, task.userId, {
+    canvasId: task.meta?.canvasId,
+    elementId: task.elementId,
+    url,
+    fileName: `generated-${task.id}.png`,
+    mimeType: 'image/png',
+    tag: type === 220 || type === 208 ? 'product' : 'other',
+  });
+}
+
+function advanceTaskStatus(db, task) {
   const polls = (task.pollCount ?? 0) + 1;
   task.pollCount = polls;
   if (
@@ -41,6 +59,12 @@ function advanceTaskStatus(task) {
   ) {
     return task;
   }
+
+  // 真实外部生成：只暴露当前状态，禁止轮询伪造 Success
+  if (task.externalProvider || task.meta?.externalProvider) {
+    return task;
+  }
+
   if (polls === 1) {
     task.status = TaskStatus.Processing;
   } else {
@@ -51,6 +75,7 @@ function advanceTaskStatus(task) {
       height: task.meta?.height ?? 1024,
       url: task.meta?.url ?? '',
     };
+    indexTaskResultToHistory(db, task);
   }
   return task;
 }
@@ -98,7 +123,7 @@ taskRouter.post(
       return ids.map((id) => {
         const task = store[id];
         if (!task || task.userId !== req.user.id) return null;
-        return advanceTaskStatus(task);
+        return advanceTaskStatus(db, task);
       }).filter(Boolean);
     });
 

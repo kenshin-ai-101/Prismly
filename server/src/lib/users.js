@@ -1,13 +1,13 @@
 /**
  * [INPUT]: 依赖 userStore、db、seeds、uuid、subscriptionLevels 的 levelNameFromLevel
- * [OUTPUT]: 对外提供 findOrCreateUser、toUserInfo、ensureUserFolder、seedUserProjects
- * [POS]: server 用户域业务逻辑，注册/登录读写 data/users.json
+ * [OUTPUT]: 对外提供 findOrCreateUser、toUserInfo、ensureUserFolder、seedUserProjects、reclaimDemoOrphanProjects、ensureUserProject、getUserProjects
+ * [POS]: server 用户域业务逻辑；ensureUserProject 把「演示画布」物化为可写项目，避免套图等写路径误报 项目不存在
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { v4 as uuidv4 } from 'uuid';
 import { getDb, mutateDb } from './db.js';
-import { getUserById, mutateUsers } from './userStore.js';
+import { getUserById, getUserStore, mutateUsers } from './userStore.js';
 import { loadProjectSeed } from './seeds.js';
 import { normalizeStoredPassword, passwordMatches } from './password.js';
 import { getTeamStatusViewForUser } from './teamStatus.js';
@@ -75,6 +75,102 @@ export function seedUserProjects(userId) {
       db.projects[userId] = seed;
     }
   });
+}
+
+/**
+ * 历史 bug：微信演示登录用 Date.now 开户（wx_demo-*），刷新重登后项目「消失」。
+ * 稳定账号 wx_demo 登录时，把孤儿桶里的项目并回主用户（画布 topology 按 projectId 存，无需搬迁）。
+ */
+export function reclaimDemoOrphanProjects(targetUserId) {
+  const orphanIds = Object.values(getUserStore().users)
+    .filter((u) => u.id !== targetUserId && /^wx_demo[-_]/.test(String(u.accountKey ?? '')))
+    .map((u) => u.id);
+  if (!orphanIds.length) return { merged: 0, orphanUsers: 0 };
+
+  let merged = 0;
+  mutateDb((db) => {
+    if (!Array.isArray(db.projects[targetUserId])) db.projects[targetUserId] = [];
+    const bucket = db.projects[targetUserId];
+    const seen = new Set(bucket.map((p) => p.id));
+
+    for (const orphanId of orphanIds) {
+      const orphans = db.projects[orphanId] ?? [];
+      for (const project of orphans) {
+        if (!project?.id || seen.has(project.id)) continue;
+        seen.add(project.id);
+        bucket.push({ ...project, userId: targetUserId });
+        merged += 1;
+      }
+      delete db.projects[orphanId];
+    }
+
+    bucket.sort((a, b) =>
+      String(b.updatedAt || b.createdAt || '').localeCompare(
+        String(a.updatedAt || a.createdAt || ''),
+      ),
+    );
+  });
+
+  return { merged, orphanUsers: orphanIds.length };
+}
+
+/**
+ * 保证当前用户对 canvasId 拥有可写项目元数据。
+ * 顺序：本用户 → 回收站恢复 → 其他用户桶认领 → 物化 stub（对齐前端「演示画布」可进入）
+ */
+export function ensureUserProject(db, userId, canvasId, { name = '未命名' } = {}) {
+  const id = String(canvasId ?? '').trim();
+  if (!id) throw Object.assign(new Error('缺少 canvasId'), { code: 400 });
+  if (!userId) throw Object.assign(new Error('未登录'), { code: 401 });
+
+  if (!db.projects || typeof db.projects !== 'object') db.projects = {};
+  if (!Array.isArray(db.projects[userId])) db.projects[userId] = [];
+
+  const owned = db.projects[userId].find((p) => p.id === id);
+  if (owned) return owned;
+
+  if (!db.canvasRecycle || typeof db.canvasRecycle !== 'object') db.canvasRecycle = {};
+  if (!Array.isArray(db.canvasRecycle[userId])) db.canvasRecycle[userId] = [];
+  const recycle = db.canvasRecycle[userId];
+  const recycleIdx = recycle.findIndex((p) => p.id === id);
+  if (recycleIdx >= 0) {
+    const { deletedAt: _deletedAt, ...rest } = recycle.splice(recycleIdx, 1)[0];
+    const restored = {
+      ...rest,
+      userId,
+      updatedAt: new Date().toISOString(),
+    };
+    db.projects[userId].unshift(restored);
+    return restored;
+  }
+
+  for (const [uid, list] of Object.entries(db.projects)) {
+    if (uid === userId || !Array.isArray(list)) continue;
+    const idx = list.findIndex((p) => p.id === id);
+    if (idx < 0) continue;
+    const [claimed] = list.splice(idx, 1);
+    const project = {
+      ...claimed,
+      userId,
+      updatedAt: new Date().toISOString(),
+    };
+    db.projects[userId].unshift(project);
+    return project;
+  }
+
+  const now = new Date().toISOString();
+  const stub = {
+    id,
+    name,
+    description: '',
+    coverUrls: [],
+    coverType: 0,
+    updatedAt: now,
+    createdAt: now,
+    userId,
+  };
+  db.projects[userId].unshift(stub);
+  return stub;
 }
 
 export function findOrCreateUser({ account, password, nickname }) {

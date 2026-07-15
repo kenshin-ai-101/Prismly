@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 httpClient、templateFlow、flowPersistence
- * [OUTPUT]: 对外提供 canvasApi（项目 CRUD、模板 import/save/apply、快速开始）
+ * [OUTPUT]: 对外提供 canvasApi（项目 CRUD、getBoundFolder、模板 import/save/apply、快速开始）
  * [POS]: services 画布域 API，经本地 server 对齐原站 /canvas/* 与 templates/*（含用户 CRUD）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -73,6 +73,14 @@ export const canvasApi = {
       method: 'POST',
       jsonBody: { name, description },
     });
+    return res.data;
+  },
+
+  /** SOURCE: Bs.getBoundFolder — 画布历史记录绑定文件夹 */
+  async getBoundFolder(canvasId: string) {
+    const res = await apiRequest<{ id: string; name?: string; canvasId?: string }>(
+      `/canvas/${canvasId}/folder`,
+    );
     return res.data;
   },
 
@@ -252,22 +260,36 @@ export const canvasApi = {
     return res.data;
   },
 
-  /** 用户自建模板 — 对齐原站 templates.list/get/update/delete */
-  async listUserTemplates(page = 1, pageSize = 10, search = '') {
+  /** 用户自建模板 — 对齐原站 wn.list（type / statuses / name） */
+  async listUserTemplates(
+    page = 1,
+    pageSize = 10,
+    search = '',
+    options?: { type?: number; statuses?: number[] },
+  ) {
     const q = new URLSearchParams({ page: String(page), size: String(pageSize) });
     if (search.trim()) q.set('name', search.trim());
+    if (options?.type !== undefined) q.set('type', String(options.type));
+    if (options?.statuses?.length) {
+      for (const status of options.statuses) q.append('statuses', String(status));
+    }
     const res = await apiRequest<Paged<TemplateItem>>(`/canvas/templates?${q}`);
     const list = res.data.data.map((t) => {
       const coverUrls = (t.coverUrls ?? (t.coverUrl ? [t.coverUrl] : [])).map((url) =>
         resolveMediaUrl(url),
       );
+      const userTags = t.userTags ?? (t as { tags?: TemplateItem['userTags'] }).tags ?? [];
       return {
         ...t,
         coverUrl: coverUrls[0] ?? '',
         coverUrls,
         description: t.description ?? '',
         categoryTagIds: t.categoryTagIds ?? [],
-        userTags: t.userTags ?? [],
+        userTags,
+        status: t.status ?? 0,
+        type: t.type ?? 0,
+        remark: t.remark ?? '',
+        updatedAt: t.updatedAt,
       };
     });
     return { data: list, total: res.data.total };
@@ -281,11 +303,14 @@ export const canvasApi = {
   },
 
   async updateUserTemplate(payload: {
-    id: string;
+    id?: string;
+    tmplId?: string;
     name?: string;
     description?: string;
     coverUrls?: string[];
     userTagIds?: string[];
+    status?: number;
+    type?: number;
   }) {
     const res = await apiRequest<TemplateItem>('/canvas/templates', {
       method: 'PUT',

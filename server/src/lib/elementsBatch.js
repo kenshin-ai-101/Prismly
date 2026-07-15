@@ -6,7 +6,7 @@
  */
 
 /**
- * 按请求 ids 顺序返回仍存在于画布上的 element（跳过 isDelete、未知 id）
+ * 按请求 ids 顺序返回仍存在于画布上的 element（跳过 isDelete、未知 id；同 id Map 后写胜出）
  * @param {Record<string, unknown>} db
  * @param {string} canvasId
  * @param {string[]} ids
@@ -16,7 +16,8 @@ export function queryElementsBatch(db, canvasId, ids) {
   const byId = new Map();
 
   for (const el of elList) {
-    if (el?.isDelete) continue;
+    // 兼容 isDelete: true | 1
+    if (el?.isDelete === true || el?.isDelete === 1 || el?.isDelete === '1') continue;
     byId.set(String(el.id), el);
   }
 

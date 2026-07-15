@@ -1,14 +1,15 @@
 /**
  * [INPUT]: 依赖 auth.getToken / clearAuth
- * [OUTPUT]: 对外提供 apiRequest、uploadFormToCos、ApiError
- * [POS]: services 层 HTTP 基座；网络失败与 100104 统一收成 ApiError，避免业务层掉进泛化文案
+ * [OUTPUT]: 对外提供 apiRequest、uploadFormToCos、ApiError、AUTH_EXPIRED_CODE、isAuthExpiredError
+ * [POS]: services 层 HTTP 基座；仅 401/100104 清 token，网络/5xx 原样抛出供上层区分
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { clearAuth, getToken } from '@/services/auth';
 
 const API_PREFIX = '/api';
-const AUTH_EXPIRED_CODE = 100104;
+/** 原站未登录/会话失效业务码；httpClient 与 userStore 共用判定 */
+export const AUTH_EXPIRED_CODE = 100104;
 
 export interface ApiEnvelope<T> {
   code: number;
@@ -26,6 +27,11 @@ export class ApiError extends Error {
     this.code = code;
     this.data = data;
   }
+}
+
+/** 仅鉴权失效（100104/401）；网络抖动与 5xx 不属此类 */
+export function isAuthExpiredError(err: unknown): boolean {
+  return err instanceof ApiError && (err.code === AUTH_EXPIRED_CODE || err.code === 401);
 }
 
 function buildHeaders(jsonBody?: Record<string, unknown> | object): HeadersInit {

@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-14T08:35:18.751Z",
+    "source": "upstream-live",
+    "base": "https://www.skildart.cn/api",
+    "canvasId": "732069765807476736",
+    "evidence": "SOURCE",
+    "note": "Captured via logged-in browser CDP fetch against live skildart API"
+  },
+  "prompt": {
+    "taskType": 220,
+    "model": "gpt-image-2-Aplus",
+    "promptSchema": {
+      "image_prompt": "string",
+      "text_on_image": {
+        "content": "string|null"
+      },
+      "typography_system": {
+        "alignment": "string",
+        "body": "string",
+        "color_usage": "string",
+        "title": "string"
+      }
+    },
+    "samples": [
+      {
+        "imageIndex": 1,
+        "schemeType": 0,
+        "prompt": {
+          "image_prompt": "Professional e-commerce hero shot of a facial serum bottle with a champagne gold cap and pale sage green essence inside, centered composition, product occupying about 85% of the frame, fully visible and not cropped, pure white background RGB 255 255 255, soft diffused lighting to highlight the glass transparency and silky essence texture, sharp focus, retain all original printed text and logo 'Skild Art' on the bottle, no extra overlaid text or graphic decorations, 1:1 square ratio.",
+          "text_on_image": {
+            "content": null
+          },
+          "typography_system": {
+            "alignment": "左对齐为主，与产品视觉中心保持呼吸感空间。",
+            "body": "简洁无衬线字体，字重较标题更轻，保持通透感。",
+            "color_usage": "标题使用深灰绿色，正文使用黑灰色，关键科技卖点或图标使用墨绿色或香槟金色强调。",
+            "title": "修长优雅的无衬线字体，中细字重，增加字间距以体现高级感与专业调性。"
+          }
+        }
+      },
+      {
+        "imageIndex": 2,
+        "schemeType": 0,
+        "prompt": {
+          "image_prompt": "A zone-split layout for skincare. Upper part: The serum bottle stands on a moss-covered rock, surrounded by botanical greenery and soft laboratory glassware, natural diffused light, soft sage green and cream palette. In the top right corner, a circular detail callout focuses on the lightweight essence texture being swiped, showing a glossy and non-greasy finish. Bottom part: A solid light beige information zone featuring a row of 3 minimalist icons representing 'Barrier Repair', 'Deep Hydration', and 'Soothing'. Professional elegant English typography, legible and clean, 1:1 square ratio.",
+          "text_on_image": {
+            "content": "7X Ceramide Complex. Advanced Barrier Repair."
+          },
+          "typography_system": {
+            "alignment": "左对齐为主，与产品视觉中心保持呼吸感空间。",
+            "body": "简洁无衬线字体，字重较标题更轻，保持通透感。",
+            "color_usage": "标题使用深灰绿色，正文使用黑灰色，关键科技卖点或图标使用墨绿色或香槟金色强调。",
+            "title": "修长优雅的无衬线字体，中细字重，增加字间距以体现高级感与专业调性。"
+          }
+        }
+      }
+    ],
+    "lifecycle": {
+      "immediate": {
+        "status": -1,
+        "prompt": "preparing"
+      },
+      "afterFill": {
+        "status": [
+          0,
+          2
+        ],
+        "prompt": "JSON string of promptSchema"
+      }
+    }
+  }
+}

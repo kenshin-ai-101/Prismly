@@ -81,8 +81,15 @@
 | 分隔线 | 3 条 `.hr-line` 40px 宽 | ✅ |
 | 顺序 | `+` → 素材 → 模板 → 历史 → 选择·平移·标注 → A+ | ✅ |
 | 默认工具 | **选择工具 active**（灰底 #f1f1f1）| ✅ |
+| 平移工具 | 工具栏按钮 + **H**；`panOnDrag:!Ou&&(mL\|\|A==="hand")`（SOURCE Ox/Ene）| ✅ `useCanvasToolShortcuts` + hand |
+| Space 临时平移 | 按住 Space + 左键移动画布（不切换工具栏 active）| ✅ `isSpacePressed`；`panActivationKeyCode={null}` 禁用 RF 内建 Space |
+| 互斥 | pan 时 `selectionOnDrag:!v`、`nodesDraggable/Connectable/Selectable:!v` | ✅ |
+| 光标 | `.react-flow.pan-mode{cursor:grab}` / `.dragging{grabbing}` | ✅ `index.css` |
+| 快捷键弹窗 | ose：移动画布 = Space + 鼠标左键 | ✅ `CanvasShortcutsModal` |
 | `+` 弹出 | hover 触发 `add-node-popover` 172px 宽，圆角 24px | ✅ hover |
-| 素材库 | click 打开 424px `library-assets-panel` | ✅ |
+| 素材库 | click 打开 424px `library-assets-panel`（SOURCE: `_3`） | ✅ |
+| 我的模板 | click 打开 424px `xie`：双 Tab「我的模板/灵感广场」+ 2 列卡片 + import | ✅ `CanvasTemplatesPanel` |
+| 历史记录 | click 打开 424px `_j`：folder 按日分组 + type tab + 无限滚动 | ✅ `HistoryAssetsPanel` |
 
 ---
 
@@ -109,6 +116,33 @@
 | 边 | `customEdge` / animated dash | ✅ |
 | 选中边删除钮 | 中点红色圆形 | ✅ |
 
+### 6.1 选择工具（SOURCE: `Ox` + `Ene`）
+
+| 行为 | 原站 SOURCE | 本地 |
+|------|-------------|------|
+| 默认工具 | `selectedTool: "select"` | ✅ |
+| 框选 | `selectionOnDrag:!panOnDrag` + `selectionMode:FL.Partial` | ✅ `SelectionMode.Partial` |
+| 拖节点 / 连线 | `nodesDraggable/Connectable` 与 pan 互斥 | ✅ 仅 select 且非 Space/hand |
+| Space 临时平移 | `panOnDrag:!Ou&&(mL\|\|A==="hand")`（Ene.isSpacePressed） | ✅ `useCanvasToolShortcuts` |
+| V / H / M | Ene 切 select/hand/annotation | ✅ |
+| ⌘/Ctrl + 点击图片 | `isModifierKeyPressed` → 临时标注（快捷键「图片标注」） | ✅ FlowNodes `annotationMode` |
+| 删除 | `deleteKeyCode:["Backspace","Delete"]` + `onBeforeDelete:iL` → Gu 即时 batch | ✅ `useCanvasDeleteElements` |
+
+### 6.2 节点/分组删除（SOURCE: `iL` / `oL` / `Gu`）
+
+| 步骤 | 原站 | 本地 |
+|------|------|------|
+| 拦截 | `onBeforeDelete` 返回 `false`，阻止 RF 默认删 | ✅ |
+| 门禁 | Processing / 引导节点不可删 | ✅ Processing + isGenerating + isUploading |
+| 分组级联 | 右键 `oL`：`groupNode` 推入全部 `parentId` 子女 | ✅ `expandWithGroupChildren` |
+| 持久化 | `Gu` → `POST /canvas/batch` `{elements:{delete},connections:{delete}}` | ✅ `executeCanvasBatch` |
+| 本地态 | batch 成功后 store 移除 + 取消 pending sync | ✅ `replaceKnownIds` + `skipNextFlush` |
+
+**根因备忘（套图复活）**：set-generate 已写库，若只 `skipNextFlush` 不登记 `knownElementIds`，后续 RF 删除无法由 debounce sync 发出 `delete`，刷新后分组复现。
+
+| 预览层禁 pan | `!Ou`（媒体预览打开） | ✅ `!mediaPreview` |
+| 快捷键弹窗 | ose / uy | ✅ `CanvasShortcutsModal` |
+
 ---
 
 ## 7. 节点组件 `base-node`（BN/zN/zA）
@@ -119,7 +153,7 @@
 | 选中边框 | 4px `--theme-light-green` | ✅ | ✅ |
 | 状态标签 | 必填(橙) / 结果(绿) 左上角 | ✅ | ✅ |
 | 节点工具栏 | 选中时顶部浮出（替换/抠图/下载）| ✅ 简化版 | ✅ |
-| 默认尺寸 | image ~280×360 量级 | ✅ NODE_SIZE | ✅ |
+| 默认尺寸 | 空节点 IMAGE/VIDEO 500×500；有媒体经 Ra 短边贴 500 | ✅ NODE_SIZE + nodeDisplaySize | ✅ |
 
 ---
 

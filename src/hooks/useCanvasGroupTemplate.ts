@@ -1,41 +1,41 @@
 /**
- * [INPUT]: 依赖 canvasApi、templateGroupRoles、React Flow selection
- * [OUTPUT]: 对外提供 useCanvasGroupTemplate（save/apply + 工具条状态）
- * [POS]: canvas 分组模板 save/apply 编排，对齐原站 Kne.handleCreateTemplate/handleUpdateTemplate
+ * [INPUT]: 依赖 canvasApi、React Flow selection、GroupTemplateFormValues
+ * [OUTPUT]: 对外提供 useCanvasGroupTemplate（Die save/apply + 工具条状态）
+ * [POS]: canvas 分组模板 save/apply 编排；标记 input/output/封面由 Die 弹窗产出
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useCallback, useMemo, useState } from 'react';
 import { App } from 'antd';
-import type { Node } from '@xyflow/react';
+import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { canvasApi } from '@/services/canvasApi';
-import {
-  collectTemplateGroupRoles,
-  pickTemplateCoverUrl,
-} from '@/utils/templateGroupRoles';
 import type { GroupTemplateFormValues } from '@/components/canvas/GroupTemplateModal';
 
 interface UseCanvasGroupTemplateOptions {
   canvasId: string;
   nodes: Node<CanvasNodeData>[];
+  edges: Edge[];
   selectedNodeIds: string[];
   flowToScreenPosition: (pos: { x: number; y: number }) => { x: number; y: number };
   getNodeScreenCenter?: (nodeId: string) => { x: number; y: number } | null;
+  /** 保存前强制 flush，避免 debounce 未落库导致「分组不存在」 */
+  flushNow?: () => Promise<void> | void;
 }
 
 export function useCanvasGroupTemplate({
   canvasId,
   nodes,
+  edges,
   selectedNodeIds,
   flowToScreenPosition,
   getNodeScreenCenter,
+  flushNow,
 }: UseCanvasGroupTemplateOptions) {
   const { message } = App.useApp();
   const [modalMode, setModalMode] = useState<'save' | 'apply' | null>(null);
   const [busy, setBusy] = useState(false);
   const [toolbarPos, setToolbarPos] = useState({ x: 0, y: 0 });
-  const [userTemplates, setUserTemplates] = useState<Array<{ id: string; name: string }>>([]);
 
   const selectedGroupId = useMemo(() => {
     if (selectedNodeIds.length !== 1) return null;
@@ -48,6 +48,24 @@ export function useCanvasGroupTemplate({
     [nodes, selectedGroupId],
   );
 
+  const groupSubset = useMemo(() => {
+    if (!selectedGroupId) return { nodes: [] as Node<CanvasNodeData>[], edges: [] as Edge[] };
+    const groupIds = new Set([selectedGroupId]);
+    const subset = nodes.filter(
+      (n) => groupIds.has(n.id) || (n.parentId != null && groupIds.has(n.parentId)),
+    );
+    subset.sort((a, b) => {
+      const ag = groupIds.has(a.id) ? 0 : 1;
+      const bg = groupIds.has(b.id) ? 0 : 1;
+      return ag - bg;
+    });
+    const ids = new Set(subset.map((n) => n.id));
+    return {
+      nodes: subset,
+      edges: edges.filter((e) => ids.has(e.source) && ids.has(e.target)),
+    };
+  }, [edges, nodes, selectedGroupId]);
+
   const updateToolbarPosition = useCallback(() => {
     if (!selectedGroupId) return;
     const center = getNodeScreenCenter?.(selectedGroupId);
@@ -57,27 +75,18 @@ export function useCanvasGroupTemplate({
     }
     const node = nodes.find((n) => n.id === selectedGroupId);
     if (!node) return;
-    const flowCenter = {
-      x: node.position.x + (Number(node.width ?? node.data.width ?? 200) / 2),
-      y: node.position.y + 24,
+    // SOURCE: nX — 组顶边中点上移 50px，配合 .group-toolbar translate(-50%,-50%)
+    const width = Number(node.width ?? node.data.width ?? 200);
+    const flowTopCenter = {
+      x: node.position.x + width / 2,
+      y: node.position.y,
     };
-    setToolbarPos(flowToScreenPosition(flowCenter));
+    const screen = flowToScreenPosition(flowTopCenter);
+    setToolbarPos({ x: screen.x, y: screen.y - 50 });
   }, [flowToScreenPosition, getNodeScreenCenter, nodes, selectedGroupId]);
 
-  const buildPayload = useCallback(
-    (groupId: string) => {
-      const { inputIds, outputIds } = collectTemplateGroupRoles(nodes, groupId);
-      return {
-        canvasId,
-        groupIds: [groupId],
-        inputIds,
-        outputIds,
-      };
-    },
-    [canvasId, nodes],
-  );
-
-  const openSaveModal = useCallback(() => {
+  /** SOURCE: Die —「创建模板」入口；内含 create/update Tabs */
+  const openSaveModal = useCallback(async () => {
     if (!selectedGroupId) {
       message.warning('请选择一个分组');
       return;
@@ -92,14 +101,12 @@ export function useCanvasGroupTemplate({
       return;
     }
     updateToolbarPosition();
-    try {
-      const res = await canvasApi.listUserTemplates(1, 50);
-      setUserTemplates(res.data.map((t) => ({ id: t.id, name: t.name })));
-    } catch {
-      setUserTemplates([]);
-    }
     setModalMode('apply');
   }, [message, selectedGroupId, updateToolbarPosition]);
+
+  const setModalTabMode = useCallback((next: 'save' | 'apply') => {
+    setModalMode(next);
+  }, []);
 
   const closeModal = useCallback(() => {
     if (busy) return;
@@ -111,14 +118,20 @@ export function useCanvasGroupTemplate({
       if (!selectedGroupId || !modalMode) return;
       setBusy(true);
       try {
-        const base = buildPayload(selectedGroupId);
+        await flushNow?.();
+        const base = {
+          canvasId,
+          groupIds: [selectedGroupId],
+          inputIds: values.inputIds,
+          outputIds: values.outputIds,
+        };
         if (modalMode === 'save') {
-          const coverUrl = pickTemplateCoverUrl(nodes, selectedGroupId);
           await canvasApi.saveTemplate({
             ...base,
             name: values.name,
             description: values.remark,
-            ...(coverUrl ? { coverUrls: [coverUrl] } : {}),
+            ...(values.coverUrl ? { coverUrls: [values.coverUrl] } : {}),
+            ...(values.tags.length ? { userTagIds: values.tags } : {}),
           });
           message.success('模板创建成功');
         } else {
@@ -129,13 +142,19 @@ export function useCanvasGroupTemplate({
           message.success('模板更新成功');
         }
         setModalMode(null);
-      } catch {
-        message.error(modalMode === 'save' ? '模板创建失败' : '模板更新失败');
+      } catch (err) {
+        message.error(
+          err instanceof Error
+            ? err.message
+            : modalMode === 'save'
+              ? '模板创建失败'
+              : '模板更新失败',
+        );
       } finally {
         setBusy(false);
       }
     },
-    [buildPayload, message, modalMode, nodes, selectedGroupId],
+    [canvasId, flushNow, message, modalMode, selectedGroupId],
   );
 
   return {
@@ -146,9 +165,11 @@ export function useCanvasGroupTemplate({
     busy,
     openSaveModal,
     openApplyModal,
+    setModalTabMode,
     closeModal,
     submitModal,
     defaultTemplateName: selectedGroup?.data.label,
-    userTemplates,
+    groupNodes: groupSubset.nodes,
+    groupEdges: groupSubset.edges,
   };
 }

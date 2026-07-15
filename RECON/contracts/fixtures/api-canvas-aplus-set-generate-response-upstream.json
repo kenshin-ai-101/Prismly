@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-14T08:35:18.751Z",
+    "source": "upstream-live",
+    "base": "https://www.skildart.cn/api",
+    "canvasId": "732069765807476736",
+    "evidence": "SOURCE",
+    "note": "Captured via logged-in browser CDP fetch against live skildart API"
+  },
+  "envelope": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "elements": [
+        {
+          "id": "732153171207655425",
+          "canvasId": "732069765807476736",
+          "parentId": "0",
+          "type": "group",
+          "nodeStatus": 0,
+          "name": "A+主副套图",
+          "rotation": 0,
+          "x": 200,
+          "y": 200,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originalHeight": 1260,
+          "originalWidth": 660,
+          "width": 660,
+          "height": 1260,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "feeRate": 0,
+          "tmpParams": null,
+          "data": null,
+          "tmpData": null,
+          "createdAt": "2026-07-14T08:35:18.76486943Z",
+          "updatedAt": "2026-07-14T08:35:18.76486943Z"
+        },
+        {
+          "id": "732153171211849728",
+          "canvasId": "732069765807476736",
+          "parentId": "732153171207655425",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "A+主副套图-1",
+          "rotation": 0,
+          "x": 80,
+          "y": 80,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originalHeight": 500,
+          "originalWidth": 500,
+          "width": 500,
+          "height": 500,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "feeRate": 0,
+          "tmpParams": null,
+          "data": null,
+          "tmpData": null,
+          "tasks": [
+            {
+              "id": "732153171220238336",
+              "userId": "731062722577436672",
+              "type": 220,
+              "tries": 0,
+              "params": {
+                "elementId": "732153171211849728",
+                "model": "gpt-image-2-Aplus",
+                "prompt": "preparing",
+                "images": [
+                  "https://cdn-static.skildart.cn/homepage_showcase/aplus.png"
+                ],
+                "metadata": {
+                  "aspectRatio": "auto",
+                  "imageSize": "1K",
+                  "quality": "medium"
+                }
+              },
+              "context": {
+                "requestId": "732153171207655424",
+                "anchorTaskId": "732153171220238336",
+                "schemeType": 0,
+                "schemeName": "A+主副套图",
+                "imageIndex": 1
+              },
+              "result": null,
+              "steps": 0,
+              "currStep": 0,
+              "cost": 6,
+              "tmpl_cost": 0,
+              "status": -1,
+              "queuePriority": 100,
+              "taskReceivedAt": "",
+              "expireAt": "2026-07-15T08:35:18.787541984Z",
+              "startTime": "",
+              "endTime": "",
+              "createdAt": "2026-07-14T08:35:18.787798548Z",
+              "updatedAt": "2026-07-14T08:35:18.78885239Z",
+              "isDelete": 0
+            }
+          ],
+          "createdAt": "2026-07-14T08:35:18.76597918Z",
+          "updatedAt": "2026-07-14T08:35:18.76597918Z"
+        },
+        {
+          "id": "732153171312513024",
+          "canvasId": "732069765807476736",
+          "parentId": "732153171207655425",
+          "type": "image",
+          "nodeStatus": 0,
+          "name": "A+主副套图-2",
+          "rotation": 0,
+          "x": 80,
+          "y": 680,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originalHeight": 500,
+          "originalWidth": 500,
+          "width": 500,
+          "height": 500,
+          "zIndex": 0,
+          "visible": true,
+          "isDelete": false,
+          "feeRate": 0,
+          "tmpParams": null,
+          "data": null,
+          "tmpData": null,
+          "tasks": [
+            {
+              "id": "732153171316707328",
+              "userId": "731062722577436672",
+              "type": 220,
+              "tries": 0,
+              "params": {
+                "elementId": "732153171312513024",
+                "model": "gpt-image-2-Aplus",
+                "prompt": "preparing",
+                "images": [
+                  "https://cdn-static.skildart.cn/homepage_showcase/aplus.png"
+                ],
+                "metadata": {
+                  "aspectRatio": "auto",
+                  "imageSize": "1K",
+                  "quality": "medium"
+                }
+              },
+              "context": {
+                "requestId": "732153171207655424",
+                "anchorTaskId": "732153171220238336",
+                "schemeType": 0,
+                "schemeName": "A+主副套图",
+                "imageIndex": 2
+              },
+              "result": null,
+              "steps": 0,
+              "currStep": 0,
+              "cost": 6,
+              "tmpl_cost": 0,
+              "status": -1,
+              "queuePriority": 100,
+              "taskReceivedAt": "",
+              "expireAt": "2026-07-15T08:35:18.809249204Z",
+              "startTime": "",
+              "endTime": "",
+              "createdAt": "2026-07-14T08:35:18.809509707Z",
+              "updatedAt": "2026-07-14T08:35:18.809509707Z",
+              "isDelete": 0
+            }
+          ],
+          "createdAt": "2026-07-14T08:35:18.789448644Z",
+          "updatedAt": "2026-07-14T08:35:18.789448644Z"
+        }
+      ]
+    }
+  }
+}

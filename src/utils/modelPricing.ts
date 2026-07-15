@@ -14,7 +14,7 @@ function tierLookup(
 ) {
   if (!tiers) return 0;
   if (dimensions.includes('quality') && dimensions.includes('imageSize')) {
-    const quality = String(params.quality ?? 'medium');
+    const quality = String(params.quality ?? 'low');
     const size = String(params.imageSize ?? params.resolution ?? '1K');
     const key = `${quality}_${size}`;
     if (tiers.quality?.[key] != null) return tiers.quality[key];

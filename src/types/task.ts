@@ -7,6 +7,7 @@
 
 /** 对齐原站 ge 枚举子集 */
 export enum TaskStatus {
+  Preparing = -1,
   InQueue = 0,
   Processing = 2,
   Success = 3,
@@ -18,24 +19,30 @@ export enum TaskStatus {
 export const ELEMENT_STATUS_PROCESSING = 2;
 export const ELEMENT_STATUS_SUCCESS = 3;
 export const ELEMENT_STATUS_FAILED = 4;
+/** SOURCE: ge.Pending=99 —「返回修改」后清除 Failed 遮罩 */
+export const ELEMENT_STATUS_PENDING = 99;
 
 export interface CanvasTask {
   id: string;
   type?: number;
   status: TaskStatus;
   elementId?: string;
+  error?: string;
   result?: {
     width?: number;
     height?: number;
     url?: string;
+    error?: string;
   };
 }
 
-/** 原站 element.tasks 条目（D5 顶层字段） */
+/** 原站 element.tasks 条目（D5 顶层字段；套图重试需保留 params） */
 export interface ElementTaskRef {
   id?: string;
   type: number;
   status: TaskStatus;
+  params?: Record<string, unknown>;
+  error?: string;
 }
 
 export interface ImageParseResponse {

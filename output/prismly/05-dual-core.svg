@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="coreGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52FCB2"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="coreGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4AA"/>
+      <stop offset="100%" stop-color="#52FCB2"/>
+    </linearGradient>
+  </defs>
+  <!-- 双核连接线 -->
+  <path d="M 40 40 Q 50 50 60 40" stroke="#52FCB2" stroke-width="2" fill="none" stroke-dasharray="4,3"/>
+  <path d="M 40 60 Q 50 50 60 60" stroke="#52FCB2" stroke-width="2" fill="none" stroke-dasharray="4,3"/>
+  <!-- Canvas核心 - 左 -->
+  <circle cx="35" cy="40" r="14" fill="url(#coreGrad1)" opacity="0.9"/>
+  <rect x="29" y="34" width="12" height="12" rx="2" fill="white" opacity="0.4"/>
+  <!-- Agent核心 - 右 -->
+  <circle cx="65" cy="40" r="14" fill="url(#coreGrad2)" opacity="0.9"/>
+  <path d="M 62 45 L 65 36 L 68 45 M 65 36 L 65 50" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <!-- 底部连接点 -->
+  <circle cx="35" cy="60" r="6" fill="#52FCB2" opacity="0.6"/>
+  <circle cx="65" cy="60" r="6" fill="#52FCB2" opacity="0.6"/>
+  <line x1="35" y1="60" x2="65" y2="60" stroke="#52FCB2" stroke-width="1.5" opacity="0.5"/>
+</svg>

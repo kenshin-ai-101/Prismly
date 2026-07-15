@@ -1,21 +1,23 @@
 /**
- * [INPUT]: 依赖 db.assets/folders/teamAssetShares、resolveMediaUrl、uuid
- * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect 领域逻辑
- * [POS]: server 素材域 store，对齐原站 Vn + Kl API 契约
+ * [INPUT]: 依赖 db.assets/folders/teamAssetShares/projects、resolveMediaUrl、uuid、users.ensureUserProject
+ * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect、ensureCanvasBoundFolder、indexGeneratedImageToCanvasHistory
+ * [POS]: server 素材域 store；生成成功图入画布历史 folder；ensureCanvasBoundFolder 先物化项目
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { v4 as uuidv4 } from 'uuid';
 import { resolveMediaUrl } from './mediaUrl.js';
 import { getUserById } from './userStore.js';
+import { ensureUserProject } from './users.js';
 
-/** 对齐原站 overview.tags */
+/** 对齐原站 overview.tags（SOURCE: _3 标签行） */
 export const ASSET_TAG_OPTIONS = [
   { label: '全部', value: 'all' },
-  { label: '图片', value: 'image' },
-  { label: '视频', value: 'video' },
-  { label: '商品', value: 'product' },
-  { label: '其他', value: 'other' },
+  { label: '场景', value: 'scene' },
+  { label: '人物', value: 'person' },
+  { label: '产品', value: 'product' },
+  { label: '画风', value: 'style' },
+  { label: '其它', value: 'other' },
 ];
 
 const QUOTA_BYTES = 5 * 1024 * 1024 * 1024;
@@ -35,6 +37,7 @@ export function findUserAsset(db, userId, assetId) {
 }
 
 export function toAssetRecord(asset) {
+  const type = assetMediaType(asset);
   return {
     id: asset.id,
     fileName: asset.fileName,
@@ -44,6 +47,7 @@ export function toAssetRecord(asset) {
     createdAt: asset.createdAt,
     updatedAt: asset.updatedAt ?? asset.createdAt,
     tag: asset.tag ?? 'unknown',
+    type,
     isTeamShared: !!asset.isTeamShared,
     folderId: asset.folderId,
   };
@@ -60,12 +64,25 @@ export function toLegacyListItem(asset) {
   };
 }
 
-function filterAssets(list, { tag, folderId } = {}) {
+function assetMediaType(asset) {
+  if (asset?.type === 'image' || asset?.type === 'video') return asset.type;
+  return asset?.mimeType?.startsWith('video/') ? 'video' : 'image';
+}
+
+/**
+ * type（媒体类型）与 tag（分类标签）可叠加（AND）。
+ * tag 为场景/人物/产品/画风/其它等分类；兼容旧值 image/video 作媒体类型过滤。
+ */
+function filterAssets(list, { tag, folderId, type } = {}) {
   let out = [...list];
   if (folderId) out = out.filter((a) => a.folderId === String(folderId));
+  const mediaType = type && type !== 'all' ? String(type) : undefined;
+  if (mediaType === 'image' || mediaType === 'video') {
+    out = out.filter((a) => assetMediaType(a) === mediaType);
+  }
   if (tag && tag !== 'all') {
     if (tag === 'image' || tag === 'video') {
-      out = out.filter((a) => a.type === tag);
+      out = out.filter((a) => assetMediaType(a) === tag);
     } else {
       out = out.filter((a) => a.tag === tag);
     }
@@ -88,19 +105,127 @@ function paginate(list, page, pageSize) {
   };
 }
 
-/** GET /assets */
+/** GET /assets — 兼容 tag 与 type（历史面板 SOURCE: _j 用 type=image|video） */
 export function listAssets(db, userId, query = {}) {
   const page = Math.max(1, Number(query.page ?? 1));
   const pageSize = Math.max(1, Number(query.pageSize ?? query.size ?? 15));
   const tag = String(query.tag ?? 'all');
+  const type = query.type ? String(query.type) : undefined;
   const folderId = query.folderId ? String(query.folderId) : undefined;
-  const filtered = filterAssets(ensureUserAssets(db, userId), { tag, folderId });
+  const filtered = filterAssets(ensureUserAssets(db, userId), { tag, folderId, type });
   const paged = paginate(filtered, page, pageSize);
   return {
     ...paged,
     items: paged.items.map(toAssetRecord),
     data: paged.items.map(toLegacyListItem),
   };
+}
+
+/**
+ * GET /canvas/:id/folder — 画布绑定素材文件夹（SOURCE: Bs.getBoundFolder）
+ * 懒创建：首次访问时按 canvasId 建 folder 并写回 project.folderId
+ */
+export function ensureCanvasBoundFolder(db, userId, canvasId) {
+  const id = String(canvasId ?? '').trim();
+  if (!id) throw Object.assign(new Error('缺少画布 ID'), { code: 400 });
+
+  const project = ensureUserProject(db, userId, id);
+
+  if (!db.folders) db.folders = {};
+
+  if (project.folderId && db.folders[project.folderId]?.userId === userId) {
+    return {
+      id: db.folders[project.folderId].id,
+      name: db.folders[project.folderId].name,
+      canvasId: id,
+    };
+  }
+
+  const folderId = `folder-canvas-${id}`;
+  const now = new Date().toISOString();
+  const folder = {
+    id: folderId,
+    userId,
+    name: `${project.name || '画布'} · 历史`,
+    parentId: '',
+    canvasId: id,
+    createdAt: now,
+    updatedAt: now,
+  };
+  db.folders[folderId] = folder;
+  project.folderId = folderId;
+  project.updatedAt = now;
+  return { id: folder.id, name: folder.name, canvasId: id };
+}
+
+/** 由 elementId 反查所属画布（生成任务写历史时用） */
+export function findCanvasIdByElementId(db, elementId) {
+  const id = String(elementId ?? '').trim();
+  if (!id) return '';
+  for (const [canvasId, els] of Object.entries(db.canvasElements ?? {})) {
+    if (!Array.isArray(els)) continue;
+    if (els.some((el) => String(el?.id) === id)) return String(canvasId);
+  }
+  return '';
+}
+
+/**
+ * 生成图同步进画布「历史记录」folder（SOURCE: _j 列出 canvas folder 资产）
+ * 同 folder 同 url 幂等更新，避免重复。
+ */
+export function indexGeneratedImageToCanvasHistory(
+  db,
+  userId,
+  {
+    canvasId,
+    elementId,
+    url,
+    fileName,
+    mimeType = 'image/png',
+    fileSize = 0,
+    tag = 'product',
+  } = {},
+) {
+  const ossURL = resolveMediaUrl(String(url ?? '').trim());
+  if (!userId || !ossURL || ossURL.startsWith('blob:')) return null;
+
+  let resolvedCanvasId = String(canvasId ?? '').trim();
+  if (!resolvedCanvasId && elementId) {
+    resolvedCanvasId = findCanvasIdByElementId(db, elementId);
+  }
+  if (!resolvedCanvasId) return null;
+
+  const folder = ensureCanvasBoundFolder(db, userId, resolvedCanvasId);
+  const list = ensureUserAssets(db, userId);
+  const existing = list.find(
+    (a) => a.folderId === folder.id && resolveMediaUrl(a.ossURL) === ossURL,
+  );
+  const now = new Date().toISOString();
+  if (existing) {
+    existing.updatedAt = now;
+    return existing;
+  }
+
+  const ext =
+    (mimeType && mimeType.includes('/') ? mimeType.split('/')[1] : '') ||
+    (ossURL.match(/\.([a-z0-9]+)(?:\?|$)/i)?.[1] ?? 'png');
+  const asset = {
+    id: `asset-${uuidv4().slice(0, 8)}`,
+    userId,
+    folderId: folder.id,
+    fileName: String(fileName || `generated-${Date.now()}.${ext}`).trim(),
+    ossURL,
+    fileSize: Number(fileSize) || 0,
+    fileExt: ext,
+    mimeType: mimeType || 'image/png',
+    tag: tag || 'product',
+    type: 'image',
+    isTeamShared: false,
+    createdAt: now,
+    updatedAt: now,
+  };
+  list.unshift(asset);
+  return asset;
 }
 
 /** GET /assets/overview */
@@ -426,7 +551,7 @@ export function batchDeleteFolders(db, userId, folderIds = []) {
   return { deleted, folderIds: [...ids] };
 }
 
-/** GET /folders/:id/assets-recursive */
+/** GET /folders/:id/assets-recursive — SOURCE: Kl.listAssetsRecursive（素材库 _3） */
 export function listFolderAssetsRecursive(db, userId, folderId, query = {}) {
   const page = Math.max(1, Number(query.page ?? 1));
   const pageSize = Math.max(1, Number(query.pageSize ?? query.size ?? 15));
@@ -447,9 +572,14 @@ export function listFolderAssetsRecursive(db, userId, folderId, query = {}) {
   }
 
   const tag = String(query.tag ?? 'all');
-  const list = filterAssets(ensureUserAssets(db, userId), { tag }).filter((a) =>
-    childFolderIds.has(a.folderId),
+  const type = query.type ? String(query.type) : undefined;
+  const list = filterAssets(ensureUserAssets(db, userId), { tag, type }).filter((a) =>
+    childFolderIds.has(String(a.folderId)),
   );
   const paged = paginate(list, page, pageSize);
-  return { ...paged, items: paged.items.map(toAssetRecord) };
+  return {
+    ...paged,
+    items: paged.items.map(toAssetRecord),
+    data: paged.items.map(toLegacyListItem),
+  };
 }

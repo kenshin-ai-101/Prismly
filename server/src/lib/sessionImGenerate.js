@@ -1,13 +1,15 @@
 /**
- * [INPUT]: 依赖 uuid、elementTasks、sessionRecords
+ * [INPUT]: 依赖 uuid、elementTasks、sessionRecords、gptImageTaskRunner
  * [OUTPUT]: 对外提供 generateImImageOnCanvas、generateImVideoOnCanvas、regenerateIm*OnCanvas
- * [POS]: Agent tool_calls 落画布节点 + 任务注册，对齐原站 Xl.generateIM*
+ * [POS]: Agent tool_calls 落画布节点 + 任务注册；gpt-image-* 走真实 OpenAI，其余仍 mock
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { v4 as uuidv4 } from 'uuid';
 import { createElementTasksInDb, ElementTaskType } from './elementTasks.js';
 import { appendSessionRecord, getSessionRecord, RecordMessageType } from './sessionRecords.js';
+import { mapImageGenOptions } from './gptImage.js';
+import { scheduleGptImageTask, shouldUseOpenAiImageGen } from './gptImageTaskRunner.js';
 
 function ensureCanvasBuckets(db, canvasId) {
   if (!db.canvasElements[canvasId]) db.canvasElements[canvasId] = [];
@@ -29,8 +31,8 @@ function buildImageElement(canvasId, item, index) {
     name: String(item.prompt ?? 'Agent 图片').slice(0, 24) || 'Agent 图片',
     x,
     y,
-    width: 280,
-    height: 360,
+    width: 500,
+    height: 500,
     status: 0,
     tmpParams: {
       prompt: item.prompt ?? '',
@@ -54,8 +56,8 @@ function buildVideoElement(canvasId, item, index) {
     name: String(item.prompt ?? 'Agent 视频').slice(0, 24) || 'Agent 视频',
     x,
     y,
-    width: 320,
-    height: 180,
+    width: 500,
+    height: 500,
     status: 0,
     tmpParams: {
       prompt: item.prompt ?? '',
@@ -80,18 +82,35 @@ export function generateImImageOnCanvas(db, userId, { canvasId, sessionId, toolC
     db.canvasElements[canvasId].push(el);
     elements.push(el);
 
+    const model = String(item.model ?? 'flux-pro').trim();
+    const params =
+      item.metadata && typeof item.metadata === 'object' && !Array.isArray(item.metadata)
+        ? item.metadata
+        : {};
+    const useOpenAi = shouldUseOpenAiImageGen(model);
+    const mapped = mapImageGenOptions(params);
+
     const { taskIds, tasks } = createElementTasksInDb(db, userId, {
       type: ElementTaskType.ImageGen,
       elementId: el.id,
       count: 1,
       meta: {
         prompt: item.prompt,
+        model,
+        params,
         sourceUrl: item.images?.[0] ?? '',
         callId: item.callId,
+        width: mapped.width,
+        height: mapped.height,
+        ...(useOpenAi ? { externalProvider: 'openai' } : {}),
       },
     });
     allTaskIds.push(...taskIds);
     allTasks.push(...tasks);
+
+    if (useOpenAi) {
+      for (const id of taskIds) scheduleGptImageTask(id);
+    }
 
     const summary = appendSessionRecord(db, userId, sessionId, {
       sender: 'api',

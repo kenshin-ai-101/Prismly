@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="pGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52FCB2"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+  </defs>
+  <!-- P字母几何变形 -->
+  <path d="M 35 25 L 35 75 M 35 25 L 60 25 C 72 25 75 35 75 42 C 75 50 72 55 60 55 L 35 55"
+        fill="none" stroke="url(#pGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 装饰棱线 -->
+  <line x1="35" y1="40" x2="55" y2="40" stroke="#52FCB2" stroke-width="1.5" opacity="0.5"/>
+  <!-- 棱镜高光 -->
+  <polygon points="60,25 75,25 75,42" fill="#52FCB2" opacity="0.15"/>
+</svg>

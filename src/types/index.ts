@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 无外部依赖
- * [OUTPUT]: 对外提供 CanvasProject、UserInfo、SubscriptionPackage、AccountDrawerTab 等核心类型
+ * [OUTPUT]: 对外提供 CanvasProject、UserInfo、CanvasNodeData（含 originalWidth/Height）、AccountDrawerTab 等核心类型
  * [POS]: types 模块的类型契约层，被 services/store/pages 共同消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -20,6 +20,14 @@ export interface TemplateUserTag {
   name: string;
 }
 
+/** SOURCE: zr — 用户模板审核态 */
+export const TEMPLATE_STATUS = {
+  DRAFT: 0,
+  PENDING: 1,
+  REJECTED: 2,
+  PUBLISHED: 3,
+} as const;
+
 export interface TemplateItem {
   id: string;
   name: string;
@@ -32,6 +40,12 @@ export interface TemplateItem {
   importCount?: number;
   ownerName?: string;
   ownerAvatar?: string;
+  /** 0 私有 / 1 灵感广场（SOURCE: wn.list type） */
+  type?: number;
+  /** SOURCE: zr DRAFT/PENDING/REJECTED/PUBLISHED */
+  status?: number;
+  remark?: string;
+  updatedAt?: string;
 }
 
 export interface TemplateTag {
@@ -80,6 +94,9 @@ export interface CanvasNodeData extends Record<string, unknown> {
   videoUrl?: string;
   width?: number;
   height?: number;
+  /** 原站 originalWidth/Height — 媒体天然像素，显示宽高由 Ra 缩放 */
+  originalWidth?: number;
+  originalHeight?: number;
   nodeStatus?: 'input' | 'inputted' | 'output' | 'outputted';
   /** COS 直传进行中（原站 isFileUploading） */
   isUploading?: boolean;
@@ -92,10 +109,12 @@ export interface CanvasNodeData extends Record<string, unknown> {
   genSettings?: NodeGenerateSettings;
   /** 异步生成/工具任务进行中（UI 层） */
   isGenerating?: boolean;
-  /** 原站 element.status — Processing/Success/Failed */
+  /** 原站 element.status — Processing/Success/Failed/Pending */
   status?: number;
   /** 原站 element.tasks — M2 轮询写回 */
   tasks?: import('@/types/task').ElementTaskRef[];
+  /** 生成失败文案（zq overlay / tasks[0].error） */
+  error?: string;
   /** 原站 API element 完整快照，供 batch 写回 round-trip（tmpData/sources/rotation 等） */
   apiElement?: Record<string, unknown>;
 }
@@ -139,6 +158,8 @@ export interface ChatMessage {
   tasks?: Array<{ id?: string; type?: number; status: number }>;
   messageType?: 0 | 100 | 200 | 300;
   error?: string;
+  /** 用户消息携带的画布标注快照（SOURCE: f1e send） */
+  annotations?: import('@/types/annotation').CanvasAnnotation[];
 }
 
 export interface ChatSession {

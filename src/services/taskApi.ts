@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 httpClient、task 类型
- * [OUTPUT]: 对外提供 taskApi.checkBatch、cancel、getTask、pollUntilSettled
- * [POS]: services 层任务轮询，对齐原站 M2 POST /task/batch 5s 间隔
+ * [OUTPUT]: 对外提供 taskApi.checkBatch、cancel、getTask、pollUntilSettled（可调 interval/maxPolls）
+ * [POS]: services 层任务轮询，对齐原站 M2；套图 edits 走更长轮询窗口
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -38,10 +38,14 @@ export const taskApi = {
     ids: string[],
     onTick?: (tasks: CanvasTask[]) => void,
     signal?: AbortSignal,
+    options?: { intervalMs?: number; maxPolls?: number },
   ): Promise<CanvasTask[]> {
     if (!ids.length) return [];
 
-    for (let i = 0; i < MAX_POLLS; i += 1) {
+    const intervalMs = options?.intervalMs ?? POLL_INTERVAL_MS;
+    const maxPolls = options?.maxPolls ?? MAX_POLLS;
+
+    for (let i = 0; i < maxPolls; i += 1) {
       if (signal?.aborted) {
         throw new DOMException('Aborted', 'AbortError');
       }
@@ -58,7 +62,7 @@ export const taskApi = {
       if (allDone) return tasks;
 
       await new Promise<void>((resolve, reject) => {
-        const timer = setTimeout(resolve, POLL_INTERVAL_MS);
+        const timer = setTimeout(resolve, intervalMs);
         if (signal) {
           const onAbort = () => {
             clearTimeout(timer);

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Modal/ColorPicker、ProductColorPayload
  * [OUTPUT]: 对外提供 GroupRecolorModal（Kne 分组换色）
- * [POS]: canvas 分组换色弹窗，复用 productColor 表单语义
+ * [POS]: canvas「批量换色」弹窗，复用 productColor 表单语义（对齐原站 Iie）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -51,7 +51,7 @@ export function GroupRecolorModal({
 
   return (
     <Modal
-      title={`分组换色${groupLabel ? ` · ${groupLabel}` : ''}`}
+      title={`批量换色${groupLabel ? ` · ${groupLabel}` : ''}`}
       open={open}
       onCancel={onClose}
       width={520}

@@ -26,6 +26,12 @@
 | /workbench 布局 | Agent 欢迎 + 5 电商工具 + 快速开始 + 最近项目 + 灵感广场 | ✅ 同结构 | ~85% |
 | 主题变量 | --theme-light-green #32e296 等 | ✅ 从 CSS bundle 提取 | ~95% |
 | /canvas/:id | React Flow 四节点 + Agent 流式对话 | ✅ 简化版节点流 + mock 对话 | ~60% |
+| 标记工具 | 工具态「点击添加标注」→ 编号针 → Agent `[annotation:id]` chip | ✅ 对齐 bundle YA/aE/Yhe（全图 detections 兜底） | ~85% |
+| 选择工具 | Partial 框选 + 拖节点/连线 + Space 临时平移 + V 快捷键 + ⌘ 临时标注 + ⌫/Delete | ✅ 对齐 Ox+Ene（SOURCE: index-DrnHKJO4.js） | ~90% |
+| 历史记录 | Cie → `_j`：画布 folder 按日分组图片/视频历史 + 应用/收藏 | ✅ GET /canvas/:id/folder + HistoryAssetsPanel | ~90% |
+| 我的模板 | Cie → `xie`：424px 双 Tab（我的模板/灵感广场）+ import | ✅ CanvasTemplatesPanel + useCanvasApplyTemplate | ~85% |
+| 我的素材 | Cie → `_3`：424px 个人/团队 + 标签 + 3 列网格应用 | ✅ LibraryAssetsPanel（defaultFolder 递归） | ~90% |
+| 平移工具 | 工具栏 H + Space 临时平移；与选区/节点拖拽互斥；grab 光标 | ✅ 对齐 Ox/Ene（`panOnDrag=mL\|\|hand`、`panActivationKeyCode=null`） | ~90% |
 | 登录/auth | token loader 拦截 | ❌ 跳过，直接进 workbench | N/A |
 | AI 生成 | /canvas/elements/* 等 30+ API | ❌ localStorage mock | N/A |
 
@@ -97,6 +103,8 @@ npm run dev
 2. source map 未暴露完整源码（仅 3KB HTML 回退）
 3. 素材库、团队、积分、支付页面未实现
 4. Canvas 内 AI 节点执行、批量换色、ecom 工具链未连接后端
+5. 套图「一键生成」：已 live harvest 原站契约（`RECON/contracts/fixtures/api-canvas-aplus-*`）并对齐 remap/`elements`/type=220；产品图上传仍建议走 COS（blob 仅演示）
+6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 子任务走 `images/edits`（参考 `productImages`），产品图须 COS 上传（禁 blob:）
 
 ## 复刻评分（自评）
 

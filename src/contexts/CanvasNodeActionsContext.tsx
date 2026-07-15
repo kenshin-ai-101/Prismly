@@ -22,6 +22,11 @@ export interface CanvasNodeActionsValue {
   downloadNode: (url: string, name: string) => void;
   swapImage: (nodeId: string) => void;
   openMediaPreview?: (payload: CanvasMediaPreviewPayload) => void;
+  /** SOURCE: zq onCancel — 清除 Failed 遮罩 */
+  dismissGenerateFailed?: (nodeId: string) => void;
+  /** SOURCE: zq onRetry / Kne.handleRetry */
+  retryGenerateFailed?: (nodeId: string) => Promise<void>;
+  isRetryingGenerateFailed?: (nodeId: string) => boolean;
   isToolLoading: (nodeId: string, tool: ImageToolKey) => boolean;
   isCropFeatureNew: boolean;
   markCropFeatureViewed: () => void;

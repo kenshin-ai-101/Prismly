@@ -1,17 +1,18 @@
 /**
- * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、LibraryAssetsPanel、上传回调
+ * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、Library/History/Templates 面板、上传回调
  * [OUTPUT]: 对外提供 CanvasLeftToolbar、useAddCanvasNode
- * [POS]: canvas 左侧工具条 Cie，含 hover 添加节点、素材库；上传走持久化 file input（Popover destroyOnHidden=false）
+ * [POS]: canvas 左侧工具条 Cie；素材 _3 / 模板 xie / 历史 _j 均为 click Popover
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
-import { App, Button, Popover, Tooltip } from 'antd';
+import { useState, type Dispatch, type SetStateAction } from 'react';
+import { Button, Popover, Tooltip } from 'antd';
 import type { Node } from '@xyflow/react';
 import type { CanvasNodeData, CanvasTool, LibraryAsset } from '@/types';
 import { nodeTypes } from '@/components/canvas/FlowNodes';
-import { mockApi } from '@/services/mockApi';
 import { LibraryAssetsPanel } from '@/components/canvas/LibraryAssetsPanel';
+import { HistoryAssetsPanel } from '@/components/canvas/HistoryAssetsPanel';
+import { CanvasTemplatesPanel } from '@/components/canvas/CanvasTemplatesPanel';
 import {
   IconAddNodeImage,
   IconAddNodeText,
@@ -39,15 +40,22 @@ interface CanvasLeftToolbarProps {
   onAddNode: (type: keyof typeof nodeTypes, label: string) => void;
   onAPlusClick?: () => void;
   upload: CanvasUploadApi;
+  canvasId?: string;
+  /** SOURCE: Cie.canvasFolderId — 画布历史素材文件夹 */
+  canvasFolderId?: string;
+  canvasFolderLoading?: boolean;
+  onApplyHistoryAsset: (asset: LibraryAsset) => void | Promise<void>;
+  applyingTemplateId: string | null;
+  onApplyTemplate: (tmplId: string) => Promise<boolean>;
 }
 
 const TOOLBAR_POPOVER_CLASS = 'toolbar-popover';
 const TOOLBAR_TOOLTIP_CLASS = 'toolbar-tooltip';
 
 const TOOL_ITEMS: { key: CanvasTool; icon: React.ReactNode; label: string }[] = [
-  { key: 'select', icon: <IconToolbarSelect className="toolbar-icon" />, label: '选择工具' },
-  { key: 'hand', icon: <IconToolbarHand className="toolbar-icon" />, label: '平移工具' },
-  { key: 'annotation', icon: <IconToolbarAnnotation className="toolbar-icon" />, label: '标记工具' },
+  { key: 'select', icon: <IconToolbarSelect className="toolbar-icon" />, label: '选择工具 (V)' },
+  { key: 'hand', icon: <IconToolbarHand className="toolbar-icon" />, label: '平移工具 (H)' },
+  { key: 'annotation', icon: <IconToolbarAnnotation className="toolbar-icon" />, label: '标记工具 (M)' },
 ];
 
 function MenuSectionTitle({ children }: { children: string }) {
@@ -106,54 +114,19 @@ function AddNodePopover({
   );
 }
 
-function TemplatesPanel({ onApply }: { onApply: (name: string) => void }) {
-  const [items, setItems] = useState<{ id: string; name: string; cover?: string }[]>([]);
-
-  useEffect(() => {
-    mockApi.listTemplates().then((res) =>
-      setItems(res.data.slice(0, 4).map((t) => ({ id: t.id, name: t.name, cover: t.coverUrl }))),
-    );
-  }, []);
-
-  return (
-    <div className="toolbar-side-panel">
-      <div className="toolbar-side-panel-header">我的模板</div>
-      <div className="toolbar-template-list">
-        {items.map((t) => (
-          <button key={t.id} type="button" className="toolbar-template-item" onClick={() => onApply(t.name)}>
-            {t.cover ? <img src={t.cover} alt="" className="toolbar-template-cover" draggable={false} /> : null}
-            <span>{t.name}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function HistoryPanel({ onApply }: { onApply: (label: string) => void }) {
-  const items = ['背景换色 · 2 小时前', '商品主图 · 昨天', '模特试穿 · 更早'];
-  return (
-    <div className="toolbar-side-panel">
-      <div className="toolbar-side-panel-header">历史记录</div>
-      <div className="toolbar-history-list">
-        {items.map((label) => (
-          <button key={label} type="button" className="toolbar-history-item" onClick={() => onApply(label)}>
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function CanvasLeftToolbar({
   selectedTool,
   onToolChange,
   onAddNode,
   onAPlusClick,
   upload,
+  canvasId,
+  canvasFolderId,
+  canvasFolderLoading,
+  onApplyHistoryAsset,
+  applyingTemplateId,
+  onApplyTemplate,
 }: CanvasLeftToolbarProps) {
-  const { message } = App.useApp();
   const [assetsOpen, setAssetsOpen] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -166,6 +139,11 @@ export function CanvasLeftToolbar({
 
   const handleApplyLibraryAsset = async (asset: LibraryAsset) => {
     upload.applyLibraryAsset(asset);
+    closeSidePanels();
+  };
+
+  const handleApplyHistoryAsset = async (asset: LibraryAsset) => {
+    await onApplyHistoryAsset(asset);
     closeSidePanels();
   };
 
@@ -238,12 +216,13 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
+            overlayClassName={`${TOOLBAR_POPOVER_CLASS} toolbar-popover-templates`}
             content={
-              <TemplatesPanel
-                onApply={(name) => {
-                  closeSidePanels();
-                  message.success(`已应用模板「${name}」（演示）`);
-                }}
+              <CanvasTemplatesPanel
+                canvasId={canvasId}
+                applyingId={applyingTemplateId}
+                onApplyTemplate={onApplyTemplate}
+                onApplied={closeSidePanels}
               />
             }
             trigger="click"
@@ -269,12 +248,12 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
+            overlayClassName={`${TOOLBAR_POPOVER_CLASS} toolbar-popover-history`}
             content={
-              <HistoryPanel
-                onApply={(label) => {
-                  closeSidePanels();
-                  message.success(`已复用历史：${label}（演示）`);
-                }}
+              <HistoryAssetsPanel
+                canvasFolderId={canvasFolderId}
+                folderLoading={canvasFolderLoading}
+                onApplyAsset={handleApplyHistoryAsset}
               />
             }
             trigger="click"
@@ -338,7 +317,6 @@ export function useAddCanvasNode(
   setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>,
   screenToFlowPosition: (pos: { x: number; y: number }) => { x: number; y: number },
 ) {
-
   return (type: keyof typeof nodeTypes, label: string) => {
     const position = screenToFlowPosition({
       x: window.innerWidth / 2 - 120,

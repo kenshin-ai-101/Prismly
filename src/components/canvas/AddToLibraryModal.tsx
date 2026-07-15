@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Modal/Select、libraryApi
- * [OUTPUT]: 对外提供 AddToLibraryModal 节点素材入库弹窗
- * [POS]: canvas 右键「添加到素材库」确认层，对齐原站 zj 弹窗
+ * [OUTPUT]: 对外提供 AddToLibraryModal、AddToLibraryTarget（URL 入库 / 历史素材 collect）
+ * [POS]: canvas 右键「添加到素材库」与历史面板「收藏」共用确认层，对齐原站 zj
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -11,7 +11,10 @@ import { libraryApi } from '@/services/libraryApi';
 import { apiRequest } from '@/services/httpClient';
 
 export interface AddToLibraryTarget {
-  ossUrl: string;
+  /** 节点 URL 入库（collect-from-url） */
+  ossUrl?: string;
+  /** 历史/已有素材入库（collect-to-library），优先于 ossUrl */
+  assetId?: string;
   previewKind: 'image' | 'video';
   fileName?: string;
 }
@@ -87,12 +90,22 @@ export function AddToLibraryModal({
 
     setSubmitting(true);
     try {
-      await libraryApi.collectFromUrl({
-        ossUrl: target.ossUrl,
-        tag,
-        targetFolderId: resolvedFolderId,
-        fileName: target.fileName?.trim() || undefined,
-      });
+      if (target.assetId) {
+        await libraryApi.collectToLibrary(target.assetId, {
+          targetFolderId: resolvedFolderId,
+          tag,
+        });
+      } else if (target.ossUrl) {
+        await libraryApi.collectFromUrl({
+          ossUrl: target.ossUrl,
+          tag,
+          targetFolderId: resolvedFolderId,
+          fileName: target.fileName?.trim() || undefined,
+        });
+      } else {
+        message.warning('缺少素材地址');
+        return;
+      }
       message.success('已添加到素材库');
       onSuccess?.();
       onClose();
@@ -133,7 +146,7 @@ export function AddToLibraryModal({
           className="add-to-library-select"
         />
       </div>
-      {target ? (
+      {target?.ossUrl ? (
         <div className="add-to-library-preview">
           {target.previewKind === 'video' ? (
             <video src={target.ossUrl} className="add-to-library-media" muted playsInline />

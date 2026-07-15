@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react
- * [OUTPUT]: 对外提供 Cie 工具栏全套 SOURCE 图标组件、IconPromptSubmit
- * [POS]: canvas 左侧工具条与节点 prompt 图标库，路径取自 RECON/index-DrnHKJO4.js（bie/yie/vie/wie/Z3/lE/Y3/B3 等）
+ * [OUTPUT]: 对外提供 Cie 工具栏全套 SOURCE 图标、IconGroupRun/Ungroup、IconPromptSubmit
+ * [POS]: canvas 左侧工具条 / 分组工具条图标库，路径取自 RECON/index-DrnHKJO4.js（bie/yie/vie/wie/Z3/lE/Lie/Mie/Y3/B3 等）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -87,7 +87,41 @@ export function IconToolbarAssets(props: IconProps) {
   );
 }
 
-/** SOURCE: lE — 我的模板 */
+/** SOURCE: Lie — 分组工具条「整组执行」 */
+export function IconGroupRun(props: IconProps) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path
+        d="M2.25 16.5V1.5"
+        stroke="currentColor"
+        strokeMiterlimit={10}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.7998 15V3.00003C4.7998 2.32503 5.5498 1.95003 6.0748 2.32503L15.3748 8.32503C15.8998 8.62503 15.8998 9.37503 15.3748 9.75003L6.0748 15.75C5.4748 16.05 4.7998 15.6 4.7998 15Z"
+        stroke="currentColor"
+        strokeMiterlimit={10}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** SOURCE: Mie — 分组工具条「解散分组」 */
+export function IconGroupUngroup(props: IconProps) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect x="2.21387" y="2.21429" width="5.85714" height="5.85714" rx="1.5" stroke="currentColor" />
+      <rect x="9.92773" y="9.92859" width="5.85714" height="5.85714" rx="1.5" stroke="currentColor" />
+      <path d="M1.71387 10.7143L6.80473 15.8052" stroke="currentColor" strokeLinecap="round" />
+      <line x1="10.9923" y1="2.57141" x2="16.2852" y2="7.8643" stroke="currentColor" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** SOURCE: lE — 我的模板 / 创建模板 */
 export function IconToolbarTemplates(props: IconProps) {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>

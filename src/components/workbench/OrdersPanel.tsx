@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 mockUserApi、antd Table
  * [OUTPUT]: 对外提供 OrdersPanel 我的订单面板（SOURCE: sO 组件简化版）
- * [POS]: 账户抽屉「我的订单」Tab，展示本地 mock 订阅订单
+ * [POS]: 账户居中弹窗「我的订单」Tab，展示本地 mock 订阅订单
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

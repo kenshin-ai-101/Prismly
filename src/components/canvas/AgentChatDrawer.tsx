@@ -1,11 +1,11 @@
 /**
- * [INPUT]: 依赖 useCanvasStore、antd、useAssetUpload、uploadValidation
- * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉（SSE 流式 + tool_calls 重生成）
- * [POS]: canvas 页 Agent 面板；POST /canvas/sessions/chat/stream 增量更新消息
+ * [INPUT]: 依赖 useCanvasStore、annotationStore、antd、useAssetUpload、AgentAnnotationInput
+ * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉（SSE 流式 + tool_calls 重生成 + 标注 chip）
+ * [POS]: canvas 页 Agent 面板；标注列表与输入框 `[annotation:id]` 双向同步（SOURCE: e1e/Yhe）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { App, Button, Upload } from 'antd';
 import {
   AppstoreOutlined,
@@ -17,15 +17,21 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { useCanvasStore } from '@/store/canvasStore';
+import { useAnnotationStore } from '@/store/annotationStore';
 import { useAssetUpload } from '@/hooks/useAssetUpload';
 import { inferMediaKind } from '@/utils/uploadValidation';
 import type { ChatMessage } from '@/types';
+import type { CanvasAnnotation } from '@/types/annotation';
 import { streamAgentChat } from '@/services/agentChatApi';
 import type { useCanvasAgentSession } from '@/hooks/useCanvasAgentSession';
 import {
   canExecuteToolCalls,
   canRegenerateMessage,
 } from '@/utils/agentRetry';
+import {
+  AgentAnnotationInput,
+  replaceAnnotationTokens,
+} from '@/components/canvas/AgentAnnotationInput';
 
 const MIN_DRAWER_WIDTH = 360;
 const MAX_DRAWER_WIDTH = 900;
@@ -65,6 +71,32 @@ function ChatEmptyView() {
   );
 }
 
+/** SOURCE: T() in message bubble — 把 [annotation:id] 渲成参考卡片 */
+function renderMessageContent(
+  content: string,
+  messageAnnotations?: CanvasAnnotation[],
+): ReactNode {
+  if (!messageAnnotations?.length || !content.includes('[annotation:')) {
+    return content;
+  }
+  const parts = content.split(/(\[annotation:[^\]]+\])/g);
+  let n = 1;
+  return parts.map((part, i) => {
+    const m = part.match(/\[annotation:([^\]]+)\]/);
+    if (!m) return <span key={`t-${i}`}>{part}</span>;
+    const ann = messageAnnotations.find((a) => a.id === m[1]);
+    if (!ann) return null;
+    const number = n++;
+    return (
+      <span key={`a-${i}`} className="annotation-reference-card">
+        <img src={ann.url} alt="" className="chip-thumbnail" />
+        <span className="chip-number">{number}</span>
+        <span className="chip-text">{ann.text}</span>
+      </span>
+    );
+  });
+}
+
 export function AgentChatDrawer({
   canvasId,
   agentSession,
@@ -84,6 +116,11 @@ export function AgentChatDrawer({
     addMessage,
     updateMessage,
   } = useCanvasStore();
+  const annotations = useAnnotationStore((s) => s.annotations);
+  const highlightedAnnotationId = useAnnotationStore((s) => s.highlightedId);
+  const highlightAnnotation = useAnnotationStore((s) => s.highlightAnnotation);
+  const deleteAnnotation = useAnnotationStore((s) => s.deleteAnnotation);
+  const updateAnnotation = useAnnotationStore((s) => s.updateAnnotation);
 
   const {
     ensureActiveSession,
@@ -98,6 +135,7 @@ export function AgentChatDrawer({
   const [images, setImages] = useState<string[]>([]);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [loading, setLoading] = useState(false);
+  const annotationsRef = useRef(annotations);
   const [executingToolMsgId, setExecutingToolMsgId] = useState<string | null>(null);
   const [regeneratingMsgId, setRegeneratingMsgId] = useState<string | null>(null);
   const [executedToolMsgIds, setExecutedToolMsgIds] = useState<Set<string>>(() => new Set());
@@ -166,6 +204,48 @@ export function AgentChatDrawer({
     };
   }, []);
 
+  /** SOURCE: e1e — 标注增减同步写入/剥离输入框 token，并自动展开抽屉 */
+  useEffect(() => {
+    if (annotations.length) setOpen(true);
+    const prev = annotationsRef.current;
+    if (annotations.length > prev.length) {
+      annotations
+        .filter((a) => !prev.find((p) => p.id === a.id))
+        .forEach((a) => {
+          const token = `[annotation:${a.id}]`;
+          setInput((cur) => (cur ? `${cur} ${token}` : token));
+        });
+    } else if (annotations.length < prev.length) {
+      prev
+        .filter((p) => !annotations.find((a) => a.id === p.id))
+        .forEach((a) => {
+          const escaped = `[annotation:${a.id}]`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          setInput((cur) => cur.replace(new RegExp(`\\s*${escaped}\\s*`, 'g'), ' ').trim());
+        });
+    }
+    annotationsRef.current = annotations;
+  }, [annotations]);
+
+  const handleSwitchSuggestion = useCallback(
+    (id: string, index: number) => {
+      const target = annotations.find((a) => a.id === id);
+      if (!target?.suggestions?.[index]) return;
+      updateAnnotation(id, {
+        text: target.suggestions[index],
+        selectedSuggestionIndex: index,
+        box_2d: target.detections?.[index]?.box_2d ?? null,
+      });
+    },
+    [annotations, updateAnnotation],
+  );
+
+  const handleCustomSuggestion = useCallback(
+    (id: string, text: string) => {
+      updateAnnotation(id, { text });
+    },
+    [updateAnnotation],
+  );
+
   const handleReferenceUpload = useCallback(
     async (file: File) => {
       const kind = inferMediaKind(file);
@@ -206,13 +286,20 @@ export function AgentChatDrawer({
 
     const sessionId = await ensureActiveSession();
     const sentImages = [...images];
+    const sentAnnotations = [...annotations];
+    const promptForModel = replaceAnnotationTokens(text, sentAnnotations);
     setInput('');
     setImages([]);
+    // SOURCE: f1e — 发送后逐条 deleteAnnotation
+    sentAnnotations.forEach((a) => deleteAnnotation(a.id));
+    highlightAnnotation(null);
+
     addMessage({
       id: `u-${Date.now()}`,
       sender: 'user',
       content: text || '（附带参考图）',
       createdAt: Date.now(),
+      annotations: sentAnnotations.length ? sentAnnotations : undefined,
     });
 
     streamAbortRef.current?.abort();
@@ -231,7 +318,7 @@ export function AgentChatDrawer({
 
     streamAbortRef.current = streamAgentChat(
       {
-        content: text,
+        content: promptForModel,
         sessionId,
         canvasId,
         images: sentImages.filter((url) => url.startsWith('http')),
@@ -436,18 +523,17 @@ export function AgentChatDrawer({
               )}
             </button>
           </Upload>
-          <textarea
+          <AgentAnnotationInput
             value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="上传参考、输入文字、创意无限可能"
-            className="drawer-composer-textarea"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                void handleSend();
-              }
-            }}
+            onChange={setInput}
+            annotations={annotations}
+            highlightedAnnotationId={highlightedAnnotationId}
+            onAnnotationHighlight={highlightAnnotation}
+            onAnnotationDelete={deleteAnnotation}
+            onSwitchSuggestion={handleSwitchSuggestion}
+            onCustomSuggestion={handleCustomSuggestion}
             disabled={loading}
+            onEnterSend={() => void handleSend()}
           />
         </div>
         <div className="drawer-composer-footer">
@@ -486,7 +572,7 @@ export function AgentChatDrawer({
                 key={m.id}
                 className={`chat-bubble ${m.sender === 'user' ? 'is-user' : 'is-assistant'}`}
               >
-                {m.content}
+                {renderMessageContent(m.content, m.annotations)}
                 {renderMessageActions(m)}
               </div>
             ))

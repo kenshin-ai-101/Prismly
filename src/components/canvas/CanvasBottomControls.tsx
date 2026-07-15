@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react useReactFlow、antd Slider/Popover/Tooltip
+ * [INPUT]: 依赖 @xyflow/react useReactFlow、antd Slider/Popover/Tooltip、CanvasShortcutsModal
  * [OUTPUT]: 对外提供 CanvasBottomControls 右下角视图控件
- * [POS]: canvas 浮层右下角，对应原站 Bie（帮助 + 胶囊控件条 + 缩放滑块）
+ * [POS]: canvas 浮层右下角，对应原站 Bie（帮助 + 胶囊控件条 + 缩放滑块 + ose 快捷键）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -16,6 +16,7 @@ import {
   ZoomOutOutlined,
 } from '@ant-design/icons';
 import { useReactFlow, useViewport } from '@xyflow/react';
+import { CanvasShortcutsModal } from '@/components/canvas/CanvasShortcutsModal';
 
 const MIN_ZOOM = 0.02;
 const MAX_ZOOM = 1;
@@ -37,6 +38,7 @@ export function CanvasBottomControls({
   const { zoomIn, zoomOut, setViewport, fitView } = useReactFlow();
   const { zoom, x, y } = useViewport();
   const [zoomPct, setZoomPct] = useState(100);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   useEffect(() => {
     setZoomPct(Math.round(zoom * 100));
@@ -66,9 +68,7 @@ export function CanvasBottomControls({
       <button
         type="button"
         className="view-ctrl-help-menu-item"
-        onClick={() =>
-          message.info('快捷键：Ctrl+Z 撤销 / Ctrl+Shift+Z 重做 / V 选择 / H 平移')
-        }
+        onClick={() => setShortcutsOpen(true)}
       >
         <CompressOutlined />
         <span>快捷键</span>
@@ -78,6 +78,7 @@ export function CanvasBottomControls({
 
   return (
     <div className="canvas-view-control-wrapper">
+      <CanvasShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <div className="view-ctrl-help-anchor">
         <Popover
           content={helpMenu}

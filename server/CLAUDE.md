@@ -30,28 +30,33 @@ src/lib/userStore.js: data/users.json 用户注册/登录读写
 src/lib/db.js: data/db.json 业务数据读写（不含 users）
 src/lib/mediaUrl.js: 媒体 URL 归一化（失效 COS 回退 showcase CDN）
 src/lib/seeds.js: RECON/fixtures 种子加载；模板详情缺失时回源 skildart 并缓存至 RECON/network/fixtures
-src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；toUserInfo 含 teamRole
+src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；reclaimDemoOrphanProjects 回收 wx_demo-* 孤儿项目；ensureUserProject 物化演示画布；toUserInfo 含 teamRole
 src/lib/teams.js: 团队种子/成员/配额分配/流水/扣费/邀请/settings 读写；过期态 assertTeamActive 门禁（SOURCE: st API）
 src/lib/teamStatus.js: 订阅状态同步、expire 判定、subscribe 视图、filterActiveTeamPackages（SOURCE: DO/RO/Jg Phase B）
 src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
 src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅；GET|PUT /team/settings（SOURCE: st）
 src/lib/batchResult.js: POST /canvas/batch 稀疏响应格式化（对齐原站 update 返 {}）
+src/lib/canvasTopology.js: 画布 element/connection 桶去重、upsert、按 id 删光全部副本
 src/lib/elementsBatch.js: POST /canvas/elements/batch 按 ids 查询 element（E2.check）
 src/lib/templateImport.js: 模板 import 克隆（element/connection ID 重映射）
 src/lib/templateImportStats.js: 灵感广场 importCount 基线+delta 合并、incrementPublicTemplateImportCount
 src/lib/templateGroupSnapshot.js: save/apply 从画布分组抽取 element 快照
-src/lib/userTemplates.js: 用户自建模板 db.userTemplates CRUD（list/update/delete + save/apply）
+src/lib/userTemplates.js: 用户自建模板 CRUD；兼容损毁 []→{} 落盘；list 支持 type/statuses（SOURCE: wn.list / xie）
 src/lib/sessionRecords.js: Agent 会话 records 持久化（Gh.list/get）
 src/lib/canvasRecycle.js: 画布回收站 softDelete/list/restore/permanently
 src/lib/canvasRebates.js: 画布返利/提现 mock
-src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate 落画布节点
-src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus 类型
+src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；gpt-image-* 走 OpenAI
+src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus/APlusImage(220)
+src/lib/aplusGenerate.js: 套图 set-generate（type=220，meta.canvasId；LOCAL quality=low + mode=generate_from_ref）+ amazon-plus/params 视觉抽卖点
+src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；演示微信账号固定 wx_demo + 孤儿项目回收
 src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
-src/routes/canvas.js: /canvas CRUD、回收站、返利、模板 public/import/save/apply + 用户 templates CRUD、text/A+ 工具
-src/routes/task.js: POST /task/batch、POST /task/cancel、GET /task/:id、createTask/createImageParseTask（ImageParse 202 轮询 mock）
+src/lib/gptImage.js: OpenAI Images；LOCAL quality=low；套图 generateGptImageFromRefs；edits 超时空回复禁二次兜底（防双计费）
+src/lib/gptImageTaskRunner.js: generate_from_ref / edits / generations；Success 后落盘并 indexGeneratedImageToCanvasHistory
+src/routes/canvas.js: /canvas CRUD、folder/回收站/返利/模板、text/A+、ecom/set-generate + amazon-plus 重试（generate_from_ref）+ params；image/generate 接 gpt-image-2
+src/routes/task.js: /task/batch|cancel|:id；mock Success 时索引生成图进历史；externalProvider 不伪造终态
 src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
 src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
-src/lib/assetStore.js: 素材/文件夹领域逻辑（Vn/Kl 全量 CRUD + team-shares + overview）
+src/lib/assetStore.js: 素材/文件夹；overview.tags=场景/人物/产品/画风/其它；indexGeneratedImageToCanvasHistory；Vn/Kl + ensureCanvasBoundFolder
 src/routes/assets.js: /assets/* upload + CRUD + team-shares；/folders/* CRUD + assets-recursive
 src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock（含 reject 演示分支）
 src/routes/public.js: /version、/model、/activities、/activities/stats（RECON 网络 fixture）
@@ -59,7 +64,7 @@ data/db.json: 项目/素材/文件夹等业务运行时数据（gitignore）
 data/users.json: 用户注册/登录数据（gitignore）
 data/sessions.json: 登录会话状态（gitignore）
 uploads/: 本地上传回退目录（gitignore）
-.env.example: COS 与环境变量模板
+.env.example: COS + OPENAI_* 环境变量模板（密钥仅本地 .env，勿提交）
 
 ## API 前缀
 

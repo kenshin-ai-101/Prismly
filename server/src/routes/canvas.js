@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport
- * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+ 工具）
- * [POS]: server 画布域路由，对齐原站 /canvas/*、E2.check、templates CRUD + import/save/apply
+ * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/generate→gpt-image-2）
+ * [POS]: server 画布域路由，对齐原站 /canvas/*；batch create 幂等 upsert、delete 删光同 id 全部副本；套图 set-generate / amazon-plus 调度 GPT generate_from_ref
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,12 +9,21 @@ import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired, optionalAuth } from '../lib/auth.js';
-import { getUserProjects } from '../lib/users.js';
+import { ensureUserProject, getUserProjects } from '../lib/users.js';
 import { getDb, mutateDb } from '../lib/db.js';
 import { loadFixture, loadTemplateDetail } from '../lib/seeds.js';
 import { cloneTemplateElementsToCanvas } from '../lib/templateImport.js';
 import { parseElementsBatchBody, queryElementsBatch } from '../lib/elementsBatch.js';
 import { formatBatchResponse } from '../lib/batchResult.js';
+import {
+  listVisibleElements,
+  listVisibleConnections,
+  upsertElement,
+  upsertConnection,
+  deleteElementsByIds,
+  deleteConnectionsByIds,
+  dedupeCanvasTopology,
+} from '../lib/canvasTopology.js';
 import { createImageParseTask } from './task.js';
 import {
   createBatchEcomRecolorTasks,
@@ -33,6 +42,13 @@ import {
   normalizeRecycleIds,
 } from '../lib/canvasRecycle.js';
 import { listRebates, getRebateTotal, applyWithdrawal } from '../lib/canvasRebates.js';
+import { ensureCanvasBoundFolder } from '../lib/assetStore.js';
+import {
+  buildAPlusElementsFromSchemes,
+  extractAPlusSellingPoints,
+} from '../lib/aplusGenerate.js';
+import { mapImageGenOptions } from '../lib/gptImage.js';
+import { scheduleGptImageTask, shouldUseOpenAiImageGen } from '../lib/gptImageTaskRunner.js';
 
 export const canvasRouter = Router();
 
@@ -84,7 +100,8 @@ canvasRouter.get(
     const canvasId = String(req.query.canvasId ?? '');
     const db = getDb();
     ensureCanvasBuckets(db, canvasId);
-    res.json(ok(db.canvasElements[canvasId] ?? []));
+    // 去重 + 过滤软删：同 id 叠写时只回最后一条，避免刷新「复活」假象
+    res.json(ok(listVisibleElements(db, canvasId)));
   }),
 );
 
@@ -95,7 +112,7 @@ canvasRouter.get(
     const canvasId = String(req.query.canvasId ?? '');
     const db = getDb();
     ensureCanvasBuckets(db, canvasId);
-    res.json(ok(db.canvasConnections[canvasId] ?? []));
+    res.json(ok(listVisibleConnections(db, canvasId)));
   }),
 );
 
@@ -126,6 +143,8 @@ canvasRouter.post(
 
     const result = mutateDb((db) => {
       ensureCanvasBuckets(db, canvasId);
+      // 先压扁历史叠写，再跑 CRUD，保证 update/delete 命中唯一行
+      dedupeCanvasTopology(db, canvasId);
       const elList = db.canvasElements[canvasId];
       const connList = db.canvasConnections[canvasId];
 
@@ -133,53 +152,46 @@ canvasRouter.post(
       const connResult = { created: [], updated: [], deleted: [] };
 
       for (const raw of elements?.create ?? []) {
-        const tempId = raw.tempId ?? raw.id;
         const id =
           raw.id && !String(raw.id).startsWith('temp_') ? String(raw.id) : `el-${uuidv4().slice(0, 8)}`;
         const record = { ...raw, id, canvasId };
         delete record.tempId;
-        elList.push(record);
+        // 幂等 upsert：同 id 覆盖，禁 push 叠尸（套图 set-generate 后再 sync create 的根因）
+        upsertElement(elList, record);
         elResult.created.push(id);
       }
 
       for (const raw of elements?.update ?? []) {
-        const idx = elList.findIndex((item) => item.id === raw.id);
+        const idx = elList.findIndex((item) => String(item?.id) === String(raw.id));
         if (idx >= 0) {
           elList[idx] = { ...elList[idx], ...raw, id: raw.id, canvasId };
           elResult.updated.push(raw.id);
         }
       }
 
-      for (const id of normalizeDeleteIds(elements?.delete)) {
-        const idx = db.canvasElements[canvasId].findIndex((item) => item.id === id);
-        if (idx >= 0) {
-          db.canvasElements[canvasId].splice(idx, 1);
-          elResult.deleted.push(id);
-        }
-      }
+      const deletedElIds = deleteElementsByIds(elList, normalizeDeleteIds(elements?.delete));
+      elResult.deleted.push(...deletedElIds);
 
       for (const raw of connections?.create ?? []) {
         const id = raw.id ?? `conn-${uuidv4().slice(0, 8)}`;
         const record = { ...raw, id, canvasId };
-        connList.push(record);
+        upsertConnection(connList, record);
         connResult.created.push(id);
       }
 
       for (const raw of connections?.update ?? []) {
-        const idx = connList.findIndex((item) => item.id === raw.id);
+        const idx = connList.findIndex((item) => String(item?.id) === String(raw.id));
         if (idx >= 0) {
           connList[idx] = { ...connList[idx], ...raw, id: raw.id, canvasId };
           connResult.updated.push(raw.id);
         }
       }
 
-      for (const id of normalizeDeleteIds(connections?.delete)) {
-        const idx = db.canvasConnections[canvasId].findIndex((item) => item.id === id);
-        if (idx >= 0) {
-          db.canvasConnections[canvasId].splice(idx, 1);
-          connResult.deleted.push(id);
-        }
-      }
+      const deletedConnIds = deleteConnectionsByIds(
+        connList,
+        normalizeDeleteIds(connections?.delete),
+      );
+      connResult.deleted.push(...deletedConnIds);
 
       return formatBatchResponse(elResult, connResult);
     });
@@ -489,8 +501,19 @@ canvasRouter.get(
     const page = Math.max(1, Number(req.query.page ?? 1));
     const size = Math.max(1, Number(req.query.size ?? 10));
     const name = String(req.query.name ?? '').trim();
+    const type =
+      req.query.type !== undefined && req.query.type !== ''
+        ? Number(req.query.type)
+        : undefined;
+    // SOURCE: wn.list statuses — 支持 statuses[] 或逗号分隔
+    let statuses;
+    if (Array.isArray(req.query.statuses)) {
+      statuses = req.query.statuses.map(Number);
+    } else if (typeof req.query.statuses === 'string' && req.query.statuses.trim()) {
+      statuses = req.query.statuses.split(',').map((s) => Number(s.trim()));
+    }
     const result = mutateDb((db) =>
-      listUserTemplates(db, req.user.id, { page, size, name }),
+      listUserTemplates(db, req.user.id, { page, size, name, type, statuses }),
     );
     res.json(ok(result));
   }),
@@ -509,6 +532,8 @@ canvasRouter.put(
           description: req.body?.description,
           coverUrls: req.body?.coverUrls,
           userTagIds: req.body?.userTagIds,
+          status: req.body?.status,
+          type: req.body?.type,
         }),
       );
       res.json(ok(info));
@@ -586,7 +611,45 @@ for (const task of ELEMENT_TASKS) {
 canvasRouter.post(
   '/canvas/elements/image/generate',
   authRequired,
-  elementTaskHandler(ElementTaskType.ImageGen, { allowCount: true }),
+  asyncHandler(async (req, res) => {
+    const elementId = String(req.body?.elementId ?? '').trim();
+    if (!elementId) return res.json(fail('缺少 elementId', 400));
+
+    const prompt = String(req.body?.prompt ?? '').trim();
+    const model = String(req.body?.model ?? '').trim();
+    const params =
+      req.body?.params && typeof req.body.params === 'object' && !Array.isArray(req.body.params)
+        ? req.body.params
+        : {};
+    const sourceUrl =
+      (Array.isArray(req.body?.images) ? req.body.images[0] : undefined) ??
+      req.body?.url ??
+      '';
+    const count = Number(req.body?.count) || 1;
+    const useOpenAi = shouldUseOpenAiImageGen(model || 'gpt-image-2');
+    const mapped = mapImageGenOptions(params);
+
+    const { taskIds, tasks } = createElementTasks(req.user.id, {
+      type: ElementTaskType.ImageGen,
+      elementId,
+      count,
+      meta: {
+        prompt,
+        model: model || 'gpt-image-2',
+        params,
+        sourceUrl,
+        width: mapped.width,
+        height: mapped.height,
+        ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+      },
+    });
+
+    if (useOpenAi) {
+      for (const id of taskIds) scheduleGptImageTask(id);
+    }
+
+    res.json(ok({ taskIds, tasks }));
+  }),
 );
 
 canvasRouter.post(
@@ -629,44 +692,6 @@ canvasRouter.post(
   }),
 );
 
-function countAPlusSchemes(body) {
-  let n = 0;
-  if (body?.includeMainScheme) n += Number(body?.mainSchemeCount) || 0;
-  if (body?.includeAdvancedScheme) n += Number(body?.advancedSchemeCount) || 0;
-  if (body?.includeMobileAdvancedScheme) n += 1;
-  if (body?.includeNormalScheme) n += Number(body?.normalSchemeCount) || 0;
-  return Math.max(1, Math.min(8, n || 1));
-}
-
-function ensureAPlusElement(db, canvasId, body) {
-  ensureCanvasBuckets(db, canvasId);
-  let elementId = String(body?.elementId ?? '').trim();
-  if (elementId) {
-    const hit = db.canvasElements[canvasId].find((el) => el.id === elementId);
-    if (hit) return hit;
-  }
-
-  elementId = `el-${uuidv4().slice(0, 8)}`;
-  const refImages = Array.isArray(body?.referenceImages)
-    ? body.referenceImages.filter(Boolean)
-    : [];
-  const el = {
-    id: elementId,
-    canvasId,
-    type: 'image',
-    name: String(body?.productTitle ?? 'A+ 套图').slice(0, 24) || 'A+ 套图',
-    x: 160,
-    y: 160,
-    width: 320,
-    height: 400,
-    status: 0,
-    tmpParams: { ...body, referenceImages: refImages },
-    ...(refImages.length ? { data: { images: refImages.map((url) => ({ url })) } } : {}),
-  };
-  db.canvasElements[canvasId].push(el);
-  return el;
-}
-
 canvasRouter.post(
   '/canvas/elements/image/ecom/set-generate',
   authRequired,
@@ -674,25 +699,32 @@ canvasRouter.post(
     const canvasId = String(req.body?.canvasId ?? '').trim();
     if (!canvasId) return res.json(fail('缺少 canvasId', 400));
 
-    const project = getUserProjects(req.user.id).find((p) => p.id === canvasId);
-    if (!project) return res.json(fail('项目不存在', 404));
+    const schemes = Array.isArray(req.body?.schemes) ? req.body.schemes : [];
+    if (!schemes.length) return res.json(fail('缺少 schemes', 400));
 
-    const count = countAPlusSchemes(req.body);
+    const productImages = Array.isArray(req.body?.productImages)
+      ? req.body.productImages.filter(Boolean)
+      : [];
+    if (!productImages.length) return res.json(fail('缺少 productImages', 400));
+
     const payload = mutateDb((db) => {
-      const el = ensureAPlusElement(db, canvasId, req.body);
-      const tasks = createElementTasksInDb(db, req.user.id, {
-        type: ElementTaskType.APlus,
-        elementId: el.id,
-        count,
-        meta: {
-          sourceUrl: req.body?.referenceImages?.[0] ?? '',
-          aplus: req.body,
-        },
+      // 演示画布 / 孤儿拓扑：物化或认领项目后再写 elements
+      ensureUserProject(db, req.user.id, canvasId, { name: '套图生成' });
+      return buildAPlusElementsFromSchemes({
+        db,
+        userId: req.user.id,
+        canvasId,
+        body: req.body,
       });
-      return { ...tasks, elementId: el.id };
     });
 
-    res.json(ok(payload));
+    // 套图出图：有 OPENAI_API_KEY 时串行调度 images/edits（参考 productImages）
+    if (payload.useOpenAi && Array.isArray(payload.taskIds)) {
+      for (const id of payload.taskIds) scheduleGptImageTask(id);
+    }
+
+    // SOURCE: upstream data = { elements }（tasks 挂在 image.tasks，非顶层 taskIds）
+    res.json(ok({ elements: payload.elements }));
   }),
 );
 
@@ -700,19 +732,88 @@ canvasRouter.post(
   '/canvas/elements/image/amazon-plus',
   authRequired,
   asyncHandler(async (req, res) => {
+    // SOURCE: pn.reGenerateAPlus — 单图重试；复用历史 task.meta.prompt（客户端常为 preparing）
     const elementId = String(req.body?.elementId ?? '').trim();
     if (!elementId) return res.json(fail('缺少 elementId', 400));
 
-    const { taskIds, tasks } = createElementTasks(req.user.id, {
-      type: ElementTaskType.APlus,
-      elementId,
-      count: countAPlusSchemes(req.body),
-      meta: {
-        sourceUrl: req.body?.referenceImages?.[0] ?? req.body?.url ?? '',
-        aplus: req.body,
-        regenerate: true,
-      },
+    const bodyImages = Array.isArray(req.body?.productImages)
+      ? req.body.productImages.filter(Boolean)
+      : Array.isArray(req.body?.images)
+        ? req.body.images.filter(Boolean)
+        : [];
+
+    const model = String(req.body?.model ?? '').trim() || 'gpt-image-2-Aplus';
+    const useOpenAi = shouldUseOpenAiImageGen(model);
+
+    const { taskIds, tasks } = mutateDb((db) => {
+      const prev = Object.values(db.tasks ?? {}).find(
+        (t) =>
+          t &&
+          String(t.elementId) === elementId &&
+          (t.type === ElementTaskType.APlusImage || t.type === ElementTaskType.APlus),
+      );
+      const prevMeta = prev?.meta && typeof prev.meta === 'object' ? prev.meta : {};
+      const productImages =
+        bodyImages.length > 0
+          ? bodyImages
+          : Array.isArray(prevMeta.productImages)
+            ? prevMeta.productImages.filter(Boolean)
+            : Array.isArray(prevMeta.images)
+              ? prevMeta.images.filter(Boolean)
+              : [];
+      const sourceUrl =
+        productImages[0] ??
+        req.body?.url ??
+        prevMeta.sourceUrl ??
+        '';
+      const prompt =
+        (typeof prevMeta.prompt === 'string' && prevMeta.prompt.trim() && prevMeta.prompt !== 'preparing'
+          ? prevMeta.prompt
+          : '') ||
+        (typeof req.body?.prompt === 'string' &&
+        req.body.prompt.trim() &&
+        req.body.prompt !== 'preparing'
+          ? req.body.prompt
+          : '') ||
+        '';
+      const params =
+        (req.body?.metadata && typeof req.body.metadata === 'object' && !Array.isArray(req.body.metadata)
+          ? req.body.metadata
+          : null) ||
+        (req.body?.params && typeof req.body.params === 'object' && !Array.isArray(req.body.params)
+          ? req.body.params
+          : null) ||
+        prevMeta.params ||
+        {};
+
+      return createElementTasksInDb(db, req.user.id, {
+        type: ElementTaskType.APlusImage,
+        elementId,
+        count: 1,
+        meta: {
+          ...prevMeta,
+          sourceUrl,
+          productImages,
+          images: productImages,
+          prompt,
+          model: model || prevMeta.model || 'gpt-image-2-Aplus',
+          params,
+          mode: 'generate_from_ref',
+          regenerate: true,
+          canvasId:
+            prevMeta.canvasId ||
+            String(req.body?.canvasId ?? '').trim() ||
+            undefined,
+          aplus: req.body?.aplus ?? prevMeta.aplus ?? req.body,
+          ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+        },
+      });
     });
+
+    if (useOpenAi) {
+      for (const id of taskIds) scheduleGptImageTask(id);
+    }
+
     res.json(ok({ taskIds, tasks }));
   }),
 );
@@ -721,29 +822,36 @@ canvasRouter.post(
   '/canvas/elements/image/amazon-plus/params',
   authRequired,
   asyncHandler(async (req, res) => {
-    const elementId = String(req.body?.elementId ?? '').trim();
-    const canvasId = String(req.body?.canvasId ?? '').trim();
-    if (!elementId) return res.json(fail('缺少 elementId', 400));
+    // SOURCE: upstream body={productTitle,images} → data={coreSellingPoints}；prompt 仅服务端（前端不传）
+    const productTitle = String(req.body?.productTitle ?? '').trim();
+    const images = Array.isArray(req.body?.images) ? req.body.images.filter(Boolean) : [];
+    if (!productTitle) return res.json(fail('缺少 productTitle', 400));
+    if (!images.length) return res.json(fail('请先上传至少一张产品图', 400));
 
-    const db = getDb();
-    const el =
-      canvasId && db.canvasElements[canvasId]
-        ? db.canvasElements[canvasId].find((item) => item.id === elementId)
-        : null;
+    try {
+      const coreSellingPoints = await extractAPlusSellingPoints({ productTitle, images });
+      res.json(ok({ coreSellingPoints }));
+    } catch (err) {
+      res.json(fail(err?.message || '卖点提取失败', 500));
+    }
+  }),
+);
 
-    const params = el?.tmpParams?.aplus ?? el?.tmpParams ?? {
-      referenceImages: el?.data?.images?.map((img) => img.url).filter(Boolean) ?? [],
-      productTitle: el?.name ?? '',
-      coreSellingPoints: '',
-      audienceRegion: '美国',
-      language: '英语',
-      ratioMain: '1:1',
-      resolution: '1K',
-      includeMainScheme: true,
-      mainSchemeCount: 2,
-    };
-
-    res.json(ok(params));
+/** SOURCE: Bs.getBoundFolder — 画布历史记录绑定文件夹 */
+canvasRouter.get(
+  '/canvas/:id/folder',
+  authRequired,
+  asyncHandler(async (req, res, next) => {
+    if (CANVAS_PATH_RESERVED.has(String(req.params.id))) return next('route');
+    try {
+      const folder = mutateDb((db) =>
+        ensureCanvasBoundFolder(db, req.user.id, req.params.id),
+      );
+      res.json(ok(folder));
+    } catch (err) {
+      const code = Number(err?.code) || 400;
+      res.json(fail(err.message || '获取画布素材文件夹失败', code));
+    }
   }),
 );
 
@@ -752,8 +860,7 @@ canvasRouter.get(
   authRequired,
   asyncHandler(async (req, res, next) => {
     if (CANVAS_PATH_RESERVED.has(String(req.params.id))) return next('route');
-    const project = getUserProjects(req.user.id).find((p) => p.id === req.params.id);
-    if (!project) return res.json(fail('项目不存在', 404));
+    const project = mutateDb((db) => ensureUserProject(db, req.user.id, req.params.id));
     res.json(ok(project));
   }),
 );

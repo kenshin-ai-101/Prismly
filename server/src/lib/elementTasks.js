@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db.mutateDb、task.js TaskStatus/createTask
  * [OUTPUT]: 对外提供 createElementTasks、createElementTasksInDb、createBatchEcomRecolorTasks、mockResultUrl
- * [POS]: server 画布 AI 任务工厂，对齐原站 it 类型 + db.tasks 注册
+ * [POS]: server 画布 AI 任务工厂，对齐原站 it 类型 + db.tasks 注册；externalProvider 时预留空 url 等真实写回
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -16,8 +16,10 @@ export const ElementTaskType = {
   /** 对齐原站 it.TextGen(101) — 本地编号 103 避免与 VideoGen 冲突 */
   TextGen: 103,
   ImageParse: 202,
-  /** 对齐原站 it.APlus(208) */
+  /** 对齐原站 it.APlus(208) 埋点/编排枚举 */
   APlus: 208,
+  /** SOURCE: upstream set-generate 子任务 type=220 */
+  APlusImage: 220,
   EcomRecolor: 210,
   EcomBgSwap: 211,
   EcomMain: 212,
@@ -55,6 +57,7 @@ export function mockResultUrl(taskType, sourceUrl, taskId) {
     taskType !== ElementTaskType.ImageGen &&
     taskType !== ElementTaskType.VideoGen &&
     taskType !== ElementTaskType.APlus &&
+    taskType !== ElementTaskType.APlusImage &&
     sourceUrl
   ) {
     return sourceUrl;
@@ -72,22 +75,25 @@ export function createElementTasksInDb(db, userId, { type, elementId, count = 1,
   const taskIds = [];
   const tasks = [];
   const sourceUrl = meta.sourceUrl ?? meta.url ?? '';
+  const externalProvider = meta.externalProvider || undefined;
 
   for (let i = 0; i < n; i += 1) {
     const id = `task-${uuidv4().slice(0, 8)}`;
+    const placeholderUrl = externalProvider ? '' : mockResultUrl(type, sourceUrl, id);
     store[id] = {
       id,
       userId,
       type,
       status: TaskStatus.InQueue,
       elementId: String(elementId),
+      ...(externalProvider ? { externalProvider } : {}),
       meta: {
         ...meta,
         index: i,
         sourceUrl,
         width: meta.width ?? 1024,
         height: meta.height ?? 1024,
-        url: mockResultUrl(type, sourceUrl, id),
+        url: placeholderUrl,
       },
       pollCount: 0,
       createdAt: new Date().toISOString(),

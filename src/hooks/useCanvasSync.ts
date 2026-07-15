@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 canvasPersistApi、executeCanvasBatch、useCanvasStore、canvasHistoryManager
- * [OUTPUT]: 对外提供 useCanvasSync（load + debounce batch + syncBridge 供上传/undo 复用 knownIds）
- * [POS]: hooks 层画布同步，对齐原站 At 1s debounce；flush 经 executeCanvasBatch 写入 undo 历史
+ * [OUTPUT]: 对外提供 useCanvasSync（load + debounce batch + syncBridge；skipNextFlush 支持累加次数）
+ * [POS]: hooks 层画布同步，对齐原站 At 1s debounce；flush 经 executeCanvasBatch 写入 undo 历史；防 nodes/edges 双写漏 skip
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -46,7 +46,8 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
   const syncedNodesRef = useRef<Node<CanvasNodeData>[]>([]);
   const syncedEdgesRef = useRef<Edge[]>([]);
   const hydratingRef = useRef(false);
-  const skipNextFlushRef = useRef(false);
+  /** 可累加：nodes/edges 双写会触发两次 scheduleFlush */
+  const skipFlushCountRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef(false);
 
@@ -175,8 +176,8 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
 
   const scheduleFlush = () => {
     if (!enabled || !canvasId || hydratingRef.current) return;
-    if (skipNextFlushRef.current) {
-      skipNextFlushRef.current = false;
+    if (skipFlushCountRef.current > 0) {
+      skipFlushCountRef.current -= 1;
       return;
     }
     pendingRef.current = true;
@@ -195,8 +196,8 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
     knownElementIds.current.add(serverId);
   }, []);
 
-  const skipNextFlush = useCallback(() => {
-    skipNextFlushRef.current = true;
+  const skipNextFlush = useCallback((times = 1) => {
+    skipFlushCountRef.current += Math.max(1, times);
   }, []);
 
   const replaceKnownIds = useCallback(
@@ -224,7 +225,7 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
         replaceSyncedSnapshot(loadedNodes, loadedEdges);
         canvasHistoryManager.clear();
         useCanvasStore.getState().markProjectLoaded(canvasId);
-        skipNextFlushRef.current = true;
+        skipFlushCountRef.current += 1;
       } catch (err) {
         console.error('[useCanvasSync] 加载失败', err);
         if (!cancelled) {

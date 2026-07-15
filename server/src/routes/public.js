@@ -22,6 +22,7 @@ publicRouter.get(
 publicRouter.get(
   '/model',
   asyncHandler(async (_req, res) => {
+    // LOCAL: gpt-image-* quality.default 已在 fixture 改为 low（降本）
     const fixture = loadNetworkFixture('api-model-6136197ca0.json');
     res.json(fixture ?? ok([]));
   }),

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 mockUserApi、antd Table/Input
  * [OUTPUT]: 对外提供 CreditHistoryPanel 积分消耗记录面板（SOURCE: $P/bF 简化版）
- * [POS]: 账户抽屉「积分记录」Tab，展示个人消耗明细与搜索
+ * [POS]: 账户居中弹窗「积分记录」Tab，展示个人消耗明细与搜索
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

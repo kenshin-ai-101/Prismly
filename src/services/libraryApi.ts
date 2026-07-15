@@ -1,18 +1,21 @@
 /**
  * [INPUT]: 依赖 httpClient
- * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/CRUD/团队共享/文件夹）
- * [POS]: services 素材库 API，对齐原站 Vn + Kl
+ * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/递归列表/CRUD/团队共享/文件夹）
+ * [POS]: services 素材库 API，对齐原站 Vn + Kl（_3 用 listAssetsRecursive）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import type { LibraryAsset, LibraryAssetTag } from '@/types';
 import { apiRequest } from '@/services/httpClient';
 
+/** SOURCE: _3 / Vn.overview.tags */
 const FALLBACK_TAGS: LibraryAssetTag[] = [
   { label: '全部', value: 'all' },
-  { label: '图片', value: 'image' },
-  { label: '视频', value: 'video' },
-  { label: '商品', value: 'product' },
+  { label: '场景', value: 'scene' },
+  { label: '人物', value: 'person' },
+  { label: '产品', value: 'product' },
+  { label: '画风', value: 'style' },
+  { label: '其它', value: 'other' },
 ];
 
 function mapAssetItem(raw: {
@@ -21,6 +24,7 @@ function mapAssetItem(raw: {
   fileName?: string;
   name?: string;
   mimeType?: string;
+  type?: string;
   ossURL?: string;
   url?: string;
   tag?: string;
@@ -33,6 +37,7 @@ function mapAssetItem(raw: {
 }): LibraryAsset {
   const url = raw.ossURL ?? raw.url ?? '';
   const isVideo =
+    raw.type === 'video' ||
     raw.mimeType?.startsWith('video/') ||
     url.includes('.mp4') ||
     url.includes('.webm');
@@ -78,9 +83,13 @@ export const libraryApi = {
   async listAssets(params: {
     scope: 'personal' | 'team';
     tag?: string;
+    /** SOURCE: _j 历史面板 — type=image|video */
+    type?: 'image' | 'video';
     page?: number;
     pageSize?: number;
     folderId?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
   }) {
     const tag = params.tag ?? 'all';
     const page = params.page ?? 1;
@@ -102,12 +111,16 @@ export const libraryApi = {
       return { list, total: res.data.total, page, pageSize };
     }
 
+    // SOURCE: _j Vn.list — 历史按 folderId+type，不带 tag；素材库才传 tag
     const q = new URLSearchParams({
       page: String(page),
       pageSize: String(pageSize),
-      tag,
     });
+    if (!params.folderId || params.tag !== undefined) q.set('tag', tag);
     if (params.folderId) q.set('folderId', params.folderId);
+    if (params.type) q.set('type', params.type);
+    if (params.sortBy) q.set('sortBy', params.sortBy);
+    if (params.sortOrder) q.set('sortOrder', params.sortOrder);
 
     const res = await apiRequest<{
       items?: Array<Record<string, unknown>>;
@@ -116,6 +129,52 @@ export const libraryApi = {
       page?: number;
       pageSize?: number;
     }>(`/assets?${q}`);
+
+    const rawItems = pickList(res.data);
+    const list =
+      rawItems.length > 0
+        ? rawItems.map((item) => mapAssetItem(item as Parameters<typeof mapAssetItem>[0]))
+        : (res.data.data ?? []);
+
+    return {
+      list,
+      total: res.data.total,
+      page: res.data.page ?? page,
+      pageSize: res.data.pageSize ?? pageSize,
+    };
+  },
+
+  /** SOURCE: Kl.listAssetsRecursive — 素材库 _3 / Bj(recursive) */
+  async listAssetsRecursive(
+    folderId: string,
+    params: {
+      tag?: string;
+      type?: 'image' | 'video';
+      page?: number;
+      pageSize?: number;
+      sortBy?: string;
+      sortOrder?: 'asc' | 'desc';
+    } = {},
+  ) {
+    const tag = params.tag ?? 'all';
+    const page = params.page ?? 1;
+    const pageSize = params.pageSize ?? 15;
+    const q = new URLSearchParams({
+      page: String(page),
+      pageSize: String(pageSize),
+      tag,
+    });
+    if (params.type) q.set('type', params.type);
+    if (params.sortBy) q.set('sortBy', params.sortBy);
+    if (params.sortOrder) q.set('sortOrder', params.sortOrder);
+
+    const res = await apiRequest<{
+      items?: Array<Record<string, unknown>>;
+      data?: LibraryAsset[];
+      total: number;
+      page?: number;
+      pageSize?: number;
+    }>(`/folders/${encodeURIComponent(folderId)}/assets-recursive?${q}`);
 
     const rawItems = pickList(res.data);
     const list =

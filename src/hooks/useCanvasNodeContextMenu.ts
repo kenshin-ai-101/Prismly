@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、complianceApi、libraryApi、CanvasNodeActions
+ * [INPUT]: 依赖 complianceApi、libraryApi、CanvasNodeActions、可选 deleteNodes（SOURCE oL）
  * [OUTPUT]: 对外提供 useCanvasNodeContextMenu（右键菜单状态与四项动作 handler）
- * [POS]: canvas 节点右键交互中枢，对齐原站 rL/lL/cL/oL 链路
+ * [POS]: canvas 节点右键交互中枢，对齐原站 rL/lL/cL/oL 链路；删除走 Gu 即时 batch
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -17,6 +17,8 @@ interface UseCanvasNodeContextMenuOptions {
   setNodes: Dispatch<SetStateAction<Node<CanvasNodeData>[]>>;
   downloadNode: (url: string, name: string) => void;
   defaultFolderId?: string;
+  /** SOURCE: oL → Gu；优先于 RF deleteElements */
+  deleteNodes?: (nodes: Node<CanvasNodeData>[]) => void;
 }
 
 function getNodeMedia(node: Node<CanvasNodeData>) {
@@ -43,6 +45,7 @@ export function useCanvasNodeContextMenu({
   setNodes,
   downloadNode,
   defaultFolderId,
+  deleteNodes,
 }: UseCanvasNodeContextMenuOptions) {
   const { message } = App.useApp();
   const { deleteElements } = useReactFlow<Node<CanvasNodeData>>();
@@ -180,13 +183,17 @@ export function useCanvasNodeContextMenu({
 
   const handleDelete = useCallback(
     (node: Node<CanvasNodeData>) => {
+      if (deleteNodes) {
+        deleteNodes([node]);
+        return;
+      }
       if (node.data.isUploading) {
         message.warning('素材上传中，暂不可删除');
         return;
       }
       deleteElements({ nodes: [{ id: node.id }] });
     },
-    [deleteElements, message],
+    [deleteElements, deleteNodes, message],
   );
 
   const activeMedia = menuState ? getNodeMedia(menuState.node) : null;

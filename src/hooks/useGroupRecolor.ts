@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 canvasPersistApi、canvasElementsApi、canvasGroupClone、task pipeline 工具
  * [OUTPUT]: 对外提供 useGroupRecolor（Kne 分组克隆 → batch recolor → M2 回写）
- * [POS]: canvas 分组批量换色编排，对齐原站 handleBitchEcomRecolor
+ * [POS]: canvas「批量换色」编排，对齐原站 Kne.handleBitchEcomRecolor / Iie
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -239,11 +239,11 @@ export function useGroupRecolor({
         }
 
         sync?.skipNextFlush();
-        message.success('分组换色完成');
+        message.success('批量换色完成');
         setModalOpen(false);
       } catch (err) {
         console.error('[useGroupRecolor]', err);
-        message.error(err instanceof Error ? err.message : '分组换色失败');
+        message.error(err instanceof Error ? err.message : '批量换色失败');
       } finally {
         setBusy(false);
       }

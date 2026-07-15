@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @/types 的 CanvasNodeData、ChatMessage、ChatSession
- * [OUTPUT]: 对外提供 useCanvasStore（Zustand 画布、会话与消息状态）、markProjectLoaded、NODE_SIZE、DEMO 占位 URL
- * [POS]: store 层的画布运行时内存态；拓扑持久化由 useCanvasSync + canvasPersistApi 负责，媒体 URL 在 COS
+ * [OUTPUT]: 对外提供 useCanvasStore（Zustand 画布、会话与消息状态）、markProjectLoaded、NODE_SIZE（空节点 500²）、DEMO 占位 URL
+ * [POS]: store 层的画布运行时内存态；拓扑持久化由 useCanvasSync + canvasPersistApi 负责，媒体 URL 在 COS；有媒体时显示尺寸经 nodeDisplaySize.Ra
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,11 +10,11 @@ import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData, ChatMessage, ChatSession } from '@/types';
 import type { SetStateAction } from 'react';
 
-/** SOURCE: bundle 默认图片节点尺寸 Ra() 量级 */
+/** SOURCE: bundle un={IMAGE/VIDEO:500×500, TEXT:500×300}；有媒体时再经 Ra() 短边贴 500 */
 export const NODE_SIZE = {
-  image: { width: 280, height: 360 },
-  video: { width: 320, height: 180 },
-  text: { width: 300, height: 200 },
+  image: { width: 500, height: 500 },
+  video: { width: 500, height: 500 },
+  text: { width: 500, height: 300 },
   group: { width: 520, height: 420 },
 } as const;
 

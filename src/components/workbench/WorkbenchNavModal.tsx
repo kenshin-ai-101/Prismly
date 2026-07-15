@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Modal/Tabs、ModalCloseButton、useIsMobile
  * [OUTPUT]: 对外提供 WorkbenchNavModal（SOURCE: bundle Th）
- * [POS]: workbench「资产」居中弹窗：1268×782、左导航 w-49.5 + 右内容区；关闭钮固定右上角
+ * [POS]: workbench 居中弹窗壳（SOURCE: Th）：1268×782、左 nav + 右区；资产/账户管理共用
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

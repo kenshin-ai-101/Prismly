@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-14T08:35:18.751Z",
+    "source": "upstream-live",
+    "base": "https://www.skildart.cn/api",
+    "canvasId": "732069765807476736",
+    "evidence": "SOURCE",
+    "note": "Captured via logged-in browser CDP fetch against live skildart API"
+  },
+  "envelope": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "coreSellingPoints": "成分加持:添加七重神经酰胺复合物，协同修护皮肤屏障\n质地轻盈:精华液触感细腻，涂抹后快速吸收不黏腻\n补水锁水:深入渗透肌底补给水分，提升肌肤保水能力\n修护防护:有效安抚舒缓脆弱肌肤，增强抵御外界刺激能力\n莹润光泽:使用后肌肤呈现自然水光质感，倍感柔滑细腻\n配方设计:通过皮肤测试，不添加香精成分的温和配方\n百搭肤质:成分温和稳定，适用于多种类型的皮肤人群使用\n瓶身简约:质感瓶身设计，方便日常取用与居家存放"
+    }
+  }
+}

@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 zustand、mockUserApi、@/types
- * [OUTPUT]: 对外提供 useUserStore（用户信息、鉴权态、订阅弹窗、账户抽屉、async logout）
- * [POS]: store 层的用户域状态中枢，被顶栏/促销条/账户抽屉消费
+ * [INPUT]: 依赖 zustand、mockUserApi、httpClient.isAuthExpiredError、@/types
+ * [OUTPUT]: 对外提供 useUserStore（用户信息、鉴权态、订阅弹窗、账户弹窗、async logout）
+ * [POS]: store 层用户域中枢；refreshUser 仅在鉴权失效时清 token，后端热重载网络失败不踢登录
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { create } from 'zustand';
 import { mockUserApi } from '@/services/mockUserApi';
 import { clearAuth, isAuthenticated } from '@/services/auth';
+import { isAuthExpiredError } from '@/services/httpClient';
 import type { AccountDrawerTab, TeamManageTab, UserInfo } from '@/types';
 
 interface UserState {
@@ -54,10 +55,12 @@ export const useUserStore = create<UserState>((set) => ({
     try {
       const user = await mockUserApi.getUserInfo();
       set({ user, authenticated: true });
-    } catch {
-      // 失效 token 须清掉，否则 RequireAuth 仍放行、创建画布等 API 全挂
-      clearAuth();
-      set({ user: null, authenticated: false });
+    } catch (err) {
+      // 仅 100104/401 踢登录；dev:server --watch 重启时的网络失败绝不能清 token
+      if (isAuthExpiredError(err) || !isAuthenticated()) {
+        clearAuth();
+        set({ user: null, authenticated: false });
+      }
     } finally {
       set({ loading: false });
     }

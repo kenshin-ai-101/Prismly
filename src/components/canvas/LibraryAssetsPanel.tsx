@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd、libraryApi、useTeamContext、LibraryAsset 类型
- * [OUTPUT]: 对外提供 LibraryAssetsPanel 完整素材库浮层（SOURCE: _3），含批量删除/移动/共享
- * [POS]: canvas 左侧工具栏「我的素材」Popover 内容，含标签筛选/网格/预览/应用
+ * [OUTPUT]: 对外提供 LibraryAssetsPanel 素材库浮层（SOURCE: _3；标签 全部/场景/人物/产品/画风/其它）
+ * [POS]: 画布 Cie 对齐 _3（标签+3列网格+应用）；个人库 defaultFolder 递归，不含画布历史 folder
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -18,6 +18,13 @@ interface LibraryAssetsPanelProps {
   onApply?: (asset: LibraryAsset) => void | Promise<void>;
   /** Workbench 素材库仅预览，不注入画布 */
   previewOnly?: boolean;
+  /** SOURCE: _3 filter — 套图选源等仅要图片/视频 */
+  filter?: 'image' | 'video';
+  /**
+   * 批量管理（删除/移动/共享）。原站画布 Cie→_3 无此能力，默认关闭；
+   * workbench 深度素材管理可显式开启。
+   */
+  enableManage?: boolean;
 }
 
 interface FolderOption {
@@ -215,10 +222,14 @@ function LibraryTabBody({
   scope,
   onApply,
   previewOnly,
+  filter,
+  enableManage,
 }: {
   scope: 'personal' | 'team';
   onApply?: (asset: LibraryAsset) => void | Promise<void>;
   previewOnly?: boolean;
+  filter?: 'image' | 'video';
+  enableManage?: boolean;
 }) {
   const { message, modal } = App.useApp();
   const { inTeam } = useTeamContext();
@@ -249,13 +260,39 @@ function LibraryTabBody({
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await libraryApi.listAssets({ scope, tag: activeTag, page, pageSize });
+      // SOURCE: _3 / Bj — 个人素材 = defaultFolder 递归，不含画布历史文件夹（parentId 空）
+      if (scope === 'personal') {
+        if (!defaultFolderId) {
+          setItems([]);
+          setTotal(0);
+          return;
+        }
+        const res = await libraryApi.listAssetsRecursive(defaultFolderId, {
+          tag: activeTag,
+          page,
+          pageSize,
+          ...(filter ? { type: filter } : {}),
+          sortBy: 'updated_at',
+          sortOrder: 'desc',
+        });
+        setItems(res.list);
+        setTotal(res.total);
+        return;
+      }
+
+      const res = await libraryApi.listAssets({
+        scope,
+        tag: activeTag,
+        page,
+        pageSize,
+        ...(filter ? { type: filter } : {}),
+      });
       setItems(res.list);
       setTotal(res.total);
     } finally {
       setLoading(false);
     }
-  }, [activeTag, page, scope]);
+  }, [activeTag, defaultFolderId, filter, page, pageSize, scope]);
 
   useEffect(() => {
     void load();
@@ -452,7 +489,7 @@ function LibraryTabBody({
             </Button>
           ))}
         </div>
-        {!selectionMode ? (
+        {enableManage && !selectionMode ? (
           <Button type="text" className="library-manage-btn" onClick={() => setSelectionMode(true)}>
             管理
           </Button>
@@ -565,23 +602,28 @@ function LibraryTabBody({
   );
 }
 
-export function LibraryAssetsPanel({ onApply, previewOnly = false }: LibraryAssetsPanelProps) {
+export function LibraryAssetsPanel({
+  onApply,
+  previewOnly = false,
+  filter,
+  enableManage = false,
+}: LibraryAssetsPanelProps) {
   const { inTeam } = useTeamContext();
-  const [showBanner, setShowBanner] = useState(() => {
-    try {
-      return localStorage.getItem('martskill_library_onboarding_dismissed') !== '1';
-    } catch {
-      return true;
-    }
-  });
+  // SOURCE: _3 — FZ 引导默认关闭（useState(!1)）
+  const [showBanner, setShowBanner] = useState(false);
 
   const dismissBanner = () => {
     setShowBanner(false);
-    localStorage.setItem('martskill_library_onboarding_dismissed', '1');
   };
 
   const tabBody = (scope: 'personal' | 'team') => (
-    <LibraryTabBody scope={scope} onApply={onApply} previewOnly={previewOnly} />
+    <LibraryTabBody
+      scope={scope}
+      onApply={onApply}
+      previewOnly={previewOnly}
+      filter={filter}
+      enableManage={enableManage}
+    />
   );
 
   return (

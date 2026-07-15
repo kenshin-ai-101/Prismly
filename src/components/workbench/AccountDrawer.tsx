@@ -1,12 +1,11 @@
 /**
- * [INPUT]: 依赖 ProfilePanel/CreditHistoryPanel/OrdersPanel、useUserStore、antd Drawer
- * [OUTPUT]: 对外提供 AccountDrawer 账户管理抽屉（SOURCE: W1/Th 组件）
- * [POS]: workbench 全局账户侧栏，承载个人中心/积分记录/订单/积分加购
+ * [INPUT]: 依赖 WorkbenchNavModal、ProfilePanel/CreditHistoryPanel/OrdersPanel、useUserStore
+ * [OUTPUT]: 对外提供 AccountDrawer 账户管理居中弹窗（SOURCE: W1/Th）
+ * [POS]: workbench/canvas 全局账户层，复用 Th 居中壳承载个人中心/积分记录/订单/积分加购
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import type { ReactNode } from 'react';
-import { Drawer } from 'antd';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { ShoppingOutlined, UserOutlined } from '@ant-design/icons';
 import {
   CreditHistoryIcon,
@@ -14,15 +13,22 @@ import {
 } from '@/components/shared/CreditIcons';
 import { useUserStore } from '@/store/userStore';
 import type { AccountDrawerTab } from '@/types';
+import { WorkbenchNavModal } from '@/components/workbench/WorkbenchNavModal';
+import type { WorkbenchNavItem } from '@/components/workbench/workbenchNavTypes';
 import { ProfilePanel } from '@/components/workbench/ProfilePanel';
 import { CreditHistoryPanel } from '@/components/workbench/CreditHistoryPanel';
 import { OrdersPanel } from '@/components/workbench/OrdersPanel';
 
-const NAV: Array<{ id: AccountDrawerTab; title: string; icon: ReactNode; memberOnly?: boolean }> = [
+const NAV: Array<WorkbenchNavItem & { id: AccountDrawerTab; memberOnly?: boolean }> = [
   { id: 'profile', title: '个人中心', icon: <UserOutlined className="text-xl" /> },
   { id: 'my-credit-package', title: '积分记录', icon: <CreditHistoryIcon className="text-xl" /> },
   { id: 'my-orders', title: '我的订单', icon: <ShoppingOutlined className="text-xl" /> },
-  { id: 'credit-pack-addon', title: '积分加购', icon: <CreditPackAddonIcon className="text-xl" />, memberOnly: true },
+  {
+    id: 'credit-pack-addon',
+    title: '积分加购',
+    icon: <CreditPackAddonIcon className="text-xl" />,
+    memberOnly: true,
+  },
 ];
 
 export function AccountDrawer() {
@@ -32,11 +38,20 @@ export function AccountDrawer() {
   const user = useUserStore((s) => s.user);
   const isMember = (user?.level ?? 0) > 0;
 
-  const items = NAV.filter((n) => !n.memberOnly || isMember);
-  const activeId = items.some((i) => i.id === tab) ? tab! : 'profile';
+  const items = useMemo(
+    () =>
+      NAV.filter((n) => !n.memberOnly || isMember).map((n) => ({
+        id: n.id,
+        title: n.title,
+        icon: n.icon,
+      })),
+    [isMember],
+  );
 
-  const renderContent = () => {
-    switch (activeId) {
+  const activeId = items.some((i) => i.id === tab) ? (tab as string) : 'profile';
+
+  const renderContent = useCallback((id: string): ReactNode => {
+    switch (id as AccountDrawerTab) {
       case 'profile':
         return <ProfilePanel />;
       case 'my-credit-package':
@@ -52,36 +67,17 @@ export function AccountDrawer() {
       default:
         return null;
     }
-  };
+  }, []);
 
   return (
-    <Drawer
-      title="账户管理"
+    <WorkbenchNavModal
       open={tab !== null}
       onClose={close}
-      width="min(920px, 100vw)"
-      styles={{ body: { padding: 0 } }}
-    >
-      <div className="flex h-full min-h-[480px]">
-        <nav className="w-44 shrink-0 border-r border-[var(--theme-border-base)] p-2 flex flex-col gap-1">
-          {items.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => openAccount(item.id)}
-              className={`flex items-center gap-2 h-10 px-3 rounded-xl text-sm transition-colors ${
-                activeId === item.id
-                  ? 'bg-[var(--theme-bg-gray)] text-[var(--theme-text-color)] font-medium'
-                  : 'text-[var(--theme-text-color-2)] hover:bg-[var(--theme-bg-gray)]'
-              }`}
-            >
-              {item.icon}
-              {item.title}
-            </button>
-          ))}
-        </nav>
-        <div className="flex-1 p-4 sm:p-6 overflow-y-auto">{renderContent()}</div>
-      </div>
-    </Drawer>
+      items={items}
+      title="账户管理"
+      activeId={activeId}
+      onActiveChange={(id) => openAccount(id as AccountDrawerTab)}
+      renderContent={renderContent}
+    />
   );
 }

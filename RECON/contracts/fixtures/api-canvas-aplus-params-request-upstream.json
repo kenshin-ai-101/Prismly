@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-14T08:35:18.751Z",
+    "source": "upstream-live",
+    "base": "https://www.skildart.cn/api",
+    "canvasId": "732069765807476736",
+    "evidence": "SOURCE",
+    "note": "Captured via logged-in browser CDP fetch against live skildart API"
+  },
+  "body": {
+    "productTitle": "MartSkill Contract Capture Wireless Earbuds",
+    "images": [
+      "https://cdn-static.skildart.cn/homepage_showcase/aplus.png"
+    ]
+  }
+}

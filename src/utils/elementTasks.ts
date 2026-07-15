@@ -15,6 +15,8 @@ export const ElementTaskType = {
   TextGen: 103,
   ImageParse: 202,
   APlus: 208,
+  /** SOURCE: upstream set-generate 子任务 type */
+  APlusImage: 220,
   EcomRecolor: 210,
   EcomBgSwap: 211,
   EcomMain: 212,

@@ -1,18 +1,20 @@
 /**
- * [INPUT]: 依赖 antd Modal/Upload/Select/Checkbox，APlusFormState 类型
+ * [INPUT]: 依赖 antd Modal/Select/Checkbox，APlusFormState，canvasElementsApi，MultiSourceImageUpload
  * [OUTPUT]: 对外提供 APlusModal（套图生成大弹窗 o1e 复刻，含商品尺寸/分辨率）
- * [POS]: canvas 页 A+ 工作流入口，由 openAPlus URL 参数触发
+ * [POS]: canvas 页 A+ 工作流入口；产品图经 Gs 三源（本地/素材库/历史）取远程 URL
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useEffect, useState } from 'react';
-import { Button, Checkbox, Input, Modal, Select, Upload, message } from 'antd';
+import { Button, Checkbox, Input, Modal, Select, message } from 'antd';
 import { CloseOutlined, MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import {
   APLUS_PREVIEW_IMAGE,
   DEFAULT_APLUS_FORM,
   type APlusFormState,
 } from '@/types/aplus';
+import { canvasElementsApi } from '@/services/canvasElementsApi';
+import { MultiSourceImageUpload } from '@/components/canvas/MultiSourceImageUpload';
 
 const { TextArea } = Input;
 const MAX_IMAGES = 3;
@@ -59,6 +61,9 @@ interface APlusModalProps {
   open: boolean;
   onClose: () => void;
   onGenerate?: (form: APlusFormState) => Promise<boolean>;
+  /** 画布绑定文件夹 — 本地上传与历史记录同源（SOURCE: Gs + cf.canvasFolderId） */
+  canvasFolderId?: string;
+  canvasFolderLoading?: boolean;
 }
 
 function CountStepper({
@@ -82,9 +87,16 @@ function CountStepper({
   );
 }
 
-export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
+export function APlusModal({
+  open,
+  onClose,
+  onGenerate,
+  canvasFolderId,
+  canvasFolderLoading,
+}: APlusModalProps) {
   const [form, setForm] = useState<APlusFormState>(DEFAULT_APLUS_FORM);
   const [generating, setGenerating] = useState(false);
+  const [extracting, setExtracting] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -101,7 +113,7 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
 
   const imageCount = form.referenceImages.filter(Boolean).length;
 
-  const handleExtractSellingPoints = () => {
+  const handleExtractSellingPoints = async () => {
     if (!form.productTitle.trim()) {
       message.warning('请先填写商品标题');
       return;
@@ -110,8 +122,27 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
       message.warning('请先上传至少一张产品图');
       return;
     }
-    patch('coreSellingPoints', '高品质材质，简约设计，适合日常与通勤场景。');
-    message.success('已自动填充核心卖点');
+    setExtracting(true);
+    try {
+      const data = await canvasElementsApi.generateAPlusParams({
+        productTitle: form.productTitle.trim(),
+        images: form.referenceImages.filter(Boolean),
+      });
+      const text =
+        typeof data === 'string'
+          ? data.trim()
+          : String(data?.coreSellingPoints ?? data?.sellingPoints ?? '').trim();
+      if (!text) {
+        message.warning('未获取到卖点内容，请稍后重试');
+        return;
+      }
+      patch('coreSellingPoints', text);
+      message.success('已自动填充核心卖点');
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '提取失败');
+    } finally {
+      setExtracting(false);
+    }
   };
 
   const handleGenerate = async () => {
@@ -173,31 +204,16 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
                   ({imageCount}/{MAX_IMAGES}) 建议上传不同角度的产品图，白底图效果最佳
                 </span>
               </div>
-              <Upload
-                accept="image/*"
-                listType="picture-card"
-                fileList={form.referenceImages.map((url, i) => ({
-                  uid: String(i),
-                  name: `product-${i + 1}`,
-                  status: 'done' as const,
-                  url,
-                }))}
-                beforeUpload={(file) => {
-                  if (imageCount >= MAX_IMAGES) return Upload.LIST_IGNORE;
-                  patch('referenceImages', [...form.referenceImages, URL.createObjectURL(file)]);
-                  return false;
-                }}
-                onRemove={(file) => {
-                  patch(
-                    'referenceImages',
-                    form.referenceImages.filter((url) => url !== file.url),
-                  );
-                }}
-              >
-                {imageCount < MAX_IMAGES && (
-                  <div className="text-xs text-[var(--theme-text-color-3)]">上传产品图</div>
-                )}
-              </Upload>
+              {/* SOURCE: Gs — 本地 / 素材库 / 历史记录 */}
+              <MultiSourceImageUpload
+                maxCount={MAX_IMAGES}
+                value={form.referenceImages}
+                uploadText="上传产品图"
+                assetType="image"
+                folderId={canvasFolderId}
+                canvasFolderLoading={canvasFolderLoading}
+                onChange={(urls) => patch('referenceImages', urls)}
+              />
             </section>
 
             <section className="aplus-section" aria-label="商品名">
@@ -229,7 +245,12 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
                   className="aplus-textarea aplus-core-selling-textarea"
                 />
                 <div className="aplus-core-selling-actions">
-                  <Button type="text" className="aplus-extract-selling-points-btn" onClick={handleExtractSellingPoints}>
+                  <Button
+                    type="text"
+                    loading={extracting}
+                    className="aplus-extract-selling-points-btn"
+                    onClick={() => void handleExtractSellingPoints()}
+                  >
                     AI提取卖点
                   </Button>
                 </div>
@@ -421,6 +442,7 @@ export function APlusModal({ open, onClose, onGenerate }: APlusModalProps) {
               type="primary"
               block
               loading={generating}
+              disabled={generating}
               className="aplus-generate-btn"
               onClick={() => void handleGenerate()}
             >

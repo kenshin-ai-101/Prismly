@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52FCB2"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+  </defs>
+  <!-- 流水线主体 -->
+  <path d="M 15 50 L 40 50 L 50 35 L 60 65 L 70 35 L 80 65 L 85 50 L 90 50"
+        fill="none" stroke="url(#pipeGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 产线节点 -->
+  <circle cx="40" cy="50" r="5" fill="#52FCB2"/>
+  <circle cx="60" cy="50" r="5" fill="#52FCB2" opacity="0.8"/>
+  <circle cx="80" cy="50" r="5" fill="#52FCB2" opacity="0.6"/>
+  <!-- 箭头装饰 -->
+  <polygon points="88,45 95,50 88,55" fill="#52FCB2"/>
+  <!-- 产线横线 -->
+  <line x1="20" y1="40" x2="20" y2="60" stroke="#52FCB2" stroke-width="1.5" opacity="0.4"/>
+  <line x1="35" y1="40" x2="35" y2="60" stroke="#52FCB2" stroke-width="1.5" opacity="0.4"/>
+</svg>

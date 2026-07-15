@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 fs、path
  * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb
- * [POS]: server 业务 JSON 持久化（项目/素材/文件夹等），用户数据见 userStore.js
+ * [POS]: server 业务 JSON 持久化（项目/素材/文件夹等）；getDb 纠偏 userTemplates []→{}
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -74,7 +74,10 @@ export function getDb() {
   try {
     const raw = fs.readFileSync(DB_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    return { ...structuredClone(EMPTY_DB), ...stripLegacyUserFields(parsed) };
+    const db = { ...structuredClone(EMPTY_DB), ...stripLegacyUserFields(parsed) };
+    // 兼容损毁形态：[] 无法持久化命名属性，强制回对象
+    if (Array.isArray(db.userTemplates)) db.userTemplates = {};
+    return db;
   } catch {
     return structuredClone(EMPTY_DB);
   }

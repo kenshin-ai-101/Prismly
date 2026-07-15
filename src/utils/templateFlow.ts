@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @xyflow/react Node/Edge、@/types CanvasNodeData
  * [OUTPUT]: 对外提供 elementsToFlow、flowToElements、nodeToApiElement（SOURCE: F3/Mh/D5 + Ote）
- * [POS]: 原站 canvas element ↔ React Flow 双向转换；node.data.apiElement 保留完整 round-trip
+ * [POS]: 原站 canvas element ↔ React Flow 双向转换；node.data.apiElement 保留完整 round-trip（含 originalWidth/Height）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -35,7 +35,13 @@ export interface TemplateApiElement {
   /** 原站 element 处理态：-1 Preparing / 0 InQueue / 2 Processing / 3 Success … */
   status?: number;
   /** 原站 element.tasks — 异步任务引用列表 */
-  tasks?: Array<{ id?: string; type: number; status: number }>;
+  tasks?: Array<{
+    id?: string;
+    type: number;
+    status: number;
+    params?: Record<string, unknown>;
+    error?: string;
+  }>;
   targets?: string[] | null;
   sources?: string[] | null;
   data?: {
@@ -115,7 +121,18 @@ function genSettingsFromTmpParams(tmp?: Record<string, unknown>): NodeGenerateSe
 
 function applyMediaToElement(el: TemplateApiElement, d: CanvasNodeData, type: TemplateApiElement['type']) {
   if (d.imageUrl) {
-    el.data = { ...(el.data ?? {}), images: [{ url: d.imageUrl }] };
+    // 保留已有 detections（标记工具依赖 images[0].data），仅换 URL
+    const prev = el.data?.images?.[0];
+    const prevData = prev && typeof prev === 'object' ? (prev as { data?: unknown }).data : undefined;
+    el.data = {
+      ...(el.data ?? {}),
+      images: [
+        {
+          url: d.imageUrl,
+          ...(Array.isArray(prevData) ? { data: prevData } : {}),
+        },
+      ],
+    };
   } else if (type === 'image' && el.data?.images) {
     const next = { ...el.data };
     delete next.images;
@@ -206,6 +223,8 @@ function apiElementToNode(
       nodeStatus: mapNodeStatusToUi(el.nodeStatus),
       width: el.width,
       height: el.height,
+      originalWidth: el.originalWidth,
+      originalHeight: el.originalHeight,
       apiElement: cloneElement(el),
     },
   };
@@ -228,6 +247,8 @@ export function nodeToApiElement(
     el.y = node.position.y;
     el.width = d.width ?? (typeof node.width === 'number' ? node.width : el.width);
     el.height = d.height ?? (typeof node.height === 'number' ? node.height : el.height);
+    if (typeof d.originalWidth === 'number') el.originalWidth = d.originalWidth;
+    if (typeof d.originalHeight === 'number') el.originalHeight = d.originalHeight;
     el.parentId = node.parentId ?? el.parentId ?? '0';
     el.nodeStatus = mapNodeStatusToApi(d.nodeStatus) ?? el.nodeStatus;
     el.zIndex = node.zIndex ?? el.zIndex;
@@ -246,6 +267,8 @@ export function nodeToApiElement(
     y: node.position.y,
     width: d.width ?? (typeof node.width === 'number' ? node.width : undefined),
     height: d.height ?? (typeof node.height === 'number' ? node.height : undefined),
+    originalWidth: d.originalWidth,
+    originalHeight: d.originalHeight,
     parentId: node.parentId ?? '0',
     nodeStatus: mapNodeStatusToApi(d.nodeStatus),
     targets: targets ?? null,

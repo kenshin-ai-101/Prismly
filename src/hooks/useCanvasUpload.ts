@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、uploadValidation、triggerFileInput
+ * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、nodeDisplaySize(Ra)、uploadValidation、triggerFileInput
  * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
- * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 原生 change 监听 + runCanvasMediaUpload 全链
+ * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 量图 Ra 定显示尺寸 + runCanvasMediaUpload 全链
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -17,6 +17,7 @@ import { runCanvasMediaUpload } from '@/services/canvasUploadPipeline';
 import { ApiError } from '@/services/httpClient';
 import { getToken } from '@/services/auth';
 import { useUserStore } from '@/store/userStore';
+import { resolveMediaDisplaySize } from '@/utils/nodeDisplaySize';
 import { inferMediaKind } from '@/utils/uploadValidation';
 import { triggerFileInput } from '@/utils/triggerFileInput';
 
@@ -68,7 +69,7 @@ async function resolveFolderId(explicit?: string): Promise<string> {
 export interface CanvasSyncBridge {
   registerElementId: (id: string) => void;
   remapElementId: (tempId: string, serverId: string) => void;
-  skipNextFlush: () => void;
+  skipNextFlush: (times?: number) => void;
   cancelPendingFlush: () => void;
   replaceKnownIds: (elementIds: Set<string>, connectionIds: Set<string>) => void;
   replaceSyncedSnapshot: (
@@ -154,9 +155,14 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   );
 
   const createNodeFromUrl = useCallback(
-    (url: string, kind: 'image' | 'video', position: { x: number; y: number }, label?: string) => {
+    async (
+      url: string,
+      kind: 'image' | 'video',
+      position: { x: number; y: number },
+      label?: string,
+    ) => {
       const type = kind === 'video' ? 'videoNode' : 'imageNode';
-      const size = NODE_SIZE[kind];
+      const size = await resolveMediaDisplaySize(kind, url, NODE_SIZE[kind].width);
       const node: Node<CanvasNodeData> = {
         id: `${type}-${Date.now()}`,
         type,
@@ -167,6 +173,8 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
           prompt: '',
           width: size.width,
           height: size.height,
+          originalWidth: size.originalWidth,
+          originalHeight: size.originalHeight,
           ...(kind === 'video' ? { videoUrl: url } : { imageUrl: url }),
         },
       };
@@ -221,7 +229,7 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
 
       const previewUrl = URL.createObjectURL(file);
       const type = kind === 'video' ? 'videoNode' : 'imageNode';
-      const size = NODE_SIZE[kind];
+      const size = await resolveMediaDisplaySize(kind, previewUrl, NODE_SIZE[kind].width);
       const nodeId = targetNodeId ?? `temp_${type}-${Date.now()}-${offsetIndex}`;
       const pos = targetNodeId ? position : offsetPosition(position, offsetIndex);
       const label = file.name.replace(/\.[^.]+$/, '') || (kind === 'video' ? '视频' : '图片');
@@ -232,6 +240,8 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
         prompt: '',
         width: size.width,
         height: size.height,
+        originalWidth: size.originalWidth,
+        originalHeight: size.originalHeight,
         isUploading: true,
         uploadProgress: 0,
         ...(kind === 'video' ? { videoUrl: previewUrl } : { imageUrl: previewUrl }),
@@ -418,8 +428,9 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   const applyLibraryAsset = useCallback(
     (asset: { type: 'image' | 'video'; url: string; name: string }) => {
       const pos = resolveUploadPosition();
-      createNodeFromUrl(asset.url, asset.type, pos, asset.name);
-      message.success('已应用素材到画布');
+      void createNodeFromUrl(asset.url, asset.type, pos, asset.name).then(() => {
+        message.success('已应用素材到画布');
+      });
     },
     [createNodeFromUrl, message, resolveUploadPosition],
   );
@@ -448,8 +459,9 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
       if (!trimmed) return;
 
       const kind = isVideoUrl(trimmed) ? 'video' : 'image';
-      createNodeFromUrl(trimmed, kind, position);
-      message.success('已添加链接到画布');
+      void createNodeFromUrl(trimmed, kind, position).then(() => {
+        message.success('已添加链接到画布');
+      });
     },
     [createNodeFromUrl, message, resolveUploadPosition, uploadFiles],
   );
@@ -479,8 +491,9 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   const addUploadedMediaToCanvas = useCallback(
     (url: string, kind: 'image' | 'video', fileName?: string) => {
       const label = fileName?.replace(/\.[^.]+$/, '') || (kind === 'video' ? '视频' : '图片');
-      createNodeFromUrl(url, kind, resolveUploadPosition(), label);
-      message.success('已添加到画布');
+      void createNodeFromUrl(url, kind, resolveUploadPosition(), label).then(() => {
+        message.success('已添加到画布');
+      });
     },
     [createNodeFromUrl, message, resolveUploadPosition],
   );

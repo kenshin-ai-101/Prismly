@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 assetsUploadApi、mockUserApi、uploadValidation、auth
  * [OUTPUT]: 对外提供 useAssetUpload（folderId 注入 + 上传状态 + 本地回退）
- * [POS]: hooks 层素材上传编排，对齐原站 gu；API 不可用时回退 blob URL 保证演示可用
+ * [POS]: hooks 层素材上传编排，对齐原站 gu；画布路径可禁 defaultFolder 回落（Gs）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -29,10 +29,19 @@ interface UploadMediaOptions {
   onProgress?: (percent: number) => void;
   /** 画布上传必须为 false，禁止静默 blob 回退 */
   allowLocalFallback?: boolean;
+  /**
+   * false 时禁止回落到 user.defaultFolderId（SOURCE: Gs 本地上传必须进 canvasFolder）
+   * 默认 true，兼容 Agent / 工作台参考图
+   */
+  allowDefaultFolderFallback?: boolean;
 }
 
-async function resolveFolderId(explicit?: string): Promise<string> {
+async function resolveFolderId(
+  explicit?: string,
+  allowDefaultFolderFallback = true,
+): Promise<string> {
   if (explicit?.trim()) return explicit.trim();
+  if (!allowDefaultFolderFallback) return '';
 
   const cached = useUserStore.getState().user?.defaultFolderId?.trim();
   if (cached) return cached;
@@ -61,14 +70,24 @@ export function useAssetUpload(folderId?: string) {
       const validationError = await validateUploadFile(file);
       if (validationError) throw new Error(validationError);
 
-      const resolvedFolderId = await resolveFolderId(folderId);
+      const resolvedFolderId = await resolveFolderId(
+        folderId,
+        options?.allowDefaultFolderFallback !== false,
+      );
       const previewUrl = URL.createObjectURL(file);
       const controller = new AbortController();
       abortRef.current = controller;
       setUploading(true);
 
       try {
-        if (!getToken() || !resolvedFolderId) {
+        if (!resolvedFolderId) {
+          throw new Error(
+            options?.allowDefaultFolderFallback === false
+              ? '画布历史文件夹未就绪，请稍后重试'
+              : '未配置上传目录',
+          );
+        }
+        if (!getToken()) {
           throw new ApiError('未配置上传目录，使用本地预览', 401);
         }
 
