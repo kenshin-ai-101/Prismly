@@ -7,6 +7,13 @@ dist/
 *.local
 .env
 .env.*
+!.env.example
+!**/.env.example
+# 密钥/证书类本地产物
+*.pem
+*.key
+credentials.json
+service-account*.json
 # 含 Supabase service_role / DB URI 的本地 MCP 配置，禁止入库
 .cursor/mcp.json
 .mcp.json
