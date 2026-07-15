@@ -1,16 +1,18 @@
 /**
- * [INPUT]: 依赖 fs、path
- * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb
- * [POS]: server 业务 JSON 持久化（项目/素材/文件夹等）；getDb 纠偏 userTemplates []→{}
+ * [INPUT]: 依赖 fs、path、storeBackend、phase1Sync.applyPhase1Overlay/extractPhase1FromDb
+ * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb、DB_PATH、EMPTY_DB 形状
+ * [POS]: server 业务 JSON 持久化；Phase1/Phase2 桶在 supabase/dual 模式下与写穿缓存叠加
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isSupabasePrimary, isSupabaseStore, PHASE1_DB_KEYS, PHASE2_DB_KEYS } from './storeBackend.js';
+import { applyPhase1Overlay, extractPhase1FromDb } from './phase1Sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.join(__dirname, '../../data/db.json');
+export const DB_PATH = path.join(__dirname, '../../data/db.json');
 
 const EMPTY_DB = {
   projects: {},
@@ -64,28 +66,59 @@ function stripLegacyUserFields(db) {
   return db;
 }
 
+/** supabase 主存时本地文件只留非 Supabase 桶（tasks/模板等） */
+function stripPhase1ForDisk(db) {
+  const out = stripLegacyUserFields(structuredClone(db));
+  if (!isSupabasePrimary()) return out;
+  for (const key of PHASE1_DB_KEYS) {
+    if (key === 'projects') out.projects = {};
+    else if (key === 'assets') out.assets = {};
+    else if (key === 'folders') out.folders = {};
+    else if (key === 'orders') out.orders = {};
+    else if (key === 'creditPrefs') out.creditPrefs = {};
+  }
+  for (const key of PHASE2_DB_KEYS) {
+    if (key === 'teams' || key === 'teamMembers' || key === 'teamPackages' || key === 'memberQuotas') {
+      out[key] = {};
+    } else if (
+      key === 'teamTransactions' ||
+      key === 'teamConsumption' ||
+      key === 'teamInvitations' ||
+      key === 'teamOrders'
+    ) {
+      out[key] = [];
+    } else if (key === 'canvasElements' || key === 'canvasConnections') {
+      out[key] = {};
+    }
+  }
+  return out;
+}
+
 export function getDb() {
   ensureDir();
+  let db;
   if (!fs.existsSync(DB_PATH)) {
-    const db = structuredClone(EMPTY_DB);
+    db = structuredClone(EMPTY_DB);
     fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
-    return db;
+  } else {
+    try {
+      const raw = fs.readFileSync(DB_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      db = { ...structuredClone(EMPTY_DB), ...stripLegacyUserFields(parsed) };
+      if (Array.isArray(db.userTemplates)) db.userTemplates = {};
+    } catch {
+      db = structuredClone(EMPTY_DB);
+    }
   }
-  try {
-    const raw = fs.readFileSync(DB_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    const db = { ...structuredClone(EMPTY_DB), ...stripLegacyUserFields(parsed) };
-    // 兼容损毁形态：[] 无法持久化命名属性，强制回对象
-    if (Array.isArray(db.userTemplates)) db.userTemplates = {};
-    return db;
-  } catch {
-    return structuredClone(EMPTY_DB);
-  }
+
+  if (isSupabaseStore()) applyPhase1Overlay(db);
+  return db;
 }
 
 export function saveDb(db) {
   ensureDir();
-  fs.writeFileSync(DB_PATH, JSON.stringify(stripLegacyUserFields(db), null, 2));
+  if (isSupabaseStore()) extractPhase1FromDb(db);
+  fs.writeFileSync(DB_PATH, JSON.stringify(stripPhase1ForDisk(db), null, 2));
 }
 
 export function mutateDb(mutator) {

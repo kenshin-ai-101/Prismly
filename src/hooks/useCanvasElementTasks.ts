@@ -91,7 +91,11 @@ export function useCanvasElementTasks({ canvasId, setNodes, sync }: UseCanvasEle
       }
 
       const taskType =
-        request.mediaType === 'video' ? ElementTaskType.VideoGen : ElementTaskType.ImageGen;
+        request.mediaType === 'video'
+          ? ElementTaskType.VideoGen
+          : request.mediaType === 'text'
+            ? ElementTaskType.TextGen
+            : ElementTaskType.ImageGen;
 
       const body = {
         elementId: request.nodeId,
@@ -101,10 +105,12 @@ export function useCanvasElementTasks({ canvasId, setNodes, sync }: UseCanvasEle
         params: request.params,
         ...(request.mediaType === 'image'
           ? { images: request.imageUrl ? [request.imageUrl] : [] }
-          : {
-              videos: request.videoUrl ? [request.videoUrl] : [],
-              images: request.imageUrl ? [request.imageUrl] : [],
-            }),
+          : request.mediaType === 'video'
+            ? {
+                videos: request.videoUrl ? [request.videoUrl] : [],
+                images: request.imageUrl ? [request.imageUrl] : [],
+              }
+            : {}),
       };
 
       try {
@@ -120,12 +126,17 @@ export function useCanvasElementTasks({ canvasId, setNodes, sync }: UseCanvasEle
             if (request.mediaType === 'video') {
               return { videoUrl: url, ...statusPatch };
             }
+            if (request.mediaType === 'text') {
+              return { prompt: url || request.prompt, ...statusPatch };
+            }
             return { imageUrl: url, ...statusPatch };
           },
           submit: () =>
             request.mediaType === 'image'
               ? canvasElementsApi.generateImage(body)
-              : canvasElementsApi.generateVideo(body),
+              : request.mediaType === 'video'
+                ? canvasElementsApi.generateVideo(body)
+                : canvasElementsApi.generateText(body),
           onNodePatch: patchNode,
           sync,
         });

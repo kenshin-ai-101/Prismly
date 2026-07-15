@@ -414,6 +414,35 @@ function CanvasEditor({
     [updateEdges],
   );
 
+  /** SOURCE: WM — 视频输出仅可连至视频节点 */
+  const isValidConnection = useCallback((connection: Connection | Edge) => {
+    const sourceId = connection.source;
+    const targetId = connection.target;
+    if (!sourceId || !targetId) return true;
+    const storeNodes = useCanvasStore.getState().nodes;
+    const source = storeNodes.find((n) => n.id === sourceId);
+    const target = storeNodes.find((n) => n.id === targetId);
+    return !(source?.type === 'videoNode' && target && target.type !== 'videoNode');
+  }, []);
+
+  /** SOURCE: qM — 非法连线 toast（视频→非视频） */
+  const onConnectEnd = useCallback(
+    (
+      _event: MouseEvent | TouchEvent,
+      state: { isValid: boolean | null; fromNode: Node | null; toNode: Node | null },
+    ) => {
+      if (
+        !state.isValid &&
+        state.fromNode?.type === 'videoNode' &&
+        state.toNode &&
+        state.toNode.type !== 'videoNode'
+      ) {
+        message.warning('视频节点输出仅可连接至视频节点');
+      }
+    },
+    [],
+  );
+
   const handleFlowInit = useCallback((instance: ReactFlowInstance<Node<CanvasNodeData>, Edge>) => {
     flowRef.current = instance;
     screenToFlowPositionRef.current = instance.screenToFlowPosition.bind(instance);
@@ -472,6 +501,8 @@ function CanvasEditor({
             onSelectionChange={onSelectionChange}
             onMove={onFlowMove}
             onConnect={onConnect}
+            onConnectEnd={onConnectEnd}
+            isValidConnection={isValidConnection}
             onNodeContextMenu={nodeContextMenu.onNodeContextMenu}
             onPaneClick={nodeContextMenu.onPaneClick}
             onBeforeDelete={onBeforeDelete}
@@ -486,7 +517,7 @@ function CanvasEditor({
             selectionOnDrag={!panOnDrag && selectedTool === 'select'}
             selectionMode={SelectionMode.Partial}
             nodesDraggable={nodesDraggable}
-            nodesConnectable={nodesDraggable}
+            nodesConnectable={!panOnDrag}
             elementsSelectable={!panOnDrag && selectedTool === 'select'}
             panOnScroll={!mediaPreview}
             panActivationKeyCode={null}

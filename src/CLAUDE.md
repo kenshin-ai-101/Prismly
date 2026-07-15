@@ -134,7 +134,7 @@ contexts/CreditChargeContext.tsx: 画布创作扣费 Provider + cse 切换重试
 components/canvas/CreditInsufficientModal.tsx: 积分不足切换弹窗（SOURCE: cse/lse）
 utils/toolCreditCost.ts: AI 工具/节点生成积分计费汇总
 components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+积分+Agent 切换+个人资料，SOURCE: zie）
-components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SOURCE SVG 图标集（bie/yie/vie/wie/Z3/lE/Y3/B3 等），含节点 prompt 提交纸飞机 IconPromptSubmit
+components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SVG + 节点空态/标签图标（oX/fX/sf/Tj/eZ）+ IconPromptSubmit
 components/canvas/LibraryAssetsPanel.tsx: 素材库浮层（SOURCE: _3；标签 全部/场景/人物/产品/画风/其它 + 3列网格；enableManage 可选；previewOnly 供 Workbench）
 components/canvas/HistoryAssetsPanel.tsx: 画布历史记录面板（SOURCE: _j；canvasFolder+Vn.list type 按日分组 + 应用/收藏 + 无限滚动）
 components/canvas/CanvasTemplatesPanel.tsx: 画布「我的模板」浮层（SOURCE: xie；我的模板/灵感广场双 Tab + 2列卡片 + 应用到画布）
@@ -173,7 +173,11 @@ components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: o1e）；产�
 hooks/useAPlusGenerate.ts: 一键生成编排（set-generate → 落点 + knownIds → 立即返回 → 逐图后台 poll；对齐 tp）
 utils/aplusPayload.ts: set-generate body 组装（schemes/Od/g1e，model=gpt-image-2-Aplus，LOCAL quality=low）
 types/aplus.ts: APlusFormState 套图生成表单契约
-components/canvas/FlowNodes.tsx: React Flow 四类型节点；标注态「点击添加标注」+ 坐标点击
+components/canvas/FlowNodes.tsx: React Flow 四类型节点；空态不唤文件选择；选中出「提示词」；文本双击编辑 + gemini 默认
+components/canvas/TextNodeEditor.tsx: 文本节点双击编辑（SOURCE BA 交互面：placeholder / blur 保存 / Escape 取消）
+components/canvas/NodePromptControls.tsx: 节点底部「提示词」；空节点选中亦显（SOURCE n&&!w&&!r）
+components/canvas/NodePromptPanel.tsx: prompt 面板；placeholder「输入你的创意想法」；canvas_model_* 默认模型
+components/canvas/NodeConnectHandles.tsx: 节点左右 input/output「+」手柄（SOURCE BaseNode G6 + Ha），悬停/选中显现
 components/canvas/MediaHoverHint.tsx: 媒体 hover 提示；标注态文案切「点击添加标注」
 components/canvas/NodeMediaReplaceButton.tsx: 节点左上角「替换图片/视频」按钮
 components/canvas/CanvasMediaPreviewOverlay.tsx: 画布内媒体预览层（翻转/旋转/缩放/下载工具条）
@@ -182,7 +186,7 @@ components/canvas/NodePromptPanel.tsx: 完整 prompt-textarea（模型/参数/�
 components/canvas/PromptParamsPopover.tsx: 宽高比/分辨率/画质/张数参数 Popover
 services/modelApi.ts: /model 模型列表 API
 types/canvasModels.ts: 生成模型与节点 genSettings 契约
-utils/modelParams.ts: 模型 paramsJson 解析与摘要
+utils/modelParams.ts: 模型过滤（含 text=1）+ pickDefaultModelName（gemini/gpt-image/seedance）+ canvas_model_* 记忆
 utils/modelPricing.ts: 模型积分计费（LOCAL quality 缺省 low）
 components/canvas/ImageNodeToolbar.tsx: 图片节点工具栏 SOURCE $U（9 AI 工具 + 更多/替换/下载，原站 SVG 图标）
 components/canvas/ImageNodeToolbarIcons.tsx: 节点工具栏 SOURCE SVG 图标集（Mj/Lj/Ej 等，对齐 bundle $U）
@@ -195,7 +199,7 @@ hooks/useCanvasCapabilities.ts: 节点 AI 能力 handler；工具提交经 runIm
 hooks/useImageTaskModal.ts: Task Modal 状态机 SOURCE nd
 services/mockCanvasElementsApi.ts: /canvas/elements/* mock API
 types/canvasTools.ts: ImageToolKey、各工具表单 payload 类型
-components/canvas/CustomEdge.tsx: 自定义边（custom-edge-delete-button）
+components/canvas/CustomEdge.tsx: 自定义边；选中显示 antd「删除」大按钮（SOURCE Rte + scale(2)）
 components/canvas/AgentChatPanel.tsx: [已废弃] 旧右侧 Agent 面板，由 AgentChatDrawer 替代
 hooks/useIsMobile.ts: matchMedia 移动端检测，对齐原站 Hn()
 hooks/useLogout.ts: 确认登出 + mock API + 跳转 landing，供顶栏与个人中心复用

@@ -39,6 +39,8 @@ npm run build
 
 画布拓扑（节点/连线）经 `GET /canvas/elements|connections` 加载、`POST /canvas/batch` 防抖保存至 server/db.json；节点内媒体 URL 指向 COS。
 
+Phase 1（可选）：`STORE_BACKEND=dual|supabase` 时，用户/项目/文件夹/素材/订单/`creditPrefs` 落 Supabase `ms_*` 表（见 `server/supabase/PHASE1.md`）。Phase 2 同模式迁 teams、sessions、画布拓扑（见 `server/supabase/PHASE2.md`）。
+
 ## 契约（Phase 0）
 
 `RECON/contracts/`：element JSON Schema + import/batch fixture；Phase 1 `elements/batch`；Phase 2 稀疏 batch 响应 + import `templateSource`/`feeRate`。

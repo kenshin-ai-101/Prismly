@@ -1,7 +1,7 @@
 # server/
 > L2 | 父级: /CLAUDE.md
 
-MartSkill 统一后端服务，对齐原站 `https://www.skildart.cn/api` 契约。Express + JSON 持久化 + 腾讯云 COS 直传（未配置密钥时回退本地模拟）。
+MartSkill 统一后端服务，对齐原站 `https://www.skildart.cn/api` 契约。Express + JSON 持久化 + 可选 Supabase Phase1/Phase2（`ms_*`）+ 腾讯云 COS 直传（未配置密钥时回退本地模拟）。
 
 ## 运行
 
@@ -14,20 +14,27 @@ cd server && npm install && npm run dev   # http://127.0.0.1:3001/api
 
 默认 `COS_UPLOAD_MODE=proxy`：浏览器 POST `/api/local-upload`，由 server 代传 COS，**无需**在 COS 控制台配置 CORS。若需浏览器直传（对齐原站），设 `COS_UPLOAD_MODE=direct` 并在 COS 控制台配置跨域规则。
 
+Phase 1（users/projects/folders/assets/orders/creditPrefs → `ms_*`）见 `supabase/PHASE1.md`；Phase 2（sessions/teams/拓扑）见 `supabase/PHASE2.md`；`STORE_BACKEND=json|dual|supabase`。
+
 ## 成员清单
 
 package.json: 后端依赖与 dev/start 脚本
-src/index.js: HTTP 服务入口，加载 .env，默认 3001；启动时 dedupeAllCanvasTopology 压扁拓扑叠写
-src/app.js: Express 组装，/api 路由挂载 + /uploads 静态服务；sessionsRouter 先于 canvasRouter（防 GET /canvas/:id 吞 /canvas/sessions）
+src/index.js: HTTP 服务入口，加载 .env，默认 3001；启动拓扑去重 + Phase1/2 hydrate（STORE_BACKEND=dual|supabase）
+src/app.js: Express 组装；Supabase flush 中间件在响应结束前写穿；sessionsRouter 先于 canvasRouter
 src/lib/env.js: 轻量 .env 加载（不覆盖已有 process.env）
+src/lib/storeBackend.js: STORE_BACKEND=json|dual|supabase；PHASE1/PHASE2/SUPABASE_DB_KEYS
+src/lib/supabaseAdmin.js: service_role 客户端；兼容 SUPABASE_SECRET_KEY
+src/lib/pgUrl.js: Postgres 连接串纠偏（密码内 @ 等）；phase1 apply 复用
+src/lib/phase1Cache.js: Supabase 写穿内存缓存与 dirty（Phase1/Phase2 + sessions）；hydrate 后清 dirty
+src/lib/phase1Sync.js: ms_* 表 JSON↔行映射、hydrate/flush、PHASE1_TABLES + PHASE2_TABLES、flush middleware
 src/lib/cos.js: 腾讯云 COS POST policy 签名 + proxy/direct 上传模式与 uploadFileToCos 代传
 src/lib/envelope.js: 原站响应信封 { code, msg, data }
 src/lib/password.js: MD5 密码校验，对齐原站 Pa() 客户端哈希
 src/lib/token.js: JWT accessToken 签发/校验（data.accessToken）
 src/lib/auth.js: Bearer JWT 解析中间件
-src/lib/sessionStore.js: data/sessions.json 会话状态读写
-src/lib/userStore.js: data/users.json 用户注册/登录读写
-src/lib/db.js: data/db.json 业务数据读写（不含 users）
+src/lib/sessionStore.js: data/sessions.json 会话；supabase/dual 时写穿 ms_sessions
+src/lib/userStore.js: users.json 或 Phase1 缓存读写（dual/supabase 写穿）
+src/lib/db.js: db.json；Phase1/Phase2 桶在 dual/supabase 下叠加缓存并剥离本地主存
 src/lib/mediaUrl.js: 媒体 URL 归一化（失效 COS 回退 showcase CDN）
 src/lib/seeds.js: RECON/fixtures 种子加载；模板详情缺失时回源 skildart 并缓存至 RECON/network/fixtures
 src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；reclaimDemoOrphanProjects 回收 wx_demo-* 孤儿项目；ensureUserProject 物化演示画布；toUserInfo 含 teamRole
@@ -60,14 +67,23 @@ src/lib/assetStore.js: 素材/文件夹；overview.tags=场景/人物/产品/画
 src/routes/assets.js: /assets/* upload + CRUD + team-shares；/folders/* CRUD + assets-recursive
 src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock（含 reject 演示分支）
 src/routes/public.js: /version、/model、/activities、/activities/stats（RECON 网络 fixture）
-data/db.json: 项目/素材/文件夹等业务运行时数据（gitignore）
+data/db.json: 业务运行时数据（gitignore）；dual 时仍镜像 Phase1/2，supabase 主存时剥离
 data/users.json: 用户注册/登录数据（gitignore）
-data/sessions.json: 登录会话状态（gitignore）
+data/sessions.json: 登录会话（gitignore）；supabase 主存默认不写，可选 PHASE2_MIRROR_SESSIONS_JSON=1
 uploads/: 本地上传回退目录（gitignore）
+supabase/migrations/001_phase1_core.sql: Phase1 ms_* DDL
+supabase/migrations/002_phase2_teams_sessions_topology.sql: Phase2 sessions/teams/拓扑 DDL
+supabase/PHASE1.md: Phase1 落地手册（Dashboard 执行 SQL → import → dual）
+supabase/PHASE2.md: Phase2 落地手册（002 SQL → phase2:import → verify）
+scripts/supabase-phase1-apply.mjs: DIRECT_URL 执行 DDL（网关阻断时改用 Dashboard）
+scripts/supabase-phase1-import.mjs: 本地 JSON upsert → Phase1 ms_*
+scripts/supabase-phase1-verify.mjs: REST 核验 Phase1 ms_* 表与行数
+scripts/supabase-phase2-apply.mjs: 直连 db.[ref].supabase.co 执行 002 DDL（绕开 pooler 超时）
+scripts/supabase-phase2-import.mjs: sessions.json + db teams/拓扑 → Phase2 ms_* upsert
+scripts/supabase-phase2-verify.mjs: REST 核验 Phase1+Phase2 全 ms_* 表
 supabase.md: Supabase MCP 接入教程（禁写真实密钥；本地用 .cursor/mcp.json）
-.env.example: COS + OPENAI_* 环境变量模板（密钥仅本地 .env，勿提交）
+.env.example: COS + OPENAI_* + Phase1 STORE_BACKEND/SUPABASE_* 模板（密钥仅本地 .env，勿提交）
 ../scripts/dedupe-canvas-topology.mjs: Phase 0 离线压扁拓扑同 id 叠写
-
 ## API 前缀
 
 所有端点挂载于 `/api`，与 Vite proxy `/api` → `http://127.0.0.1:3001/api` 对齐。

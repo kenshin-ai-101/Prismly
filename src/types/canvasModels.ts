@@ -58,7 +58,8 @@ export interface NodeGenerateSettings {
   count?: number;
 }
 
-/** SOURCE: supportedTypes — 5 图片 / 3·4 视频 */
+/** SOURCE: supportedTypes — 1 文本 / 5 图片 / 3·4 视频 */
+export const MODEL_TYPE_TEXT = 1;
 export const MODEL_TYPE_IMAGE = 5;
 export const MODEL_TYPE_VIDEO = 3;
 export const MODEL_TYPE_VIDEO_REF = 4;

@@ -2703,9 +2703,13 @@ body {
   flex: 1;
 }
 
+/* SOURCE: index-C2owbcI1.css .base-tag-icon */
 .base-tag-icon {
-  font-size: 16px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
   color: var(--theme-text-color-2);
+  display: block;
 }
 
 .node-name {
@@ -2731,37 +2735,114 @@ body {
   cursor: pointer;
 }
 
+/* SOURCE: index-C2owbcI1.css text-node / markdown-editor */
 .text-node-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.text-node-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffa9401a, #ffc53d0d);
+  pointer-events: none;
+}
+
+.text-node-display {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  cursor: pointer;
+  padding: 36px;
 }
 
-.text-node-body {
+.markdown-editor-wrapper {
+  position: relative;
   width: 100%;
+  height: 100%;
 }
 
-.text-node-prompt {
+.markdown-editor-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: #999;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.text-node-editor-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--theme-bg-gray);
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  color: #0f1419;
+  font-size: 36px;
+  line-height: 1.4;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 26px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.text-node-editor-content.editing {
+  user-select: text;
+  cursor: text;
+}
+
+.text-node-display-text {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--theme-text-color-2);
-  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
+.video-node-content {
+  position: relative;
+}
+
+.video-node-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.video-node-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SOURCE: index-C2owbcI1.css .base-node-empty — 空态 36px 边距灰底 + 72px 图标 */
 .base-node-empty {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100% - 48px);
-  height: calc(100% - 48px);
-  margin: 24px;
-  border-radius: 16px;
+  width: calc(100% - 72px);
+  height: calc(100% - 72px);
+  margin: 36px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--theme-bg-gray);
+  box-sizing: border-box;
+  cursor: default;
+  pointer-events: none;
 }
 
 .node-empty-upload {
@@ -2779,8 +2860,10 @@ body {
 }
 
 .base-node-empty-icon {
-  font-size: 48px;
-  color: var(--theme-text-color-3);
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .image-node-img {
@@ -3238,12 +3321,82 @@ body {
   border-radius: 2px;
 }
 
+/* SOURCE: index-C2owbcI1.css .base-node-handle — 左右「+」连线手柄 */
 .base-node-handle {
-  --var-handle-size: 80px;
-  width: 12px !important;
-  height: 12px !important;
-  background: var(--theme-light-green) !important;
-  border: 2px solid var(--theme-bg-base) !important;
+  --var-handle-size: 140px;
+  background: transparent !important;
+  border: none !important;
+  width: 6px !important;
+  height: 6px !important;
+  min-width: 6px !important;
+  min-height: 6px !important;
+}
+
+.base-node-handle:before,
+.base-node-handle .inner {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--var-handle-size);
+  height: var(--var-handle-size);
+  transform: translate(-20%, -50%);
+}
+
+.base-node-handle .inner {
+  will-change: transform;
+  border-radius: 50%;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+}
+
+.base-node-handle .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--theme-bg-base);
+  border-radius: 50%;
+  border: 1px solid var(--theme-light-green);
+  opacity: 0;
+  color: var(--theme-light-green);
+  transform: translate(-60%);
+  transition: all 0.2s ease;
+  font-size: 32px;
+  box-sizing: content-box;
+}
+
+.base-node-handle.left:before,
+.base-node-handle.left .inner {
+  left: auto;
+  right: 0;
+  transform: translate(20%, -50%);
+}
+
+.base-node-handle.left .icon {
+  transform: translate(60%);
+}
+
+:is(.react-flow__node:hover, .react-flow__node.selected) .base-node-handle .icon {
+  opacity: 1;
+  transform: translate(0);
+}
+
+.base-node-handle:hover {
+  background: transparent !important;
+}
+
+.base-node-handle.connecting,
+.base-node-handle.valid {
+  background: #52c41a !important;
+}
+
+.base-node-handle.invalid {
+  background: #ff4d4f !important;
 }
 
 .group-node {
@@ -3412,10 +3565,11 @@ body {
   z-index: 1000;
 }
 
+/* SOURCE: index-C2owbcI1.css — 选中连线中点「删除」按钮放大 */
 .custom-edge-delete-button {
   transition: all 0.2s ease;
-  border-radius: 20px;
-  transform: scale(1.5);
+  border-radius: 20px !important;
+  transform: scale(2);
 }
 
 /* ── Agent 抽屉（SOURCE: ai-chat-drawer） ── */

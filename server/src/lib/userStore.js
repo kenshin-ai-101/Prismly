@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 fs、path、db（一次性迁移）
- * [OUTPUT]: 对外提供 getUserStore、mutateUsers、getUserById、findUserByAccount
- * [POS]: server 用户注册/登录专用持久化，默认路径 data/users.json
+ * [INPUT]: 依赖 fs、path、db（一次性迁移）、storeBackend、phase1Sync
+ * [OUTPUT]: 对外提供 getUserStore、mutateUsers、getUserById、findUserByAccount、USERS_PATH
+ * [POS]: 用户注册/登录持久化；supabase/dual 时读写信穿缓存并刷盘
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,6 +9,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDb, saveDb } from './db.js';
+import { isSupabasePrimary, isSupabaseStore } from './storeBackend.js';
+import { readUsersFromCacheOrNull, syncUsersCacheFromStore } from './phase1Sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const USERS_PATH = path.join(__dirname, '../../data/users.json');
@@ -52,6 +54,11 @@ function migrateUsersFromDbIfNeeded(store) {
 }
 
 export function getUserStore() {
+  if (isSupabaseStore()) {
+    const cached = readUsersFromCacheOrNull();
+    if (cached) return { users: structuredClone(cached) };
+  }
+
   ensureDir();
   let store = structuredClone(EMPTY_STORE);
 
@@ -68,6 +75,17 @@ export function getUserStore() {
 }
 
 export function saveUserStore(store) {
+  if (isSupabaseStore()) {
+    syncUsersCacheFromStore(store.users);
+  }
+  if (isSupabasePrimary()) {
+    // supabase 主存：可选保留本地镜像作灾难备份
+    if (process.env.PHASE1_MIRROR_USERS_JSON === '1') {
+      ensureDir();
+      fs.writeFileSync(USERS_PATH, JSON.stringify(store, null, 2));
+    }
+    return;
+  }
   ensureDir();
   fs.writeFileSync(USERS_PATH, JSON.stringify(store, null, 2));
 }

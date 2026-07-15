@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 fs、path
+ * [INPUT]: 依赖 fs、path、db（一次性迁移）、storeBackend、phase1Sync
  * [OUTPUT]: 对外提供 getSessionStore、createSession、hasSession、deleteSession、mutateSessions
- * [POS]: server 登录会话状态持久化，默认路径 data/sessions.json
+ * [POS]: 登录会话持久化；supabase/dual 时读写信穿 cache.sessions 并刷 ms_sessions
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,6 +9,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDb, saveDb } from './db.js';
+import { isSupabasePrimary, isSupabaseStore } from './storeBackend.js';
+import { readSessionsFromCacheOrNull, syncSessionsCacheFromStore } from './phase1Sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SESSIONS_PATH = path.join(__dirname, '../../data/sessions.json');
@@ -63,6 +65,11 @@ function migrateSessionsFromDbIfNeeded(store) {
 }
 
 export function getSessionStore() {
+  if (isSupabaseStore()) {
+    const cached = readSessionsFromCacheOrNull();
+    if (cached) return { sessions: structuredClone(cached) };
+  }
+
   ensureDir();
   let store = structuredClone(EMPTY_STORE);
 
@@ -79,6 +86,16 @@ export function getSessionStore() {
 }
 
 export function saveSessionStore(store) {
+  if (isSupabaseStore()) {
+    syncSessionsCacheFromStore(store.sessions);
+  }
+  if (isSupabasePrimary()) {
+    if (process.env.PHASE2_MIRROR_SESSIONS_JSON === '1') {
+      ensureDir();
+      fs.writeFileSync(SESSIONS_PATH, JSON.stringify(store, null, 2));
+    }
+    return;
+  }
   ensureDir();
   fs.writeFileSync(SESSIONS_PATH, JSON.stringify(store, null, 2));
 }

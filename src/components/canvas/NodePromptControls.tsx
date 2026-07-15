@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @xyflow/react NodeToolbar、useCanvasStore、NodePromptPanel
  * [OUTPUT]: 对外提供 NodePromptControls（节点底部「提示词」按钮 + 完整生成面板）
- * [POS]: canvas 节点提示词交互层，对齐原站 base-node-footer + prompt-textarea
+ * [POS]: canvas 节点提示词交互层，对齐原站 base-node-footer（选中即显，与是否已有媒体无关）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -16,12 +16,12 @@ import { NodePromptPanel } from '@/components/canvas/NodePromptPanel';
 interface NodePromptControlsProps {
   nodeId: string;
   selected: boolean;
-  mediaType: 'image' | 'video';
+  mediaType: 'image' | 'video' | 'text';
   prompt?: string;
   imageUrl?: string;
   videoUrl?: string;
   genSettings?: NodeGenerateSettings;
-  /** 有已上传媒体且非上传中时才展示底部「提示词」 */
+  /** 选中且非上传中/失败态时展示；空节点也可见（SOURCE: n&&!w&&!r） */
   showFooter: boolean;
 }
 

@@ -1,8 +1,8 @@
 /**
- * [INPUT]: 依赖 express、cors、各 route 模块
+ * [INPUT]: 依赖 express、cors、各 route 模块、phase1Sync.installPhase1FlushMiddleware
  * [OUTPUT]: 对外提供 createApp
  * [POS]: server Express 应用组装；sessionsRouter 必须先于 canvasRouter，
- *        避免 GET /canvas/:id 吞掉 /canvas/sessions
+ *        避免 GET /canvas/:id 吞掉 /canvas/sessions；Phase1 响应末尾 flush Supabase
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -22,6 +22,7 @@ import { complianceRouter } from './routes/compliance.js';
 import { publicRouter } from './routes/public.js';
 import { activitiesRouter } from './routes/activities.js';
 import { taskRouter } from './routes/task.js';
+import { installPhase1FlushMiddleware } from './lib/phase1Sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS_DIR = path.join(__dirname, '../uploads');
@@ -32,6 +33,7 @@ export function createApp() {
   app.use(cors({ origin: true, credentials: true }));
   app.use(express.json({ limit: '20mb' }));
   app.use(express.urlencoded({ extended: true }));
+  installPhase1FlushMiddleware(app);
 
   if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
   app.use('/uploads', express.static(UPLOADS_DIR));

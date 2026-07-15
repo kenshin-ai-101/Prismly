@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 modelApi、modelParams、modelPricing、PromptParamsPopover、canvasElementsApi、useCreditCharge
+ * [INPUT]: 依赖 modelApi、modelParams、modelPricing、PromptParamsPopover、useCreditCharge、CanvasGenerateContext
  * [OUTPUT]: 对外提供 NodePromptPanel（完整提示词生成面板）
- * [POS]: canvas 节点底部 prompt-textarea，对齐原站 Vq 简化可演示版
+ * [POS]: canvas 节点底部 prompt-textarea，对齐原站 Vq：placeholder「输入你的创意想法」+ canvas_model_* 默认模型
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -16,6 +16,9 @@ import {
   buildDefaultParams,
   filterModelsByMedia,
   formatParamSummary,
+  pickDefaultModelName,
+  rememberCanvasModel,
+  type MediaKind,
 } from '@/utils/modelParams';
 import { calculateModelCost } from '@/utils/modelPricing';
 import { PromptParamsPopover } from '@/components/canvas/PromptParamsPopover';
@@ -23,9 +26,12 @@ import { useCreditCharge } from '@/contexts/CreditChargeContext';
 
 const { TextArea } = Input;
 
+/** SOURCE: SZ placeholder 默认「输入你的创意想法」 */
+const PROMPT_PLACEHOLDER = '输入你的创意想法';
+
 interface NodePromptPanelProps {
   nodeId: string;
-  mediaType: 'image' | 'video';
+  mediaType: MediaKind;
   prompt: string;
   imageUrl?: string;
   videoUrl?: string;
@@ -98,12 +104,15 @@ export function NodePromptPanel({
   }, [message]);
 
   useEffect(() => {
-    if (!selectedModel) return;
-    if (!modelName) setModelName(selectedModel.modelName);
+    if (!mediaModels.length) return;
+    const next = pickDefaultModelName(mediaModels, mediaType, modelName || genSettings?.model);
+    if (next && next !== modelName) setModelName(next);
+    const model = mediaModels.find((m) => m.modelName === next) ?? mediaModels[0] ?? null;
     if (!genSettings?.params || Object.keys(genSettings.params).length === 0) {
-      setParams(buildDefaultParams(selectedModel));
+      setParams(buildDefaultParams(model));
     }
-  }, [selectedModel, modelName, genSettings?.params]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 模型列表就绪时落默认模型
+  }, [mediaModels, mediaType]);
 
   const persistSettings = useCallback(
     (patch: Partial<NodeGenerateSettings>) => {
@@ -113,8 +122,9 @@ export function NodePromptPanel({
         count: patch.count ?? count,
       };
       onSettingsChange(next);
+      if (next.model) rememberCanvasModel(mediaType, next.model);
     },
-    [count, modelName, onSettingsChange, params, selectedModel?.modelName],
+    [count, mediaType, modelName, onSettingsChange, params, selectedModel?.modelName],
   );
 
   const handleModelChange = (nextModel: string) => {
@@ -181,7 +191,8 @@ export function NodePromptPanel({
     onPromptChange(text);
     persistSettings({});
 
-    const consumeType = mediaType === 'image' ? '图片生成' : '视频生成';
+    const consumeType =
+      mediaType === 'image' ? '图片生成' : mediaType === 'video' ? '视频生成' : '文本生成';
     const paid = await chargeCredits(cost, consumeType);
     if (!paid) return;
 
@@ -196,13 +207,13 @@ export function NodePromptPanel({
         mediaType,
         prompt: text,
         model: selectedModel.modelName,
-        count,
+        count: mediaType === 'text' ? 1 : count,
         params,
         imageUrl,
         videoUrl,
         genSettings: {
           model: selectedModel.modelName,
-          count,
+          count: mediaType === 'text' ? 1 : count,
           params,
         },
       });
@@ -225,11 +236,7 @@ export function NodePromptPanel({
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={handlePromptBlur}
-        placeholder={
-          mediaType === 'image'
-            ? '输入你的创意想法，如：清新自然的氛围，一瓶香水，超写实自然青苔岩石'
-            : '描述你想生成的视频画面与动作'
-        }
+        placeholder={PROMPT_PLACEHOLDER}
         autoSize={{ minRows: 3, maxRows: 8 }}
         autoFocus
       />
@@ -247,16 +254,18 @@ export function NodePromptPanel({
           variant="borderless"
         />
 
-        <PromptParamsPopover
-          model={selectedModel}
-          mediaType={mediaType}
-          params={params}
-          count={count}
-          loading={generating}
-          summary={summary}
-          onParamsChange={handleParamsChange}
-          onCountChange={handleCountChange}
-        />
+        {mediaType !== 'text' ? (
+          <PromptParamsPopover
+            model={selectedModel}
+            mediaType={mediaType}
+            params={params}
+            count={count}
+            loading={generating}
+            summary={summary}
+            onParamsChange={handleParamsChange}
+            onCountChange={handleCountChange}
+          />
+        ) : null}
 
         <div className="node-prompt-toolbar-right">
           <div className="node-prompt-cost" aria-label="预计消耗积分">

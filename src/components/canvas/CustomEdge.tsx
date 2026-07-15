@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react 的 BaseEdge/getBezierPath/EdgeLabelRenderer
+ * [INPUT]: 依赖 @xyflow/react 的 BaseEdge/getBezierPath/EdgeLabelRenderer，antd Button、DeleteOutlined
  * [OUTPUT]: 对外提供 CustomEdge、edgeTypes
- * [POS]: canvas 连线渲染，对应原站 Rte + custom-edge-delete-button
+ * [POS]: canvas 连线渲染，对齐原站 Rte（选中显示「删除」按钮 + custom-edge-delete-button）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -13,7 +13,8 @@ import {
   useReactFlow,
   type EdgeProps,
 } from '@xyflow/react';
-import { CloseOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
+import { DeleteOutlined } from '@ant-design/icons';
 
 export const CustomEdge = memo(
   ({
@@ -47,26 +48,28 @@ export const CustomEdge = memo(
     return (
       <>
         <BaseEdge id={id} path={edgePath} style={{ stroke: '#969696', strokeWidth: 2 }} />
-        {selected && (
+        {selected ? (
           <EdgeLabelRenderer>
             <div
-              className="custom-edge-button-wrapper nodrag nopan"
+              className="custom-edge-button-wrapper"
               style={{
                 position: 'absolute',
                 transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
                 pointerEvents: 'all',
               }}
             >
-              <button
-                type="button"
+              {/* SOURCE: Rte — Button size=large + DeleteOutlined(hI) +「删除」 */}
+              <Button
+                icon={<DeleteOutlined />}
+                size="large"
+                className="custom-edge-delete-button nodrag nopan"
                 onClick={onDelete}
-                className="custom-edge-delete-button w-5 h-5 rounded-full bg-[var(--theme-red)] text-white flex items-center justify-center border-none cursor-pointer"
               >
-                <CloseOutlined className="text-[10px]" />
-              </button>
+                删除
+              </Button>
             </div>
           </EdgeLabelRenderer>
-        )}
+        ) : null}
       </>
     );
   },

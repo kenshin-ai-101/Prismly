@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 antd、@xyflow/react、canvasApi、MultiSourceImageUpload、mediaUrl
+ * [INPUT]: 依赖 antd、@xyflow/react、canvasApi、MultiSourceImageUpload、mediaUrl、NodeConnectHandles
  * [OUTPUT]: 对外提供 GroupTemplateModal、GroupTemplateFormValues（SOURCE: Die）
- * [POS]: 创建/更新模板全页弹窗（Die）：预览节点 markRole 为源，左侧「标记模版节点」派生联动；已标记显示「取消标记」
+ * [POS]: 创建/更新模板全页弹窗（Die）：预览节点 markRole 为源；预览手柄 isConnectable=false
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -11,8 +11,6 @@ import {
   ReactFlowProvider,
   Background,
   BackgroundVariant,
-  Handle,
-  Position,
   type Edge,
   type Node,
   type NodeProps,
@@ -25,6 +23,7 @@ import type { CanvasNodeData, TemplateTag } from '@/types';
 import { canvasApi } from '@/services/canvasApi';
 import { MultiSourceImageUpload } from '@/components/canvas/MultiSourceImageUpload';
 import { IconToolbarTemplates } from '@/components/canvas/CanvasToolbarIcons';
+import { NodeConnectHandles } from '@/components/canvas/NodeConnectHandles';
 import { resolveMediaUrl } from '@/utils/mediaUrl';
 
 const DEFAULT_NAME = '未命名模板';
@@ -82,8 +81,7 @@ function PreviewMediaNode({ id, data, selected }: NodeProps) {
 
   return (
     <div className={`tpl-preview-node ${selected ? 'selected' : ''} ${d.markRole ?? ''}`}>
-      <Handle type="target" position={Position.Left} className="base-node-handle" />
-      <Handle type="source" position={Position.Right} className="base-node-handle" />
+      <NodeConnectHandles isConnectable={false} />
 
       {d.markRole === 'input' ? <div className="base-node-status-tag input">必填</div> : null}
       {d.markRole === 'output' ? <div className="base-node-status-tag output">结果</div> : null}

@@ -10,7 +10,7 @@ import type { NodeGenerateSettings } from '@/types/canvasModels';
 
 export interface CanvasGenerateRequest {
   nodeId: string;
-  mediaType: 'image' | 'video';
+  mediaType: 'image' | 'video' | 'text';
   prompt: string;
   model: string;
   count: number;
