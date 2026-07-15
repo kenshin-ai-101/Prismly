@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 uuid、elementTasks、sessionRecords、gptImageTaskRunner
+ * [INPUT]: 依赖 uuid、canvasTopology.upsertElement、elementTasks、sessionRecords、gptImageTaskRunner
  * [OUTPUT]: 对外提供 generateImImageOnCanvas、generateImVideoOnCanvas、regenerateIm*OnCanvas
- * [POS]: Agent tool_calls 落画布节点 + 任务注册；gpt-image-* 走真实 OpenAI，其余仍 mock
+ * [POS]: Agent tool_calls 落画布节点 + 任务注册；落桶走 upsert 禁 push；gpt-image-* 走真实 OpenAI，其余仍 mock
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { v4 as uuidv4 } from 'uuid';
+import { upsertElement } from './canvasTopology.js';
 import { createElementTasksInDb, ElementTaskType } from './elementTasks.js';
 import { appendSessionRecord, getSessionRecord, RecordMessageType } from './sessionRecords.js';
 import { mapImageGenOptions } from './gptImage.js';
@@ -79,7 +80,7 @@ export function generateImImageOnCanvas(db, userId, { canvasId, sessionId, toolC
 
   items.filter((item) => item && String(item.prompt ?? '').trim()).forEach((item, index) => {
     const el = buildImageElement(canvasId, item, index);
-    db.canvasElements[canvasId].push(el);
+    upsertElement(db.canvasElements[canvasId], el);
     elements.push(el);
 
     const model = String(item.model ?? 'flux-pro').trim();
@@ -135,7 +136,7 @@ export function generateImVideoOnCanvas(db, userId, { canvasId, sessionId, toolC
 
   items.filter((item) => item && String(item.prompt ?? '').trim()).forEach((item, index) => {
     const el = buildVideoElement(canvasId, item, index);
-    db.canvasElements[canvasId].push(el);
+    upsertElement(db.canvasElements[canvasId], el);
     elements.push(el);
 
     const refUrl =

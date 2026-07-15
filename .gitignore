@@ -7,3 +7,6 @@ dist/
 *.local
 .env
 .env.*
+# 含 Supabase service_role / DB URI 的本地 MCP 配置，禁止入库
+.cursor/mcp.json
+.mcp.json

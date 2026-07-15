@@ -17,7 +17,7 @@ cd server && npm install && npm run dev   # http://127.0.0.1:3001/api
 ## 成员清单
 
 package.json: 后端依赖与 dev/start 脚本
-src/index.js: HTTP 服务入口，加载 .env，默认 3001
+src/index.js: HTTP 服务入口，加载 .env，默认 3001；启动时 dedupeAllCanvasTopology 压扁拓扑叠写
 src/app.js: Express 组装，/api 路由挂载 + /uploads 静态服务；sessionsRouter 先于 canvasRouter（防 GET /canvas/:id 吞 /canvas/sessions）
 src/lib/env.js: 轻量 .env 加载（不覆盖已有 process.env）
 src/lib/cos.js: 腾讯云 COS POST policy 签名 + proxy/direct 上传模式与 uploadFileToCos 代传
@@ -36,7 +36,7 @@ src/lib/teamStatus.js: 订阅状态同步、expire 判定、subscribe 视图、f
 src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
 src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅；GET|PUT /team/settings（SOURCE: st）
 src/lib/batchResult.js: POST /canvas/batch 稀疏响应格式化（对齐原站 update 返 {}）
-src/lib/canvasTopology.js: 画布 element/connection 桶去重、upsert、按 id 删光全部副本
+src/lib/canvasTopology.js: 画布 element/connection 桶去重、upsert、按 id 删光全部副本；启动/离线卫生入口
 src/lib/elementsBatch.js: POST /canvas/elements/batch 按 ids 查询 element（E2.check）
 src/lib/templateImport.js: 模板 import 克隆（element/connection ID 重映射）
 src/lib/templateImportStats.js: 灵感广场 importCount 基线+delta 合并、incrementPublicTemplateImportCount
@@ -45,9 +45,9 @@ src/lib/userTemplates.js: 用户自建模板 CRUD；兼容损毁 []→{} 落盘�
 src/lib/sessionRecords.js: Agent 会话 records 持久化（Gh.list/get）
 src/lib/canvasRecycle.js: 画布回收站 softDelete/list/restore/permanently
 src/lib/canvasRebates.js: 画布返利/提现 mock
-src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；gpt-image-* 走 OpenAI
+src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；落桶 upsert；gpt-image-* 走 OpenAI
 src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus/APlusImage(220)
-src/lib/aplusGenerate.js: 套图 set-generate（type=220，meta.canvasId；LOCAL quality=low + mode=generate_from_ref）+ amazon-plus/params 视觉抽卖点
+src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert）+ amazon-plus/params 视觉抽卖点
 src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；演示微信账号固定 wx_demo + 孤儿项目回收
 src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
 src/lib/gptImage.js: OpenAI Images；LOCAL quality=low；套图 generateGptImageFromRefs；edits 超时空回复禁二次兜底（防双计费）
@@ -64,7 +64,9 @@ data/db.json: 项目/素材/文件夹等业务运行时数据（gitignore）
 data/users.json: 用户注册/登录数据（gitignore）
 data/sessions.json: 登录会话状态（gitignore）
 uploads/: 本地上传回退目录（gitignore）
+supabase.md: Supabase MCP 接入教程（禁写真实密钥；本地用 .cursor/mcp.json）
 .env.example: COS + OPENAI_* 环境变量模板（密钥仅本地 .env，勿提交）
+../scripts/dedupe-canvas-topology.mjs: Phase 0 离线压扁拓扑同 id 叠写
 
 ## API 前缀
 

@@ -1,8 +1,9 @@
 /**
  * [INPUT]: 依赖 db.canvasElements / canvasConnections 桶
  * [OUTPUT]: 对外提供 isElementSoftDeleted、dedupeById、listVisibleElements、upsertElement、
- *           deleteElementsByIds、upsertConnection、deleteConnectionsByIds、dedupeCanvasTopology
- * [POS]: 画布拓扑桶卫生——防同 id 叠写导致 delete 只砍一条、刷新复活
+ *           deleteElementsByIds、upsertConnection、deleteConnectionsByIds、dedupeCanvasTopology、
+ *           dedupeAllCanvasTopology
+ * [POS]: 画布拓扑桶卫生——防同 id 叠写导致 delete 只砍一条、刷新复活；启动入口与 batch 调用全库/单画布压扁
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

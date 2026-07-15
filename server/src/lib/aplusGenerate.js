@@ -1,11 +1,13 @@
 /**
- * [INPUT]: 依赖 uuid 风格 id、elementTasks mockResultUrl、TaskStatus、gptImage.isOpenAiConfigured/fetchImageBytes
+ * [INPUT]: 依赖 uuid 风格 id、elementTasks mockResultUrl、TaskStatus、
+ *          canvasTopology.upsertElement、gptImage.isOpenAiConfigured/fetchImageBytes
  * [OUTPUT]: 对外提供 buildAPlusElementsFromSchemes、buildAPlusSellingPointsStub、extractAPlusSellingPoints、APLUS_IMAGE_TASK_TYPE
- * [POS]: 套图 set-generate 组装 elements + type=220；amazon-plus/params 视觉抽卖点（客户端无预设 prompt）
+ * [POS]: 套图 set-generate 组装 elements + type=220；落桶走 upsert 禁 push 叠写；amazon-plus/params 视觉抽卖点
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { TaskStatus } from '../routes/task.js';
+import { upsertElement } from './canvasTopology.js';
 import { mockResultUrl, ElementTaskType } from './elementTasks.js';
 import { fetchImageBytes, isOpenAiConfigured } from './gptImage.js';
 
@@ -289,7 +291,7 @@ export function buildAPlusElementsFromSchemes({
       updatedAt: now,
     };
     elements.push(groupEl);
-    db.canvasElements[canvasId].push(groupEl);
+    upsertElement(db.canvasElements[canvasId], groupEl);
 
     items.forEach((item, itemIdx) => {
       const imageIndex = itemIdx + 1;
@@ -413,7 +415,7 @@ export function buildAPlusElementsFromSchemes({
         updatedAt: now,
       };
       elements.push(imageEl);
-      db.canvasElements[canvasId].push(imageEl);
+      upsertElement(db.canvasElements[canvasId], imageEl);
     });
 
     cursorX += groupW + gap;
