@@ -1,11 +1,11 @@
 /**
  * [INPUT]: 依赖 db
  * [OUTPUT]: 对外提供团队订阅状态同步、active 断言、subscribe 视图（SOURCE: DO/RO/dC）
- * [POS]: 团队域横切：过期/禁用判定与 subscribe 元数据，供 teams/teamSubscribe/users 复用
+ * [POS]: 团队域横切：过期/禁用判定与 subscribe 元数据；getTeamStatusViewForUser 走 getDb+局部脏检（禁整库 stringify）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { getDb, mutateDb } from './db.js';
+import { getDb, saveDb } from './db.js';
 
 export const TEAM_STATUS_ERR = {
   SUB_EXPIRED: 30033,
@@ -85,9 +85,19 @@ export function assertTeamActive(teamId, db = getDb()) {
   return team;
 }
 
+/**
+ * /user/info 热路径：禁止整库 mutateDb+JSON.stringify。
+ * 仅对单团队对象做脏判定后落盘。
+ */
 export function getTeamStatusViewForUser(user) {
   if (!user?.teamId) return null;
-  return mutateDb((db) => syncTeamSubscriptionStatus(user.teamId, db)?.team_status_view ?? null);
+  const db = getDb();
+  const team = db.teams?.[user.teamId];
+  if (!team) return null;
+  const before = JSON.stringify(team);
+  syncTeamSubscriptionStatus(user.teamId, db);
+  if (JSON.stringify(team) !== before) saveDb(db);
+  return team.team_status_view ?? null;
 }
 
 export function isTeamOperational(team) {

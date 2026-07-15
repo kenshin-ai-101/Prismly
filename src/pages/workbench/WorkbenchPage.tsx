@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 react-router-dom、mockApi、workbench 子组件、RegisterWorkbenchHandlers、templateDeepLink
+ * [INPUT]: 依赖 react-router-dom、mockApi、workbench 子组件、RegisterWorkbenchHandlers、templateDeepLink、ApiError
  * [OUTPUT]: 对外提供 WorkbenchPage 默认导出
- * [POS]: pages/workbench 核心页；复刻原站 Cfe（max-w-392 壳 + welcome/快速开始/最近/灵感）；支持 ?templateId= 深链
+ * [POS]: pages/workbench 核心页；最近项目 load 带取消与重试；复刻 Cfe；支持 ?templateId= 深链
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -108,17 +108,52 @@ export default function WorkbenchPage() {
 
   const loadRecent = useCallback(async () => {
     setLoadingRecent(true);
-    try {
-      const res = await mockApi.listProjects(1, 5);
-      setRecentProjects(res.data);
-    } finally {
-      setLoadingRecent(false);
+    const maxAttempts = 3;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      try {
+        const res = await mockApi.listProjects(1, 5);
+        setRecentProjects(res.data);
+        setLoadingRecent(false);
+        return;
+      } catch (err) {
+        if (err instanceof ApiError && (err.code === 100104 || err.code === 401)) break;
+        if (attempt < maxAttempts - 1) {
+          await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+          continue;
+        }
+      }
     }
+    // 失败时保留已有列表，避免刷新竞态把「最近项目」闪空
+    setLoadingRecent(false);
   }, []);
 
   useEffect(() => {
-    loadRecent();
-  }, [loadRecent]);
+    let cancelled = false;
+    void (async () => {
+      setLoadingRecent(true);
+      const maxAttempts = 3;
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+        try {
+          const res = await mockApi.listProjects(1, 5);
+          if (!cancelled) {
+            setRecentProjects(res.data);
+            setLoadingRecent(false);
+          }
+          return;
+        } catch (err) {
+          if (err instanceof ApiError && (err.code === 100104 || err.code === 401)) break;
+          if (attempt < maxAttempts - 1) {
+            await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+            continue;
+          }
+        }
+      }
+      if (!cancelled) setLoadingRecent(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(loadTemplates, 300);

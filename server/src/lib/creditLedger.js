@@ -2,7 +2,7 @@
  * [INPUT]: 依赖 db、uuid
  * [OUTPUT]: 对外提供 ensureCreditLedger、ensureUserCreditLedger、grantSubscriptionCredits、
  *           consumePersonalCredits、listCreditTransactions、listCreditPackages、toCreditPackageCard
- * [POS]: 个人积分账本；订阅入账/扣费出账；列表前自愈（包→流水、余额→残差包）；team scope 由路由注入 packages
+ * [POS]: 个人积分账本；列表自愈结果按用户记忆，避免每次 credit 读都跑 mutateDb
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -11,6 +11,9 @@ import { getDb, mutateDb } from './db.js';
 
 const TX_CAP = 500;
 const PKG_CAP = 50;
+
+/** 已自愈用户：进程内跳过重复 ensure（写路径 grant/consume 会清标记） */
+const healedUserIds = new Set();
 
 export function ensureCreditLedger(db) {
   if (!db.creditPackages || typeof db.creditPackages !== 'object') db.creditPackages = {};
@@ -24,16 +27,45 @@ export function ensureCreditLedger(db) {
  * 2) 有个人余额却无任何积分包 → 结转「账户积分」包+流水
  * 避免「余额有了、积分明细空白」
  */
+function needsCreditLedgerHeal(db, userId, personalScore = 0) {
+  ensureCreditLedger(db);
+  const pkgs = db.creditPackages[userId] ?? [];
+  for (const pkg of pkgs) {
+    const pkgId = pkg.id;
+    if (!pkgId) continue;
+    const hasInflow = db.creditTransactions.some(
+      (t) => t.user_id === userId && t.package_id === pkgId && (t.amount ?? 0) > 0,
+    );
+    if (hasInflow) continue;
+    const amount = Math.max(
+      0,
+      Math.floor(Number(pkg.total_credit ?? pkg.remaining_credit ?? 0) || 0),
+    );
+    if (amount > 0) return true;
+  }
+  const score = Math.max(0, Math.floor(Number(personalScore) || 0));
+  return (db.creditPackages[userId] ?? []).length === 0 && score > 0;
+}
+
 export function ensureUserCreditLedger(userId, { personalScore = 0 } = {}) {
-  return mutateDb((db) => {
-    ensureCreditLedger(db);
-    const pkgs = db.creditPackages[userId] ?? [];
-    let touched = false;
+  if (!userId) return false;
+  if (healedUserIds.has(userId)) return false;
+
+  const db = getDb();
+  if (!needsCreditLedgerHeal(db, userId, personalScore)) {
+    healedUserIds.add(userId);
+    return false;
+  }
+
+  const touched = mutateDb((inner) => {
+    ensureCreditLedger(inner);
+    const pkgs = inner.creditPackages[userId] ?? [];
+    let changed = false;
 
     for (const pkg of pkgs) {
       const pkgId = pkg.id;
       if (!pkgId) continue;
-      const hasInflow = db.creditTransactions.some(
+      const hasInflow = inner.creditTransactions.some(
         (t) =>
           t.user_id === userId &&
           t.package_id === pkgId &&
@@ -46,7 +78,7 @@ export function ensureUserCreditLedger(userId, { personalScore = 0 } = {}) {
       );
       if (amount <= 0) continue;
       const name = pkg.purchase_name || pkg.source_text || '积分包';
-      pushTransaction(db, {
+      pushTransaction(inner, {
         id: `ctx-${uuidv4().slice(0, 8)}`,
         user_id: userId,
         scope: 'personal',
@@ -57,29 +89,37 @@ export function ensureUserCreditLedger(userId, { personalScore = 0 } = {}) {
         package_name: name,
         type: 'package_grant',
       });
-      touched = true;
+      changed = true;
     }
 
     const score = Math.max(0, Math.floor(Number(personalScore) || 0));
-    const currentPkgs = db.creditPackages[userId] ?? [];
+    const currentPkgs = inner.creditPackages[userId] ?? [];
     if (currentPkgs.length === 0 && score > 0) {
-      grantSubscriptionCredits(db, userId, {
+      grantSubscriptionCredits(inner, userId, {
         packageName: '账户积分',
         credits: score,
         durationDays: 3650,
         orderId: null,
       });
-      // 改写刚写入的流水文案，标明余额结转
-      const latest = db.creditTransactions.find((t) => t.user_id === userId && t.type === 'subscribe_grant');
+      const latest = inner.creditTransactions.find(
+        (t) => t.user_id === userId && t.type === 'subscribe_grant',
+      );
       if (latest) {
         latest.detail = '账户余额结转';
         latest.type = 'balance_carry';
       }
-      touched = true;
+      changed = true;
     }
 
-    return touched;
+    return changed;
   });
+
+  healedUserIds.add(userId);
+  return touched;
+}
+
+function invalidateCreditHeal(userId) {
+  if (userId) healedUserIds.delete(userId);
 }
 
 function pushTransaction(db, row) {
@@ -168,6 +208,7 @@ export function grantSubscriptionCredits(
   ensureCreditLedger(db);
   const amount = Math.max(0, Math.floor(Number(credits) || 0));
   if (amount <= 0) return null;
+  invalidateCreditHeal(userId);
 
   const now = new Date();
   const expire = new Date(now);
@@ -211,6 +252,7 @@ export function grantSubscriptionCredits(
  */
 export function consumePersonalCredits(db, userId, cost, detail = '图片生成') {
   ensureCreditLedger(db);
+  invalidateCreditHeal(userId);
   const amount = Math.max(1, Math.floor(Number(cost) || 1));
   const now = new Date();
 

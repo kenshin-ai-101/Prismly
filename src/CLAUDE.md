@@ -58,7 +58,7 @@ utils/canvasBatchWithHistory.ts: executeCanvasBatch 带历史 record 的 batch �
 hooks/useTemplateImportViewport.ts: 模板 import 后 fitView/center group（SOURCE: Bx centerNode）
 services/canvasPersistApi.ts: GET elements/connections、POST elements/batch check、POST batch、loadCanvas
 utils/flowPersistence.ts: connections 编解码；element 转换委托 templateFlow 保持读写对称
-store/userStore.ts: 用户信息、鉴权态、订阅/账户弹窗/团队抽屉、async logout；refresh 仅鉴权失效清 token
+store/userStore.ts: 用户信息、鉴权态、订阅/账户弹窗/团队抽屉、async logout；refreshUser 可重试、网络失败保留已有 user
 hooks/useTeamContext.ts: inTeam/isAdmin/isMember + teamStatusView 过期/禁用/可操作判定（SOURCE: $a/LP/Jg Phase B）
 layouts/LandingLayout.tsx: 未登录 landing 壳层（促销条+公开顶栏+登录弹窗+页脚）
 utils/teamInvite.ts: ?team= URL 捕获与 session pending token helper（SOURCE: lme/Lh）
@@ -69,7 +69,7 @@ pages/landing/LandingPage.tsx: 未登录营销首页；模板区 TemplatePreview
 contexts/LoginModalContext.tsx: 登录弹窗开关与 openLogin(redirect?) pendingRedirect
 utils/templateDeepLink.ts: workbenchTemplateDeepLink(templateId) 深链路径
 data/landingContent.ts: landing 文案、CDN 媒体、login_popup / 积分横幅 / 活动常量
-pages/workbench/WorkbenchPage.tsx: 工作台主页（复刻 Cfe 组件布局）
+pages/workbench/WorkbenchPage.tsx: 工作台主页；最近项目加载带取消+重试，避免刷新闪空
 pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉 + 历史素材 folder 注入；选择/平移/标记工具态对齐 Ox+Ene（SOURCE: b1e）
 hooks/useCanvasToolShortcuts.ts: 画布快捷键 Ene（Space 临时平移、⌘ 临时标注、V/H/M 切工具）
 components/shared/Logo.tsx: 品牌 Logo
@@ -115,7 +115,7 @@ components/workbench/TemplateMasonry.tsx: 灵感广场 antd Masonry 容器（SOU
 components/workbench/TemplateCard.tsx: 灵感广场模板大卡（SOURCE: cne；悬停展开、查看/应用按钮与跳转）
 components/workbench/TemplatePreviewModal.tsx: 模板只读预览弹窗（SOURCE: Ote；1400px 工作流预览 + 应用模板）
 components/workbench/TemplateGuideTrigger.tsx: 灵感广场「如何使用模板」Popover（SOURCE: q1e/G1e）
-components/workbench/ProjectCard.tsx: 项目卡片 N1e/Nv 双变体（coverType 0/1/2 + 时间格式 + 抽屉删除）
+components/workbench/ProjectCard.tsx: 项目卡片 N1e/Nv；封面 onError → showcase 兜底
 components/workbench/CreateProjectCard.tsx: 新建项目 CM（recent 方块按钮 + grid Nv 同构卡片）
 components/workbench/ProjectIcons.tsx: 项目卡片专用图标 wM/S1e/Cu（SOURCE: bundle）
 components/workbench/WorkbenchNavIcons.tsx: 资产弹窗侧栏图标 vI/wI（SOURCE: bundle）

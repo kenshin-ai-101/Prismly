@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 zustand、mockUserApi、httpClient.isAuthExpiredError、@/types
  * [OUTPUT]: 对外提供 useUserStore（用户信息、鉴权态、订阅弹窗、账户弹窗、async logout）
- * [POS]: store 层用户域中枢；refreshUser 仅在鉴权失效时清 token，后端热重载网络失败不踢登录
+ * [POS]: store 层用户域中枢；refreshUser 网络失败可重试且不清已有 user；仅鉴权失效清 token
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -52,18 +52,33 @@ export const useUserStore = create<UserState>((set) => ({
       return;
     }
     set({ loading: true, authenticated: true });
-    try {
-      const user = await mockUserApi.getUserInfo();
-      set({ user, authenticated: true });
-    } catch (err) {
-      // 仅 100104/401 踢登录；dev:server --watch 重启时的网络失败绝不能清 token
-      if (isAuthExpiredError(err) || !isAuthenticated()) {
-        clearAuth();
-        set({ user: null, authenticated: false });
+    const maxAttempts = 3;
+    let lastErr: unknown;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      try {
+        const user = await mockUserApi.getUserInfo();
+        set({ user, authenticated: true });
+        lastErr = null;
+        break;
+      } catch (err) {
+        lastErr = err;
+        // 仅 100104/401 踢登录；网络/热重载失败可重试，绝不清 token
+        if (isAuthExpiredError(err) || !isAuthenticated()) {
+          clearAuth();
+          set({ user: null, authenticated: false });
+          lastErr = null;
+          break;
+        }
+        if (attempt < maxAttempts - 1) {
+          await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+        }
       }
-    } finally {
-      set({ loading: false });
     }
+    if (lastErr) {
+      // 保留已有 user，避免刷新一轮失败就把积分/个人中心置空
+      set((s) => ({ user: s.user, authenticated: isAuthenticated() }));
+    }
+    set({ loading: false });
   },
 
   logout: async () => {

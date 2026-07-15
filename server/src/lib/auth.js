@@ -1,7 +1,8 @@
 /**
- * [INPUT]: 依赖 token、userStore、sessionStore
- * [OUTPUT]: 对外提供 createAccessToken、resolveAccessToken、revokeAccessToken、authRequired、optionalAuth
- * [POS]: server 鉴权中间件，JWT + sessions.json 会话校验
+ * [INPUT]: 依赖 token、userStore、sessionStore、storeBackend、phase1Sync.flushPhase1ToSupabase
+ * [OUTPUT]: 对外提供 createAccessToken、createAccessTokenDurable、resolveAccessToken、
+ *           revokeAccessToken、authRequired、optionalAuth
+ * [POS]: server 鉴权中间件；登录用 durable 签发避免 sessions 未刷盘即热重载导致 401
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,10 +10,25 @@ import { fail } from './envelope.js';
 import { getUserById } from './userStore.js';
 import { createSession, deleteSession, hasSession } from './sessionStore.js';
 import { signAccessToken, verifyAccessToken } from './token.js';
+import { isSupabaseStore } from './storeBackend.js';
+import { flushPhase1ToSupabase } from './phase1Sync.js';
 
 export function createAccessToken(userId) {
   const accessToken = signAccessToken(userId);
   createSession(accessToken, userId);
+  return accessToken;
+}
+
+/** 登录回包前把 sessions 脏桶刷到 SB，避免 --watch 重启后立即 401 清前端 token */
+export async function createAccessTokenDurable(userId) {
+  const accessToken = createAccessToken(userId);
+  if (isSupabaseStore()) {
+    try {
+      await flushPhase1ToSupabase();
+    } catch (err) {
+      console.error('[auth] session flush failed', err?.message ?? err);
+    }
+  }
   return accessToken;
 }
 

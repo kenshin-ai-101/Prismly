@@ -402,11 +402,11 @@ export async function hydratePhase1FromSupabase() {
   };
 }
 
-/** 把 Supabase 桶覆盖进 db 对象（读路径） */
+/** 把 Supabase 桶覆盖进 db 对象（读路径）；未 hydrated 返回 false */
 export function applyPhase1Overlay(db) {
-  if (!isSupabaseStore()) return db;
+  if (!isSupabaseStore()) return true;
   const c = getPhase1Cache();
-  if (!c.hydrated) return db;
+  if (!c.hydrated) return false;
   db.projects = structuredClone(c.projects);
   db.folders = structuredClone(c.folders);
   db.assets = structuredClone(c.assets);
@@ -422,7 +422,7 @@ export function applyPhase1Overlay(db) {
   db.teamOrders = structuredClone(c.teamOrders);
   db.canvasElements = structuredClone(c.canvasElements);
   db.canvasConnections = structuredClone(c.canvasConnections);
-  return db;
+  return true;
 }
 
 /** 从 db 写回缓存（mutate 后）；仅标脏实际变更桶，禁止整表 flush */

@@ -19,7 +19,7 @@ Phase 1（users/projects/folders/assets/orders/creditPrefs → `ms_*`）见 `sup
 ## 成员清单
 
 package.json: 后端依赖与 dev/start 脚本
-src/index.js: HTTP 服务入口，加载 .env，默认 3001；启动拓扑去重 + Phase1/2 hydrate；boot 用 mutateDbAndFlush
+src/index.js: HTTP 入口；拓扑去重 + ensureTeamSeed + Phase1/2 hydrate；boot 用 mutateDbAndFlush
 src/app.js: Express 组装；Supabase flush 中间件在响应结束前写穿；sessionsRouter 先于 canvasRouter
 src/lib/env.js: 轻量 .env 加载（不覆盖已有 process.env）
 src/lib/storeBackend.js: STORE_BACKEND=json|dual|supabase；PHASE1/PHASE2/SUPABASE_DB_KEYS
@@ -31,17 +31,18 @@ src/lib/cos.js: 腾讯云 COS POST policy 签名 + proxy/direct 上传模式与 
 src/lib/envelope.js: 原站响应信封 { code, msg, data }
 src/lib/password.js: MD5 密码校验，对齐原站 Pa() 客户端哈希
 src/lib/token.js: JWT accessToken 签发/校验（data.accessToken）
-src/lib/auth.js: Bearer JWT 解析中间件
-src/lib/sessionStore.js: data/sessions.json 会话；supabase/dual 时写穿 ms_sessions
+src/lib/auth.js: Bearer JWT；createAccessTokenDurable 登录前刷 sessions
+src/lib/sessionStore.js: 登录会话热缓存 + setImmediate 异步落盘；save 后与 Phase1 sessions 引用对齐
 src/lib/userStore.js: users.json 或 Phase1 缓存读写（dual/supabase 写穿）
-src/lib/db.js: db.json；mutateDb/mutateDbAndFlush；supabase 主存删除 Phase1/Phase2 键（非空壳），仅留 Phase3
+src/lib/db.js: db.json；进程内缓存；mutateDb 默认落盘（MUTE_DB_NOOP 跳过）；未 hydrated 不锁死 overlay
 src/lib/mediaUrl.js: 媒体 URL 归一化（失效 COS 回退 showcase CDN）
 src/lib/seeds.js: RECON/fixtures 种子加载；模板详情缺失时回源 skildart 并缓存至 RECON/network/fixtures
 src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；reclaimDemoOrphanProjects 回收 wx_demo-* 孤儿项目；ensureUserProject 物化演示画布；toUserInfo 含 teamRole
-src/lib/teams.js: 团队种子/成员/配额分配/流水/扣费/邀请/settings；listMyTeamCreditPackageSources 供 /credit/packages?scope=team；个人扣费同步 creditLedger
-src/lib/teamStatus.js: 订阅状态同步、expire 判定、subscribe 视图、filterActiveTeamPackages（SOURCE: DO/RO/Jg Phase B）
+src/lib/teams.js: 团队种子（boot/热路径零写盘）/成员/配额/流水/扣费/邀请/settings；listMyTeamCreditPackageSources
+src/lib/teamStatus.js: 订阅状态同步；getTeamStatusViewForUser 局部脏检（禁整库 stringify）
 src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
-src/lib/creditLedger.js: 个人积分账本；ensureUserCreditLedger 列表自愈（包→流水、余额→残差包）；toCreditPackageCard / status 筛选
+src/lib/creditLedger.js: 个人积分账本；ensureUserCreditLedger 按用户记忆自愈；toCreditPackageCard / status 筛选
+src/lib/projectCover.js: 从 canvasElements 派生项目 coverUrls/coverType；列表与 batch 回写
 src/routes/team.js: /team/* 团队管理/配额/偏好/消耗/邀请/订阅；GET|PUT /team/settings（SOURCE: st）
 src/lib/batchResult.js: POST /canvas/batch 稀疏响应格式化（对齐原站 update 返 {}）
 src/lib/canvasTopology.js: 画布 element/connection 桶去重、upsert、按 id 删光全部副本；启动/离线卫生入口
@@ -56,17 +57,17 @@ src/lib/canvasRebates.js: 画布返利/提现 mock
 src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；落桶 upsert；gpt-image-* 走 OpenAI
 src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus/APlusImage(220)
 src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert）+ amazon-plus/params 视觉抽卖点
-src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；演示微信账号固定 wx_demo + 孤儿项目回收
+src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；durable 签发 + wx_demo 孤儿回收
 src/routes/user.js: /user/info|/update、/credit/packages|/transactions、/subscribe/* 套餐与履约（写余额+creditLedger）
 src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
 src/lib/gptImage.js: OpenAI Images；LOCAL quality=low；套图 generateGptImageFromRefs；edits 超时空回复禁二次兜底（防双计费）
 src/lib/gptImageTaskRunner.js: generate_from_ref / edits / generations；mutateDbAndFlush + Success 索引画布历史 folder
-src/routes/canvas.js: /canvas CRUD、folder/回收站/返利/模板、text/A+、ecom/set-generate + amazon-plus 重试（generate_from_ref）+ params；image/generate 接 gpt-image-2
+src/routes/canvas.js: /canvas CRUD（列表/batch 回填封面）、folder/回收站/返利/模板、text/A+、ecom/set-generate + amazon-plus
 src/routes/task.js: /task/batch|cancel|:id；mock Success 时索引生成图进历史；externalProvider 不伪造终态
 src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
 src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
 src/lib/assetStore.js: 素材/文件夹；overview.tags=场景/人物/产品/画风/其它；collectAssetFromUrl 库副本独立（不按全局 ossURL 去重）；indexGeneratedImageToCanvasHistory；Vn/Kl + ensureCanvasBoundFolder
-src/routes/assets.js: /assets/* upload + CRUD + team-shares + collect-from-url；/folders/* CRUD + assets-recursive
+src/routes/assets.js: /assets/* upload（complete 同构校验）+ CRUD + team-shares；/folders/* CRUD + assets-recursive
 src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId mock（含 reject 演示分支）
 src/routes/public.js: /version、/model、/activities、/activities/stats（RECON 网络 fixture）
 data/db.json: 业务运行时数据（gitignore）；dual 镜像 Phase1/2；supabase 主存删除 Phase1/2 键，仅留 Phase3

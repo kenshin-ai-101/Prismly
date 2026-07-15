@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Input, type InputRef } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import { thumbCoverUrl, videoPosterUrl } from '@/utils/mediaUrl';
+import { getShowcaseFallback, thumbCoverUrl, videoPosterUrl } from '@/utils/mediaUrl';
 import { ProjectEmptyIcon, ProjectPlayIcon } from './ProjectIcons';
 
 interface ProjectCardProps {
@@ -39,6 +39,7 @@ export function ProjectCard({
   const inputRef = useRef<InputRef>(null);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(title);
+  const [coverBroken, setCoverBroken] = useState(false);
   const cover = coverUrls[0];
   const isRecent = variant === 'recent';
 
@@ -58,6 +59,10 @@ export function ProjectCard({
   useEffect(() => {
     setName(title);
   }, [title]);
+
+  useEffect(() => {
+    setCoverBroken(false);
+  }, [cover, coverType]);
 
   const finishEdit = () => {
     setEditing(false);
@@ -86,8 +91,11 @@ export function ProjectCard({
     }
   };
 
+  const showMedia = Boolean(cover) && (coverType === 1 || coverType === 2);
+  const imgSrc = coverBroken ? getShowcaseFallback(id) : thumbCoverUrl(cover);
+
   const coverNode =
-    coverType === 2 && cover ? (
+    coverType === 2 && showMedia && !coverBroken ? (
       <>
         <video
           ref={videoRef}
@@ -97,12 +105,22 @@ export function ProjectCard({
           loop
           playsInline
           className={`w-full h-full object-cover ${isRecent ? 'rounded-[20px] bg-[var(--theme-bg-base)]' : ''}`}
+          onError={() => setCoverBroken(true)}
         />
         <ProjectPlayIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white size-1/5 opacity-80 group-hover:opacity-0 transition-opacity duration-200" />
       </>
-    ) : coverType === 1 && cover ? (
+    ) : coverType === 1 && showMedia ? (
       <img
-        src={thumbCoverUrl(cover)}
+        src={imgSrc}
+        alt={title}
+        className={`w-full h-full object-cover ${isRecent ? 'rounded-[20px] bg-[var(--theme-bg-base)]' : ''}`}
+        onError={() => {
+          if (!coverBroken) setCoverBroken(true);
+        }}
+      />
+    ) : coverType === 2 && coverBroken ? (
+      <img
+        src={getShowcaseFallback(id)}
         alt={title}
         className={`w-full h-full object-cover ${isRecent ? 'rounded-[20px] bg-[var(--theme-bg-base)]' : ''}`}
       />

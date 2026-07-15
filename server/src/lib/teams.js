@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db、userStore、users、uuid、creditLedger
  * [OUTPUT]: 对外提供团队种子、成员/配额/流水/扣费/邀请、listMyTeamCreditPackageSources/listMyTeamCreditTransactions、settings 等
- * [POS]: server 团队域核心；个人扣费同步 creditLedger；team scope 积分卡包/流水映射供 $P 复用
+ * [POS]: server 团队域核心；ensureTeamSeed 就绪后读路径零写盘；个人扣费同步 creditLedger
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -63,9 +63,25 @@ function ensureTeamCollections(db) {
   return db;
 }
 
-/** 首次访问时播种演示团队（管理员 demo + 成员 demo@skildart.cn） */
+/** 演示团队已就绪后，读路径只碰 getDb，不再走进 mutateDb */
+let teamSeedReady = false;
+
+/**
+ * 播种演示团队（管理员 demo + 成员 demo@skildart.cn）。
+ * 热路径：已播种则 O(1) 返回；仅缺种子时 mutateDb 写一次。
+ */
 export function ensureTeamSeed() {
-  return mutateDb((db) => {
+  if (teamSeedReady) {
+    return getDb().teams[DEMO_TEAM_ID] ?? null;
+  }
+
+  const peek = getDb();
+  if (peek.teams?.[DEMO_TEAM_ID]) {
+    teamSeedReady = true;
+    return peek.teams[DEMO_TEAM_ID];
+  }
+
+  const seeded = mutateDb((db) => {
     ensureTeamCollections(db);
     if (db.teams[DEMO_TEAM_ID]) return db.teams[DEMO_TEAM_ID];
 
@@ -195,6 +211,9 @@ export function ensureTeamSeed() {
 
     return db.teams[DEMO_TEAM_ID];
   });
+
+  teamSeedReady = true;
+  return seeded;
 }
 
 export function resolveTeamContext(user) {

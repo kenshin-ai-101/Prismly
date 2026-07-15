@@ -1,13 +1,13 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、users
+ * [INPUT]: 依赖 express、envelope、auth.createAccessTokenDurable、users
  * [OUTPUT]: 对外提供 authRouter（/code、/user/code/login、/user/login、/user/wechat/login）
- * [POS]: server 鉴权路由，mock 短信/邮箱验证，登录后签发 Bearer token；微信演示账号固定 wx_demo
+ * [POS]: server 鉴权路由，mock 短信/邮箱验证，登录后 durable 签发 Bearer；微信演示账号固定 wx_demo
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { Router } from 'express';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
-import { createAccessToken } from '../lib/auth.js';
+import { createAccessTokenDurable } from '../lib/auth.js';
 import { findOrCreateUser, reclaimDemoOrphanProjects } from '../lib/users.js';
 
 export const authRouter = Router();
@@ -36,8 +36,8 @@ authRouter.post(
 );
 
 /** 对齐原站 Pu(): 仅返回 data.accessToken，用户信息由 GET /user/info 拉取 */
-function loginSuccess(res, user) {
-  const accessToken = createAccessToken(user.id);
+async function loginSuccess(res, user) {
+  const accessToken = await createAccessTokenDurable(user.id);
   res.json(ok({ accessToken }));
 }
 
@@ -53,7 +53,7 @@ authRouter.post(
     }
     try {
       const user = findOrCreateUser({ account: account.trim() });
-      loginSuccess(res, user);
+      await loginSuccess(res, user);
     } catch (err) {
       res.json(fail(err.message, err.code ?? 500));
     }
@@ -72,7 +72,7 @@ authRouter.post(
         account: username.trim(),
         password: password.trim(),
       });
-      loginSuccess(res, user);
+      await loginSuccess(res, user);
     } catch (err) {
       res.json(fail(err.message, err.code ?? 500));
     }
@@ -93,6 +93,6 @@ authRouter.post(
     if (account === DEMO_WECHAT_ACCOUNT) {
       reclaimDemoOrphanProjects(user.id);
     }
-    loginSuccess(res, user);
+    await loginSuccess(res, user);
   }),
 );

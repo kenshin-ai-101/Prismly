@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport
+ * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport、projectCover
  * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/generate→gpt-image-2）
- * [POS]: server 画布域路由，对齐原站 /canvas/*；batch create 幂等 upsert、delete 删光同 id 全部副本；套图 set-generate / amazon-plus 调度 GPT generate_from_ref
+ * [POS]: server 画布域路由；列表/batch 经 projectCover 从拓扑回填 coverUrls；batch create 幂等 upsert
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired, optionalAuth } from '../lib/auth.js';
 import { ensureUserProject, getUserProjects } from '../lib/users.js';
-import { getDb, mutateDb } from '../lib/db.js';
+import { getDb, mutateDb, saveDb } from '../lib/db.js';
 import { loadFixture, loadTemplateDetail } from '../lib/seeds.js';
 import { cloneTemplateElementsToCanvas } from '../lib/templateImport.js';
 import { parseElementsBatchBody, queryElementsBatch } from '../lib/elementsBatch.js';
@@ -49,6 +49,7 @@ import {
 } from '../lib/aplusGenerate.js';
 import { mapImageGenOptions } from '../lib/gptImage.js';
 import { scheduleGptImageTask, shouldUseOpenAiImageGen } from '../lib/gptImageTaskRunner.js';
+import { enrichProjectsWithCovers, syncProjectCoverFromCanvas } from '../lib/projectCover.js';
 
 export const canvasRouter = Router();
 
@@ -83,8 +84,14 @@ canvasRouter.get(
     const name = String(req.query.name ?? '').trim().toLowerCase();
     let list = sortProjects(getUserProjects(req.user.id));
     if (name) list = list.filter((p) => p.name.toLowerCase().includes(name));
-    const start = (page - 1) * size;
-    res.json(ok({ data: list.slice(start, start + size), total: list.length, page, size }));
+
+    // 列表热路径：从画布拓扑回填缺失封面，避免「有项目无缩略图」
+    const pageSlice = list.slice((page - 1) * size, (page - 1) * size + size);
+    const db = getDb();
+    const { list: covered, dirty } = enrichProjectsWithCovers(db, pageSlice);
+    if (dirty) saveDb(db);
+
+    res.json(ok({ data: covered, total: list.length, page, size }));
   }),
 );
 
@@ -192,6 +199,11 @@ canvasRouter.post(
         normalizeDeleteIds(connections?.delete),
       );
       connResult.deleted.push(...deletedConnIds);
+
+      // batch 落库后回写项目封面（创建/更新/删除媒体都会走到这里）
+      const project = ensureUserProject(db, req.user.id, canvasId);
+      syncProjectCoverFromCanvas(db, project);
+      project.updatedAt = new Date().toISOString();
 
       return formatBatchResponse(elResult, connResult);
     });

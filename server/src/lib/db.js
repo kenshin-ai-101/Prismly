@@ -1,8 +1,8 @@
 /**
  * [INPUT]: 依赖 fs、path、storeBackend、phase1Sync.applyPhase1Overlay/extractPhase1FromDb/flushPhase1ToSupabase
- * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb、mutateDbAndFlush、DB_PATH、EMPTY_DB 形状
- * [POS]: server 业务 JSON 持久化；supabase 主存时 Phase1/Phase2 键从磁盘删除（非空壳），
- *        后台路径用 mutateDbAndFlush 强制写穿；creditPackages/creditTransactions 为 Phase3 本地账本
+ * [OUTPUT]: 对外提供 getDb、saveDb、mutateDb、mutateDbAndFlush、invalidateDbCache、MUTE_DB_NOOP、DB_PATH、EMPTY_DB 形状
+ * [POS]: server 业务 JSON 持久化；进程内缓存；mutateDb 默认落盘（MUTE_DB_NOOP 跳过），
+ *        禁止整库 JSON.stringify 脏检（堵事件循环）；supabase 主存时 Phase1/2 键从磁盘删除
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -60,6 +60,11 @@ const EMPTY_DB = {
   complianceJobs: {},
 };
 
+/** 进程内热缓存：避免每个请求 sync 读 160KB+ db.json */
+let cachedDb = null;
+/** supabase overlay 是否已应用到 cachedDb（忌每个请求 structuredClone 全表） */
+let phaseOverlayApplied = false;
+
 function ensureDir() {
   const dir = path.dirname(DB_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -84,7 +89,7 @@ function stripSupabaseBucketsForDisk(db) {
   return out;
 }
 
-export function getDb() {
+function loadDbFromDisk() {
   ensureDir();
   let db;
   if (!fs.existsSync(DB_PATH)) {
@@ -100,22 +105,51 @@ export function getDb() {
       db = structuredClone(EMPTY_DB);
     }
   }
-
-  if (isSupabaseStore()) applyPhase1Overlay(db);
   return db;
 }
 
+export function invalidateDbCache() {
+  cachedDb = null;
+  phaseOverlayApplied = false;
+}
+
+export function getDb() {
+  if (!cachedDb) {
+    cachedDb = loadDbFromDisk();
+    phaseOverlayApplied = false;
+  }
+  // supabase：Phase1/2 以内存 cache 为准；只在冷加载 / 显式 invalidate 后覆写一次
+  // 未 hydrated 时禁止置 phaseOverlayApplied，否则永久短接成空壳 projects
+  if (isSupabaseStore() && !phaseOverlayApplied) {
+    const applied = applyPhase1Overlay(cachedDb);
+    if (applied !== false) phaseOverlayApplied = true;
+  }
+  return cachedDb;
+}
+
 export function saveDb(db) {
+  cachedDb = db;
+  // extract 已把变更写回 phase1Cache，热表与 cache 同构，无需下轮再 overlay
+  phaseOverlayApplied = true;
   ensureDir();
   if (isSupabaseStore()) extractPhase1FromDb(db);
   fs.writeFileSync(DB_PATH, JSON.stringify(stripSupabaseBucketsForDisk(db), null, 2));
 }
 
+/**
+ * 仅当 mutator 确有脏写时落盘。
+ * 禁止整库 JSON.stringify（拓扑长大时堵事件循环 → workbench 并发请求间歇失败）。
+ * 约定：mutator 若无改动，返回 MUTE_DB_NOOP；其余一律视为脏并 saveDb。
+ */
+export const MUTE_DB_NOOP = Symbol.for('martskill.mutateDb.noop');
+
 export function mutateDb(mutator) {
   const db = getDb();
   const result = mutator(db);
-  saveDb(db);
-  return result;
+  if (result !== MUTE_DB_NOOP) {
+    saveDb(db);
+  }
+  return result === MUTE_DB_NOOP ? undefined : result;
 }
 
 /** 后台 / boot 等无 res.end flush 的路径：mutate 后立即刷脏桶到 Supabase */

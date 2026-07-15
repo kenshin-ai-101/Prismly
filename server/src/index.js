@@ -1,8 +1,8 @@
 /**
  * [INPUT]: 依赖 app.createApp、env.loadEnvFile、cos、db.mutateDbAndFlush、canvasTopology、
- *          storeBackend、supabaseAdmin、phase1Sync.hydratePhase1FromSupabase
- * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；启动时拓扑去重 + Phase1/2 水合并强制 flush
- * [POS]: server 入口，加载 .env，默认监听 3001
+ *          teams.ensureTeamSeed、storeBackend、supabaseAdmin、phase1Sync.hydratePhase1FromSupabase
+ * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；启动时拓扑去重 + 团队种子 + Phase1/2 水合
+ * [POS]: server 入口，加载 .env，默认监听 3001；boot 播种避免首读路径写盘
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -11,6 +11,7 @@ import { createApp } from './app.js';
 import { getCosConfig, isCosConfigured } from './lib/cos.js';
 import { mutateDbAndFlush } from './lib/db.js';
 import { dedupeAllCanvasTopology } from './lib/canvasTopology.js';
+import { ensureTeamSeed } from './lib/teams.js';
 import { getStoreBackend, isSupabasePrimary, isSupabaseStore } from './lib/storeBackend.js';
 import { isSupabaseConfigured } from './lib/supabaseAdmin.js';
 import { hydratePhase1FromSupabase } from './lib/phase1Sync.js';
@@ -43,6 +44,8 @@ async function boot() {
 
   // boot 无 HTTP res.end：mutateDbAndFlush 保证拓扑卫生脏桶立即落 SB
   const collapsed = await mutateDbAndFlush((db) => dedupeAllCanvasTopology(db));
+  // 演示团队热路径就绪：读接口不再为 seed 触盘
+  ensureTeamSeed();
 
   const PORT = Number(process.env.PORT ?? 3001);
   const app = createApp();

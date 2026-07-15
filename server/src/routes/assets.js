@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 express、multer、envelope、auth、db、cos
  * [OUTPUT]: 对外提供 assetsRouter（upload、assets CRUD、team-shares、folders 全量对齐 Vn/Kl）
- * [POS]: server 素材上传路由，对齐原站 COS 三步链；proxy 模式经 local-upload 代传 COS，direct 需 bucket CORS
+ * [POS]: server 素材上传路由；complete 对 proxy/direct 用 etag/尺寸同构校验（废除 128B 硬阈值）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -161,17 +161,31 @@ assetsRouter.post(
     }
 
     const resolvedUrl = fileURL ?? pending.fileUrl;
+    // COS 对象就绪校验：proxy / direct 同构；废除硬编码 128B（小文件合法）
     if (pending.storage === 'cos' && resolvedUrl?.startsWith('http')) {
       try {
         const head = await fetch(resolvedUrl, { method: 'HEAD' });
-        const len = Number(head.headers.get('content-length') ?? 0);
-        if (!head.ok || len < 128) {
+        if (!head.ok) {
           return res.json(
             fail(
-              '素材上传不完整，请改用 COS_UPLOAD_MODE=proxy 后重新上传',
+              shouldUseBrowserCosUpload()
+                ? '素材上传校验失败：COS 对象不存在，请确认直传成功后重试'
+                : '素材上传不完整，请重新上传',
               400,
             ),
           );
+        }
+        const etag = head.headers.get('etag') || head.headers.get('ETag');
+        const lenRaw = head.headers.get('content-length');
+        const len = lenRaw == null || lenRaw === '' ? NaN : Number(lenRaw);
+        const expected = Number(fileSize ?? pending.fileSize ?? 0);
+        // etag 即对象存在；否则要求 content-length > 0，并在有期望尺寸时不相差过大
+        const sizeOk =
+          Number.isFinite(len) &&
+          len > 0 &&
+          (expected <= 0 || Math.abs(len - expected) <= Math.max(1, Math.floor(expected * 0.01)));
+        if (!etag && !sizeOk) {
+          return res.json(fail('素材上传校验失败：对象大小异常', 400));
         }
       } catch {
         return res.json(fail('素材上传校验失败，请稍后重试', 400));
