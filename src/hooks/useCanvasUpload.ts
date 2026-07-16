@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、mockUserApi、canvasUploadPipeline、nodeDisplaySize(Ra)、uploadValidation、triggerFileInput
+ * [INPUT]: 依赖 @xyflow/react、antd App、mockLibraryApi、canvasUploadPipeline、nodeDisplaySize(Ra)、uploadValidation、triggerFileInput
  * [OUTPUT]: 对外提供 useCanvasUpload + 上传 input id 常量
- * [POS]: canvas 上传中枢，对齐原站 sre：持久化 input + 量图 Ra 定显示尺寸 + runCanvasMediaUpload；onAssetReady 摘遮罩，进度双写 temp/server id
+ * [POS]: canvas 上传中枢，对齐原站 sre/gu：持久化 input + 量图 Ra；上传 folder 仅 canvasFolder（禁回落 defaultFolder）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -12,11 +12,9 @@ import type { Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { NODE_SIZE } from '@/store/canvasStore';
 import { mockLibraryApi } from '@/services/mockLibraryApi';
-import { mockUserApi } from '@/services/mockUserApi';
 import { runCanvasMediaUpload } from '@/services/canvasUploadPipeline';
 import { ApiError } from '@/services/httpClient';
 import { getToken } from '@/services/auth';
-import { useUserStore } from '@/store/userStore';
 import { resolveMediaDisplaySize } from '@/utils/nodeDisplaySize';
 import { inferMediaKind } from '@/utils/uploadValidation';
 import { triggerFileInput } from '@/utils/triggerFileInput';
@@ -50,20 +48,22 @@ function mediaTag(kind: 'image' | 'video') {
   return kind === 'video' ? 'video' : 'image';
 }
 
-async function resolveFolderId(explicit?: string): Promise<string> {
-  if (explicit?.trim()) return explicit.trim();
+async function resolveCanvasUploadFolderId(
+  explicit: string | undefined,
+  getLatest: () => string | undefined,
+  waitMs = 4000,
+): Promise<string> {
+  const immediate = explicit?.trim();
+  if (immediate) return immediate;
 
-  const cached = useUserStore.getState().user?.defaultFolderId?.trim();
-  if (cached) return cached;
-
-  if (!getToken()) return '';
-  try {
-    const user = await mockUserApi.getUserInfo();
-    useUserStore.setState({ user, authenticated: true });
-    return user.defaultFolderId?.trim() ?? '';
-  } catch {
-    return '';
+  // 禁止回落 defaultFolder（SOURCE: gu — 历史上传仅进 canvasFolder）
+  const start = Date.now();
+  while (Date.now() - start < waitMs) {
+    const latest = getLatest()?.trim();
+    if (latest) return latest;
+    await new Promise((r) => setTimeout(r, 120));
   }
+  throw new ApiError('画布历史文件夹未就绪，请稍候再上传', 400);
 }
 
 export interface CanvasSyncBridge {
@@ -91,6 +91,8 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
   const { canvasId, setNodes, screenToFlowPosition, pasteEnabled = true, folderId, sync } = options;
   const { message } = App.useApp();
   const [uploading, setUploading] = useState(false);
+  const folderIdRef = useRef(folderId);
+  folderIdRef.current = folderId;
 
   const mixedInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
@@ -200,11 +202,7 @@ export function useCanvasUpload(options: UseCanvasUploadOptions) {
     if (!canvasId?.trim()) {
       throw new ApiError('画布 ID 无效', 400);
     }
-    const resolvedFolderId = await resolveFolderId(folderId);
-    if (!resolvedFolderId) {
-      throw new ApiError('上传目录未就绪，请稍候重试', 400);
-    }
-    return resolvedFolderId;
+    return resolveCanvasUploadFolderId(folderId, () => folderIdRef.current);
   }, [canvasId, folderId]);
 
   const uploadAndBindNode = useCallback(

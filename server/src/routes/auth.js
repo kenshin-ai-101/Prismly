@@ -85,8 +85,12 @@ authRouter.post(
   asyncHandler(async (req, res) => {
     const { code } = req.body ?? {};
     const trimmed = String(code ?? '').trim();
+    // 任意 wx_demo / wx_demo-* / 空码 / demo* → 稳定演示号（禁再造 Date.now 孤儿）
     const account =
-      !trimmed || trimmed === 'demo' || trimmed.startsWith('demo-')
+      !trimmed ||
+      trimmed === 'demo' ||
+      trimmed.startsWith('demo-') ||
+      /^wx_demo([-_]|$)/i.test(trimmed)
         ? DEMO_WECHAT_ACCOUNT
         : `wx_${trimmed}`;
     const user = findOrCreateUser({ account, nickname: '微信用户' });

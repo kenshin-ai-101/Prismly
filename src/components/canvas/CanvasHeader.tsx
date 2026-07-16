@@ -86,11 +86,12 @@ export function CanvasHeader({
             className="size-6 shrink-0"
             draggable={false}
           />
-          <div className="relative text-sm text-[var(--theme-text-base)] transition-all mx-2">
-            <span className="block opacity-0 transition-all min-w-[4rem]">{name}</span>
+          <div className="relative mx-2 max-w-[min(50vw,24rem)] text-sm text-[var(--theme-text-base)] transition-all">
+            {/* 隐形测量条：用实际文案撑开容器宽度，Input 绝对铺满 */}
+            <span className="invisible block min-w-[4rem] whitespace-pre">{name || ' '}</span>
             <Input
               variant="borderless"
-              className="canvas-name-input absolute top-0 left-0 h-full max-w-[100px] p-0 text-inherit"
+              className="canvas-name-input absolute inset-0 h-full w-full p-0 text-inherit"
               title="画布名称"
               value={name}
               onChange={(e) => setName(e.target.value)}

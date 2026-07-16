@@ -1,7 +1,10 @@
 /**
  * [INPUT]: 依赖 userStore、db、seeds、uuid、subscriptionLevels 的 levelNameFromLevel
- * [OUTPUT]: 对外提供 findOrCreateUser、toUserInfo、ensureUserFolder、seedUserProjects、reclaimDemoOrphanProjects、ensureUserProject、getUserProjects
- * [POS]: server 用户域业务逻辑；ensureUserProject 把「演示画布」物化为可写项目，避免套图等写路径误报 项目不存在
+ * [OUTPUT]: 对外提供 findOrCreateUser、toUserInfo、ensureUserFolder、seedUserProjects、
+ *           reclaimDemoOrphanProjects（含 assets/folders/userTemplates）、ensureUserProject、
+ *           getUserProjects、findUserByAccount、resolveCanonicalDemoUser
+ * [POS]: server 用户域业务逻辑；ensureUserProject 物化演示画布；wx_demo 登录回收孤儿桶的项目+素材+模板；
+ *        resolveCanonicalDemoUser 把 wx_demo-* 会话映射到稳定号
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -78,40 +81,154 @@ export function seedUserProjects(userId) {
 }
 
 /**
- * 历史 bug：微信演示登录用 Date.now 开户（wx_demo-*），刷新重登后项目「消失」。
- * 稳定账号 wx_demo 登录时，把孤儿桶里的项目并回主用户（画布 topology 按 projectId 存，无需搬迁）。
+ * 历史 bug：微信演示登录曾用 Date.now 开户（wx_demo-*），刷新重登后「项目/素材/模板」落在孤儿桶。
+ * 稳定账号 wx_demo 登录（及 boot）时，把孤儿桶并回主用户：
+ * - projects / canvasRecycle（topology 按 projectId，无需搬迁）
+ * - folders / assets（画布历史 folder + 默认库；默认库资产改挂主用户 defaultFolder）
+ * - userTemplates（我的模板）
  */
 export function reclaimDemoOrphanProjects(targetUserId) {
-  const orphanIds = Object.values(getUserStore().users)
+  const users = getUserStore().users;
+  const orphanIds = Object.values(users)
     .filter((u) => u.id !== targetUserId && /^wx_demo[-_]/.test(String(u.accountKey ?? '')))
     .map((u) => u.id);
-  if (!orphanIds.length) return { merged: 0, orphanUsers: 0 };
+  if (!orphanIds.length) {
+    return { merged: 0, assets: 0, folders: 0, templates: 0, orphanUsers: 0 };
+  }
 
+  const targetDefaultFolderId = ensureUserFolder(targetUserId);
   let merged = 0;
+  let assetsMerged = 0;
+  let foldersMerged = 0;
+  let templatesMerged = 0;
+
   mutateDb((db) => {
     if (!Array.isArray(db.projects[targetUserId])) db.projects[targetUserId] = [];
-    const bucket = db.projects[targetUserId];
-    const seen = new Set(bucket.map((p) => p.id));
+    const projectBucket = db.projects[targetUserId];
+    const seenProjects = new Set(projectBucket.map((p) => p.id));
+
+    if (!db.assets || typeof db.assets !== 'object') db.assets = {};
+    if (!Array.isArray(db.assets[targetUserId])) db.assets[targetUserId] = [];
+    const assetBucket = db.assets[targetUserId];
+    const seenAssetIds = new Set(assetBucket.map((a) => a.id));
+
+    if (!db.folders || typeof db.folders !== 'object') db.folders = {};
+    if (!db.userTemplates || typeof db.userTemplates !== 'object') db.userTemplates = {};
+    if (!db.userTemplates[targetUserId] || typeof db.userTemplates[targetUserId] !== 'object') {
+      db.userTemplates[targetUserId] = {};
+    }
+    const tmplBucket = db.userTemplates[targetUserId];
+
+    if (!db.canvasRecycle || typeof db.canvasRecycle !== 'object') db.canvasRecycle = {};
+    if (!Array.isArray(db.canvasRecycle[targetUserId])) db.canvasRecycle[targetUserId] = [];
+    const recycleBucket = db.canvasRecycle[targetUserId];
+    const seenRecycle = new Set(recycleBucket.map((p) => p.id));
 
     for (const orphanId of orphanIds) {
-      const orphans = db.projects[orphanId] ?? [];
-      for (const project of orphans) {
-        if (!project?.id || seen.has(project.id)) continue;
-        seen.add(project.id);
-        bucket.push({ ...project, userId: targetUserId });
+      const orphanUser = users[orphanId];
+      const orphanDefaultFolderId = String(orphanUser?.defaultFolderId ?? `folder-${orphanId}`);
+
+      // —— projects ——
+      const orphanProjects = db.projects[orphanId] ?? [];
+      for (const project of orphanProjects) {
+        if (!project?.id || seenProjects.has(project.id)) continue;
+        seenProjects.add(project.id);
+        projectBucket.push({ ...project, userId: targetUserId });
         merged += 1;
       }
       delete db.projects[orphanId];
+
+      // —— recycle ——
+      const orphanRecycle = db.canvasRecycle[orphanId] ?? [];
+      for (const item of orphanRecycle) {
+        if (!item?.id || seenRecycle.has(item.id)) continue;
+        seenRecycle.add(item.id);
+        recycleBucket.push({ ...item, userId: targetUserId });
+      }
+      delete db.canvasRecycle[orphanId];
+
+      // —— folders（默认库不搬家，仅改挂资产；画布历史 folder 改归属）——
+      for (const folder of Object.values(db.folders)) {
+        if (!folder || folder.userId !== orphanId) continue;
+        if (folder.id === orphanDefaultFolderId || folder.id === `folder-${orphanId}`) {
+          // 孤儿默认库：资产改挂主 defaultFolder 后删除空壳
+          continue;
+        }
+        if (db.folders[folder.id]?.userId === targetUserId) {
+          foldersMerged += 1;
+          continue;
+        }
+        folder.userId = targetUserId;
+        foldersMerged += 1;
+      }
+      if (db.folders[orphanDefaultFolderId]?.userId === orphanId) {
+        delete db.folders[orphanDefaultFolderId];
+      }
+      if (db.folders[`folder-${orphanId}`]?.userId === orphanId) {
+        delete db.folders[`folder-${orphanId}`];
+      }
+
+      // —— assets ——
+      const orphanAssets = db.assets[orphanId] ?? [];
+      for (const asset of orphanAssets) {
+        if (!asset?.id) continue;
+        let folderId = asset.folderId;
+        if (
+          !folderId ||
+          folderId === orphanDefaultFolderId ||
+          folderId === `folder-${orphanId}`
+        ) {
+          folderId = targetDefaultFolderId;
+        }
+        if (seenAssetIds.has(asset.id)) {
+          // 同 id 已在主桶：若主桶无 folder，补挂
+          const existing = assetBucket.find((a) => a.id === asset.id);
+          if (existing && !existing.folderId) existing.folderId = folderId;
+          continue;
+        }
+        seenAssetIds.add(asset.id);
+        assetBucket.push({
+          ...asset,
+          userId: targetUserId,
+          folderId,
+        });
+        assetsMerged += 1;
+      }
+      delete db.assets[orphanId];
+
+      // —— userTemplates ——
+      const orphanTmpls = db.userTemplates[orphanId];
+      if (orphanTmpls && typeof orphanTmpls === 'object' && !Array.isArray(orphanTmpls)) {
+        for (const [tmplId, record] of Object.entries(orphanTmpls)) {
+          if (!tmplId || tmplBucket[tmplId]) continue;
+          const next = structuredClone(record);
+          if (next?.info) next.info.userId = targetUserId;
+          tmplBucket[tmplId] = next;
+          templatesMerged += 1;
+        }
+      }
+      delete db.userTemplates[orphanId];
     }
 
-    bucket.sort((a, b) =>
+    projectBucket.sort((a, b) =>
+      String(b.updatedAt || b.createdAt || '').localeCompare(
+        String(a.updatedAt || a.createdAt || ''),
+      ),
+    );
+    assetBucket.sort((a, b) =>
       String(b.updatedAt || b.createdAt || '').localeCompare(
         String(a.updatedAt || a.createdAt || ''),
       ),
     );
   });
 
-  return { merged, orphanUsers: orphanIds.length };
+  return {
+    merged,
+    assets: assetsMerged,
+    folders: foldersMerged,
+    templates: templatesMerged,
+    orphanUsers: orphanIds.length,
+  };
 }
 
 /**
@@ -228,6 +345,28 @@ export function updateUser(userId, patch) {
     Object.assign(user, patch);
     return user;
   });
+}
+
+export function findUserByAccount(account) {
+  const key = account.trim().toLowerCase();
+  const store = getUserStore();
+  return (
+    Object.values(store.users).find(
+      (u) => u.accountKey === key || u.phone === account || u.email === account,
+    ) ?? null
+  );
+}
+
+/**
+ * 历史 Date.now 微信演示号（wx_demo-*）统一映射到稳定 wx_demo，
+ * 避免旧 token / 误登录仍落在已搬空的孤儿桶上。
+ */
+export function resolveCanonicalDemoUser(user) {
+  if (!user) return user;
+  const key = String(user.accountKey ?? '');
+  if (key === 'wx_demo' || !/^wx_demo[-_]/.test(key)) return user;
+  const stable = findUserByAccount('wx_demo');
+  return stable ?? user;
 }
 
 export function getUserProjects(userId) {

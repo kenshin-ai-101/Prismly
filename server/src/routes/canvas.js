@@ -404,7 +404,10 @@ canvasRouter.get(
     const tagId = String(req.query.tagId ?? '');
     const name = String(req.query.name ?? '').trim().toLowerCase();
     let list = [...(loadFixture('templates-public.json').templates ?? [])];
-    if (tagId) list = list.filter((t) => (t.categoryTagIds ?? []).includes(tagId));
+    // tagId=all / 空 = 不按分类过滤（前端 listTemplates 默认 all 且不传参；防御误传）
+    if (tagId && tagId !== 'all') {
+      list = list.filter((t) => (t.categoryTagIds ?? []).includes(tagId));
+    }
     if (name) list = list.filter((t) => t.name.toLowerCase().includes(name));
     const start = (page - 1) * size;
     res.json(ok({ data: list.slice(start, start + size), total: list.length, page, size }));

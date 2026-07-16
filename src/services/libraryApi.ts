@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 httpClient
- * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/递归列表/CRUD/团队共享/文件夹）
- * [POS]: services 素材库 API，对齐原站 Vn + Kl（_3 用 listAssetsRecursive）
+ * [OUTPUT]: 对外提供 libraryApi（素材标签/列表/递归列表/历史聚合 listHistoryAssets/CRUD/团队共享/文件夹）
+ * [POS]: services 素材库 API，对齐原站 Vn + Kl；历史面板走 canvasHistory=1 跨画布聚合
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -117,6 +117,52 @@ export const libraryApi = {
       pageSize: String(pageSize),
     });
     if (!params.folderId || params.tag !== undefined) q.set('tag', tag);
+    if (params.folderId) q.set('folderId', params.folderId);
+    if (params.type) q.set('type', params.type);
+    if (params.sortBy) q.set('sortBy', params.sortBy);
+    if (params.sortOrder) q.set('sortOrder', params.sortOrder);
+
+    const res = await apiRequest<{
+      items?: Array<Record<string, unknown>>;
+      data?: LibraryAsset[];
+      total: number;
+      page?: number;
+      pageSize?: number;
+    }>(`/assets?${q}`);
+
+    const rawItems = pickList(res.data);
+    const list =
+      rawItems.length > 0
+        ? rawItems.map((item) => mapAssetItem(item as Parameters<typeof mapAssetItem>[0]))
+        : (res.data.data ?? []);
+
+    return {
+      list,
+      total: res.data.total,
+      page: res.data.page ?? page,
+      pageSize: res.data.pageSize ?? pageSize,
+    };
+  },
+
+  /**
+   * SOURCE: _j 历史面板 — 跨画布聚合 canvas folder 素材（当前 folderId 优先排序）
+   * 会顺带把误入 defaultFolder 的 image/video 上传迁回历史 folder
+   */
+  async listHistoryAssets(params: {
+    folderId?: string;
+    type?: 'image' | 'video';
+    page?: number;
+    pageSize?: number;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    const page = params.page ?? 1;
+    const pageSize = params.pageSize ?? 15;
+    const q = new URLSearchParams({
+      canvasHistory: '1',
+      page: String(page),
+      pageSize: String(pageSize),
+    });
     if (params.folderId) q.set('folderId', params.folderId);
     if (params.type) q.set('type', params.type);
     if (params.sortBy) q.set('sortBy', params.sortBy);

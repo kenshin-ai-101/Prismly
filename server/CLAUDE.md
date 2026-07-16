@@ -20,7 +20,7 @@ Phase 1（users/projects/folders/assets/orders/creditPrefs → `ms_*`）见 `sup
 ## 成员清单
 
 package.json: 后端依赖与脚本；dev=--watch-path=./src（不扫 data/uploads，防 EMFILE），start=无热重载
-src/index.js: HTTP 入口；拓扑去重 + ensureTeamSeed + Phase1–3e hydrate + catalog hydrate；supabase 主存 scrub users/sessions.json
+src/index.js: HTTP 入口；拓扑去重 + ensureTeamSeed + Phase1–3e/3f hydrate（catalog 失败降级 fixture）+ boot wx_demo 孤儿回收；supabase 主存 scrub users/sessions.json
 src/app.js: Express 组装；Phase1 + catalog flush 中间件；sessionsRouter 先于 canvasRouter
 src/lib/env.js: 轻量 .env 加载（不覆盖已有 process.env）
 src/lib/storeBackend.js: STORE_BACKEND=json|dual|supabase；PHASE1–3E/LEGACY_ORPHAN/SUPABASE_DB_KEYS
@@ -40,7 +40,7 @@ src/lib/userStore.js: 用户读写；supabase 主存不读盘；可选 PHASE1_MI
 src/lib/db.js: db.json；进程内缓存；mutateDb 默认落盘；supabase strip 已迁键 + LEGACY_ORPHAN 清扫
 src/lib/mediaUrl.js: 媒体 URL 归一化（失效 COS 回退 showcase CDN）
 src/lib/seeds.js: 目录优先 catalog 热缓存；文件/上游 fallback；详情回源写穿 SB
-src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；reclaimDemoOrphanProjects 回收 wx_demo-* 孤儿项目；ensureUserProject 物化演示画布；toUserInfo 含 teamRole
+src/lib/users.js: 用户注册/登录后自动建文件夹与项目种子；reclaimDemoOrphanProjects 回收 wx_demo-* 孤儿的 projects/folders/assets/userTemplates/canvasRecycle；ensureUserProject 物化演示画布；toUserInfo 含 teamRole
 src/lib/teams.js: 团队种子（boot/热路径零写盘）/成员/配额/流水/扣费/邀请/settings；listMyTeamCreditPackageSources
 src/lib/teamStatus.js: 订阅状态同步；getTeamStatusViewForUser 局部脏检（禁整库 stringify）
 src/lib/teamSubscribe.js: 团队版定价、下单、mock 支付、开通/续费履约与 package 叠加（SOURCE: Jg）
@@ -69,7 +69,7 @@ src/routes/canvas.js: /canvas CRUD（列表/batch 回填封面）、folder/回�
 src/routes/task.js: /task/batch|cancel|:id；GET 只读；mock Success 索引历史；externalProvider 不伪造终态
 src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
 src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
-src/lib/assetStore.js: 素材/文件夹；overview.tags=场景/人物/产品/画风/其它；collectAssetFromUrl 库副本独立（不按全局 ossURL 去重）；indexGeneratedImageToCanvasHistory；Vn/Kl + ensureCanvasBoundFolder
+src/lib/assetStore.js: 素材/文件夹；overview.tags；collectAssetFromUrl 库副本独立；indexGeneratedImageToCanvasHistory；listCanvasHistoryAssets（跨画布聚合 + 误入 defaultFolder 的 image/video 回迁）；Vn/Kl + ensureCanvasBoundFolder
 src/routes/assets.js: /assets/* upload（complete 同构校验）+ CRUD + team-shares；/folders/* CRUD + assets-recursive
 src/routes/compliance.js: /compliance/asset/check、/compliance/asset/result/:jobId；Phase3d 写穿；GET 只读+单次 mutate
 src/routes/public.js: /version、/model、/activities、/activities/stats（catalog / RECON fixture）

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 antd Button/Popover、@ant-design/icons PlusOutlined
+ * [INPUT]: 依赖 antd App/Button/Popover、UploadOutlined、IconToolbarAssets、LibraryAssetsPanel；复用 asset-source-popover 去壳
  * [OUTPUT]: 对外提供 ReferenceImageUpload、ReferenceImageUploadHandle
- * [POS]: workbench Agent 输入区参考图上传，SOURCE: bundle vM + bv（叠卡/展开/本地上传）
+ * [POS]: workbench Agent 输入区参考图上传，SOURCE: bundle vM + bv；菜单本地/素材库双源，Popover container 去壳避免双层叠影
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -14,13 +14,18 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Button, Popover } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
+import { App, Button, Popover } from 'antd';
+import { PlusOutlined, UploadOutlined } from '@ant-design/icons';
+import type { LibraryAsset } from '@/types';
+import { LibraryAssetsPanel } from '@/components/canvas/LibraryAssetsPanel';
+import { IconToolbarAssets } from '@/components/canvas/CanvasToolbarIcons';
 
 const CARD_GAP = 5;
 const MAX_ITEMS = 5;
 const ROTATE_EXPANDED = [-8, 5, -8, 5, -8, 4, -8, 4, -8, 5];
 const ROTATE_STACKED = [-8, 4, -22, 8, -8, 4, -7, 4, -8, 8];
+
+type MenuView = 'menu' | 'library';
 
 export interface ReferenceImageItem {
   id: string;
@@ -98,11 +103,15 @@ function nextId() {
 
 export const ReferenceImageUpload = forwardRef<ReferenceImageUploadHandle, ReferenceImageUploadProps>(
   function ReferenceImageUpload({ disabled = false, maxItems = MAX_ITEMS, onChange }, ref) {
+    const { message } = App.useApp();
     const [items, setItems] = useState<ReferenceImageItem[]>([]);
     const [hovered, setHovered] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [view, setView] = useState<MenuView>('menu');
     const fileRef = useRef<HTMLInputElement>(null);
     const hoverLock = useRef(false);
+    const itemsRef = useRef(items);
+    itemsRef.current = items;
 
     const notify = useCallback(
       (next: ReferenceImageItem[]) => {
@@ -110,6 +119,12 @@ export const ReferenceImageUpload = forwardRef<ReferenceImageUploadHandle, Refer
       },
       [onChange],
     );
+
+    const closeMenu = useCallback(() => {
+      setMenuOpen(false);
+      setView('menu');
+      if (!hoverLock.current) setHovered(false);
+    }, []);
 
     const addFiles = useCallback(
       (files: File[]) => {
@@ -206,12 +221,67 @@ export const ReferenceImageUpload = forwardRef<ReferenceImageUploadHandle, Refer
 
     const pickLocal = () => {
       fileRef.current?.click();
-      setMenuOpen(false);
+      closeMenu();
     };
+
+    /** SOURCE: vM onApplyLibraryAsset — 未满上限可连选，填满最后一格才关菜单 */
+    const applyLibraryAsset = useCallback(
+      (asset: LibraryAsset) => {
+        if (disabled) return;
+        const room = maxItems - itemsRef.current.length;
+        if (room <= 0) {
+          message.warning('已达参考图数量上限');
+          return;
+        }
+        if (!asset.url) {
+          message.warning('素材缺少地址');
+          return;
+        }
+        if (asset.type !== 'image') {
+          message.warning('当前素材类型暂不支持作为参考图');
+          return;
+        }
+        const isLast = room === 1;
+        setItems((prev) => {
+          if (prev.length >= maxItems) return prev;
+          const next = [...prev, { id: nextId(), url: asset.url, loading: false }];
+          notify(next);
+          return next;
+        });
+        message.success('已添加参考图');
+        if (isLast) closeMenu();
+      },
+      [closeMenu, disabled, maxItems, message, notify],
+    );
 
     const uploadBtnClass = expand
       ? 'size-full right-0 bottom-0 rounded-xs'
       : 'w-7 h-7 -right-2 -bottom-2 rounded-[99px]';
+
+    const menuItemClass =
+      'h-10 text-xs px-2 rounded-xl justify-start hover:bg-[var(--theme-bg-gray)]';
+
+    const popoverContent =
+      view === 'menu' ? (
+        <div className="flex flex-col p-2 min-w-36 rounded-3xl bg-[var(--theme-bg-base)] border border-[var(--theme-border-base)]">
+          <div className="text-xs text-[var(--theme-text-color-2)] ml-2 my-1">添加图片</div>
+          <Button type="text" className={menuItemClass} icon={<UploadOutlined className="text-xl" />} onClick={pickLocal}>
+            本地上传
+          </Button>
+          <Button
+            type="text"
+            className={menuItemClass}
+            icon={<IconToolbarAssets className="text-xl" />}
+            onClick={() => setView('library')}
+          >
+            素材库
+          </Button>
+        </div>
+      ) : (
+        <div className="border border-[var(--theme-border-base)] rounded-2xl overflow-hidden">
+          <LibraryAssetsPanel onApply={applyLibraryAsset} filter="image" />
+        </div>
+      );
 
     return (
       <div className="relative w-12 h-16 m-2 z-[1]">
@@ -267,24 +337,20 @@ export const ReferenceImageUpload = forwardRef<ReferenceImageUploadHandle, Refer
                 trigger="click"
                 placement="bottomLeft"
                 arrow={false}
+                destroyOnHidden
                 open={disabled ? false : menuOpen}
                 onOpenChange={(open) => {
-                  setMenuOpen(open);
-                  if (!open && !hoverLock.current) setHovered(false);
+                  if (open) {
+                    setMenuOpen(true);
+                  } else {
+                    closeMenu();
+                  }
                 }}
-                classNames={{ root: 'p-0 bg-transparent shadow-none' }}
-                content={
-                  <div className="flex flex-col p-2 min-w-36 rounded-3xl bg-[var(--theme-bg-base)] border border-[var(--theme-border-base)]">
-                    <div className="text-xs text-[var(--theme-text-color-3)] ml-2 my-1">添加图片</div>
-                    <Button
-                      type="text"
-                      className="h-10 text-xs px-2 rounded-xl justify-start hover:bg-[var(--theme-bg-gray)]"
-                      onClick={pickLocal}
-                    >
-                      本地上传
-                    </Button>
-                  </div>
-                }
+                classNames={{
+                  root: 'asset-source-popover',
+                  container: 'asset-source-popover-inner',
+                }}
+                content={popoverContent}
               >
                 <div
                   role="button"

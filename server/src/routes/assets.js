@@ -32,6 +32,7 @@ import {
   getAssetsOverview,
   importAssetToCanvas,
   listAssets,
+  listCanvasHistoryAssets,
   listFolderAssetsRecursive,
   listFolders,
   listFoldersWithLatestAssets,
@@ -308,7 +309,14 @@ assetsRouter.get(
   '/assets',
   authRequired,
   asyncHandler(async (req, res) => {
-    const result = mutateDb((db) => listAssets(db, req.user.id, req.query));
+    const historyFlag = String(req.query.canvasHistory ?? '');
+    const useHistory =
+      historyFlag === '1' || historyFlag === 'true' || historyFlag === 'yes';
+    const result = mutateDb((db) =>
+      useHistory
+        ? listCanvasHistoryAssets(db, req.user.id, req.query)
+        : listAssets(db, req.user.id, req.query),
+    );
     res.json(ok(result));
   }),
 );

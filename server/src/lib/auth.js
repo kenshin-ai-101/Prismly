@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 token、userStore、sessionStore、storeBackend、phase1Sync.flushPhase1ToSupabase
+ * [INPUT]: 依赖 token、userStore、sessionStore、users.resolveCanonicalDemoUser、storeBackend、phase1Sync.flushPhase1ToSupabase
  * [OUTPUT]: 对外提供 createAccessToken、createAccessTokenDurable、resolveAccessToken、
  *           revokeAccessToken、authRequired、optionalAuth
- * [POS]: server 鉴权中间件；登录用 durable 签发避免 sessions 未刷盘即热重载导致 401
+ * [POS]: server 鉴权中间件；登录用 durable 签发；wx_demo-* 孤儿会话映射到稳定 wx_demo
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { fail } from './envelope.js';
 import { getUserById } from './userStore.js';
+import { resolveCanonicalDemoUser } from './users.js';
 import { createSession, deleteSession, hasSession } from './sessionStore.js';
 import { signAccessToken, verifyAccessToken } from './token.js';
 import { isSupabaseStore } from './storeBackend.js';
@@ -35,7 +36,7 @@ export async function createAccessTokenDurable(userId) {
 export function resolveAccessToken(token) {
   const userId = verifyAccessToken(token);
   if (!userId || !hasSession(token)) return null;
-  return getUserById(userId);
+  return resolveCanonicalDemoUser(getUserById(userId));
 }
 
 export function revokeAccessToken(token) {

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd、libraryApi、AddToLibraryModal、useUserStore、mediaUrl
  * [OUTPUT]: 对外提供 HistoryAssetsPanel（画布历史素材面板）
- * [POS]: canvas 左侧工具栏 / AssetSourcePicker「历史记录」内容，对齐原站 _j（可选 filter 锁类型）
+ * [POS]: canvas 左侧工具栏 / AssetSourcePicker「历史记录」；listHistoryAssets 跨画布聚合 + 当前 folder 优先
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -185,14 +185,14 @@ export function HistoryAssetsPanel({
 
   const fetchPage = useCallback(
     async (nextPage: number, append: boolean) => {
-      if (!canvasFolderId) return;
+      // folder 仍在加载时先不请求，避免空 folderId 抢跑；加载失败时仍可拉全量历史
+      if (folderLoading) return;
       const reqId = ++requestIdRef.current;
       if (append) setLoadingMore(true);
       else setLoading(true);
 
       try {
-        const res = await libraryApi.listAssets({
-          scope: 'personal',
+        const res = await libraryApi.listHistoryAssets({
           folderId: canvasFolderId,
           type: mediaType,
           page: nextPage,
@@ -219,24 +219,21 @@ export function HistoryAssetsPanel({
         }
       }
     },
-    [canvasFolderId, mediaType, message],
+    [canvasFolderId, folderLoading, mediaType, message],
   );
 
   useEffect(() => {
     setItems([]);
     setTotal(0);
     setPage(1);
-    if (!canvasFolderId) {
-      setLoading(false);
-      return;
-    }
+    if (folderLoading) return;
     void fetchPage(1, false);
-  }, [canvasFolderId, mediaType, fetchPage]);
+  }, [canvasFolderId, folderLoading, mediaType, fetchPage]);
 
   const loadMore = useCallback(() => {
-    if (!canvasFolderId || loading || loadingMore || !hasMore) return;
+    if (folderLoading || loading || loadingMore || !hasMore) return;
     void fetchPage(page + 1, true);
-  }, [canvasFolderId, fetchPage, hasMore, loading, loadingMore, page]);
+  }, [fetchPage, folderLoading, hasMore, loading, loadingMore, page]);
 
   useEffect(() => {
     loadMoreRef.current = loadMore;
@@ -305,11 +302,7 @@ export function HistoryAssetsPanel({
         <div className="history-panel-body">
           <div ref={scrollRef} className="history-panel-scroll">
             <Spin spinning={emptyLoading || folderLoading} className="history-panel-spin">
-              {!canvasFolderId && !folderLoading ? (
-                <div className="history-panel-empty">
-                  <Empty description="画布文件夹加载中…" className="text-theme-text-color-3" />
-                </div>
-              ) : items.length === 0 && !emptyLoading ? (
+              {items.length === 0 && !emptyLoading && !folderLoading ? (
                 <div className="history-panel-empty">
                   <Empty description="暂无素材记录" className="text-theme-text-color-3" />
                 </div>

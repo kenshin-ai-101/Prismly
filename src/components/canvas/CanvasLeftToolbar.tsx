@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、Library/History/Templates 面板、上传回调
  * [OUTPUT]: 对外提供 CanvasLeftToolbar、useAddCanvasNode
- * [POS]: canvas 左侧工具条 Cie；素材 _3 / 模板 xie / 历史 _j 均为 click Popover
+ * [POS]: canvas 左侧工具条 Cie；「+」/素材/模板/历史 Popover 经 classNames.container 去壳（SOURCE: Ed）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -49,8 +49,15 @@ interface CanvasLeftToolbarProps {
   onApplyTemplate: (tmplId: string) => Promise<boolean>;
 }
 
-const TOOLBAR_POPOVER_CLASS = 'toolbar-popover';
-const TOOLBAR_TOOLTIP_CLASS = 'toolbar-tooltip';
+/** SOURCE: Cie Ed — container 去壳 + ml-3 右偏移；勿只打 root，antd6 白底在 container */
+const TOOLBAR_POPOVER_CLASSNAMES = {
+  root: 'toolbar-popover',
+  container: 'toolbar-popover-container',
+} as const;
+
+const TOOLBAR_TOOLTIP_CLASSNAMES = {
+  root: 'toolbar-tooltip',
+} as const;
 
 const TOOL_ITEMS: { key: CanvasTool; icon: React.ReactNode; label: string }[] = [
   { key: 'select', icon: <IconToolbarSelect className="toolbar-icon" />, label: '选择工具 (V)' },
@@ -151,7 +158,7 @@ export function CanvasLeftToolbar({
     placement: 'rightTop' as const,
     arrow: false,
     destroyOnHidden: true,
-    overlayClassName: TOOLBAR_POPOVER_CLASS,
+    classNames: TOOLBAR_POPOVER_CLASSNAMES,
   };
 
   /** 添加节点菜单：文件选择器打开时 hover 弹层会卸载，须保持挂载 */
@@ -163,7 +170,7 @@ export function CanvasLeftToolbar({
   const tooltipProps = {
     placement: 'right' as const,
     arrow: false,
-    overlayClassName: TOOLBAR_TOOLTIP_CLASS,
+    classNames: TOOLBAR_TOOLTIP_CLASSNAMES,
   };
 
   return (
@@ -191,7 +198,10 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
-            overlayClassName={`${TOOLBAR_POPOVER_CLASS} toolbar-popover-library`}
+            classNames={{
+              root: 'toolbar-popover toolbar-popover-library',
+              container: 'toolbar-popover-container',
+            }}
             content={<LibraryAssetsPanel onApply={handleApplyLibraryAsset} />}
             trigger="click"
             open={assetsOpen}
@@ -216,7 +226,10 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
-            overlayClassName={`${TOOLBAR_POPOVER_CLASS} toolbar-popover-templates`}
+            classNames={{
+              root: 'toolbar-popover toolbar-popover-templates',
+              container: 'toolbar-popover-container',
+            }}
             content={
               <CanvasTemplatesPanel
                 canvasId={canvasId}
@@ -248,7 +261,10 @@ export function CanvasLeftToolbar({
         <div className="toolbar-button-wrapper">
           <Popover
             {...popoverProps}
-            overlayClassName={`${TOOLBAR_POPOVER_CLASS} toolbar-popover-history`}
+            classNames={{
+              root: 'toolbar-popover toolbar-popover-history',
+              container: 'toolbar-popover-container',
+            }}
             content={
               <HistoryAssetsPanel
                 canvasFolderId={canvasFolderId}

@@ -35,7 +35,7 @@ hooks/useGroupRecolor.ts: 批量换色 clone→batchEcomRecolor→M2 回写
 components/canvas/GroupRecolorModal.tsx: 批量换色弹窗（Iie）
 components/canvas/CanvasGroupToolbar.tsx: 分组选中浮动工具条（cE：整组执行/解散/批量换色/创建模板|下载）
 components/canvas/GroupTemplateModal.tsx: Die 创建/更新模板（封面/标签/标记节点 + 右侧 RF 预览）
-services/libraryApi.ts: 素材库 API，对齐 Vn/Kl；FALLBACK_TAGS 场景/人物/产品/画风/其它
+services/libraryApi.ts: 素材库 API，对齐 Vn/Kl；FALLBACK_TAGS；listHistoryAssets（canvasHistory 跨画布聚合）
 services/canvasElementsApi.ts: 画布 AI 工具/generate API，含 text/A+、batchEcomRecolor，对齐 Xt 响应 taskIds[] + tasks
 services/canvasElementTaskPipeline.ts: generate/tools 通用编排（Xt → batch Processing+tasks → M2 → Success 写回）
 hooks/useCanvasElementTasks.ts: runGenerate + runImageToolTask，供 CanvasPage Context/Capabilities 注入
@@ -105,7 +105,7 @@ components/workbench/WorkbenchHeader.tsx: workbench 主顶栏（Logo + 调查链
 components/workbench/WorkbenchSidebar.tsx: 左侧固定浮动导航（SOURCE: O1e/F1e，首页/资产/画布/FAQ）
 components/workbench/WorkbenchSidebarIcons.tsx: 侧栏与顶栏 SVG 图标集（SOURCE: bundle I1e–L1e/nV/z1e）
 components/workbench/AgentPromptInput.tsx: 欢迎区 Agent 输入卡（SOURCE: H1e + ReferenceImageUpload/vM）
-components/workbench/ReferenceImageUpload.tsx: 多图参考上传叠卡（SOURCE: bundle vM + bv）
+components/workbench/ReferenceImageUpload.tsx: 多图参考上传叠卡（SOURCE: vM+bv；本地/素材库双源 + _3 面板）
 components/workbench/WorkbenchFooterIcons.tsx: 页脚社交媒体 SVG（SOURCE: xV/bV）
 components/workbench/WorkbenchFooter.tsx: workbench 页脚（Logo + 标语 + ICP 备案链接）
 components/workbench/EcommerceGuideModal.tsx: 电商五工具引导弹窗（SOURCE: B1e）
@@ -137,15 +137,15 @@ utils/toolCreditCost.ts: AI 工具/节点生成积分计费汇总
 components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+积分+Agent 切换+个人资料，SOURCE: zie）
 components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SVG + 节点空态/标签图标（oX/fX/sf/Tj/eZ）+ IconPromptSubmit
 components/canvas/LibraryAssetsPanel.tsx: 素材库浮层（SOURCE: _3；标签 全部/场景/人物/产品/画风/其它 + 3列网格；enableManage 可选；previewOnly 供 Workbench）
-components/canvas/HistoryAssetsPanel.tsx: 画布历史记录面板（SOURCE: _j；canvasFolder+Vn.list type 按日分组 + 应用/收藏 + 无限滚动）
+components/canvas/HistoryAssetsPanel.tsx: 画布历史记录面板（SOURCE: _j；listHistoryAssets 跨画布聚合 + 当前 folder 优先 + 应用/收藏 + 无限滚动）
 components/canvas/CanvasTemplatesPanel.tsx: 画布「我的模板」浮层（SOURCE: xie；我的模板/灵感广场双 Tab + 2列卡片 + 应用到画布）
 hooks/useCanvasApplyTemplate.ts: 画布内模板 import（SOURCE: Bx；灌 RF + replaceKnownIds + 聚焦 group）
 components/canvas/AssetSourcePicker.tsx: 素材来源 Popover（SOURCE: ih；本地/素材库/历史/custom 模版节点）
 components/canvas/MultiSourceImageUpload.tsx: 多图三源上传（SOURCE: Gs；套图产品图等）
 components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉，接 SSE 流式 /canvas/sessions/chat/stream
-components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie；素材 _3 / 模板 xie / 历史 _j 均为 click Popover
+components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie；「+」/素材/模板/历史 Popover 经 classNames.container 去壳（SOURCE: Ed）
 hooks/useCanvasBoundFolder.ts: GET /canvas/:id/folder 绑定文件夹（SOURCE: b1e Me(Bs.getBoundFolder)）
-hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input + runCanvasMediaUpload；onAssetReady 摘「上传中」遮罩，SOURCE: sre/gZ）
+hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input + runCanvasMediaUpload；folder 仅 canvasFolder，禁回落 defaultFolder；onAssetReady 摘遮罩）
 hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts（COS 后 onAssetReady→ImageParse）、taskApi.ts、canvasImageParseApi.ts
 hooks/useCanvasNodeContextMenu.ts: 节点右键交互 hook（onNodeContextMenu + 四项动作，SOURCE: rL/lL/cL/oL）
 hooks/useAssetUpload.ts: Agent 参考图 COS 上传（含本地回退）
@@ -155,7 +155,7 @@ services/taskApi.ts: 任务 batch/cancel/get + pollUntilSettled，对齐 M2
 services/activitiesApi.ts: 活动/activitie-tasks/share-codes，对齐 Wn client
 services/assetsUploadApi.ts: /assets/upload/prepare|complete 三步上传 API
 services/complianceApi.ts: 素材合规校验 API（/compliance/asset/check + 轮询 result）
-services/libraryApi.ts: 素材库 API（Vn.list + Kl.listAssetsRecursive + collect-from-url）
+services/libraryApi.ts: 素材库 API（Vn.list + Kl.listAssetsRecursive + listHistoryAssets + collect-from-url）
 utils/uploadValidation.ts: 上传校验（图片 50MB、视频 500MB/120s）
 utils/nodeDisplaySize.ts: 画布媒体显示尺寸 Ra（短边贴 500）+ 读图/视频 natural size（SOURCE: bundle Ra/Hd/um）
 types/upload.ts: UploadPrepareData、UploadedAsset 上传契约

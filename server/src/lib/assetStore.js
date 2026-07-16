@@ -1,7 +1,8 @@
 /**
  * [INPUT]: 依赖 db.assets/folders/teamAssetShares/projects、resolveMediaUrl、uuid、users.ensureUserProject
- * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect（含 collectAssetFromUrl）、ensureCanvasBoundFolder、indexGeneratedImageToCanvasHistory
- * [POS]: server 素材域 store；生成成功图入画布历史 folder；ensureCanvasBoundFolder 先物化项目；collect-from-url 与 collect-to-library 同语义（库副本独立，不按全局 ossURL 去重）
+ * [OUTPUT]: 对外提供素材/文件夹 CRUD、overview、team-shares、import/collect（含 collectAssetFromUrl）、
+ *           ensureCanvasBoundFolder、indexGeneratedImageToCanvasHistory、listCanvasHistoryAssets
+ * [POS]: server 素材域 store；画布历史上传进 canvas folder（禁与 defaultFolder 混用）；历史列表可跨画布聚合
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -134,11 +135,23 @@ export function ensureCanvasBoundFolder(db, userId, canvasId) {
   if (!db.folders) db.folders = {};
 
   if (project.folderId && db.folders[project.folderId]?.userId === userId) {
+    migrateMisfiledUploadsToCanvasHistory(db, userId, project.folderId);
     return {
       id: db.folders[project.folderId].id,
       name: db.folders[project.folderId].name,
       canvasId: id,
     };
+  }
+
+  // 已有按 canvasId 绑定的历史 folder（reclaim / 旧数据可能未回写 project.folderId）
+  const existing = Object.values(db.folders).find(
+    (f) => f?.userId === userId && (f.canvasId === id || f.id === `folder-canvas-${id}`),
+  );
+  if (existing) {
+    project.folderId = existing.id;
+    existing.canvasId = existing.canvasId || id;
+    migrateMisfiledUploadsToCanvasHistory(db, userId, existing.id);
+    return { id: existing.id, name: existing.name, canvasId: id };
   }
 
   const folderId = `folder-canvas-${id}`;
@@ -155,7 +168,79 @@ export function ensureCanvasBoundFolder(db, userId, canvasId) {
   db.folders[folderId] = folder;
   project.folderId = folderId;
   project.updatedAt = now;
+  migrateMisfiledUploadsToCanvasHistory(db, userId, folderId);
   return { id: folder.id, name: folder.name, canvasId: id };
+}
+
+/** 画布历史上传误写入 defaultFolder（tag=image|video）→ 迁回目标历史 folder */
+function migrateMisfiledUploadsToCanvasHistory(db, userId, targetFolderId) {
+  const target = String(targetFolderId ?? '').trim();
+  if (!target || !db.folders?.[target]) return 0;
+
+  const user = getUserById(userId);
+  const defaultFolderId = String(user?.defaultFolderId ?? '').trim();
+  if (!defaultFolderId) return 0;
+
+  let moved = 0;
+  for (const asset of ensureUserAssets(db, userId)) {
+    if (asset.folderId !== defaultFolderId) continue;
+    if (asset.tag !== 'image' && asset.tag !== 'video') continue;
+    asset.folderId = target;
+    moved += 1;
+  }
+  return moved;
+}
+
+function collectCanvasHistoryFolderIds(db, userId) {
+  const ids = new Set();
+  for (const folder of Object.values(db.folders ?? {})) {
+    if (!folder || folder.userId !== userId) continue;
+    if (folder.canvasId || String(folder.id).startsWith('folder-canvas-')) {
+      ids.add(String(folder.id));
+    }
+  }
+  return ids;
+}
+
+/**
+ * GET /assets?canvasHistory=1 — 跨画布聚合历史素材（SOURCE: _j 扩展：当前 folder 优先，含全部 canvas folder）
+ * 附带：把误入 defaultFolder 的 image/video 上传迁入 prefer folder / 任一历史 folder
+ */
+export function listCanvasHistoryAssets(db, userId, query = {}) {
+  const page = Math.max(1, Number(query.page ?? 1));
+  const pageSize = Math.max(1, Number(query.pageSize ?? query.size ?? 15));
+  const type = query.type ? String(query.type) : undefined;
+  const preferFolderId = query.folderId ? String(query.folderId) : '';
+
+  if (preferFolderId) {
+    migrateMisfiledUploadsToCanvasHistory(db, userId, preferFolderId);
+  } else {
+    const any = [...collectCanvasHistoryFolderIds(db, userId)][0];
+    if (any) migrateMisfiledUploadsToCanvasHistory(db, userId, any);
+  }
+
+  const folderIds = collectCanvasHistoryFolderIds(db, userId);
+  let list = ensureUserAssets(db, userId).filter((a) => folderIds.has(String(a.folderId)));
+  list = filterAssets(list, { tag: 'all', type });
+
+  if (preferFolderId) {
+    list.sort((a, b) => {
+      const ap = a.folderId === preferFolderId ? 0 : 1;
+      const bp = b.folderId === preferFolderId ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return (
+        new Date(b.updatedAt ?? b.createdAt).getTime() -
+        new Date(a.updatedAt ?? a.createdAt).getTime()
+      );
+    });
+  }
+
+  const paged = paginate(list, page, pageSize);
+  return {
+    ...paged,
+    items: paged.items.map(toAssetRecord),
+    data: paged.items.map(toLegacyListItem),
+  };
 }
 
 /** 由 elementId 反查所属画布（生成任务写历史时用） */
