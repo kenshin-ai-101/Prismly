@@ -1,15 +1,21 @@
 /**
  * [INPUT]: 依赖 uuid 风格 id、elementTasks mockResultUrl、TaskStatus、
- *          canvasTopology.upsertElement、gptImage.isOpenAiConfigured/fetchImageBytes
+ *          canvasTopology.upsertElement、gptImage.fetchImageBytes、
+ *          geminiImage.isGeminiConfigured/isGeminiImageModel、gptImage.isOpenAiConfigured
  * [OUTPUT]: 对外提供 buildAPlusElementsFromSchemes、buildAPlusSellingPointsStub、extractAPlusSellingPoints、APLUS_IMAGE_TASK_TYPE
- * [POS]: 套图 set-generate 组装 elements + type=220；落桶走 upsert 禁 push 叠写；amazon-plus/params 视觉抽卖点
+ * [POS]: 套图 set-generate 组装 elements + type=220；落桶走 upsert 禁 push 叠写；默认 Nano Banana Pro（gemini）；
+ *        amazon-plus/params 视觉抽卖点仍走 OpenAI chat（与出图通道解耦）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { TaskStatus } from '../routes/task.js';
 import { upsertElement } from './canvasTopology.js';
 import { mockResultUrl, ElementTaskType } from './elementTasks.js';
-import { fetchImageBytes, isOpenAiConfigured } from './gptImage.js';
+import { fetchImageBytes, isOpenAiConfigured, isOpenAiImageModel } from './gptImage.js';
+import { isGeminiConfigured, isGeminiImageModel } from './geminiImage.js';
+
+/** 套图默认 UI 模型名（映射 gemini-3.1-flash-image） */
+export const APLUS_DEFAULT_MODEL = 'nano-banana 2';
 
 /** SOURCE: upstream task.type=220（客户端 it.APlus=208 仅埋点；出图子任务为 220） */
 export const APLUS_IMAGE_TASK_TYPE = 220;
@@ -218,10 +224,30 @@ function aspectFromSize(w, h) {
 }
 
 /**
+ * 套图出图通道：有 GEMINI_API_KEY 即走 Nano Banana（忽略遗留 gpt-image-2-Aplus）；
+ * 无 Gemini 时才允许显式 gpt-image* 降级 OpenAI（节点生图配置仍独立保留）
+ */
+export function resolveAPlusImageProvider(model) {
+  const m = String(model ?? '').trim() || APLUS_DEFAULT_MODEL;
+  if (isGeminiConfigured()) {
+    return {
+      provider: 'gemini',
+      useExternal: true,
+      model: isGeminiImageModel(m) ? m : APLUS_DEFAULT_MODEL,
+    };
+  }
+  if (isOpenAiConfigured() && isOpenAiImageModel(m)) {
+    return { provider: 'openai', useExternal: true, model: m };
+  }
+  return { provider: '', useExternal: false, model: m };
+}
+
+/**
  * SOURCE: set-generate 即时响应
  * - group + image 子节点
  * - image.tasks[] type=220，初始 prompt="preparing" / status=-1
- * - 有 OPENAI_API_KEY 时 tasks 挂 externalProvider=openai、mode=generate_from_ref（避 edits 空回复双计费）
+ * - 有 GEMINI_API_KEY 时 tasks 挂 externalProvider=gemini、mode=generate_from_ref
+ * - 显式 gpt-image* + OPENAI_API_KEY 时仍可走 openai（保留降级）
  */
 export function buildAPlusElementsFromSchemes({
   db,
@@ -235,7 +261,8 @@ export function buildAPlusElementsFromSchemes({
   const productImages = Array.isArray(body?.productImages)
     ? body.productImages.filter(Boolean)
     : [];
-  const model = body?.model || 'gpt-image-2-Aplus';
+  const requestedModel = body?.model || APLUS_DEFAULT_MODEL;
+  const { provider, useExternal, model } = resolveAPlusImageProvider(requestedModel);
   const resolution = body?.resolution || '1K';
   // LOCAL: 默认 low 降本；请求体可覆盖。SOURCE 原站默认 medium
   const quality = body?.quality || 'low';
@@ -244,7 +271,6 @@ export function buildAPlusElementsFromSchemes({
   const requestId = newId();
   const now = new Date().toISOString();
   const gap = 100;
-  const useOpenAi = isOpenAiConfigured();
 
   if (!db.tasks) db.tasks = {};
   ensureCanvasBuckets(db, canvasId);
@@ -320,22 +346,22 @@ export function buildAPlusElementsFromSchemes({
         id: taskId,
         userId,
         type: APLUS_IMAGE_TASK_TYPE,
-        status: useOpenAi ? TaskStatus.InQueue : TaskStatus.Preparing,
+        status: useExternal ? TaskStatus.InQueue : TaskStatus.Preparing,
         elementId: elId,
-        ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+        ...(provider ? { externalProvider: provider } : {}),
         meta: {
           sourceUrl: productImages[0] ?? '',
           productImages,
           images: productImages,
           width: w,
           height: h,
-          url: useOpenAi ? '' : mockResultUrl(ElementTaskType.APlus, productImages[0], taskId),
+          url: useExternal ? '' : mockResultUrl(ElementTaskType.APlus, productImages[0], taskId),
           model,
           prompt: promptFilled,
           params,
           mode: 'generate_from_ref',
           canvasId,
-          ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+          ...(provider ? { externalProvider: provider } : {}),
           aplus: {
             schemeType: scheme?.schemeType,
             schemeName: groupName,
@@ -376,7 +402,7 @@ export function buildAPlusElementsFromSchemes({
         currStep: 0,
         cost: resolution === '4K' ? 14 : resolution === '2K' ? 10 : 6,
         tmpl_cost: 0,
-        status: useOpenAi ? TaskStatus.InQueue : TaskStatus.Preparing,
+        status: useExternal ? TaskStatus.InQueue : TaskStatus.Preparing,
         queuePriority: 100,
         taskReceivedAt: '',
         expireAt: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
@@ -421,7 +447,7 @@ export function buildAPlusElementsFromSchemes({
     cursorX += groupW + gap;
   });
 
-  return { elements, requestId, taskIds, useOpenAi };
+  return { elements, requestId, taskIds, useExternal, provider, useOpenAi: provider === 'openai' };
 }
 
 function ensureCanvasBuckets(db, canvasId) {

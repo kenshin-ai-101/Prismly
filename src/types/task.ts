@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 无外部依赖
- * [OUTPUT]: 对外提供 TaskStatus、ElementTaskRef、ELEMENT_STATUS_*、CanvasTask、提交响应类型
- * [POS]: types 层异步任务契约，对齐原站 ge 枚举 + M2 /task/batch
+ * [OUTPUT]: 对外提供 TaskStatus、ElementTaskRef、ELEMENT_STATUS_*（含 Cancelled）、CanvasTask、提交响应类型
+ * [POS]: types 层异步任务契约，对齐原站 ge 枚举 + M2 /task/batch；顶栏工具条门禁复用 Success|Cancelled
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -19,6 +19,8 @@ export enum TaskStatus {
 export const ELEMENT_STATUS_PROCESSING = 2;
 export const ELEMENT_STATUS_SUCCESS = 3;
 export const ELEMENT_STATUS_FAILED = 4;
+/** SOURCE: ge.Cancelled=6 — 顶栏工具条与 Success 同门禁 */
+export const ELEMENT_STATUS_CANCELLED = 6;
 /** SOURCE: ge.Pending=99 —「返回修改」后清除 Failed 遮罩 */
 export const ELEMENT_STATUS_PENDING = 99;
 

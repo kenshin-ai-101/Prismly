@@ -101,6 +101,8 @@
 | 帮助钮 | 36px 圆形 `?`，hover 弹出菜单 | ✅ | ✅ |
 | 胶囊条 | `border-radius:999px; padding:5px 12px` | ✅ | ✅ |
 | 小地图默认 | **`showMinimap: false`**（`[Ms,Vf]=useState(!1)`）| true | **false** |
+| 小地图节点色 | Pte：image`#5599FF` / video`#FFC455` / text`#0ACF55` / 其它`#7A7A7A`；圆角 18px；无 zoomable | 灰 `#d0d0d0`、12px、带 zoomable | **Pte 分色 + 18px** |
+| 网格吸附 | `snapToGrid` 默认 false，`snapGrid:[20,20]`；图标 Oie；文案「网格吸附」 | Ant BorderOutlined | **Oie + snapGrid 20** |
 | 默认缩放 | **`ao.DEFAULT = 0.4`（40%）**，`fitView: false` | fitView ~200% | **0.4** |
 | 缩放范围 | min **0.02**, max **1** | 0.1–2 | **0.02–1** |
 
@@ -140,6 +142,27 @@
 
 **根因备忘（套图复活）**：set-generate 已写库，若只 `skipNextFlush` 不登记 `knownElementIds`，后续 RF 删除无法由 debounce sync 发出 `delete`，刷新后分组复现。
 
+### 6.3 创建分组 / 成组模板（SOURCE: `lx` + `Kne` + `cE` + `Die`）
+
+原站「模板」不是连线集合，而是 **group 容器节点**：
+
+1. 多选 ≥2 个无 `parentId` 的媒体/文本节点（不可含已有 group / 已入组节点）
+2. `⌘/Ctrl+G` 或浮动条「创建分组」→ `lx.createGroup`
+3. 包围盒 `ON` + 内边距 `gr=80` → 建 `type:group`（`temp_group_*`）
+4. 子节点坐标改为相对 group 原点，`parentId = tempId`；`POST /canvas/batch` `{create:[group], update:[children]}`
+5. 服务端 / 客户端将 `parentId` 从 tempId remap 到真实 group id
+6. 选中 group → `cE` 工具条：整组执行 / 解散 / 批量换色 / **创建模板**（`Die` save）/ 下载
+7. `⌘/Ctrl+Shift+G` → `lx.ungroup`（子节点绝对坐标 + 删 group）
+
+| 能力 | 原站 | 本地 |
+|------|------|------|
+| 创建分组 | `lx.createGroup` + `Kne.handleCreateGroup` | ✅ `useCanvasCreateGroup` |
+| 多选工具条 | `cE`：`length≥2 && !isGroupSelected` →「创建分组」 | ✅ `CanvasGroupToolbar.canCreateGroup` |
+| 快捷键 | `Jo({key:g,ctrl})` / Shift+G 解散 | ✅ CanvasPage keydown |
+| 解散 | `lx.ungroup` | ✅ `useCanvasUngroup` |
+| 存为模板 | `Die` → `wn.save({groupIds})` | ✅ `useCanvasGroupTemplate` + `GroupTemplateModal` |
+| batch parentId | create temp → update 子节点 remap | ✅ server `tempIdMap` + `normalizeBatchResult` |
+
 | 预览层禁 pan | `!Ou`（媒体预览打开） | ✅ `!mediaPreview` |
 | 快捷键弹窗 | ose / uy | ✅ `CanvasShortcutsModal` |
 
@@ -152,7 +175,7 @@
 | 外框圆角 | **36px** | 24px | **36px** |
 | 选中边框 | 4px `--theme-light-green` | ✅ | ✅ |
 | 状态标签 | 必填(橙) / 结果(绿) 左上角 | ✅ | ✅ |
-| 节点工具栏 | 选中时顶部浮出（替换/抠图/下载）| ✅ 简化版 | ✅ |
+| 节点工具栏 | 图片有媒体即显；视频需 Success\|Cancelled（SOURCE ax T&&n&&c）| 选中即显 | ✅ 分型门禁 |
 | 默认尺寸 | 空节点 IMAGE/VIDEO 500×500；有媒体经 Ra 短边贴 500 | ✅ NODE_SIZE + nodeDisplaySize | ✅ |
 
 ---

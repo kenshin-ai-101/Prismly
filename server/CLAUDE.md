@@ -59,13 +59,14 @@ src/lib/sessionRecords.js: Agent 会话 records 持久化（Gh.list/get）
 src/lib/canvasRecycle.js: 画布回收站 softDelete/list/restore/permanently
 src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；落桶 upsert；gpt-image-* 走 OpenAI
 src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus/APlusImage(220)
-src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert）+ amazon-plus/params 视觉抽卖点
+src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert；默认 nano-banana 2→Gemini）+ amazon-plus/params 视觉抽卖点（仍 OpenAI chat）
 src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；durable 签发 + wx_demo 孤儿回收
 src/routes/user.js: /user/info|/update、/credit/packages|/transactions、/subscribe/* 套餐与履约（写余额+creditLedger）
 src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
-src/lib/gptImage.js: OpenAI Images；LOCAL quality=low；套图 generateGptImageFromRefs；edits 超时空回复禁二次兜底（防双计费）
-src/lib/gptImageTaskRunner.js: generate_from_ref / edits / generations；mutateDbAndFlush + Success 索引画布历史 folder
-src/routes/canvas.js: /canvas CRUD（列表/batch 回填封面）、folder/回收站/返利/模板、text/A+、ecom/set-generate + amazon-plus
+src/lib/gptImage.js: OpenAI Images（节点 gpt-image-2）；LOCAL quality=low；persistGeneratedImage 供 Gemini/OpenAI 共用
+src/lib/geminiImage.js: Gemini Nano Banana generateContent；套图 generateGeminiImageFromRefs；GEMINI_IMAGE_MODEL 默认 gemini-3.1-flash-image
+src/lib/gptImageTaskRunner.js: openai/gemini 共用串行队列；generate_from_ref / edits / generations；Success 索引画布历史 folder
+src/routes/canvas.js: /canvas CRUD（列表/batch 回填封面；batch create 建 tempIdMap 并 remap 子节点 parentId）、folder/回收站/返利/模板、text/A+、ecom/set-generate→gemini + amazon-plus；image/generate→gpt-image-2
 src/routes/task.js: /task/batch|cancel|:id；GET 只读；mock Success 索引历史；externalProvider 不伪造终态
 src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
 src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
@@ -118,7 +119,7 @@ scripts/supabase-phase2-apply.mjs: 直连 db.[ref].supabase.co 执行 002 DDL（
 scripts/supabase-phase2-import.mjs: sessions.json + db teams/拓扑 → Phase2 ms_* upsert
 scripts/supabase-phase2-verify.mjs: REST 核验 Phase1+Phase2 全 ms_* 表
 supabase.md: Supabase MCP 接入教程（禁写真实密钥；本地用 .cursor/mcp.json）
-.env.example: COS + OPENAI_* + STORE_BACKEND/SUPABASE_* + 鉴权镜像开关（密钥仅本地 .env，勿提交）
+.env.example: COS + OPENAI_* + GEMINI_* + STORE_BACKEND/SUPABASE_* + 鉴权镜像开关（密钥仅本地 .env，勿提交）
 ../scripts/dedupe-canvas-topology.mjs: Phase 0 离线压扁拓扑同 id 叠写
 ## API 前缀
 

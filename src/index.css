@@ -2084,6 +2084,14 @@ body {
   opacity: 1;
 }
 
+/* SOURCE: Bie sp — 小地图/网格吸附/重置 Tooltip 胶囊 */
+.view-ctrl-tooltip {
+  background: var(--theme-bg-base) !important;
+  border-radius: 999px !important;
+  color: var(--theme-text-base) !important;
+  padding: 4px 12px !important;
+}
+
 .view-ctrl-slider {
   width: 79px;
   margin: 0 4px !important;
@@ -2169,10 +2177,12 @@ body {
   color: var(--theme-text-color-2);
 }
 
+/* SOURCE: 原站 .react-flow__minimap — 圆角 18px + theme-bg-gray */
 .canvas-minimap-panel {
   bottom: 40px !important;
   right: 4px !important;
-  border-radius: 12px;
+  background-color: var(--theme-bg-gray);
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--theme-border-base);
 }
@@ -4148,7 +4158,9 @@ body {
 }
 
 .react-flow__minimap {
-  border-radius: 12px;
+  background-color: var(--theme-bg-gray);
+  border: 1px solid var(--theme-border-base);
+  border-radius: 18px;
   overflow: hidden;
 }
 

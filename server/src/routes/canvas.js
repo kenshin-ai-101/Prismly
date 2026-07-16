@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport、projectCover
- * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/generate→gpt-image-2）
+ * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/generate→gpt-image-2、套图 set-generate→gemini Nano Banana Pro）
  * [POS]: server 画布域路由；列表/batch 经 projectCover 从拓扑回填 coverUrls；batch create 幂等 upsert
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -44,8 +44,10 @@ import {
 import { listRebates, getRebateTotal, applyWithdrawal } from '../lib/canvasRebates.js';
 import { ensureCanvasBoundFolder } from '../lib/assetStore.js';
 import {
+  APLUS_DEFAULT_MODEL,
   buildAPlusElementsFromSchemes,
   extractAPlusSellingPoints,
+  resolveAPlusImageProvider,
 } from '../lib/aplusGenerate.js';
 import { mapImageGenOptions } from '../lib/gptImage.js';
 import { scheduleGptImageTask, shouldUseOpenAiImageGen } from '../lib/gptImageTaskRunner.js';
@@ -157,11 +159,24 @@ canvasRouter.post(
 
       const elResult = { created: [], updated: [], deleted: [] };
       const connResult = { created: [], updated: [], deleted: [] };
+      // tempId → 真实 id：createGroup / 分组克隆时子节点 parentId 指向 temp_group_*
+      const tempIdMap = Object.create(null);
 
       for (const raw of elements?.create ?? []) {
+        const tempKey =
+          raw.tempId != null
+            ? String(raw.tempId)
+            : String(raw.id ?? '').startsWith('temp_')
+              ? String(raw.id)
+              : null;
         const id =
           raw.id && !String(raw.id).startsWith('temp_') ? String(raw.id) : `el-${uuidv4().slice(0, 8)}`;
-        const record = { ...raw, id, canvasId };
+        if (tempKey) tempIdMap[tempKey] = id;
+        let parentId = raw.parentId;
+        if (parentId != null && tempIdMap[String(parentId)]) {
+          parentId = tempIdMap[String(parentId)];
+        }
+        const record = { ...raw, id, canvasId, parentId };
         delete record.tempId;
         // 幂等 upsert：同 id 覆盖，禁 push 叠尸（套图 set-generate 后再 sync create 的根因）
         upsertElement(elList, record);
@@ -171,7 +186,17 @@ canvasRouter.post(
       for (const raw of elements?.update ?? []) {
         const idx = elList.findIndex((item) => String(item?.id) === String(raw.id));
         if (idx >= 0) {
-          elList[idx] = { ...elList[idx], ...raw, id: raw.id, canvasId };
+          let parentId = raw.parentId;
+          if (parentId != null && tempIdMap[String(parentId)]) {
+            parentId = tempIdMap[String(parentId)];
+          }
+          elList[idx] = {
+            ...elList[idx],
+            ...raw,
+            ...(parentId !== undefined ? { parentId } : {}),
+            id: raw.id,
+            canvasId,
+          };
           elResult.updated.push(raw.id);
         }
       }
@@ -733,8 +758,8 @@ canvasRouter.post(
       });
     });
 
-    // 套图出图：有 OPENAI_API_KEY 时串行调度 images/edits（参考 productImages）
-    if (payload.useOpenAi && Array.isArray(payload.taskIds)) {
+    // 套图出图：优先 Gemini Nano Banana；显式 gpt-image* 时仍走 OpenAI
+    if (payload.useExternal && Array.isArray(payload.taskIds)) {
       for (const id of payload.taskIds) scheduleGptImageTask(id);
     }
 
@@ -757,8 +782,9 @@ canvasRouter.post(
         ? req.body.images.filter(Boolean)
         : [];
 
-    const model = String(req.body?.model ?? '').trim() || 'gpt-image-2-Aplus';
-    const useOpenAi = shouldUseOpenAiImageGen(model);
+    const model =
+      String(req.body?.model ?? '').trim() || APLUS_DEFAULT_MODEL;
+    const { provider, useExternal, model: resolvedModel } = resolveAPlusImageProvider(model);
 
     const { taskIds, tasks } = mutateDb((db) => {
       const prev = Object.values(db.tasks ?? {}).find(
@@ -811,7 +837,7 @@ canvasRouter.post(
           productImages,
           images: productImages,
           prompt,
-          model: model || prevMeta.model || 'gpt-image-2-Aplus',
+          model: resolvedModel || prevMeta.model || APLUS_DEFAULT_MODEL,
           params,
           mode: 'generate_from_ref',
           regenerate: true,
@@ -820,12 +846,12 @@ canvasRouter.post(
             String(req.body?.canvasId ?? '').trim() ||
             undefined,
           aplus: req.body?.aplus ?? prevMeta.aplus ?? req.body,
-          ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+          ...(provider ? { externalProvider: provider } : {}),
         },
       });
     });
 
-    if (useOpenAi) {
+    if (useExternal) {
       for (const id of taskIds) scheduleGptImageTask(id);
     }
 

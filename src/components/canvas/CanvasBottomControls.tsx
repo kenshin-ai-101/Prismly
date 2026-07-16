@@ -1,15 +1,13 @@
 /**
- * [INPUT]: 依赖 @xyflow/react useReactFlow、antd Slider/Popover/Tooltip、CanvasShortcutsModal
+ * [INPUT]: 依赖 @xyflow/react useReactFlow、antd Slider/Popover/Tooltip、CanvasShortcutsModal、CanvasToolbarIcons（Pie/Oie/Fie）
  * [OUTPUT]: 对外提供 CanvasBottomControls 右下角视图控件
- * [POS]: canvas 浮层右下角，对应原站 Bie（帮助 + 胶囊控件条 + 缩放滑块 + ose 快捷键）
+ * [POS]: canvas 浮层右下角，对应原站 Bie（帮助 + 胶囊控件条：小地图/网格吸附/重置定位 + 缩放滑块 + ose 快捷键）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { App, Popover, Slider, Tooltip } from 'antd';
 import {
-  AppstoreOutlined,
-  BorderOutlined,
   CompressOutlined,
   QuestionCircleOutlined,
   ZoomInOutlined,
@@ -17,9 +15,19 @@ import {
 } from '@ant-design/icons';
 import { useReactFlow, useViewport } from '@xyflow/react';
 import { CanvasShortcutsModal } from '@/components/canvas/CanvasShortcutsModal';
+import {
+  IconViewFit,
+  IconViewMinimap,
+  IconViewSnap,
+} from '@/components/canvas/CanvasToolbarIcons';
 
 const MIN_ZOOM = 0.02;
 const MAX_ZOOM = 1;
+
+/** SOURCE: Bie sp — Tooltip 胶囊底 */
+const VIEW_CTRL_TOOLTIP_CLASS = {
+  container: 'view-ctrl-tooltip',
+};
 
 interface CanvasBottomControlsProps {
   showMinimap: boolean;
@@ -94,29 +102,44 @@ export function CanvasBottomControls({
       </div>
 
       <div className="canvas-view-control canvas-ui-base">
-        <Tooltip title="小地图" placement="top" arrow={false}>
+        <Tooltip
+          title="小地图"
+          placement="top"
+          arrow={false}
+          classNames={VIEW_CTRL_TOOLTIP_CLASS}
+        >
           <button
             type="button"
             className={`view-ctrl-btn${showMinimap ? ' active' : ''}`}
             onClick={onMinimapToggle}
             aria-label="小地图"
           >
-            <AppstoreOutlined />
+            <IconViewMinimap />
           </button>
         </Tooltip>
-        <Tooltip title="网格吸附" placement="top" arrow={false}>
+        <Tooltip
+          title="网格吸附"
+          placement="top"
+          arrow={false}
+          classNames={VIEW_CTRL_TOOLTIP_CLASS}
+        >
           <button
             type="button"
             className={`view-ctrl-btn${snapToGrid ? ' active' : ''}`}
             onClick={onSnapToggle}
             aria-label="网格吸附"
           >
-            <BorderOutlined />
+            <IconViewSnap />
           </button>
         </Tooltip>
-        <Tooltip title="重置定位" placement="top" arrow={false}>
+        <Tooltip
+          title="重置定位"
+          placement="top"
+          arrow={false}
+          classNames={VIEW_CTRL_TOOLTIP_CLASS}
+        >
           <button type="button" className="view-ctrl-btn" onClick={handleFitView} aria-label="重置定位">
-            <CompressOutlined />
+            <IconViewFit />
           </button>
         </Tooltip>
 

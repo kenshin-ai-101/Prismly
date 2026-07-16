@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 APlusFormState
  * [OUTPUT]: 对外提供 buildAPlusSetGenerateBody、formatAPlusProductSize、APlusSchemeType
- * [POS]: 套图「一键生成」请求体组装，对齐原站 b1e/Od/p1e/g1e（SOURCE: RECON/contracts fixtures）
+ * [POS]: 套图「一键生成」请求体组装，对齐原站 b1e/Od/p1e/g1e；LOCAL 出图模型改为 nano-banana 2（Gemini）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -63,7 +63,8 @@ export interface APlusSetGenerateBody {
   sellingPoints: string;
   /** LOCAL: 降本用 low；SOURCE 原站固定 medium */
   quality: 'low';
-  model: 'gpt-image-2-Aplus';
+  /** LOCAL: Nano Banana 2；SOURCE 原站 gpt-image-2-Aplus */
+  model: 'nano-banana 2';
 }
 
 /** SOURCE: g1e — 空则 "" */
@@ -183,6 +184,7 @@ export function buildAPlusSetGenerateBody(
     sellingPoints: form.coreSellingPoints.trim(),
     // LOCAL: 降本用 low；SOURCE 原站固定 medium
     quality: 'low',
-    model: 'gpt-image-2-Aplus',
+    // LOCAL: Nano Banana 2（gemini-3.1-flash-image）；SOURCE 原站 gpt-image-2-Aplus
+    model: 'nano-banana 2',
   };
 }

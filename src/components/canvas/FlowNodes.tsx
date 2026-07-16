@@ -1,12 +1,12 @@
 /**
  * [INPUT]: 依赖 @xyflow/react、CanvasUploadContext、CanvasNodeActions、CanvasAnnotationContext、ImageNodeToolbar、NodeConnectHandles、TextNodeEditor、CanvasToolbarIcons
  * [OUTPUT]: 对外提供 ImageNode、VideoNode、TextNode、GroupNode、nodeTypes
- * [POS]: canvas 节点渲染器；空态仅展示图标（不唤起文件选择）；选中即出「提示词」；文本双击编辑 + gemini 默认
+ * [POS]: canvas 节点渲染器；空态仅展示图标；选中即出「提示词」；图片顶栏有媒体才显、视频顶栏仅 Success|Cancelled（SOURCE ax）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { memo, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
-import { NodeToolbar, Position, type NodeProps } from '@xyflow/react';
+import { NodeToolbar, Position, useStore, type NodeProps } from '@xyflow/react';
 import { Input } from 'antd';
 import { SwapOutlined, DownloadOutlined } from '@ant-design/icons';
 import type { CanvasNodeData } from '@/types';
@@ -28,7 +28,52 @@ import {
   IconNodeTagText,
   IconNodeTagVideo,
 } from '@/components/canvas/CanvasToolbarIcons';
-import { ELEMENT_STATUS_FAILED, ELEMENT_STATUS_PROCESSING } from '@/types/task';
+import {
+  ELEMENT_STATUS_CANCELLED,
+  ELEMENT_STATUS_FAILED,
+  ELEMENT_STATUS_PROCESSING,
+  ELEMENT_STATUS_SUCCESS,
+} from '@/types/task';
+
+/** 多选时隐藏顶栏（SOURCE: ax !r） */
+function useIsMultiSelection() {
+  return useStore((state) => {
+    let count = 0;
+    for (const node of state.nodeLookup.values()) {
+      if (node.selected) {
+        count += 1;
+        if (count > 1) return true;
+      }
+    }
+    return false;
+  });
+}
+
+/**
+ * 图片顶栏：有媒体即可（「添加文件」上传后立刻可操作；空「添加节点」不出条）
+ * 视频顶栏：对齐 ax T&&n&&c，仅 Success|Cancelled（上传视频 status≠Success，不弹替换/下载）
+ */
+function useShowImageTopToolbar(
+  selected: boolean,
+  hasImage: boolean,
+  failed: boolean,
+  dragging: boolean,
+) {
+  const isMultiSelection = useIsMultiSelection();
+  return !!selected && hasImage && !failed && !dragging && !isMultiSelection;
+}
+
+function useShowVideoTopToolbar(
+  selected: boolean,
+  hasVideo: boolean,
+  status: number | undefined,
+  dragging: boolean,
+) {
+  const isMultiSelection = useIsMultiSelection();
+  const settled =
+    status === ELEMENT_STATUS_SUCCESS || status === ELEMENT_STATUS_CANCELLED;
+  return !!selected && hasVideo && settled && !dragging && !isMultiSelection;
+}
 
 function patchNodeData(id: string, patch: Partial<CanvasNodeData>) {
   useCanvasStore.getState().updateNodes((nds) =>
@@ -117,7 +162,8 @@ function ImageNodeBody({
   id,
   data,
   selected,
-}: Pick<NodeProps, 'id' | 'data' | 'selected'>) {
+  dragging,
+}: Pick<NodeProps, 'id' | 'data' | 'selected' | 'dragging'>) {
   const upload = useCanvasUploadContext();
   const actions = useCanvasNodeActions();
   const { selectedTool, isModifierKeyPressed, onCoordinateClick } = useCanvasAnnotationContext();
@@ -133,6 +179,12 @@ function ImageNodeBody({
     d.status === ELEMENT_STATUS_PROCESSING ||
     isFailed;
   const annotationMode = selectedTool === 'annotation' || !!isModifierKeyPressed;
+  const showTopToolbar = useShowImageTopToolbar(
+    !!selected,
+    hasImage,
+    isFailed,
+    !!dragging,
+  );
 
   const handleReplace = () => upload?.openImageUpload(id);
   const handlePreview = () => {
@@ -158,7 +210,7 @@ function ImageNodeBody({
 
   return (
     <>
-      <NodeToolbar isVisible={!!selected && !isFailed} position={Position.Top} offset={12}>
+      <NodeToolbar isVisible={showTopToolbar} position={Position.Top} offset={12}>
         <ImageNodeToolbar
           nodeId={id}
           imageUrl={d.imageUrl}
@@ -253,7 +305,8 @@ function VideoNodeBody({
   id,
   data,
   selected,
-}: Pick<NodeProps, 'id' | 'data' | 'selected'>) {
+  dragging,
+}: Pick<NodeProps, 'id' | 'data' | 'selected' | 'dragging'>) {
   const upload = useCanvasUploadContext();
   const actions = useCanvasNodeActions();
   const d = data as unknown as CanvasNodeData;
@@ -263,6 +316,12 @@ function VideoNodeBody({
   const hasVideo = !!d.videoUrl;
   const isMediaBusy =
     !!d.isUploading || !!d.isGenerating || d.status === ELEMENT_STATUS_PROCESSING;
+  const showTopToolbar = useShowVideoTopToolbar(
+    !!selected,
+    hasVideo,
+    d.status,
+    !!dragging,
+  );
 
   const handleReplace = () => upload?.openVideoUpload(id);
   const handlePreview = () => {
@@ -277,7 +336,7 @@ function VideoNodeBody({
 
   return (
     <>
-      <NodeToolbar isVisible={!!selected} position={Position.Top} offset={12}>
+      <NodeToolbar isVisible={showTopToolbar} position={Position.Top} offset={12}>
         <VideoToolbarPanel
           onReplace={handleReplace}
           onDownload={() => d.videoUrl && actions?.downloadNode(d.videoUrl, label)}
@@ -414,13 +473,27 @@ function TextNodeBody({
 /** 必须订阅 annotation Context：外层 memo 若无 reader，工具切换不会刷新节点 */
 export const ImageNode = memo((props: NodeProps) => {
   useCanvasAnnotationContext();
-  return <ImageNodeBody id={props.id} data={props.data} selected={props.selected} />;
+  return (
+    <ImageNodeBody
+      id={props.id}
+      data={props.data}
+      selected={props.selected}
+      dragging={props.dragging}
+    />
+  );
 });
 ImageNode.displayName = 'ImageNode';
 
 export const VideoNode = memo((props: NodeProps) => {
   useCanvasAnnotationContext();
-  return <VideoNodeBody id={props.id} data={props.data} selected={props.selected} />;
+  return (
+    <VideoNodeBody
+      id={props.id}
+      data={props.data}
+      selected={props.selected}
+      dragging={props.dragging}
+    />
+  );
 });
 VideoNode.displayName = 'VideoNode';
 

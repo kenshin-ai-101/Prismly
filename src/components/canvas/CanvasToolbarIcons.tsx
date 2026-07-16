@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react
- * [OUTPUT]: 对外提供 Cie 工具栏图标、节点空态/标签图标（oX/fX/sf/Tj/eZ）、IconGroupRun/Ungroup、IconPromptSubmit
- * [POS]: canvas 左侧工具条 / 节点空态与标题图标库，路径取自 RECON/index-DrnHKJO4.js
+ * [OUTPUT]: 对外提供 Cie 工具栏图标、Bie 视图控件图标（Pie/Oie/Fie）、节点空态/标签图标（oX/fX/sf/Tj/eZ）、IconGroupCreate/Run/Ungroup、IconPromptSubmit
+ * [POS]: canvas 左侧工具条 / 右下角视图控件 / 节点空态与标题图标库，路径取自 RECON/index-DrnHKJO4.js
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -83,6 +83,38 @@ export function IconToolbarAssets(props: IconProps) {
       <path d="M9.57568 3.29657C9.77138 2.98212 10.2287 2.98202 10.4243 3.29657L13.6772 8.52802C13.8839 8.861 13.6444 9.29162 13.2524 9.29169H6.74756C6.35545 9.29169 6.11591 8.86105 6.32275 8.52802L9.57568 3.29657Z" stroke="currentColor" />
       <rect x="2.1665" y="12.1202" width="5.58015" height="5.71595" rx="0.5" stroke="currentColor" />
       <path d="M14.9028 12.1174C16.4342 12.1174 17.6929 13.3877 17.6929 14.9758C17.6926 16.5637 16.434 17.8333 14.9028 17.8333C13.3716 17.8332 12.113 16.5637 12.1128 14.9758C12.1128 13.3878 13.3715 12.1175 14.9028 12.1174Z" stroke="currentColor" />
+    </svg>
+  );
+}
+
+/** SOURCE: Eie — 分组工具条「创建分组」 */
+export function IconGroupCreate(props: IconProps) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path
+        d="M16.5 6.39V2.985C16.5 1.9275 16.02 1.5 14.8275 1.5H11.7975C10.605 1.5 10.125 1.9275 10.125 2.985V6.3825C10.125 7.4475 10.605 7.8675 11.7975 7.8675H14.8275C16.02 7.875 16.5 7.4475 16.5 6.39Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16.5 14.8275V11.7975C16.5 10.605 16.02 10.125 14.8275 10.125H11.7975C10.605 10.125 10.125 10.605 10.125 11.7975V14.8275C10.125 16.02 10.605 16.5 11.7975 16.5H14.8275C16.02 16.5 16.5 16.02 16.5 14.8275Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.875 6.39V2.985C7.875 1.9275 7.395 1.5 6.2025 1.5H3.1725C1.98 1.5 1.5 1.9275 1.5 2.985V6.3825C1.5 7.4475 1.98 7.8675 3.1725 7.8675H6.2025C7.395 7.875 7.875 7.4475 7.875 6.39Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.875 14.8275V11.7975C7.875 10.605 7.395 10.125 6.2025 10.125H3.1725C1.98 10.125 1.5 10.605 1.5 11.7975V14.8275C1.5 16.02 1.98 16.5 3.1725 16.5H6.2025C7.395 16.5 7.875 16.02 7.875 14.8275Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -296,6 +328,104 @@ export function IconNodeTagText(props: IconProps) {
       <path
         d="M12.2212 2.40916C12.052 2.16416 11.8362 1.94832 11.5912 1.77916C11.037 1.37666 10.3137 1.16666 9.44449 1.16666H4.55616C4.43949 1.16666 4.32283 1.17249 4.21199 1.18416C2.29866 1.30666 1.16699 2.54916 1.16699 4.55582V9.44416C1.16699 10.3133 1.37699 11.0367 1.77949 11.5908C1.94866 11.8358 2.16449 12.0517 2.40949 12.2208C2.88783 12.5708 3.49449 12.775 4.21199 12.8217C4.32283 12.8275 4.43949 12.8333 4.55616 12.8333H9.44449C11.5678 12.8333 12.8337 11.5675 12.8337 9.44416V4.55582C12.8337 3.68666 12.6237 2.96332 12.2212 2.40916ZM6.64449 9.26332H4.97033C4.73116 9.26332 4.53283 9.06499 4.53283 8.82582C4.53283 8.58666 4.73116 8.38832 4.97033 8.38832H5.55366V4.61416H4.05449C3.99033 4.61416 3.93783 4.66666 3.93783 4.73082V5.18582C3.93783 5.42499 3.73949 5.61749 3.50033 5.61749C3.26116 5.61749 3.06283 5.42499 3.06283 5.17999V4.72499C3.06283 4.17666 3.50616 3.73332 4.05449 3.73332H7.92783C8.47616 3.73332 8.91949 4.17666 8.91949 4.72499V5.17999C8.91949 5.41916 8.72116 5.61749 8.48199 5.61749C8.24283 5.61749 8.04449 5.41916 8.04449 5.17999V4.72499C8.04449 4.66082 7.99199 4.60832 7.92783 4.60832H6.42866V8.38832H6.64449C6.88366 8.38832 7.08199 8.58666 7.08199 8.82582C7.08199 9.06499 6.88366 9.26332 6.64449 9.26332ZM10.9378 7.13416C10.9378 7.37332 10.7395 7.57166 10.5003 7.57166C10.2612 7.57166 10.0628 7.37332 10.0628 7.13416V6.94166H9.15866V9.39166H9.36283C9.60199 9.39166 9.80033 9.58999 9.80033 9.82916C9.80033 10.0683 9.60199 10.2667 9.36283 10.2667H8.07949C7.84033 10.2667 7.64199 10.0683 7.64199 9.82916C7.64199 9.58999 7.84033 9.39166 8.07949 9.39166H8.28366V6.94166H8.00366C7.76449 6.94166 7.56616 6.74332 7.56616 6.50416C7.56616 6.26499 7.76449 6.06666 8.00366 6.06666H10.1037C10.5645 6.06666 10.9378 6.43999 10.9378 6.90082V7.13416Z"
         fill="#818898"
+      />
+    </svg>
+  );
+}
+
+/** SOURCE: Pie — 右下角「小地图」开关 */
+export function IconViewMinimap(props: IconProps) {
+  return (
+    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      <path
+        d="M14.6667 6.00005V10.0001C14.6667 11.6667 14.3333 12.8334 13.5867 13.5867L9.33333 9.33338L14.4867 4.18005C14.6067 4.70672 14.6667 5.30672 14.6667 6.00005Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.4867 4.18004L4.17999 14.4867C2.17332 14.0267 1.33333 12.64 1.33333 10V6.00004C1.33333 2.66671 2.66667 1.33337 6 1.33337H10C12.64 1.33337 14.0267 2.17338 14.4867 4.18004Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.5867 13.5867C12.8333 14.3334 11.6667 14.6667 10 14.6667H6C5.30667 14.6667 4.70666 14.6067 4.17999 14.4867L9.33333 9.33337L13.5867 13.5867Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.15999 5.31998C4.61333 3.36665 7.54667 3.36665 8 5.31998C8.26 6.46665 7.53999 7.43998 6.90666 8.03998C6.44666 8.47998 5.72 8.47998 5.25334 8.03998C4.62 7.43998 3.89333 6.46665 4.15999 5.31998Z"
+        stroke="currentColor"
+      />
+      <path
+        d="M6.06307 5.80001H6.06906"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** SOURCE: Oie — 右下角「网格吸附」开关 */
+export function IconViewSnap(props: IconProps) {
+  return (
+    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      <path
+        d="M6 14.6667H10C13.3333 14.6667 14.6667 13.3334 14.6667 10V6.00004C14.6667 2.66671 13.3333 1.33337 10 1.33337H6C2.66667 1.33337 1.33333 2.66671 1.33333 6.00004V10C1.33333 13.3334 2.66667 14.6667 6 14.6667Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M1.35333 5.66663H14.6667" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M1.35333 10.3334H14.6667" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5.67333 14.66V1.33997" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10.34 14.66V1.33997" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** SOURCE: Fie — 右下角「重置定位」 */
+export function IconViewFit(props: IconProps) {
+  return (
+    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      <path
+        d="M1.33334 6.00004V4.33337C1.33334 2.67337 2.67334 1.33337 4.33334 1.33337H6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 1.33337H11.6667C13.3267 1.33337 14.6667 2.67337 14.6667 4.33337V6.00004"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.6667 10.6666V11.6666C14.6667 13.3266 13.3267 14.6666 11.6667 14.6666H10.6667"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M6 14.6667H4.33334C2.67334 14.6667 1.33334 13.3267 1.33334 11.6667V10"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 7.99996V6.66663M4 7.99996H8H12H4ZM4 7.99996V6.66663V7.99996ZM4 7.99996V9.33329V7.99996ZM12 7.99996V9.33329V7.99996Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 4H9.33333M8 12V4V12ZM8 12H9.33333H8ZM8 12H6.66666H8ZM8 4H6.66666H8Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

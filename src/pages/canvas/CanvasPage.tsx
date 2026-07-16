@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、canvas 子组件、useCanvasStore、useAnnotationCreate、useCanvasToolShortcuts
- * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗；装配选择/标记工具态；onBeforeDelete 即时 batch 删
- * [POS]: pages/canvas 核心编辑器；选择工具对齐 Ox+Ene；删除对齐 iL/oL/Gu
+ * [INPUT]: 依赖 @xyflow/react、canvas 子组件、useCanvasStore、useAnnotationCreate、useCanvasToolShortcuts、useCanvasCreateGroup
+ * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗；装配选择/标记/分组工具态；onBeforeDelete 即时 batch 删
+ * [POS]: pages/canvas 核心编辑器；选择 Ox+Ene；分组 lx/Kne（⌘G 成组）；删除 iL/oL/Gu
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -40,6 +40,7 @@ import { CanvasUploadContext } from '@/contexts/CanvasUploadContext';
 import { CanvasGenerateContext } from '@/contexts/CanvasGenerateContext';
 import { useCanvasElementTasks } from '@/hooks/useCanvasElementTasks';
 import { useCanvasGroupTemplate } from '@/hooks/useCanvasGroupTemplate';
+import { useCanvasCreateGroup } from '@/hooks/useCanvasCreateGroup';
 import { useCanvasUngroup } from '@/hooks/useCanvasUngroup';
 import { useCanvasDeleteElements } from '@/hooks/useCanvasDeleteElements';
 import { useGroupExecution } from '@/hooks/useGroupExecution';
@@ -81,6 +82,17 @@ function fallbackFlowPosition(client: { x: number; y: number }) {
     x: client.x * 2.5 - 400,
     y: client.y * 2.5 - 300,
   };
+}
+
+/** SOURCE: Pte + Na/HP — 小地图节点色 */
+const MINIMAP_NODE_COLORS: Record<string, string> = {
+  imageNode: '#5599FF',
+  videoNode: '#FFC455',
+  textNode: '#0ACF55',
+};
+const MINIMAP_NODE_FALLBACK = '#7A7A7A';
+function minimapNodeColor(node: { type?: string }) {
+  return MINIMAP_NODE_COLORS[node.type ?? ''] ?? MINIMAP_NODE_FALLBACK;
 }
 
 function CanvasEditor({
@@ -132,7 +144,7 @@ function CanvasEditor({
   );
 
   const [selectedTool, setSelectedTool] = useState<CanvasTool>('select');
-  // SOURCE: [Ms,Vf]=useState(!1) — 小地图默认关闭
+  // SOURCE: [Ms,Vf]=useState(!1) — 小地图默认关闭；[Vu,Bf]=useState(!1) — 网格吸附默认关
   const [showMinimap, setShowMinimap] = useState(false);
   const [snapToGrid, setSnapToGrid] = useState(false);
 
@@ -226,14 +238,34 @@ function CanvasEditor({
     sync: syncBridge,
   });
 
+  const clearSelection = useCallback(() => setSelectedNodeIds([]), []);
+
+  const { createGroup } = useCanvasCreateGroup({
+    canvasId,
+    nodes,
+    setNodes,
+    sync: syncBridge,
+    clearSelection,
+  });
+
   const { ungroup } = useCanvasUngroup({
     canvasId,
     nodes,
     selectedNodeIds,
     setNodes,
     sync: syncBridge,
-    clearSelection: () => setSelectedNodeIds([]),
+    clearSelection,
   });
+
+  /** SOURCE: Kne.handleCreateGroup — 过滤 groupNode 后清选再成组 */
+  const handleCreateGroup = useCallback(async () => {
+    const ids = selectedNodeIds.filter((id) => {
+      const node = nodes.find((n) => n.id === id);
+      return Boolean(node && node.type !== 'groupNode');
+    });
+    clearSelection();
+    await createGroup(ids);
+  }, [clearSelection, createGroup, nodes, selectedNodeIds]);
 
   const { groupRunBusy, runGroupChain } = useGroupExecution({
     selectedNodeIds,
@@ -246,14 +278,41 @@ function CanvasEditor({
   });
 
   useEffect(() => {
-    if (!groupTemplate.isGroupSelected) return;
+    if (!groupTemplate.toolbarVisible) return;
     groupTemplate.updateToolbarPosition();
-  }, [groupTemplate.isGroupSelected, groupTemplate.updateToolbarPosition, nodes, selectedNodeIds]);
+  }, [groupTemplate.toolbarVisible, groupTemplate.updateToolbarPosition, nodes, selectedNodeIds]);
 
   const onFlowMove = useCallback(() => {
-    if (!groupTemplate.isGroupSelected) return;
+    if (!groupTemplate.toolbarVisible) return;
     groupTemplate.updateToolbarPosition();
-  }, [groupTemplate.isGroupSelected, groupTemplate.updateToolbarPosition]);
+  }, [groupTemplate.toolbarVisible, groupTemplate.updateToolbarPosition]);
+
+  // SOURCE: Jo key:g ctrl — ⌘/Ctrl+G 创建分组；⌘/Ctrl+Shift+G 解散
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (agentFullscreen) return;
+      const el = document.activeElement;
+      if (
+        el &&
+        (el.tagName === 'INPUT' ||
+          el.tagName === 'TEXTAREA' ||
+          el.tagName === 'SELECT' ||
+          el.getAttribute('contenteditable') === 'true')
+      ) {
+        return;
+      }
+      if (!(event.metaKey || event.ctrlKey)) return;
+      if (event.key.toLowerCase() !== 'g') return;
+      event.preventDefault();
+      if (event.shiftKey) {
+        void ungroup();
+      } else {
+        void handleCreateGroup();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [agentFullscreen, handleCreateGroup, ungroup]);
 
   useTemplateImportViewport({
     enabled: !!focusImportedTemplate,
@@ -548,10 +607,12 @@ function CanvasEditor({
             {showMinimap && (
               <MiniMap
                 className="canvas-minimap-panel"
+                position="bottom-right"
                 pannable
-                zoomable
-                nodeColor={() => '#d0d0d0'}
+                // SOURCE: Ox zL — Pte 分色；无 zoomable；bottom:40 right:4
+                nodeColor={minimapNodeColor}
                 maskColor="#FEFEFEC0"
+                style={{ bottom: 40, right: 4 }}
               />
             )}
             <AnnotationOverlay />
@@ -656,11 +717,14 @@ function CanvasEditor({
         onClose={nodeContextMenu.closeLibraryModal}
       />
       <CanvasGroupToolbar
-        visible={groupTemplate.isGroupSelected && !agentFullscreen}
+        visible={groupTemplate.toolbarVisible && !agentFullscreen}
+        canCreateGroup={groupTemplate.canCreateGroup}
+        isGroupSelected={groupTemplate.isGroupSelected}
         position={groupTemplate.toolbarPos}
         busy={groupTemplate.busy || groupRecolor.busy}
         groupRunBusy={groupRunBusy}
         downloadBusy={downloadBusy}
+        onCreateGroup={() => void handleCreateGroup()}
         onRunGroup={() => void runGroupChain()}
         onUngroup={() => void ungroup()}
         onBatchRecolor={groupRecolor.openModal}

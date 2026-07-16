@@ -204,12 +204,13 @@ POST /api/canvas/elements/image/amazon-plus/params
 
 | 用途 | modelName | 出处 |
 |------|-----------|------|
-| **实际生成** | `gpt-image-2-Aplus` | 前端硬编码进 set-generate body |
+| **实际生成（SOURCE）** | `gpt-image-2-Aplus` | 原站前端硬编码 |
+| **实际生成（LOCAL）** | `nano-banana 2` → API `gemini-3.1-flash-image` | MartSkill 套图出图；节点生图仍 `gpt-image-2` |
 | **按钮积分计价** | `amazon_plus_content` | `GET /model` id=112，tier：1K→6、2K→10、4K→14 |
 | 通用出图对照 | `gpt-image-2` / `gpt-image-2-free` | 同 /model列表；**不是**套图一键生成所用 |
 
 SOURCE：`quality` 固定 `"medium"`（与 gpt-image-2 的 quality UI 语义一致：前端「高」= medium）。  
-LOCAL（MartSkill）：套图默认改为 `"low"`，约省 ~9× 出图 token；出站画质不足再升回 medium。
+LOCAL（MartSkill）：套图默认改为 `"low"`；出图通道切 Gemini Nano Banana 2（`GEMINI_API_KEY` + `GEMINI_IMAGE_MODEL`）。
 
 ---
 

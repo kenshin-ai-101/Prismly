@@ -22,18 +22,20 @@ components/workbench/UserTemplatesPanel.tsx: Workbench「我的模板」CRUD 列
 utils/agentRetry.ts: Agent IM 重生成判定（canRegenerateMessage / getRegenerateRecordId）
 utils/templateGroupRoles.ts: 分组 inputIds/outputIds 推导
 utils/groupExecution.ts: 整组执行拓扑分层 + generate 请求组装（Yie/Wie/Gie）
-hooks/useCanvasGroupTemplate.ts: 分组 Die save/apply + flushNow 防抖落库 + 工具条定位
+utils/canvasGroupBounds.ts: 分组包围盒 ON + 工具条定位 nX（gr=80）
+hooks/useCanvasGroupTemplate.ts: 分组 Die save/apply + 多选/group 工具条定位（Kne）
+hooks/useCanvasCreateGroup.ts: 创建分组（对齐 lx.createGroup：≥2 节点 → group + parentId 相对坐标 batch）
 hooks/useCanvasUngroup.ts: 解散分组（子节点绝对坐标 + delete group）
 hooks/useCanvasDeleteElements.ts: 节点/边删除（SOURCE iL/oL/Gu；乐观摘点 + 后台 batch；group 级联子节点）
 hooks/useGroupExecution.ts: 整组执行 runGroupChain（对齐 Xie）
-hooks/useGroupDownload.ts: 分组批量下载（对齐 Kne.handleDownloadGroup）
+hooks/useGroupDownload.ts: 分组/多选批量下载（对齐 Kne.handleDownloadGroup）
 hooks/useNodeGenerateFailed.ts: 节点失败占位「返回修改/重试」（zq）；套图重试走 reGenerateAPlus
 components/canvas/NodeGenerateFailedOverlay.tsx: 生成未完成遮罩 UI（zq；默认文案「AI 算力通道短暂波动…」）
 utils/downloadMedia.ts: fetch blob 下载封装（对齐 tC/Dh）
 utils/canvasGroupClone.ts: Kne 分组克隆 batch create payload（批量换色前置）
 hooks/useGroupRecolor.ts: 批量换色 clone→batchEcomRecolor→M2 回写
 components/canvas/GroupRecolorModal.tsx: 批量换色弹窗（Iie）
-components/canvas/CanvasGroupToolbar.tsx: 分组选中浮动工具条（cE：整组执行/解散/批量换色/创建模板|下载）
+components/canvas/CanvasGroupToolbar.tsx: 浮动工具条（cE：多选「创建分组」| 选中 group 整组执行/解散/换色/创建模板|下载）
 components/canvas/GroupTemplateModal.tsx: Die 创建/更新模板（封面/标签/标记节点 + 右侧 RF 预览）
 services/libraryApi.ts: 素材库 API，对齐 Vn/Kl；FALLBACK_TAGS；listHistoryAssets（canvasHistory 跨画布聚合）
 services/canvasElementsApi.ts: 画布 AI 工具/generate API，含 text/A+、batchEcomRecolor，对齐 Xt 响应 taskIds[] + tasks
@@ -127,7 +129,7 @@ utils/mediaUrl.ts: 封面缩略图/视频快照 URL 处理 + showcase CDN 兜底
 utils/batchResult.ts: normalizeBatchResult，客户端合成 createdItems/updatedItems（SOURCE: At）
 utils/templateFlow.ts: 原站 element ↔ React Flow 双向转换（apiElement 嵌套 round-trip，SOURCE: F3/Mh/D5/Ote）
 utils/canvasViewport.ts: 模板 import 后视口聚焦（pickTemplateImportFocusNode + fitView）
-components/canvas/CanvasBottomControls.tsx: 右下角控件条（缩放/小地图/吸附/帮助，SOURCE: Bie；快捷键打开 ose）
+components/canvas/CanvasBottomControls.tsx: 右下角控件条（小地图 Pie / 网格吸附 Oie / 重置 Fie + 缩放/帮助，SOURCE: Bie；快捷键打开 ose）
 components/canvas/CanvasShortcutsModal.tsx: 快捷键弹窗 ose（含 Space+左键移动画布、H 平移工具）
 components/canvas/CanvasNodeContextMenu.tsx: 节点右键浮层菜单（下载/入库/合规/删除，SOURCE: Aie）
 components/canvas/AddToLibraryModal.tsx: 入库确认弹窗（URL collect-from-url / 历史素材 collect-to-library，SOURCE: zj）
@@ -135,7 +137,7 @@ contexts/CreditChargeContext.tsx: 画布创作扣费 Provider + cse 切换重试
 components/canvas/CreditInsufficientModal.tsx: 积分不足切换弹窗（SOURCE: cse/lse）
 utils/toolCreditCost.ts: AI 工具/节点生成积分计费汇总
 components/canvas/CanvasHeader.tsx: 画布顶栏（返回+重命名+积分+Agent 切换+个人资料，SOURCE: zie）
-components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SVG + 节点空态/标签图标（oX/fX/sf/Tj/eZ）+ IconPromptSubmit
+components/canvas/CanvasToolbarIcons.tsx: Cie 工具栏 SVG + Bie 视图图标（Pie/Oie/Fie）+ 节点空态/标签图标（oX/fX/sf/Tj/eZ）+ IconPromptSubmit
 components/canvas/LibraryAssetsPanel.tsx: 素材库浮层（SOURCE: _3；标签 全部/场景/人物/产品/画风/其它 + 3列网格；enableManage 可选；previewOnly 供 Workbench）
 components/canvas/HistoryAssetsPanel.tsx: 画布历史记录面板（SOURCE: _j；listHistoryAssets 跨画布聚合 + 当前 folder 优先 + 应用/收藏 + 无限滚动）
 components/canvas/CanvasTemplatesPanel.tsx: 画布「我的模板」浮层（SOURCE: xie；我的模板/灵感广场双 Tab + 2列卡片 + 应用到画布）
@@ -172,9 +174,9 @@ utils/ensureImageDetections.ts: 保证 images[0].data 至少含「全图」检�
 hooks/useAnnotationCreate.ts: 点击素材创建标注（SOURCE: YA）
 components/canvas/APlusModal.tsx: 套图生成大弹窗（SOURCE: o1e）；产品图经 Gs 三源上传；AI卖点只调 amazon-plus/params
 hooks/useAPlusGenerate.ts: 一键生成编排（set-generate → 落点 + knownIds → 立即返回 → 逐图后台 poll；对齐 tp）
-utils/aplusPayload.ts: set-generate body 组装（schemes/Od/g1e，model=gpt-image-2-Aplus，LOCAL quality=low）
+utils/aplusPayload.ts: set-generate body 组装（schemes/Od/g1e，model=nano-banana 2，LOCAL quality=low）
 types/aplus.ts: APlusFormState 套图生成表单契约
-components/canvas/FlowNodes.tsx: React Flow 四类型节点；空态不唤文件选择；选中出「提示词」；文本双击编辑 + gemini 默认
+components/canvas/FlowNodes.tsx: React Flow 四类型节点；空态不唤文件选择；选中出「提示词」；图片顶栏有媒体才显、视频顶栏仅 Success|Cancelled；文本双击编辑 + gemini 默认
 components/canvas/TextNodeEditor.tsx: 文本节点双击编辑（SOURCE BA 交互面：placeholder / blur 保存 / Escape 取消）
 components/canvas/NodePromptControls.tsx: 节点底部「提示词」；空节点选中亦显（SOURCE n&&!w&&!r）
 components/canvas/NodePromptPanel.tsx: prompt 面板；placeholder「输入你的创意想法」；canvas_model_* 默认模型

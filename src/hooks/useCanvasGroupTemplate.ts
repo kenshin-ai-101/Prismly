@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 canvasApi、React Flow selection、GroupTemplateFormValues
- * [OUTPUT]: 对外提供 useCanvasGroupTemplate（Die save/apply + 工具条状态）
- * [POS]: canvas 分组模板 save/apply 编排；标记 input/output/封面由 Die 弹窗产出
+ * [INPUT]: 依赖 canvasApi、React Flow selection、GroupTemplateFormValues、canvasGroupBounds
+ * [OUTPUT]: 对外提供 useCanvasGroupTemplate（Die save/apply + 多选/分组工具条状态）
+ * [POS]: canvas 分组模板 save/apply 编排；工具条定位对齐 Kne（多选根节点或选中 group）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -11,6 +11,10 @@ import type { Edge, Node } from '@xyflow/react';
 import type { CanvasNodeData } from '@/types';
 import { canvasApi } from '@/services/canvasApi';
 import type { GroupTemplateFormValues } from '@/components/canvas/GroupTemplateModal';
+import {
+  computeNodesBounds,
+  groupToolbarScreenPos,
+} from '@/utils/canvasGroupBounds';
 
 interface UseCanvasGroupTemplateOptions {
   canvasId: string;
@@ -48,6 +52,12 @@ export function useCanvasGroupTemplate({
     [nodes, selectedGroupId],
   );
 
+  /** SOURCE: cE — selectedNodeIds.length >= 2 && !isGroupSelected */
+  const canCreateGroup = useMemo(
+    () => selectedNodeIds.length >= 2 && !selectedGroupId,
+    [selectedGroupId, selectedNodeIds.length],
+  );
+
   const groupSubset = useMemo(() => {
     if (!selectedGroupId) return { nodes: [] as Node<CanvasNodeData>[], edges: [] as Edge[] };
     const groupIds = new Set([selectedGroupId]);
@@ -67,6 +77,17 @@ export function useCanvasGroupTemplate({
   }, [edges, nodes, selectedGroupId]);
 
   const updateToolbarPosition = useCallback(() => {
+    // SOURCE: Kne.updateGroupToolbarPosition — 多选取无 parentId 根节点包围盒
+    if (canCreateGroup) {
+      const roots = nodes.filter(
+        (n) => selectedNodeIds.includes(n.id) && !n.parentId,
+      );
+      const bounds = computeNodesBounds(roots);
+      if (!bounds) return;
+      setToolbarPos(groupToolbarScreenPos(bounds, flowToScreenPosition));
+      return;
+    }
+
     if (!selectedGroupId) return;
     const center = getNodeScreenCenter?.(selectedGroupId);
     if (center) {
@@ -75,15 +96,26 @@ export function useCanvasGroupTemplate({
     }
     const node = nodes.find((n) => n.id === selectedGroupId);
     if (!node) return;
-    // SOURCE: nX — 组顶边中点上移 50px，配合 .group-toolbar translate(-50%,-50%)
     const width = Number(node.width ?? node.data.width ?? 200);
-    const flowTopCenter = {
-      x: node.position.x + width / 2,
-      y: node.position.y,
+    const bounds = {
+      minX: node.position.x,
+      minY: node.position.y,
+      maxX: node.position.x + width,
+      maxY: node.position.y + Number(node.height ?? node.data.height ?? 200),
+      width,
+      height: Number(node.height ?? node.data.height ?? 200),
+      centerX: node.position.x + width / 2,
+      centerY: node.position.y,
     };
-    const screen = flowToScreenPosition(flowTopCenter);
-    setToolbarPos({ x: screen.x, y: screen.y - 50 });
-  }, [flowToScreenPosition, getNodeScreenCenter, nodes, selectedGroupId]);
+    setToolbarPos(groupToolbarScreenPos(bounds, flowToScreenPosition));
+  }, [
+    canCreateGroup,
+    flowToScreenPosition,
+    getNodeScreenCenter,
+    nodes,
+    selectedGroupId,
+    selectedNodeIds,
+  ]);
 
   /** SOURCE: Die —「创建模板」入口；内含 create/update Tabs */
   const openSaveModal = useCallback(async () => {
@@ -159,6 +191,9 @@ export function useCanvasGroupTemplate({
 
   return {
     isGroupSelected: Boolean(selectedGroupId),
+    canCreateGroup,
+    /** 多选可成组 或 已选中 group → 显示浮动条 */
+    toolbarVisible: canCreateGroup || Boolean(selectedGroupId),
     toolbarPos,
     updateToolbarPosition,
     modalMode,

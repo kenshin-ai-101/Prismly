@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 canvasPersistApi、executeCanvasBatch、useCanvasStore、canvasHistoryManager
  * [OUTPUT]: 对外提供 useCanvasSync（load + debounce batch + syncBridge；skipNextFlush 支持累加次数）
- * [POS]: hooks 层画布同步，对齐原站 At 1s debounce；flush 经 executeCanvasBatch 写入 undo 历史；防 nodes/edges 双写漏 skip
+ * [POS]: hooks 层画布同步，对齐原站 At 1s debounce；flush 经 executeCanvasBatch 写入 undo 历史；applyIdMap 同步 remap parentId
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -73,7 +73,14 @@ export function useCanvasSync({ canvasId, enabled = true }: UseCanvasSyncOptions
     updateNodes((nds) =>
       nds.map((n) => {
         const nextId = idMap.get(n.id);
-        return nextId ? { ...n, id: nextId } : n;
+        const nextParent =
+          n.parentId != null ? (idMap.get(n.parentId) ?? n.parentId) : n.parentId;
+        if (!nextId && nextParent === n.parentId) return n;
+        return {
+          ...n,
+          id: nextId ?? n.id,
+          parentId: nextParent && nextParent !== '0' ? nextParent : undefined,
+        };
       }),
     );
     useCanvasStore.getState().updateEdges((eds) =>

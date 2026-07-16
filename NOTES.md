@@ -104,7 +104,7 @@ npm run dev
 3. 素材库、团队、积分、支付页面未实现
 4. Canvas 内 AI 节点执行、批量换色、ecom 工具链未连接后端
 5. 套图「一键生成」：已 live harvest 原站契约（`RECON/contracts/fixtures/api-canvas-aplus-*`）并对齐 remap/`elements`/type=220；产品图上传仍建议走 COS（blob 仅演示）
-6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 子任务走 `images/edits`（参考 `productImages`），产品图须 COS 上传（禁 blob:）
+6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 在配置 `GEMINI_API_KEY` 后走 Nano Banana 2（`geminiImage.js` → `gemini-3.1-flash-image`），产品图须 COS 上传（禁 blob:）
 
 ## 复刻评分（自评）
 
