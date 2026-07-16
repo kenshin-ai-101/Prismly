@@ -18,7 +18,7 @@
 | `db.json` → `teamTransactions` 等流水 | `ms_team_transactions` / `consumption` / `invitations` / `orders` |
 | `db.json` → `canvasElements` + `canvasConnections` | `ms_canvas_topology`（按 `canvas_id` 一行） |
 
-仍留本地 JSON：`tasks`、`userTemplates`、Agent 会话、合规 job 等 Phase 3 候选桶。
+Phase 3a–3e 已迁：见 `PHASE3A.md`–`PHASE3E.md`。无引用遗留键由 `LEGACY_ORPHAN_DB_KEYS` 落盘清扫。
 
 ## 一次性落地
 
@@ -48,7 +48,7 @@ cd server && npm run phase2:verify
 
 与 Phase 1 共用 `STORE_BACKEND=dual|supabase`。`supabase` 主存时：
 
-- `db.json` **删除** Phase1 + Phase2 键（非写 `{}`/`[]` 空壳）；仅留 Phase3
+- `db.json` **删除** Phase1–3e 已迁键 + 清扫 LEGACY_ORPHAN；非写 `{}`/`[]` 空壳
 - `sessions.json` 默认不写；可选 `PHASE2_MIRROR_SESSIONS_JSON=1` 保留镜像
 - 无 HTTP 响应的 mutate（boot 拓扑卫生、GPT 异步任务）走 `mutateDbAndFlush`
 

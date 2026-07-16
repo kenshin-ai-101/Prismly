@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth
+ * [INPUT]: 依赖 express、envelope、auth、db.getDb/mutateDb
  * [OUTPUT]: 对外提供 complianceRouter（asset/check、asset/result/:jobId mock）
- * [POS]: server 素材合规校验 mock，对齐原站 Seedance2.0 合规链路
+ * [POS]: server 素材合规校验 mock；jobs 经 Phase3d 写穿 ms_compliance_jobs；GET 只读+单次 mutate 写 polls
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
-import { mutateDb } from '../lib/db.js';
+import { getDb, mutateDb } from '../lib/db.js';
 
 export const complianceRouter = Router();
 
@@ -48,15 +48,20 @@ complianceRouter.get(
   authRequired,
   asyncHandler(async (req, res) => {
     const jobId = req.params.jobId;
-    const job = mutateDb((db) => ensureComplianceJobs(db)[jobId]);
-    if (!job || job.userId !== req.user.id) {
+    const existing = ensureComplianceJobs(getDb())[jobId];
+    if (!existing || existing.userId !== req.user.id) {
       return res.json(fail('校验任务不存在', 404));
     }
 
-    job.polls += 1;
-    mutateDb((db) => {
-      ensureComplianceJobs(db)[jobId] = job;
+    const job = mutateDb((db) => {
+      const jobs = ensureComplianceJobs(db);
+      const cur = jobs[jobId];
+      if (!cur || cur.userId !== req.user.id) return null;
+      cur.polls = (cur.polls ?? 0) + 1;
+      jobs[jobId] = cur;
+      return cur;
     });
+    if (!job) return res.json(fail('校验任务不存在', 404));
 
     // 前两次轮询 checking；URL/name 含 compliance-reject 时 mock 失败
     const shouldFail =

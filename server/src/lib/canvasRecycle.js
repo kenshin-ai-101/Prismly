@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db.projects、db.canvasElements、db.canvasConnections
  * [OUTPUT]: 对外提供 softDeleteProjects、listRecycleBin、restoreProjects、permanentlyDeleteProjects
- * [POS]: 画布项目回收站，对齐原站 Dj（list / restore / permanently）
+ * [POS]: 画布项目回收站，对齐原站 Dj；permanently 删拓扑键后由 flush DELETE ms_canvas_topology 行
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

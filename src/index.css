@@ -4889,7 +4889,11 @@ body {
   color: var(--theme-text-base) !important;
 }
 
-/* SOURCE: Ote 模板预览弹窗 */
+/* SOURCE: Ote 模板预览弹窗 — 宽高随视口适配 */
+.template-preview-modal-wrap .ant-modal {
+  max-width: min(1400px, calc(100vw - 32px));
+}
+
 .template-preview-modal .ant-modal-header {
   margin-bottom: 0;
   padding: 0;
@@ -4969,7 +4973,14 @@ body {
 .template-preview-modal__canvas {
   position: relative;
   width: 100%;
-  height: 80vh;
+  height: min(80vh, calc(100dvh - 120px));
+}
+
+/* SOURCE: Ox — 100% 填满容器，供 React Flow 正确测量视口 */
+.template-preview-modal__flow {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .template-preview-modal__loading,
@@ -4978,7 +4989,7 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 80vh;
+  height: min(80vh, calc(100dvh - 120px));
   color: var(--theme-text-color-2);
 }
 

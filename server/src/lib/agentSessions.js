@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 uuid、db.canvasSessions
+ * [INPUT]: 依赖 uuid、db.canvasSessions、db.canvasSessionRecords
  * [OUTPUT]: 对外提供 createSession、listSessions、updateSession、deleteSession、ensureSession
- * [POS]: Agent 会话持久化，对齐原站 POST/GET/PUT/DELETE /canvas/sessions
+ * [POS]: Agent 会话持久化；delete 级联清 records；supabase 写穿见 phase1Sync Phase3a
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -61,12 +61,15 @@ export function updateSession(db, userId, { id, name }) {
   return session;
 }
 
-/** DELETE /canvas/sessions/:id */
+/** DELETE /canvas/sessions/:id — 级联清空同会话 records（禁留孤儿消息桶） */
 export function deleteSession(db, userId, sessionId) {
   const store = ensureStore(db, userId);
   const id = String(sessionId);
   if (!store[id]) throw new Error('会话不存在');
   delete store[id];
+  if (db.canvasSessionRecords?.[userId]?.[id]) {
+    delete db.canvasSessionRecords[userId][id];
+  }
   return { deleted: true };
 }
 

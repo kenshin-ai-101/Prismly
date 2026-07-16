@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db、seeds loadFixture
  * [OUTPUT]: 对外提供 getEffectiveImportCount、incrementPublicTemplateImportCount、mergeTemplateImportCount
- * [POS]: 灵感广场 public 模板 importCount：fixture 基线 + db.templateImportDeltas 运行时增量
+ * [POS]: 灵感广场 public 模板 importCount：fixture 基线 + db.templateImportDeltas；Phase3e 写穿 ms_template_import_deltas
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

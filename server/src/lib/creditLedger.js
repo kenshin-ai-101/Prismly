@@ -2,7 +2,7 @@
  * [INPUT]: 依赖 db、uuid
  * [OUTPUT]: 对外提供 ensureCreditLedger、ensureUserCreditLedger、grantSubscriptionCredits、
  *           consumePersonalCredits、listCreditTransactions、listCreditPackages、toCreditPackageCard
- * [POS]: 个人积分账本；列表自愈结果按用户记忆，避免每次 credit 读都跑 mutateDb
+ * [POS]: 个人积分账本；列表自愈结果按用户记忆；supabase 写穿见 phase1Sync Phase3c
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

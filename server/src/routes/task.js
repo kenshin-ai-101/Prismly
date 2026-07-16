@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 express、envelope、auth、db、assetStore.indexGeneratedImageToCanvasHistory
  * [OUTPUT]: 对外提供 taskRouter（POST /task/batch、POST /task/cancel、GET /task/:id）
- * [POS]: server 异步任务轮询；Success 时索引生成图到画布历史 folder；externalProvider 由 runner 写终态
+ * [POS]: server 异步任务轮询；tasks 经 Phase3b 写穿 ms_tasks；GET 只读；Success 索引历史；externalProvider 由 runner 写终态
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
-import { mutateDb } from '../lib/db.js';
+import { getDb, mutateDb } from '../lib/db.js';
 import { indexGeneratedImageToCanvasHistory } from '../lib/assetStore.js';
 
 export const taskRouter = Router();
@@ -135,7 +135,8 @@ taskRouter.get(
   '/task/:id',
   authRequired,
   asyncHandler(async (req, res) => {
-    const task = mutateDb((db) => ensureTasks(db)[req.params.id]);
+    // 只读：禁 mutateDb，避免无谓 extract/flush
+    const task = ensureTasks(getDb())[req.params.id];
     if (!task || task.userId !== req.user.id) {
       return res.json(fail('任务不存在', 404));
     }

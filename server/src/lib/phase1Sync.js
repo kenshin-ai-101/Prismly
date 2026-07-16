@@ -1,10 +1,10 @@
 /**
  * [INPUT]: 依赖 supabaseAdmin、phase1Cache、storeBackend
- * [OUTPUT]: 对外提供 PHASE1_TABLES、PHASE2_TABLES、hydratePhase1FromSupabase、flushPhase1ToSupabase、
- *           applyPhase1Overlay、extractPhase1FromDb、installPhase1FlushMiddleware、
- *           syncUsersCacheFromStore、readUsersFromCacheOrNull、syncSessionsCacheFromStore、
- *           readSessionsFromCacheOrNull
- * [POS]: JSON↔ms_* 行映射与水合/刷盘；脏键+脏 id 增量 flush；middleware 先回包再异步刷 SB
+ * [OUTPUT]: 对外提供 PHASE1_TABLES、PHASE2_TABLES、PHASE3A_TABLES、PHASE3B_TABLES、PHASE3C_TABLES、PHASE3D_TABLES、PHASE3E_TABLES、
+ *           hydratePhase1FromSupabase、flushPhase1ToSupabase、applyPhase1Overlay、extractPhase1FromDb、
+ *           installPhase1FlushMiddleware、syncUsersCacheFromStore、readUsersFromCacheOrNull、
+ *           syncSessionsCacheFromStore、readSessionsFromCacheOrNull
+ * [POS]: JSON↔ms_* 行映射与水合/刷盘（Phase1–3e）；tasks 按 id 增量 flush；拓扑硬删；middleware 先回包再异步刷
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -22,6 +22,10 @@ import {
   markRemovedSessionTokens,
   consumeDirtySessionTokens,
   consumeRemovedSessionTokens,
+  markDirtyTaskIds,
+  markRemovedTaskIds,
+  consumeDirtyTaskIds,
+  consumeRemovedTaskIds,
 } from './phase1Cache.js';
 import { isSupabaseStore } from './storeBackend.js';
 
@@ -247,7 +251,52 @@ export const PHASE2_TABLES = {
   canvasTopology: 'ms_canvas_topology',
 };
 
-/** 启动时从 Supabase 灌入缓存（Phase1 + Phase2 + sessions） */
+/** Phase3a：共享/模板/回收站/Agent/活动 */
+export const PHASE3A_TABLES = {
+  teamAssetShares: 'ms_team_asset_shares',
+  userTemplates: 'ms_user_templates',
+  canvasRecycle: 'ms_canvas_recycle',
+  agentSessions: 'ms_agent_sessions',
+  agentSessionRecords: 'ms_agent_session_records',
+  activityParticipations: 'ms_activity_participations',
+};
+
+/** Phase3b：异步任务 */
+export const PHASE3B_TABLES = {
+  tasks: 'ms_tasks',
+};
+
+/** Phase3c：个人积分账本 */
+export const PHASE3C_TABLES = {
+  creditPackages: 'ms_credit_packages',
+  creditTransactions: 'ms_credit_transactions',
+};
+
+/** Phase3d：上传临时态 + 返利 + 合规 */
+export const PHASE3D_TABLES = {
+  pendingUploads: 'ms_pending_uploads',
+  canvasRebates: 'ms_canvas_rebates',
+  complianceJobs: 'ms_compliance_jobs',
+};
+
+/** Phase3e：灵感广场 importCount 增量 */
+export const PHASE3E_TABLES = {
+  templateImportDeltas: 'ms_template_import_deltas',
+};
+
+function dbTaskRow(task, now = new Date().toISOString()) {
+  return {
+    id: task.id,
+    user_id: task.userId ?? '',
+    type: Number(task.type) || 0,
+    status: Number(task.status) || 0,
+    data: task,
+    created_at: task.createdAt ?? now,
+    updated_at: task.completedAt ?? task.updatedAt ?? now,
+  };
+}
+
+/** 启动时从 Supabase 灌入缓存（Phase1–3e） */
 export async function hydratePhase1FromSupabase() {
   if (!isSupabaseStore()) return { skipped: true };
 
@@ -268,6 +317,19 @@ export async function hydratePhase1FromSupabase() {
     teamInvitations,
     teamOrders,
     canvasTopology,
+    teamAssetShares,
+    userTemplates,
+    canvasRecycle,
+    agentSessions,
+    agentSessionRecords,
+    activityParticipations,
+    tasks,
+    creditPackages,
+    creditTransactions,
+    pendingUploads,
+    canvasRebates,
+    complianceJobs,
+    templateImportDeltas,
   ] = await Promise.all([
     fetchAll(PHASE1_TABLES.users),
     fetchAll(PHASE1_TABLES.projects),
@@ -285,6 +347,19 @@ export async function hydratePhase1FromSupabase() {
     fetchAll(PHASE2_TABLES.teamInvitations),
     fetchAll(PHASE2_TABLES.teamOrders),
     fetchAll(PHASE2_TABLES.canvasTopology),
+    fetchAll(PHASE3A_TABLES.teamAssetShares),
+    fetchAll(PHASE3A_TABLES.userTemplates),
+    fetchAll(PHASE3A_TABLES.canvasRecycle),
+    fetchAll(PHASE3A_TABLES.agentSessions),
+    fetchAll(PHASE3A_TABLES.agentSessionRecords),
+    fetchAll(PHASE3A_TABLES.activityParticipations),
+    fetchAll(PHASE3B_TABLES.tasks),
+    fetchAll(PHASE3C_TABLES.creditPackages),
+    fetchAll(PHASE3C_TABLES.creditTransactions),
+    fetchAll(PHASE3D_TABLES.pendingUploads),
+    fetchAll(PHASE3D_TABLES.canvasRebates),
+    fetchAll(PHASE3D_TABLES.complianceJobs),
+    fetchAll(PHASE3E_TABLES.templateImportDeltas),
   ]);
 
   const next = {
@@ -305,6 +380,19 @@ export async function hydratePhase1FromSupabase() {
     teamOrders: [],
     canvasElements: {},
     canvasConnections: {},
+    teamAssetShares: [],
+    userTemplates: {},
+    canvasRecycle: {},
+    canvasSessions: {},
+    canvasSessionRecords: {},
+    activityParticipations: {},
+    tasks: {},
+    creditPackages: {},
+    creditTransactions: [],
+    pendingUploads: {},
+    canvasRebates: {},
+    complianceJobs: {},
+    templateImportDeltas: {},
   };
 
   for (const u of users) next.users[u.id] = rowUser(u);
@@ -381,6 +469,100 @@ export async function hydratePhase1FromSupabase() {
     next.canvasConnections[row.canvas_id] = Array.isArray(row.connections) ? row.connections : [];
   }
 
+  next.teamAssetShares = teamAssetShares
+    .filter((r) => r?.id && r.data)
+    .map((r) => r.data)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+  for (const row of userTemplates) {
+    if (!row?.id || !row?.user_id || !row.data) continue;
+    if (!next.userTemplates[row.user_id]) next.userTemplates[row.user_id] = {};
+    next.userTemplates[row.user_id][row.id] = row.data;
+  }
+
+  for (const row of canvasRecycle) {
+    if (!row?.user_id || !row?.project_id || !row.data) continue;
+    if (!Array.isArray(next.canvasRecycle[row.user_id])) next.canvasRecycle[row.user_id] = [];
+    next.canvasRecycle[row.user_id].push(row.data);
+  }
+  for (const list of Object.values(next.canvasRecycle)) {
+    list.sort((a, b) => String(b.deletedAt || '').localeCompare(String(a.deletedAt || '')));
+  }
+
+  for (const row of agentSessions) {
+    if (!row?.id || !row?.user_id) continue;
+    if (!next.canvasSessions[row.user_id]) next.canvasSessions[row.user_id] = {};
+    next.canvasSessions[row.user_id][row.id] = {
+      id: row.id,
+      canvasId: row.canvas_id ?? '',
+      name: row.name ?? '未命名会话',
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  for (const row of agentSessionRecords) {
+    if (!row?.id || !row?.user_id || !row?.session_id || !row.data) continue;
+    if (!next.canvasSessionRecords[row.user_id]) next.canvasSessionRecords[row.user_id] = {};
+    if (!Array.isArray(next.canvasSessionRecords[row.user_id][row.session_id])) {
+      next.canvasSessionRecords[row.user_id][row.session_id] = [];
+    }
+    next.canvasSessionRecords[row.user_id][row.session_id].push(row.data);
+  }
+  for (const byUser of Object.values(next.canvasSessionRecords)) {
+    for (const bucket of Object.values(byUser)) {
+      bucket.sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    }
+  }
+
+  for (const row of activityParticipations) {
+    if (row?.user_id && row.data) next.activityParticipations[row.user_id] = row.data;
+  }
+
+  for (const row of tasks) {
+    if (!row?.id || !row.data) continue;
+    next.tasks[row.id] = row.data;
+  }
+
+  for (const row of creditPackages) {
+    if (!row?.id || !row?.user_id || !row.data) continue;
+    if (!Array.isArray(next.creditPackages[row.user_id])) next.creditPackages[row.user_id] = [];
+    next.creditPackages[row.user_id].push(row.data);
+  }
+  for (const list of Object.values(next.creditPackages)) {
+    list.sort((a, b) =>
+      String(b.create_time || b.effect_start_time || '').localeCompare(
+        String(a.create_time || a.effect_start_time || ''),
+      ),
+    );
+  }
+
+  next.creditTransactions = creditTransactions
+    .filter((r) => r?.id && r.data)
+    .map((r) => r.data)
+    .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
+
+  for (const row of pendingUploads) {
+    if (!row?.id || !row.data) continue;
+    next.pendingUploads[row.id] = row.data;
+  }
+
+  for (const row of canvasRebates) {
+    if (!row?.user_id || !row.data) continue;
+    next.canvasRebates[row.user_id] = row.data;
+  }
+
+  for (const row of complianceJobs) {
+    if (!row?.id || !row.data) continue;
+    next.complianceJobs[row.id] = row.data;
+  }
+
+  for (const row of templateImportDeltas) {
+    if (!row?.template_id) continue;
+    const delta = Math.max(0, Math.floor(Number(row.delta) || 0));
+    if (delta > 0) next.templateImportDeltas[row.template_id] = delta;
+  }
+
   replacePhase1Cache(next);
   return {
     users: users.length,
@@ -399,6 +581,19 @@ export async function hydratePhase1FromSupabase() {
     teamInvitations: teamInvitations.length,
     teamOrders: teamOrders.length,
     canvasTopology: canvasTopology.length,
+    teamAssetShares: teamAssetShares.length,
+    userTemplates: userTemplates.length,
+    canvasRecycle: canvasRecycle.length,
+    agentSessions: agentSessions.length,
+    agentSessionRecords: agentSessionRecords.length,
+    activityParticipations: activityParticipations.length,
+    tasks: tasks.length,
+    creditPackages: creditPackages.length,
+    creditTransactions: creditTransactions.length,
+    pendingUploads: pendingUploads.length,
+    canvasRebates: canvasRebates.length,
+    complianceJobs: complianceJobs.length,
+    templateImportDeltas: templateImportDeltas.length,
   };
 }
 
@@ -422,6 +617,71 @@ export function applyPhase1Overlay(db) {
   db.teamOrders = structuredClone(c.teamOrders);
   db.canvasElements = structuredClone(c.canvasElements);
   db.canvasConnections = structuredClone(c.canvasConnections);
+  db.teamAssetShares = structuredClone(c.teamAssetShares);
+  db.userTemplates = structuredClone(c.userTemplates);
+  db.canvasRecycle = structuredClone(c.canvasRecycle);
+  db.canvasSessions = structuredClone(c.canvasSessions);
+  db.canvasSessionRecords = structuredClone(c.canvasSessionRecords);
+  db.activityParticipations = structuredClone(c.activityParticipations);
+  // tasks：SB 空而磁盘仍有 → 领养并标脏（防 --watch 重启用空表盖掉本地）
+  {
+    const diskTasks = db.tasks && typeof db.tasks === 'object' && !Array.isArray(db.tasks) ? db.tasks : {};
+    const cacheTasks = c.tasks && typeof c.tasks === 'object' ? c.tasks : {};
+    if (Object.keys(cacheTasks).length === 0 && Object.keys(diskTasks).length > 0) {
+      c.tasks = structuredClone(diskTasks);
+      markPhase1Dirty(['tasks']);
+      markDirtyTaskIds(Object.keys(diskTasks));
+      db.tasks = structuredClone(diskTasks);
+    } else {
+      db.tasks = structuredClone(c.tasks ?? {});
+    }
+  }
+  // credit*：同上 overlay 保护
+  {
+    const diskPkgs =
+      db.creditPackages && typeof db.creditPackages === 'object' && !Array.isArray(db.creditPackages)
+        ? db.creditPackages
+        : {};
+    const cachePkgs = c.creditPackages && typeof c.creditPackages === 'object' ? c.creditPackages : {};
+    const diskPkgN = Object.values(diskPkgs).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
+    const cachePkgN = Object.values(cachePkgs).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
+    if (cachePkgN === 0 && diskPkgN > 0) {
+      c.creditPackages = structuredClone(diskPkgs);
+      markPhase1Dirty(['creditPackages']);
+      db.creditPackages = structuredClone(diskPkgs);
+    } else {
+      db.creditPackages = structuredClone(c.creditPackages ?? {});
+    }
+
+    const diskTx = Array.isArray(db.creditTransactions) ? db.creditTransactions : [];
+    const cacheTx = Array.isArray(c.creditTransactions) ? c.creditTransactions : [];
+    if (cacheTx.length === 0 && diskTx.length > 0) {
+      c.creditTransactions = structuredClone(diskTx);
+      markPhase1Dirty(['creditTransactions']);
+      db.creditTransactions = structuredClone(diskTx);
+    } else {
+      db.creditTransactions = structuredClone(c.creditTransactions ?? []);
+    }
+  }
+  // Phase3d：SB 空而磁盘仍有 → 领养（禁 strip 而未 hydrate 的静默丢数）
+  {
+    const adoptMap = (key) => {
+      const disk =
+        db[key] && typeof db[key] === 'object' && !Array.isArray(db[key]) ? db[key] : {};
+      const cache = c[key] && typeof c[key] === 'object' && !Array.isArray(c[key]) ? c[key] : {};
+      if (Object.keys(cache).length === 0 && Object.keys(disk).length > 0) {
+        c[key] = structuredClone(disk);
+        markPhase1Dirty([key]);
+        db[key] = structuredClone(disk);
+      } else {
+        db[key] = structuredClone(c[key] ?? {});
+      }
+    };
+    adoptMap('pendingUploads');
+    adoptMap('canvasRebates');
+    adoptMap('complianceJobs');
+    adoptMap('templateImportDeltas');
+  }
   return true;
 }
 
@@ -450,6 +710,18 @@ export function extractPhase1FromDb(db) {
   assignIfChanged('teamConsumption', db.teamConsumption ?? []);
   assignIfChanged('teamInvitations', db.teamInvitations ?? []);
   assignIfChanged('teamOrders', db.teamOrders ?? []);
+  assignIfChanged('teamAssetShares', db.teamAssetShares ?? []);
+  assignIfChanged('userTemplates', db.userTemplates ?? {});
+  assignIfChanged('canvasRecycle', db.canvasRecycle ?? {});
+  assignIfChanged('canvasSessions', db.canvasSessions ?? {});
+  assignIfChanged('canvasSessionRecords', db.canvasSessionRecords ?? {});
+  assignIfChanged('activityParticipations', db.activityParticipations ?? {});
+  assignIfChanged('creditPackages', db.creditPackages ?? {});
+  assignIfChanged('creditTransactions', db.creditTransactions ?? []);
+  assignIfChanged('pendingUploads', db.pendingUploads ?? {});
+  assignIfChanged('canvasRebates', db.canvasRebates ?? {});
+  assignIfChanged('complianceJobs', db.complianceJobs ?? {});
+  assignIfChanged('templateImportDeltas', db.templateImportDeltas ?? {});
 
   const nextEl = db.canvasElements ?? {};
   const nextConn = db.canvasConnections ?? {};
@@ -461,7 +733,14 @@ export function extractPhase1FromDb(db) {
   ]);
   const changedCanvasIds = [];
   for (const id of canvasIds) {
+    const had =
+      Object.prototype.hasOwnProperty.call(c.canvasElements ?? {}, id) ||
+      Object.prototype.hasOwnProperty.call(c.canvasConnections ?? {}, id);
+    const has =
+      Object.prototype.hasOwnProperty.call(nextEl, id) ||
+      Object.prototype.hasOwnProperty.call(nextConn, id);
     if (
+      had !== has ||
       !jsonEqual(c.canvasElements?.[id], nextEl[id]) ||
       !jsonEqual(c.canvasConnections?.[id], nextConn[id])
     ) {
@@ -473,6 +752,29 @@ export function extractPhase1FromDb(db) {
     c.canvasConnections = structuredClone(nextConn);
     dirtyKeys.push('canvasElements', 'canvasConnections');
     markDirtyCanvasIds(changedCanvasIds);
+  }
+
+  // tasks：按 id 增量 dirty，避免 /task/batch 轮询整表 upsert
+  const nextTasks = db.tasks ?? {};
+  const taskIds = new Set([...Object.keys(c.tasks ?? {}), ...Object.keys(nextTasks)]);
+  const changedTaskIds = [];
+  const removedTaskIdList = [];
+  for (const id of taskIds) {
+    const had = Object.prototype.hasOwnProperty.call(c.tasks ?? {}, id);
+    const has = Object.prototype.hasOwnProperty.call(nextTasks, id);
+    if (had && !has) {
+      removedTaskIdList.push(id);
+      continue;
+    }
+    if (!jsonEqual(c.tasks?.[id], nextTasks[id])) {
+      changedTaskIds.push(id);
+    }
+  }
+  if (changedTaskIds.length || removedTaskIdList.length) {
+    c.tasks = structuredClone(nextTasks);
+    dirtyKeys.push('tasks');
+    if (changedTaskIds.length) markDirtyTaskIds(changedTaskIds);
+    if (removedTaskIdList.length) markRemovedTaskIds(removedTaskIdList);
   }
 
   if (dirtyKeys.length) markPhase1Dirty(dirtyKeys);
@@ -695,13 +997,22 @@ export async function flushPhase1ToSupabase() {
   }
 
   if (dirtyKeys.includes('canvasElements') || dirtyKeys.includes('canvasConnections')) {
-    // 优先增量：仅 upsert 变更过的 canvas；无增量记录时回退全量（兼容旧标脏路径）
+    // 增量：键仍在 → upsert；键已删（永久删画布）→ DELETE 行，禁 upsert 空袋孤儿
     let canvasIdList = consumeDirtyCanvasIds();
     if (!canvasIdList.length) {
       canvasIdList = [...collectCanvasIds(c.canvasElements, c.canvasConnections)];
     }
-    if (canvasIdList.length) {
-      const rows = canvasIdList.map((canvas_id) => ({
+    const toUpsert = [];
+    const toDelete = [];
+    for (const canvas_id of canvasIdList) {
+      const alive =
+        Object.prototype.hasOwnProperty.call(c.canvasElements ?? {}, canvas_id) ||
+        Object.prototype.hasOwnProperty.call(c.canvasConnections ?? {}, canvas_id);
+      if (alive) toUpsert.push(canvas_id);
+      else toDelete.push(canvas_id);
+    }
+    if (toUpsert.length) {
+      const rows = toUpsert.map((canvas_id) => ({
         canvas_id,
         elements: Array.isArray(c.canvasElements[canvas_id]) ? c.canvasElements[canvas_id] : [],
         connections: Array.isArray(c.canvasConnections[canvas_id])
@@ -710,8 +1021,304 @@ export async function flushPhase1ToSupabase() {
         updated_at: now,
       }));
       await upsertRows(sb, PHASE2_TABLES.canvasTopology, rows, 'canvas_id');
-      flushed.push('canvasTopology');
     }
+    if (toDelete.length) {
+      const chunkSize = 200;
+      for (let i = 0; i < toDelete.length; i += chunkSize) {
+        const chunk = toDelete.slice(i, i + chunkSize);
+        const { error } = await sb.from(PHASE2_TABLES.canvasTopology).delete().in('canvas_id', chunk);
+        if (error) throw error;
+      }
+    }
+    if (toUpsert.length || toDelete.length) flushed.push('canvasTopology');
+  }
+
+  if (dirtyKeys.includes('teamAssetShares')) {
+    const list = Array.isArray(c.teamAssetShares) ? c.teamAssetShares.filter((s) => s?.id) : [];
+    const rows = list.map((s) => ({
+      id: s.id,
+      team_id: s.teamId,
+      asset_id: s.assetId,
+      data: s,
+      updated_at: s.updatedAt ?? now,
+    }));
+    await upsertRows(sb, PHASE3A_TABLES.teamAssetShares, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3A_TABLES.teamAssetShares,
+      'id',
+      list.map((s) => s.id),
+    );
+    flushed.push('teamAssetShares');
+  }
+
+  if (dirtyKeys.includes('userTemplates')) {
+    const rows = [];
+    for (const [userId, byId] of Object.entries(c.userTemplates ?? {})) {
+      if (!byId || typeof byId !== 'object' || Array.isArray(byId)) continue;
+      for (const [tmplId, data] of Object.entries(byId)) {
+        if (!tmplId || !data) continue;
+        rows.push({
+          id: tmplId,
+          user_id: userId,
+          data,
+          updated_at: data?.info?.updatedAt ?? now,
+        });
+      }
+    }
+    await upsertRows(sb, PHASE3A_TABLES.userTemplates, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3A_TABLES.userTemplates,
+      'id',
+      rows.map((r) => r.id),
+    );
+    flushed.push('userTemplates');
+  }
+
+  if (dirtyKeys.includes('canvasRecycle')) {
+    const rows = [];
+    for (const [userId, list] of Object.entries(c.canvasRecycle ?? {})) {
+      for (const snap of list ?? []) {
+        if (!snap?.id) continue;
+        rows.push({
+          user_id: userId,
+          project_id: snap.id,
+          data: snap,
+          deleted_at: snap.deletedAt ?? now,
+        });
+      }
+    }
+    await upsertRows(sb, PHASE3A_TABLES.canvasRecycle, rows, 'user_id,project_id');
+    // 孤儿：按 user 拉全量再差集（回收站体量小）
+    const existing = await fetchAll(PHASE3A_TABLES.canvasRecycle, 'user_id,project_id');
+    const keep = new Set(rows.map((r) => `${r.user_id}\0${r.project_id}`));
+    const orphans = existing.filter((r) => !keep.has(`${r.user_id}\0${r.project_id}`));
+    for (const o of orphans) {
+      const { error } = await sb
+        .from(PHASE3A_TABLES.canvasRecycle)
+        .delete()
+        .eq('user_id', o.user_id)
+        .eq('project_id', o.project_id);
+      if (error) throw error;
+    }
+    flushed.push('canvasRecycle');
+  }
+
+  if (dirtyKeys.includes('canvasSessions') || dirtyKeys.includes('canvasSessionRecords')) {
+    const sessionRows = [];
+    for (const [userId, byId] of Object.entries(c.canvasSessions ?? {})) {
+      for (const s of Object.values(byId ?? {})) {
+        if (!s?.id) continue;
+        sessionRows.push({
+          id: s.id,
+          user_id: userId,
+          canvas_id: s.canvasId ?? '',
+          name: s.name ?? '未命名会话',
+          created_at: s.createdAt ?? now,
+          updated_at: s.updatedAt ?? now,
+        });
+      }
+    }
+    await upsertRows(sb, PHASE3A_TABLES.agentSessions, sessionRows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3A_TABLES.agentSessions,
+      'id',
+      sessionRows.map((r) => r.id),
+    );
+
+    const recordRows = [];
+    for (const [userId, bySess] of Object.entries(c.canvasSessionRecords ?? {})) {
+      for (const [sessionId, list] of Object.entries(bySess ?? {})) {
+        // 会话已删则跳过（级联删由 deleteIdsNotInSet sessions 触发 DB cascade）
+        if (!c.canvasSessions?.[userId]?.[sessionId]) continue;
+        for (const rec of list ?? []) {
+          if (!rec?.id) continue;
+          recordRows.push({
+            id: rec.id,
+            user_id: userId,
+            session_id: sessionId,
+            data: rec,
+            created_at: rec.createdAt ?? now,
+          });
+        }
+      }
+    }
+    await upsertRows(sb, PHASE3A_TABLES.agentSessionRecords, recordRows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3A_TABLES.agentSessionRecords,
+      'id',
+      recordRows.map((r) => r.id),
+    );
+    flushed.push('canvasSessions', 'canvasSessionRecords');
+  }
+
+  if (dirtyKeys.includes('activityParticipations')) {
+    const rows = Object.entries(c.activityParticipations ?? {}).map(([user_id, data]) => ({
+      user_id,
+      data: data ?? {},
+      updated_at: now,
+    }));
+    await upsertRows(sb, PHASE3A_TABLES.activityParticipations, rows, 'user_id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3A_TABLES.activityParticipations,
+      'user_id',
+      rows.map((r) => r.user_id),
+    );
+    flushed.push('activityParticipations');
+  }
+
+  // tasks：只刷脏 id；禁全表 deleteIdsNotInSet（轮询路径勿误删）
+  if (dirtyKeys.includes('tasks')) {
+    const dirtyIds = consumeDirtyTaskIds();
+    const removedIds = consumeRemovedTaskIds();
+    const rows = dirtyIds
+      .map((id) => c.tasks?.[id])
+      .filter((t) => t?.id)
+      .map((t) => dbTaskRow(t, now));
+    if (rows.length) {
+      await upsertRows(sb, PHASE3B_TABLES.tasks, rows, 'id');
+    }
+    for (let i = 0; i < removedIds.length; i += 200) {
+      const chunk = removedIds.slice(i, i + 200);
+      const { error } = await sb.from(PHASE3B_TABLES.tasks).delete().in('id', chunk);
+      if (error) throw error;
+    }
+    if (rows.length || removedIds.length) flushed.push('tasks');
+  }
+
+  if (dirtyKeys.includes('creditPackages')) {
+    const rows = [];
+    for (const [userId, list] of Object.entries(c.creditPackages ?? {})) {
+      if (!Array.isArray(list)) continue;
+      for (const pkg of list) {
+        if (!pkg?.id) continue;
+        rows.push({
+          id: pkg.id,
+          user_id: userId,
+          status: String(pkg.status ?? 'active'),
+          data: pkg,
+          created_at: pkg.create_time ?? pkg.effect_start_time ?? now,
+          updated_at: now,
+        });
+      }
+    }
+    await upsertRows(sb, PHASE3C_TABLES.creditPackages, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3C_TABLES.creditPackages,
+      'id',
+      rows.map((r) => r.id),
+    );
+    flushed.push('creditPackages');
+  }
+
+  if (dirtyKeys.includes('creditTransactions')) {
+    const list = Array.isArray(c.creditTransactions) ? c.creditTransactions.filter((t) => t?.id) : [];
+    const rows = list.map((t) => ({
+      id: t.id,
+      user_id: t.user_id ?? '',
+      amount: Number(t.amount) || 0,
+      type: String(t.type ?? ''),
+      data: t,
+      created_at: t.time ?? now,
+    }));
+    await upsertRows(sb, PHASE3C_TABLES.creditTransactions, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3C_TABLES.creditTransactions,
+      'id',
+      list.map((t) => t.id),
+    );
+    flushed.push('creditTransactions');
+  }
+
+  if (dirtyKeys.includes('pendingUploads')) {
+    const rows = Object.entries(c.pendingUploads ?? {})
+      .filter(([, s]) => s)
+      .map(([fileId, s]) => ({
+        id: s.fileId ?? fileId,
+        user_id: s.userId ?? '',
+        data: { ...s, fileId: s.fileId ?? fileId },
+        created_at: s.createdAt ?? now,
+      }));
+    await upsertRows(sb, PHASE3D_TABLES.pendingUploads, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3D_TABLES.pendingUploads,
+      'id',
+      rows.map((r) => r.id),
+    );
+    flushed.push('pendingUploads');
+  }
+
+  if (dirtyKeys.includes('canvasRebates')) {
+    const rows = Object.entries(c.canvasRebates ?? {})
+      .filter(([, ledger]) => ledger && typeof ledger === 'object')
+      .map(([userId, ledger]) => ({
+        user_id: userId,
+        data: ledger,
+        updated_at: now,
+      }));
+    await upsertRows(sb, PHASE3D_TABLES.canvasRebates, rows, 'user_id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3D_TABLES.canvasRebates,
+      'user_id',
+      rows.map((r) => r.user_id),
+    );
+    flushed.push('canvasRebates');
+  }
+
+  if (dirtyKeys.includes('complianceJobs')) {
+    const rows = Object.entries(c.complianceJobs ?? {})
+      .filter(([, j]) => j)
+      .map(([jobId, j]) => {
+        const id = j.jobId ?? jobId;
+        const createdMs = Number(j.createdAt);
+        const created_at = Number.isFinite(createdMs)
+          ? new Date(createdMs).toISOString()
+          : typeof j.createdAt === 'string'
+            ? j.createdAt
+            : now;
+        return {
+          id,
+          user_id: j.userId ?? '',
+          data: { ...j, jobId: id },
+          created_at,
+          updated_at: now,
+        };
+      });
+    await upsertRows(sb, PHASE3D_TABLES.complianceJobs, rows, 'id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3D_TABLES.complianceJobs,
+      'id',
+      rows.map((r) => r.id),
+    );
+    flushed.push('complianceJobs');
+  }
+
+  if (dirtyKeys.includes('templateImportDeltas')) {
+    const nowIso = now;
+    const rows = Object.entries(c.templateImportDeltas ?? {})
+      .map(([template_id, delta]) => ({
+        template_id: String(template_id),
+        delta: Math.max(0, Math.floor(Number(delta) || 0)),
+        updated_at: nowIso,
+      }))
+      .filter((r) => r.template_id && r.delta > 0);
+    await upsertRows(sb, PHASE3E_TABLES.templateImportDeltas, rows, 'template_id');
+    await deleteIdsNotInSet(
+      sb,
+      PHASE3E_TABLES.templateImportDeltas,
+      'template_id',
+      rows.map((r) => r.template_id),
+    );
+    flushed.push('templateImportDeltas');
   }
 
   return { flushed };

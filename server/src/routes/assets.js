@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 express、multer、envelope、auth、db、cos
  * [OUTPUT]: 对外提供 assetsRouter（upload、assets CRUD、team-shares、folders 全量对齐 Vn/Kl）
- * [POS]: server 素材上传路由；complete 对 proxy/direct 用 etag/尺寸同构校验（废除 128B 硬阈值）
+ * [POS]: server 素材上传路由；pendingUploads 经 Phase3d 写穿；complete 对 proxy/direct 用 etag/尺寸同构校验
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -13,7 +13,7 @@ import multer from 'multer';
 import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
-import { mutateDb } from '../lib/db.js';
+import { getDb, mutateDb } from '../lib/db.js';
 import {
   createCosPostPolicy,
   isCosConfigured,
@@ -124,7 +124,7 @@ assetsRouter.post(
       return res.status(400).send('invalid upload');
     }
 
-    const pending = mutateDb((db) => db.pendingUploads[fileId]);
+    const pending = getDb().pendingUploads?.[fileId];
     if (!pending) return res.status(404).send('upload session not found');
 
     const userDir = path.join(UPLOADS_DIR, pending.userId);
@@ -155,7 +155,7 @@ assetsRouter.post(
     const { fileId, fileName, fileSize, fileURL, folderID, mimeType, tag } = req.body ?? {};
     if (!fileId) return res.json(fail('缺少 fileId', 400));
 
-    const pending = mutateDb((db) => db.pendingUploads[fileId]);
+    const pending = getDb().pendingUploads?.[fileId];
     if (!pending || pending.userId !== req.user.id) {
       return res.json(fail('上传会话不存在', 404));
     }

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 app.createApp、env.loadEnvFile、cos、db.mutateDbAndFlush、canvasTopology、
  *          teams.ensureTeamSeed、storeBackend、supabaseAdmin、phase1Sync.hydratePhase1FromSupabase
- * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；启动时拓扑去重 + 团队种子 + Phase1/2 水合
+ * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；启动时拓扑去重 + 团队种子 + Phase1–3e 水合
  * [POS]: server 入口，加载 .env，默认监听 3001；boot 播种避免首读路径写盘
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -35,8 +35,7 @@ async function boot() {
       console.error(
         `[martskill-server] phase1 hydrate failed:`,
         err?.message ?? err,
-        '\n  → 请先在 Dashboard SQL Editor 执行 server/supabase/migrations/001_phase1_core.sql',
-        '\n     以及 server/supabase/migrations/002_phase2_teams_sessions_topology.sql',
+        '\n  → 请先执行 supabase/migrations/001–007（见 PHASE1/2/3A–3E.md）',
       );
       process.exit(1);
     }
@@ -56,7 +55,7 @@ async function boot() {
     console.log(`[martskill-server] http://127.0.0.1:${PORT}/api`);
     console.log(`[martskill-server] store → ${backend}`);
     if (isSupabasePrimary()) {
-      console.log(`[martskill-server] phase1/2 SoT → supabase（db.json 仅留 Phase3 桶）`);
+      console.log(`[martskill-server] phase1–3e SoT → supabase（db.json 仅留空壳或无键）`);
     }
     console.log(`[martskill-server] ${bucket} (${region}) | ${cosMode}`);
     if (collapsed > 0) {

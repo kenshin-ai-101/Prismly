@@ -113,7 +113,7 @@ components/workbench/EcommerceToolCard.tsx: 电商快捷工具卡片与 ECOMMERC
 components/workbench/QuickStartCard.tsx: 快速开始卡片（SOURCE: bundle Z1e，3/4 封面 + hover 试一试）
 components/workbench/TemplateMasonry.tsx: 灵感广场 antd Masonry 容器（SOURCE: Vx fI，columns 2-6 gutter 16）
 components/workbench/TemplateCard.tsx: 灵感广场模板大卡（SOURCE: cne；悬停展开、查看/应用按钮与跳转）
-components/workbench/TemplatePreviewModal.tsx: 模板只读预览弹窗（SOURCE: Ote；1400px 工作流预览 + 应用模板）
+components/workbench/TemplatePreviewModal.tsx: 模板只读预览弹窗（SOURCE: Ote；视口适配 fitView + Ox minZoom/maxZoom + 应用模板）
 components/workbench/TemplateGuideTrigger.tsx: 灵感广场「如何使用模板」Popover（SOURCE: q1e/G1e）
 components/workbench/ProjectCard.tsx: 项目卡片 N1e/Nv；封面 onError → showcase 兜底
 components/workbench/CreateProjectCard.tsx: 新建项目 CM（recent 方块按钮 + grid Nv 同构卡片）

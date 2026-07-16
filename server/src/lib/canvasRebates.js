@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 db.canvasRebates
  * [OUTPUT]: 对外提供 listRebates、getRebateTotal、applyWithdrawal
- * [POS]: 画布返利/提现 mock，对齐原站 billingHistory + billingTotal + applyWithdraw
+ * [POS]: 画布返利/提现 mock；Phase3d 写穿 ms_canvas_rebates；对齐 billingHistory + billingTotal + applyWithdraw
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
