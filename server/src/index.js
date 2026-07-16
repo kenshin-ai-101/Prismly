@@ -1,11 +1,12 @@
 /**
  * [INPUT]: 依赖 app.createApp、env.loadEnvFile、cos、db.mutateDbAndFlush、canvasTopology、
- *          teams.ensureTeamSeed、storeBackend、supabaseAdmin、phase1Sync.hydratePhase1FromSupabase
- * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；启动时拓扑去重 + 团队种子 + Phase1–3e 水合
+ *          teams.ensureTeamSeed、storeBackend、supabaseAdmin、phase1Sync、catalogSync
+ * [OUTPUT]: 启动 MartSkill 统一后端 HTTP 服务；拓扑去重 + 团队种子 + Phase1–3e/3f 水合
  * [POS]: server 入口，加载 .env，默认监听 3001；boot 播种避免首读路径写盘
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
+import fs from 'fs';
 import { loadEnvFile } from './lib/env.js';
 import { createApp } from './app.js';
 import { getCosConfig, isCosConfigured } from './lib/cos.js';
@@ -15,8 +16,28 @@ import { ensureTeamSeed } from './lib/teams.js';
 import { getStoreBackend, isSupabasePrimary, isSupabaseStore } from './lib/storeBackend.js';
 import { isSupabaseConfigured } from './lib/supabaseAdmin.js';
 import { hydratePhase1FromSupabase } from './lib/phase1Sync.js';
+import { hydrateCatalogFromSupabase } from './lib/catalogSync.js';
+import { USERS_PATH } from './lib/userStore.js';
+import { SESSIONS_PATH } from './lib/sessionStore.js';
 
 loadEnvFile();
+
+/** supabase 主存：删掉陈旧 users/sessions 本地 JSON（镜像开关开启则保留） */
+function scrubLegacyAuthJson() {
+  if (!isSupabasePrimary()) return;
+  const removed = [];
+  if (process.env.PHASE1_MIRROR_USERS_JSON !== '1' && fs.existsSync(USERS_PATH)) {
+    fs.unlinkSync(USERS_PATH);
+    removed.push('users.json');
+  }
+  if (process.env.PHASE2_MIRROR_SESSIONS_JSON !== '1' && fs.existsSync(SESSIONS_PATH)) {
+    fs.unlinkSync(SESSIONS_PATH);
+    removed.push('sessions.json');
+  }
+  if (removed.length) {
+    console.log(`[martskill-server] scrubbed legacy auth files: ${removed.join(', ')}`);
+  }
+}
 
 async function boot() {
   const backend = getStoreBackend();
@@ -39,6 +60,18 @@ async function boot() {
       );
       process.exit(1);
     }
+    try {
+      const catalogStats = await hydrateCatalogFromSupabase();
+      console.log(`[martskill-server] catalog hydrate ← supabase`, catalogStats);
+    } catch (err) {
+      console.error(
+        `[martskill-server] catalog hydrate failed:`,
+        err?.message ?? err,
+        '\n  → 请先执行 supabase/migrations/008（见 PHASE3F.md）',
+      );
+      process.exit(1);
+    }
+    scrubLegacyAuthJson();
   }
 
   // boot 无 HTTP res.end：mutateDbAndFlush 保证拓扑卫生脏桶立即落 SB
@@ -55,7 +88,7 @@ async function boot() {
     console.log(`[martskill-server] http://127.0.0.1:${PORT}/api`);
     console.log(`[martskill-server] store → ${backend}`);
     if (isSupabasePrimary()) {
-      console.log(`[martskill-server] phase1–3e SoT → supabase（db.json 仅留空壳或无键）`);
+      console.log(`[martskill-server] phase1–3f SoT → supabase（db.json 空壳；catalog 热缓存）`);
     }
     console.log(`[martskill-server] ${bucket} (${region}) | ${cosMode}`);
     if (collapsed > 0) {

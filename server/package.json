@@ -26,7 +26,10 @@
     "phase3d:verify": "node scripts/supabase-phase3d-verify.mjs",
     "phase3e:apply": "node scripts/supabase-phase3e-apply.mjs",
     "phase3e:import": "node scripts/supabase-phase3e-import.mjs",
-    "phase3e:verify": "node scripts/supabase-phase3e-verify.mjs"
+    "phase3e:verify": "node scripts/supabase-phase3e-verify.mjs",
+    "phase3f:apply": "node scripts/supabase-phase3f-apply.mjs",
+    "phase3f:import": "node scripts/supabase-phase3f-import.mjs",
+    "phase3f:verify": "node scripts/supabase-phase3f-verify.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.5",

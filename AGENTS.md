@@ -39,7 +39,7 @@ npm run build
 
 画布拓扑（节点/连线）经 `GET /canvas/elements|connections` 加载、`POST /canvas/batch` 防抖保存至 server/db.json；节点内媒体 URL 指向 COS。
 
-Supabase（`STORE_BACKEND=dual|supabase`）：Phase1–3e 业务桶落 `ms_*`（见 `server/supabase/PHASE1.md`–`PHASE3E.md`）；`supabase` 主存时 SoT 在 SB，`db.json` 清扫已迁键与无引用遗留键；媒体二进制仍腾讯 COS。
+Supabase（`STORE_BACKEND=dual|supabase`）：Phase1–3f 业务桶 + 目录 catalog 落 `ms_*`（见 `server/supabase/PHASE1.md`–`PHASE3F.md`）；`supabase` 主存时 SoT 在 SB，`db.json` 清扫已迁键与无引用遗留键；媒体二进制仍腾讯 COS。
 
 ## 契约（Phase 0）
 

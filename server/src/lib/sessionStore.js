@@ -132,6 +132,11 @@ export function getSessionStore() {
       liveStore = { sessions: cached };
       return liveStore;
     }
+    // supabase 主存：禁止回落陈旧 sessions.json
+    if (isSupabasePrimary()) {
+      liveStore = structuredClone(EMPTY_STORE);
+      return liveStore;
+    }
   }
 
   liveStore = loadStoreFromDisk();

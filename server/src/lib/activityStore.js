@@ -70,6 +70,15 @@ export function getActivityDetail(_db, activityId) {
 
 /** GET /activities/stats */
 export function getActivityStats() {
+  const fixture = loadNetworkFixture('api-activities-stats-mock.json');
+  const payload = fixture?.data ?? fixture;
+  if (payload && typeof payload === 'object') {
+    return {
+      totalPrize: payload.totalPrize ?? 500000,
+      participantCount: payload.participantCount ?? 12840,
+      workCount: payload.workCount ?? 5620,
+    };
+  }
   return {
     totalPrize: 500000,
     participantCount: 12840,

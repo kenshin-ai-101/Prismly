@@ -57,6 +57,8 @@ export function getUserStore() {
   if (isSupabaseStore()) {
     const cached = readUsersFromCacheOrNull();
     if (cached) return { users: structuredClone(cached) };
+    // supabase 主存：禁止回落陈旧 users.json
+    if (isSupabasePrimary()) return structuredClone(EMPTY_STORE);
   }
 
   ensureDir();
