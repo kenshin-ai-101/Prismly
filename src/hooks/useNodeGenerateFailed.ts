@@ -98,7 +98,7 @@ export function useNodeGenerateFailed({
       const model =
         (typeof params.model === 'string' && params.model) ||
         node.data.genSettings?.model ||
-        'nano-banana 2';
+        'gpt-image-2';
       const metadata =
         params.metadata && typeof params.metadata === 'object'
           ? (params.metadata as Record<string, unknown>)

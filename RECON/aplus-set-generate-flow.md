@@ -11,7 +11,7 @@
 | 生成接口 | `POST /api/canvas/elements/image/ecom/set-generate` | SOURCE |
 | 卖点提取 | `POST /api/canvas/elements/image/amazon-plus/params` | SOURCE |
 | 重生成 | `POST /api/canvas/elements/image/amazon-plus`（需 elementId） | SOURCE |
-| 出图模型 | SOURCE 原站硬编码 `gpt-image-2-Aplus` + `quality: "medium"`；**LOCAL 降本改为 `quality: "low"`** | SOURCE / LOCAL |
+| 出图模型 | SOURCE 原站硬编码 `gpt-image-2-Aplus` + `quality: "medium"`；**LOCAL 改为 `gpt-image-2` + `quality: "low"`** | SOURCE / LOCAL |
 | 计费模型 | `/model` 里 `amazon_plus_content`（1K=6 / 2K=10 / 4K=14 × 张数） | SOURCE |
 | 任务类型 | 客户端埋点 `it.APlus=208`；**出图子任务 `type=220`** | SOURCE |
 | Prompt | 服务端填 JSON 字符串：`{image_prompt,text_on_image,typography_system}`；即时响应先为 `"preparing"` | SOURCE（2026-07-14 live） |
@@ -205,12 +205,12 @@ POST /api/canvas/elements/image/amazon-plus/params
 | 用途 | modelName | 出处 |
 |------|-----------|------|
 | **实际生成（SOURCE）** | `gpt-image-2-Aplus` | 原站前端硬编码 |
-| **实际生成（LOCAL）** | `nano-banana 2` → API `gemini-3.1-flash-image` | MartSkill 套图出图；节点生图仍 `gpt-image-2` |
+| **实际生成（LOCAL）** | `gpt-image-2` + `quality: "low"` | MartSkill 套图出图（需 `OPENAI_API_KEY`） |
 | **按钮积分计价** | `amazon_plus_content` | `GET /model` id=112，tier：1K→6、2K→10、4K→14 |
-| 通用出图对照 | `gpt-image-2` / `gpt-image-2-free` | 同 /model列表；**不是**套图一键生成所用 |
+| 通用出图对照 | `gpt-image-2` / `gpt-image-2-free` | 同 /model列表；套图一键生成亦用 `gpt-image-2` |
 
 SOURCE：`quality` 固定 `"medium"`（与 gpt-image-2 的 quality UI 语义一致：前端「高」= medium）。  
-LOCAL（MartSkill）：套图默认改为 `"low"`；出图通道切 Gemini Nano Banana 2（`GEMINI_API_KEY` + `GEMINI_IMAGE_MODEL`）。
+LOCAL（MartSkill）：套图默认 `"low"`；出图通道走 OpenAI `gpt-image-2`（`OPENAI_API_KEY`）。
 
 ---
 

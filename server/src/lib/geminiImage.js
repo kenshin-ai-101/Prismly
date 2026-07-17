@@ -2,8 +2,8 @@
  * [INPUT]: 依赖 process.env GEMINI_*、gptImage.fetchImageBytes/extractEditPrompt
  * [OUTPUT]: 对外提供 isGeminiConfigured、isGeminiImageModel、resolveGeminiImageModel、
  *           mapGeminiImageOptions、generateGeminiImageFromRefs、formatGeminiImageError
- * [POS]: server Gemini Nano Banana 图像客户端（generateContent）；套图/九工具共用；
- *        preamble 可覆盖默认 A+ 前缀；节点 gpt-image-2 不经此模块
+ * [POS]: server Gemini Nano Banana 图像客户端（generateContent）；九工具默认 / 套图显式 nano-banana* 时走此通道；
+ *        preamble 可覆盖默认 A+ 前缀；默认套图 gpt-image-2 不经此模块
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -36,7 +36,7 @@ export function isGeminiConfigured() {
 
 /**
  * UI 名 → Gemini API model id
- * - nano-banana 2 → gemini-3.1-flash-image（Nano Banana 2，套图默认）
+ * - nano-banana 2 → gemini-3.1-flash-image（Nano Banana 2）
  * - nano-banana-pro → gemini-3-pro-image（Nano Banana Pro）
  * - GEMINI_IMAGE_MODEL 可覆盖默认
  */
@@ -60,7 +60,7 @@ export function resolveGeminiImageModel(model) {
   if (m.includes('gemini-3-pro-image') || m.includes('gemini-3.1-flash-image')) {
     return m.includes('flash') ? 'gemini-3.1-flash-image' : 'gemini-3-pro-image';
   }
-  // 套图默认 Nano Banana 2；可用 GEMINI_IMAGE_MODEL 覆盖（勿误用纯文本 GEMINI_MODEL）
+  // 未识别 UI 名时：可用 GEMINI_IMAGE_MODEL 覆盖（勿误用纯文本 GEMINI_MODEL）
   if (envModel && /image/i.test(envModel)) return envModel;
   return envModel || 'gemini-3.1-flash-image';
 }

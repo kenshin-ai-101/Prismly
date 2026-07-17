@@ -16,8 +16,8 @@ import { fetchImageBytes } from './gptImage.js';
 import { getOpenAiVisionConfig, isOpenAiConfigured } from './openaiClient.js';
 import { resolveImageProvider } from './providerRegistry.js';
 
-/** 套图默认 UI 模型名（映射 gemini-3.1-flash-image） */
-export const APLUS_DEFAULT_MODEL = 'nano-banana 2';
+/** 套图默认 UI 模型名（映射 gpt-image-2；quality 默认 low） */
+export const APLUS_DEFAULT_MODEL = 'gpt-image-2';
 
 /** SOURCE: upstream task.type=220（客户端 it.APlus=208 仅埋点；出图子任务为 220） */
 export const APLUS_IMAGE_TASK_TYPE = 220;
@@ -212,7 +212,7 @@ function aspectFromSize(w, h) {
 }
 
 /**
- * 套图出图通道：按 modelName 路由（默认 nano-banana 2）；密钥只决定能否真跑
+ * 套图出图通道：按 modelName 路由（默认 gpt-image-2）；密钥只决定能否真跑
  * @deprecated 薄封装 providerRegistry，保留导出名供 canvas 路由兼容
  */
 export function resolveAPlusImageProvider(model) {

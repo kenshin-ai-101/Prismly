@@ -104,7 +104,7 @@ npm run dev
 3. 素材库、团队、积分、支付页面未实现
 4. Canvas 九工具：UI/积分/接口已对齐；真实出图走 `imageToolGenerate.js`（Gemini 优先 / OpenAI 降级；无密钥则 mock 回显源图）。原站 prompt 未 harvest，LOCAL 按结构化参数重建。详见 `RECON/canvas-image-tools-flow.md`
 5. 套图「一键生成」：已 live harvest 原站契约（`RECON/contracts/fixtures/api-canvas-aplus-*`）并对齐 remap/`elements`/type=220；产品图上传仍建议走 COS（blob 仅演示）
-6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 在配置 `GEMINI_API_KEY` 后走 Nano Banana 2（`geminiImage.js` → `gemini-3.1-flash-image`），产品图须 COS 上传（禁 blob:）
+6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 默认同通道 `gpt-image-2` + `quality=low`，产品图须 COS 上传（禁 blob:）
 7. Agent：**不是独立后端**（见 `RECON/agent-flow.md`）。Live：PAW PAL 文生图 + 换衣参考图全链路（见 `RECON/agent-refimg-sample-flow.md`）；生成等待 UI：Dhe 双行轮换 + 节点 cX 文案；任务成功回写 type300「**任务执行结果：成功**…」（`sessionImFinalize`）；system 原文未泄
 
 ## 复刻评分（自评）
