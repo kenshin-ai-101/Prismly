@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-17T02:35:05.733Z",
+    "source": "upstream-live",
+    "canvasId": "733149048030236672",
+    "url": "https://www.skildart.cn/canvas/733149048030236672",
+    "note": "Reference-image Agent sample"
+  },
+  "canvas": {
+    "id": "733149048030236672",
+    "userId": "731062722577436672",
+    "name": "将模特的衣服换为白色",
+    "coverUrls": [],
+    "coverType": 0,
+    "createdAt": "2026-07-17T02:32:34Z",
+    "updatedAt": "2026-07-17T02:32:43Z",
+    "isDelete": 0,
+    "folderId": "733149048047013888"
+  },
+  "sessions": [
+    {
+      "id": "733149049011703808",
+      "name": "将模特的衣服换为白色",
+      "canvasId": "733149048030236672",
+      "lock": false,
+      "createdAt": "2026-07-17T02:32:35Z",
+      "updatedAt": "2026-07-17T02:32:43Z",
+      "isDelete": 0
+    }
+  ],
+  "recordSummaries": [
+    {
+      "sessionId": "733149049011703808",
+      "sessionName": "将模特的衣服换为白色",
+      "total": 2,
+      "messages": [
+        {
+          "id": "733149049326276609",
+          "sender": "assistant",
+          "type": 100,
+          "contentHead": "接下来我将使用您提供的模特照片作为参考，将衣服颜色替换为白色。",
+          "contentLen": 31,
+          "annotations": null,
+          "dataKeys": null,
+          "data": null,
+          "tmpData": null,
+          "toolCalls": [
+            {
+              "id": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+              "type": "function",
+              "name": "gen_image",
+              "model": "nano-banana-pro",
+              "hasImages": 1,
+              "images": [
+                "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+              ],
+              "promptHead": "将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。",
+              "promptLen": 77,
+              "argKeys": [
+                "images",
+                "model",
+                "prompt"
+              ],
+              "rawArgsType": "string"
+            }
+          ],
+          "createdAt": "2026-07-17T02:32:43Z",
+          "updatedAt": "2026-07-17T02:32:43Z"
+        },
+        {
+          "id": "733149049326276608",
+          "sender": "user",
+          "type": 0,
+          "contentHead": "将模特的衣服换为白色",
+          "contentLen": 10,
+          "annotations": null,
+          "dataKeys": [
+            "images"
+          ],
+          "data": {
+            "images": [
+              {
+                "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+              }
+            ]
+          },
+          "tmpData": null,
+          "toolCalls": [],
+          "createdAt": "2026-07-17T02:32:43Z",
+          "updatedAt": "2026-07-17T02:32:43Z"
+        }
+      ]
+    }
+  ],
+  "elementSummary": [],
+  "connectionCount": 0
+}

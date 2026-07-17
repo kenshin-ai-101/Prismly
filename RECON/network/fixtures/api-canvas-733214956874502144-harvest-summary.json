@@ -1,0 +1,80 @@
+{
+  "target": "https://www.skildart.cn/canvas/733214956874502144?openCanvas=true",
+  "harvestedAt": "2026-07-17T07:37:54.885Z",
+  "auth": "SUCCESS via Chrome Profile 1 clone + CDP (localStorage token)",
+  "pageTitle": "Skild Art - 全球电商商家的AI视觉增长引擎",
+  "canvasName": "服装上新主图模板 - 8 张套图",
+  "canvasDescription": "服装独立站和跨境电商卖家的上新主图工具。模板产出 8 张图：产品平铺正面、平铺背面、模特上身正面、背面、侧面、3 张细节特写。本模板上传产品正背面实拍图 + 选定模特属性（性别、肤色、种族、年龄、身材）+ 选定背景色（默认 #F5F2EE），即可一键生成 8 张视觉调性统一的专业棚拍套图。",
+  "agentDrawer": {
+    "open": true,
+    "widthPx": 400,
+    "sessionLabel": "未命名会话",
+    "hasEmptyAgentHello": true,
+    "visibleChatTextarea": false,
+    "closeCanvasButtonVisible": true,
+    "openCanvasParam": "true",
+    "note": "Contrary to prior assumption that openCanvas=true forces drawer closed + pill: live UI shows Agent drawer OPEN (400px) with empty unnamed session AND 「关闭画布」 control."
+  },
+  "topology": {
+    "reactFlowNodes": 33,
+    "elements": 33,
+    "byType": {
+      "image": 11,
+      "text": 21,
+      "group": 1
+    },
+    "byNodeStatus": {
+      "0": 23,
+      "1": 2,
+      "3": 8
+    },
+    "connections": 47,
+    "templateSource": "712844642567196672"
+  },
+  "sessions": {
+    "total": 0,
+    "list": []
+  },
+  "records": {
+    "total": 0,
+    "note": "N/A — no agent sessions"
+  },
+  "generationEvidence": {
+    "agentToolCalls": false,
+    "gen_image": false,
+    "gen_video": false,
+    "nodePipeline": {
+      "models": {
+        "gpt-image-2": 9,
+        "gemini-3-flash-preview": 9
+      },
+      "imagesWithUrl": 11,
+      "taskIdsSample": [
+        "733219172640755712",
+        "733217354330279936",
+        "733217353839546368",
+        "733217354087010304",
+        "733216226695843840",
+        "707545633145360384",
+        "707545661041676288",
+        "733217353969569792"
+      ],
+      "coverUrl": "https://cdn-prod.skildart.cn/images/0/733219474714529792.png"
+    }
+  },
+  "fixtures": [
+    "api-canvas-733214956874502144-info-upstream.json",
+    "api-canvas-733214956874502144-canvas-upstream.json",
+    "api-canvas-733214956874502144-elements-upstream.json",
+    "api-canvas-733214956874502144-connections-upstream.json",
+    "api-canvas-733214956874502144-sessions-upstream.json",
+    "api-canvas-733214956874502144-records-upstream.json",
+    "api-canvas-733214956874502144-folder-upstream.json"
+  ],
+  "screenshot": "api-canvas-733214956874502144-screenshot.png",
+  "businessScenario": {
+    "intent": "Apply/run 「服装上新主图模板 - 8 张套图」 e-commerce lookbook template: upload garment front/back refs + model attrs + bg color → produce 8 unified studio shots.",
+    "workflowStage": "generated-nodes (template graph already materialized; multiple image nodes Success/nodeStatus=3 with CDN URLs; Agent chat unused)",
+    "entryMode": "openCanvas=true entered canvas with Agent drawer still open (empty); primary work surface is template node graph not chat/tools."
+  }
+}

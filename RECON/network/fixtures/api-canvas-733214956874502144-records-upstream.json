@@ -1,0 +1,11 @@
+{
+  "code": 200,
+  "msg": "ok",
+  "data": {
+    "data": [],
+    "total": 0,
+    "page": 1,
+    "size": 50
+  },
+  "_harvest_note": "sessions.total=0 for this canvas; no GET /api/canvas/sessions/records was issued by the live app. Empty fixture synthesized for parity with prior harvest naming."
+}

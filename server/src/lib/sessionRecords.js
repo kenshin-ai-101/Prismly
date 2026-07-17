@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 uuid、db.canvasSessionRecords
- * [OUTPUT]: 对外提供 appendSessionRecord、listSessionRecords、getSessionRecord、recordsToChatMessages
- * [POS]: Agent 会话消息持久化，对齐原站 Gh.list/get + li 消息类型
+ * [OUTPUT]: 对外提供 appendSessionRecord、listSessionRecords、getSessionRecord、updateSessionRecord、recordToChatShape
+ * [POS]: Agent 会话消息持久化；user.data.images + type300 taskFailed 终态字段
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -41,14 +41,35 @@ export function appendSessionRecord(db, userId, sessionId, record) {
     sender: record.sender ?? 'assistant',
     type: record.type ?? RecordMessageType.Normal,
     content: record.content ?? '',
+    // SOURCE: upstream user 参考图落 data.images[{url}]；assistant 常为 null
+    data: record.data !== undefined ? record.data : undefined,
+    annotations: record.annotations ?? undefined,
     toolCalls: record.toolCalls ?? undefined,
     assistantRecordId: record.assistantRecordId ?? undefined,
+    // SOURCE: type200 ToolResponse 带 callId + request.model
+    callId: record.callId ?? undefined,
+    request: record.request ?? undefined,
+    groupId: record.groupId ?? undefined,
     tasks: record.tasks ?? undefined,
+    taskFailed: record.taskFailed ?? undefined,
     createdAt: record.createdAt ?? now,
     updatedAt: now,
   };
   bucket.push(entry);
   return entry;
+}
+
+/** 按 id 原地更新 record（供 IM 任务终态回写 type200/300） */
+export function updateSessionRecord(db, userId, recordId, patch) {
+  const store = ensureStore(db, userId);
+  const id = String(recordId);
+  for (const bucket of Object.values(store)) {
+    const hit = bucket.find((r) => r.id === id);
+    if (!hit) continue;
+    Object.assign(hit, patch, { updatedAt: new Date().toISOString() });
+    return hit;
+  }
+  return null;
 }
 
 /** GET /canvas/sessions/records?sessionId=&page=&size= */

@@ -11,6 +11,7 @@ import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
 import { getDb, mutateDb } from '../lib/db.js';
 import { indexGeneratedImageToCanvasHistory } from '../lib/assetStore.js';
+import { finalizeAgentImTaskInDb } from '../lib/sessionImFinalize.js';
 
 export const taskRouter = Router();
 
@@ -76,6 +77,13 @@ function advanceTaskStatus(db, task) {
       url: task.meta?.url ?? '',
     };
     indexTaskResultToHistory(db, task);
+    // mock 终态同样回写 Agent type300（无 externalProvider 时）
+    finalizeAgentImTaskInDb(db, task, {
+      status: TaskStatus.Success,
+      url: task.result.url,
+      width: task.result.width,
+      height: task.result.height,
+    });
   }
   return task;
 }

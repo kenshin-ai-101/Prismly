@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、canvas 子组件、useCanvasStore、useAnnotationCreate、useCanvasToolShortcuts、useCanvasCreateGroup
- * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗；装配选择/标记/分组工具态；onBeforeDelete 即时 batch 删
- * [POS]: pages/canvas 核心编辑器；选择 Ox+Ene；分组 lx/Kne（⌘G 成组）；删除 iL/oL/Gu
+ * [INPUT]: 依赖 @xyflow/react、canvas 子组件、useCanvasStore、useAnnotationCreate、useCanvasToolShortcuts、useCanvasCreateGroup、ConnectDropAddNodeMenu
+ * [OUTPUT]: 对外提供 CanvasPage 默认导出；openAPlus 时打开套图生成弹窗；装配选择/标记/分组工具态；onBeforeDelete 即时 batch 删；连线落空弹 ky 菜单
+ * [POS]: pages/canvas 核心编辑器；选择 Ox+Ene；分组 lx/Kne（⌘G 成组）；删除 iL/oL/Gu；连线 qM→ky
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -32,6 +32,11 @@ import type { CanvasNodeData, CanvasTool, LibraryAsset } from '@/types';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { CanvasHeader } from '@/components/canvas/CanvasHeader';
 import { CanvasLeftToolbar, useAddCanvasNode } from '@/components/canvas/CanvasLeftToolbar';
+import {
+  ConnectDropAddNodeMenu,
+  type AddNodeKind,
+  type ConnectDropMenuState,
+} from '@/components/canvas/ConnectDropAddNodeMenu';
 import { useCanvasUpload, CANVAS_MIXED_UPLOAD_INPUT_ID, CANVAS_IMAGE_UPLOAD_INPUT_ID, CANVAS_VIDEO_UPLOAD_INPUT_ID } from '@/hooks/useCanvasUpload';
 import { useCanvasBoundFolder } from '@/hooks/useCanvasBoundFolder';
 import { useImageTaskModal } from '@/hooks/useImageTaskModal';
@@ -75,6 +80,7 @@ import { nodeTypes } from '@/components/canvas/FlowNodes';
 import { CanvasAnnotationProvider } from '@/contexts/CanvasAnnotationContext';
 import { useAPlusGenerate } from '@/hooks/useAPlusGenerate';
 import { useCanvasApplyTemplate } from '@/hooks/useCanvasApplyTemplate';
+import { NODE_SIZE } from '@/store/canvasStore';
 
 /** ReactFlow 未就绪时的落点兜底（视口中心附近） */
 function fallbackFlowPosition(client: { x: number; y: number }) {
@@ -100,6 +106,7 @@ function CanvasEditor({
   agentFullscreen,
   onToggleAgentFullscreen,
   initialPrompt,
+  initialImageUrls,
   aplusOpen,
   setAplusOpen,
   ecommerceSeed,
@@ -110,6 +117,7 @@ function CanvasEditor({
   agentFullscreen: boolean;
   onToggleAgentFullscreen: () => void;
   initialPrompt?: string;
+  initialImageUrls?: string[];
   aplusOpen: boolean;
   setAplusOpen: (v: boolean) => void;
   ecommerceSeed?: string;
@@ -149,6 +157,8 @@ function CanvasEditor({
   const [snapToGrid, setSnapToGrid] = useState(false);
 
   const [mediaPreview, setMediaPreview] = useState<CanvasMediaPreviewPayload | null>(null);
+  /** SOURCE: q/M/de — 连线松手落空「添加节点」菜单（ky） */
+  const [connectDropMenu, setConnectDropMenu] = useState<ConnectDropMenuState | null>(null);
 
   // SOURCE: Ene — V/H/M + Space 临时平移 + ⌘ 临时标注（预览层关闭，对齐 Ou 禁 pan）
   const { isSpacePressed, isModifierKeyPressed } = useCanvasToolShortcuts({
@@ -484,11 +494,23 @@ function CanvasEditor({
     return !(source?.type === 'videoNode' && target && target.type !== 'videoNode');
   }, []);
 
-  /** SOURCE: qM — 非法连线 toast（视频→非视频） */
+  const closeConnectDropMenu = useCallback(() => {
+    setConnectDropMenu(null);
+  }, []);
+
+  /**
+   * SOURCE: qM — 非法视频连线 toast；落空（fromNode 且无 toNode）弹出 ky 菜单。
+   * 选类型后：output 拖出 → 锚点→新节点；input 拖出 → 新节点→锚点。
+   */
   const onConnectEnd = useCallback(
     (
-      _event: MouseEvent | TouchEvent,
-      state: { isValid: boolean | null; fromNode: Node | null; toNode: Node | null },
+      event: MouseEvent | TouchEvent,
+      state: {
+        isValid: boolean | null;
+        fromNode: Node | null;
+        toNode: Node | null;
+        fromHandle: { type?: string | null } | null;
+      },
     ) => {
       if (
         !state.isValid &&
@@ -498,8 +520,83 @@ function CanvasEditor({
       ) {
         message.warning('视频节点输出仅可连接至视频节点');
       }
+      if (!state.isValid && state.fromNode && !state.toNode) {
+        const clientX =
+          'clientX' in event
+            ? event.clientX
+            : event.changedTouches?.[0]?.clientX ?? 0;
+        const clientY =
+          'clientY' in event
+            ? event.clientY
+            : event.changedTouches?.[0]?.clientY ?? 0;
+        const handleType =
+          state.fromHandle?.type === 'target' ? 'target' : 'source';
+        setConnectDropMenu({
+          x: clientX,
+          y: clientY,
+          fromNodeId: state.fromNode.id,
+          fromNodeType: state.fromNode.type,
+          fromHandleType: handleType,
+        });
+      }
     },
     [],
+  );
+
+  const handleConnectDropAddNode = useCallback(
+    (kind: AddNodeKind, screenPos: { x: number; y: number }) => {
+      const fromId = connectDropMenu?.fromNodeId;
+      const fromType = connectDropMenu?.fromNodeType;
+      const handleType = connectDropMenu?.fromHandleType ?? 'source';
+      if (!fromId) return;
+
+      // 视频输出仅可连视频：仅 output 拖出且锚点为视频时约束新节点类型
+      if (handleType === 'source' && fromType === 'videoNode' && kind !== 'video') {
+        message.warning('视频节点输出仅可连接至视频节点');
+        return;
+      }
+
+      const position = screenToFlowPosition(screenPos);
+      const size = NODE_SIZE[kind];
+      const labels: Record<AddNodeKind, string> = {
+        image: '图片',
+        video: '视频',
+        text: '文本',
+      };
+      const type = `${kind}Node` as keyof typeof nodeTypes;
+      const newId = `${type}-${Date.now()}`;
+      const newNode: Node<CanvasNodeData> = {
+        id: newId,
+        type,
+        position,
+        data: {
+          type: kind,
+          label: labels[kind],
+          prompt: '',
+          width: size.width,
+          height: size.height,
+        },
+      };
+      // input 手柄：新节点 → 锚点；output 手柄：锚点 → 新节点
+      const edgeSource = handleType === 'target' ? newId : fromId;
+      const edgeTarget = handleType === 'target' ? fromId : newId;
+      setNodes((nds) => [...nds, newNode]);
+      updateEdges((eds) =>
+        addEdge(
+          {
+            source: edgeSource,
+            target: edgeTarget,
+            sourceHandle: 'output',
+            targetHandle: 'input',
+            type: 'customEdge',
+            animated: true,
+          },
+          eds,
+        ),
+      );
+      setConnectDropMenu(null);
+    },
+    [connectDropMenu, screenToFlowPosition, setNodes, updateEdges],
   );
 
   const handleFlowInit = useCallback((instance: ReactFlowInstance<Node<CanvasNodeData>, Edge>) => {
@@ -563,7 +660,10 @@ function CanvasEditor({
             onConnectEnd={onConnectEnd}
             isValidConnection={isValidConnection}
             onNodeContextMenu={nodeContextMenu.onNodeContextMenu}
-            onPaneClick={nodeContextMenu.onPaneClick}
+            onPaneClick={() => {
+              nodeContextMenu.onPaneClick();
+              closeConnectDropMenu();
+            }}
             onBeforeDelete={onBeforeDelete}
             onDragOver={upload.onDragOver}
             onDrop={upload.onDrop}
@@ -651,6 +751,11 @@ function CanvasEditor({
           onClose={nodeContextMenu.closeMenu}
           {...nodeContextMenu.menuProps}
         />
+        <ConnectDropAddNodeMenu
+          state={connectDropMenu}
+          onClose={closeConnectDropMenu}
+          onAddNode={handleConnectDropAddNode}
+        />
       </div>
 
       {/* 隐藏 file input 放在始终挂载层，避免 canvas-content is-hidden 影响 */}
@@ -691,6 +796,7 @@ function CanvasEditor({
         fullscreen={agentFullscreen}
         defaultOpen={false}
         initialPrompt={initialPrompt}
+        initialImageUrls={initialImageUrls}
         onUploadedToCanvas={upload.addUploadedMediaToCanvas}
       />
 
@@ -775,7 +881,12 @@ export default function CanvasPage() {
 
   const openEcommerce = searchParams.get('openEcommerce');
   const seed = searchParams.get('seed');
-  const initialPrompt = (location.state as { initialPrompt?: string } | null)?.initialPrompt;
+  const routeState = location.state as {
+    initialPrompt?: string;
+    initialImageUrls?: string[];
+  } | null;
+  const initialPrompt = routeState?.initialPrompt;
+  const initialImageUrls = routeState?.initialImageUrls;
 
   useEffect(() => {
     if (!id) return;
@@ -852,6 +963,7 @@ export default function CanvasPage() {
       agentFullscreen={agentFullscreen}
       onToggleAgentFullscreen={() => setAgentFullscreen((v) => !v)}
       initialPrompt={initialPrompt}
+      initialImageUrls={initialImageUrls}
       aplusOpen={aplusOpen}
       setAplusOpen={setAplusOpen}
       ecommerceSeed={ecommerceSeed}

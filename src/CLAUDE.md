@@ -14,9 +14,13 @@ services/userApi.ts: 用户/订阅/积分卡包·流水 API，对齐 /user/*、/
 services/teamApi.ts: 团队管理/配额/流水/邀请 API，对齐 /team/*（SOURCE: st）
 services/canvasApi.ts: 画布项目/模板 API，含 getBoundFolder + import/save/apply + 回收站/返利 + 用户 templates CRUD
 services/sessionsApi.ts: Agent 会话 CRUD + records + generate/regenerate IMImage/Video
-services/agentChatApi.ts: Agent SSE 流式对话，对齐 /canvas/sessions/chat/stream
+services/agentChatApi.ts: Agent SSE 流式对话，对齐 /canvas/sessions/chat/stream（含 annotations）
 hooks/useCanvasAgentSession.ts: 画布 Agent 会话服务端同步 + records 加载
 hooks/useAgentGenerate.ts: tool_calls gen_image/gen_video → 画布节点 + regenerateFromRecord 重试
+hooks/useRotatingLoadingText.ts: 生成等待文案轮换（SOURCE The/mv/Ihe，2–5s + 350ms 上滑）
+constants/generationLoadingCopy.ts: Ehe/Mhe/cX 文案真源（伪进度 28 + 小知识 4 + 节点 task 文案）
+components/canvas/MessageLoadingRotating.tsx: Agent 气泡 Dhe 双行轮换 + 思考占位
+utils/nodeLoadingText.ts: 节点遮罩文案按 task type/status（SOURCE BN/V）
 components/workbench/RecycleBinPanel.tsx: Workbench「最近删除」回收站列表（恢复/彻底删除）
 components/workbench/UserTemplatesPanel.tsx: Workbench「我的模板」CRUD 列表
 utils/agentRetry.ts: Agent IM 重生成判定（canRegenerateMessage / getRegenerateRecordId）
@@ -72,7 +76,7 @@ contexts/LoginModalContext.tsx: 登录弹窗开关与 openLogin(redirect?) pendi
 utils/templateDeepLink.ts: workbenchTemplateDeepLink(templateId) 深链路径
 data/landingContent.ts: landing 文案、CDN 媒体、login_popup / 积分横幅 / 活动常量
 pages/workbench/WorkbenchPage.tsx: 工作台主页；最近项目加载带取消+重试，避免刷新闪空
-pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉 + 历史素材 folder 注入；选择/平移/标记工具态对齐 Ox+Ene（SOURCE: b1e）
+pages/canvas/CanvasPage.tsx: React Flow 画布 + 左侧 Agent 抽屉 + 历史素材 folder 注入；选择/平移/标记工具态对齐 Ox+Ene；连线落空 qM→ky 弹「添加节点」（SOURCE: b1e）
 hooks/useCanvasToolShortcuts.ts: 画布快捷键 Ene（Space 临时平移、⌘ 临时标注、V/H/M 切工具）
 components/shared/Logo.tsx: 品牌 Logo
 components/shared/CreditIcons.tsx: 积分体系 SOURCE 图标（Ns/Sre/Zg/CO/cP），顶栏/菜单/生成按钮复用（Skild Art wordmark SVG，可配置跳转目标）
@@ -144,8 +148,9 @@ components/canvas/CanvasTemplatesPanel.tsx: 画布「我的模板」浮层（SOU
 hooks/useCanvasApplyTemplate.ts: 画布内模板 import（SOURCE: Bx；灌 RF + replaceKnownIds + 聚焦 group）
 components/canvas/AssetSourcePicker.tsx: 素材来源 Popover（SOURCE: ih；本地/素材库/历史/custom 模版节点）
 components/canvas/MultiSourceImageUpload.tsx: 多图三源上传（SOURCE: Gs；套图产品图等）
-components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉，接 SSE 流式 /canvas/sessions/chat/stream
-components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie；「+」/素材/模板/历史 Popover 经 classNames.container 去壳（SOURCE: Ed）
+components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉；SSE + workbench initialPrompt/initialImageUrls 自动发送（SOURCE e1e）
+components/canvas/CanvasLeftToolbar.tsx: 左侧浮动工具栏 Cie；「+」复用 AddNodeMenuPanel；素材/模板/历史 Popover 经 classNames.container 去壳（SOURCE: Ed）
+components/canvas/ConnectDropAddNodeMenu.tsx: 连线松手落空「添加节点」菜单（SOURCE ky）；导出 AddNodeMenuPanel 供工具条共用
 hooks/useCanvasBoundFolder.ts: GET /canvas/:id/folder 绑定文件夹（SOURCE: b1e Me(Bs.getBoundFolder)）
 hooks/useCanvasUpload.ts: 画布上传 hook（持久化 input + runCanvasMediaUpload；folder 仅 canvasFolder，禁回落 defaultFolder；onAssetReady 摘遮罩）
 hooks/useCanvasSync.ts: debounce batch + syncBridge；services/canvasUploadPipeline.ts（COS 后 onAssetReady→ImageParse）、taskApi.ts、canvasImageParseApi.ts
@@ -162,7 +167,6 @@ utils/uploadValidation.ts: 上传校验（图片 50MB、视频 500MB/120s）
 utils/nodeDisplaySize.ts: 画布媒体显示尺寸 Ra（短边贴 500）+ 读图/视频 natural size（SOURCE: bundle Ra/Hd/um）
 types/upload.ts: UploadPrepareData、UploadedAsset 上传契约
 services/mockLibraryApi.ts: 素材库 mock API（个人/团队列表、标签、COS URL 入库索引）
-components/canvas/AgentChatDrawer.tsx: 左侧 AI 对话抽屉（SOURCE: e1e；标注 chip 双向同步 + 发送清标注）
 components/canvas/AgentAnnotationInput.tsx: contenteditable 标注输入（`[annotation:id]` chip + 建议下拉，SOURCE: Yhe）
 components/canvas/AnnotationOverlay.tsx: 画布编号气泡针 1/2/3（SOURCE: aE）
 components/canvas/AnnotationSuggestionPopup.tsx: 「标记对象」建议选择器（SOURCE: Vhe）
@@ -198,7 +202,7 @@ components/canvas/ImageCropModal.tsx: 1280×840 裁剪编辑器（ReactCrop + �
 constants/canvasTools.ts: 工具栏配置、平台/比例/海报 bre+qb 预设、积分常量 SOURCE GA/qA/bre/qb
 constants/cropPresets.ts: 裁剪平台比例预设 SOURCE bundle Gi
 contexts/CanvasNodeActionsContext.tsx: 节点 AI 动作 + openMediaPreview Context SOURCE pu
-hooks/useCanvasCapabilities.ts: 节点 AI 能力 handler；工具提交经 runImageToolTask + canvasElementTaskPipeline
+hooks/useCanvasCapabilities.ts: 节点 AI 能力 handler；Tre 对齐 images[]；积分先扣再经 runImageToolTask
 hooks/useImageTaskModal.ts: Task Modal 状态机 SOURCE nd
 services/mockCanvasElementsApi.ts: /canvas/elements/* mock API
 types/canvasTools.ts: ImageToolKey、各工具表单 payload 类型

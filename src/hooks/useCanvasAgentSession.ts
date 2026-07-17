@@ -21,6 +21,9 @@ function recordToMessage(record: SessionRecord): ChatMessage {
     tasks: record.tasks,
     messageType: record.type,
     createdAt: new Date(record.createdAt).getTime(),
+    // SOURCE: upstream user.data.images[{url}]
+    data: record.data,
+    annotations: record.annotations,
   };
 }
 

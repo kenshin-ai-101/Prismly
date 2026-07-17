@@ -1,0 +1,128 @@
+{
+  "status": 200,
+  "url": "/canvas?id=733149048030236672",
+  "json": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "data": [
+        {
+          "id": "733149048030236672",
+          "userId": "731062722577436672",
+          "name": "将模特的衣服换为白色",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/images/0/733150201648386048.png"
+          ],
+          "coverType": 1,
+          "createdAt": "2026-07-17T02:32:34Z",
+          "updatedAt": "2026-07-17T02:38:09Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733147209331249152",
+          "userId": "731062722577436672",
+          "name": "agent-sse-harvest-pawpal",
+          "description": "RECON harvest",
+          "coverUrls": [],
+          "coverType": 0,
+          "createdAt": "2026-07-17T02:25:16Z",
+          "updatedAt": "2026-07-17T02:25:53Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733145034014199808",
+          "userId": "731062722577436672",
+          "name": "PAW PAL 品牌包装展示。海报画面充满了温馨治愈的现代宠物生...",
+          "coverUrls": [],
+          "coverType": 0,
+          "createdAt": "2026-07-17T02:16:37Z",
+          "updatedAt": "2026-07-17T02:17:19Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733142118205362176",
+          "userId": "731062722577436672",
+          "name": "PAW PAL 品牌包装展示。海报画面充满了温馨治愈的现代宠物生...",
+          "coverUrls": [],
+          "coverType": 0,
+          "createdAt": "2026-07-17T02:05:02Z",
+          "updatedAt": "2026-07-17T02:07:02Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733142049607520256",
+          "userId": "731062722577436672",
+          "name": "电商套图一键生成",
+          "coverUrls": [],
+          "coverType": 0,
+          "createdAt": "2026-07-17T02:04:46Z",
+          "updatedAt": "2026-07-17T02:04:46Z",
+          "isDelete": 0
+        },
+        {
+          "id": "732532477394030592",
+          "userId": "731062722577436672",
+          "name": "未命名",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/image/0/732821687669755909.png"
+          ],
+          "coverType": 1,
+          "createdAt": "2026-07-15T09:42:32Z",
+          "updatedAt": "2026-07-16T04:51:55Z",
+          "isDelete": 0
+        },
+        {
+          "id": "732215734771519488",
+          "userId": "731062722577436672",
+          "name": "未命名",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/images/0/732424808096206848.jpg"
+          ],
+          "coverType": 1,
+          "createdAt": "2026-07-14T12:43:55Z",
+          "updatedAt": "2026-07-15T02:34:42Z",
+          "isDelete": 0
+        },
+        {
+          "id": "732069765807476736",
+          "userId": "731062722577436672",
+          "name": "未命名",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/images/0/732153171316707328.png"
+          ],
+          "coverType": 1,
+          "createdAt": "2026-07-14T03:03:53Z",
+          "updatedAt": "2026-07-14T12:43:52Z",
+          "isDelete": 0
+        },
+        {
+          "id": "731728831999774720",
+          "userId": "731062722577436672",
+          "name": "harvest-probe",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/image/0/731728833354534923.png"
+          ],
+          "coverType": 1,
+          "createdAt": "2026-07-13T04:29:08Z",
+          "updatedAt": "2026-07-13T07:17:38Z",
+          "isDelete": 0
+        },
+        {
+          "id": "731730728253001728",
+          "userId": "731062722577436672",
+          "name": "contract-harvest-upstream",
+          "coverUrls": [
+            "https://cdn-prod.skildart.cn/video/0/731730728886341642.mp4"
+          ],
+          "coverType": 2,
+          "createdAt": "2026-07-13T04:36:41Z",
+          "updatedAt": "2026-07-13T04:36:42Z",
+          "isDelete": 0
+        }
+      ],
+      "total": 39,
+      "page": 1,
+      "size": 10
+    }
+  }
+}

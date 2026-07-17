@@ -1,7 +1,8 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport、projectCover
- * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/generate→gpt-image-2、套图 set-generate→gemini Nano Banana Pro）
- * [POS]: server 画布域路由；列表/batch 经 projectCover 从拓扑回填 coverUrls；batch create 幂等 upsert
+ * [INPUT]: 依赖 express、envelope、auth、users、db、seeds、templateImport、projectCover、
+ *          providerRegistry、imageTaskRunner、videoTaskRunner、aplusGenerate、imageToolGenerate
+ * [OUTPUT]: 对外提供 canvasRouter（项目 CRUD、bound folder、回收站、返利、模板 import/save/apply、batch、elements/batch、text/A+、amazon-plus 重试、image/video/generate、套图 set-generate、九工具）
+ * [POS]: server 画布域路由；image/video generate 与 Agent IM 同经 registry + *TaskRunner
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -26,12 +27,14 @@ import {
 } from '../lib/canvasTopology.js';
 import { createImageParseTask } from './task.js';
 import {
-  createBatchEcomRecolorTasks,
   createElementTasks,
   createElementTasksInDb,
   ElementTaskType,
-  resolveImageToolTaskType,
 } from '../lib/elementTasks.js';
+import {
+  createAndScheduleBatchRecolorTasks,
+  createAndScheduleImageToolTasks,
+} from '../lib/imageToolGenerate.js';
 import { parseTemplateGroupBody, snapshotTemplateFromCanvas } from '../lib/templateGroupSnapshot.js';
 import { saveUserTemplate, applyUserTemplate, getUserTemplateDetail, listUserTemplates, updateUserTemplateMetadata, deleteUserTemplate } from '../lib/userTemplates.js';
 import {
@@ -50,7 +53,9 @@ import {
   resolveAPlusImageProvider,
 } from '../lib/aplusGenerate.js';
 import { mapImageGenOptions } from '../lib/gptImage.js';
-import { scheduleGptImageTask, shouldUseOpenAiImageGen } from '../lib/gptImageTaskRunner.js';
+import { resolveImageProvider, resolveVideoProvider } from '../lib/providerRegistry.js';
+import { scheduleImageGenTask } from '../lib/imageTaskRunner.js';
+import { scheduleVideoGenTask } from '../lib/videoTaskRunner.js';
 import { enrichProjectsWithCovers, syncProjectCoverFromCanvas } from '../lib/projectCover.js';
 
 export const canvasRouter = Router();
@@ -606,7 +611,20 @@ canvasRouter.delete(
   }),
 );
 
-/** 画布 AI 工具 — 对齐原站 Xt：返回 taskIds[] + db.tasks 注册 */
+/** 画布 AI 工具 — 对齐原站 Xt：返回 taskIds[] + db.tasks；有 GEMINI/OPENAI 时真实出图 */
+function imageToolTaskHandler(slug) {
+  return asyncHandler(async (req, res) => {
+    try {
+      const { taskIds, tasks } = createAndScheduleImageToolTasks(req.user.id, slug, req.body ?? {});
+      res.json(ok({ taskIds, tasks }));
+    } catch (err) {
+      const code = err?.statusCode === 400 ? 400 : 500;
+      res.json(fail(err instanceof Error ? err.message : '任务创建失败', code));
+    }
+  });
+}
+
+/** 视频生成仍走 mock element 任务（无真实视频通道） */
 function elementTaskHandler(taskType, options = {}) {
   return asyncHandler(async (req, res) => {
     const elementId = String(req.body?.elementId ?? '').trim();
@@ -629,7 +647,7 @@ function elementTaskHandler(taskType, options = {}) {
   });
 }
 
-const ELEMENT_TASKS = [
+const IMAGE_TOOL_SLUGS = [
   'ecom/recolor',
   'ecom/bgswap',
   'ecom/main',
@@ -640,11 +658,11 @@ const ELEMENT_TASKS = [
   'super-resolution',
 ];
 
-for (const task of ELEMENT_TASKS) {
+for (const slug of IMAGE_TOOL_SLUGS) {
   canvasRouter.post(
-    `/canvas/elements/image/${task}`,
+    `/canvas/elements/image/${slug}`,
     authRequired,
-    elementTaskHandler(resolveImageToolTaskType(task)),
+    imageToolTaskHandler(slug),
   );
 }
 
@@ -656,7 +674,7 @@ canvasRouter.post(
     if (!elementId) return res.json(fail('缺少 elementId', 400));
 
     const prompt = String(req.body?.prompt ?? '').trim();
-    const model = String(req.body?.model ?? '').trim();
+    const requestedModel = String(req.body?.model ?? '').trim();
     const params =
       req.body?.params && typeof req.body.params === 'object' && !Array.isArray(req.body.params)
         ? req.body.params
@@ -666,8 +684,16 @@ canvasRouter.post(
       req.body?.url ??
       '';
     const count = Number(req.body?.count) || 1;
-    const useOpenAi = shouldUseOpenAiImageGen(model || 'gpt-image-2');
+    // 与 Agent IM 同门禁：按 modelName 路由；缺省 gpt-image-2（节点历史默认）
+    const { provider, useExternal, model } = resolveImageProvider(requestedModel, {
+      fallbackModel: 'gpt-image-2',
+    });
     const mapped = mapImageGenOptions(params);
+    const refImages = Array.isArray(req.body?.images)
+      ? req.body.images.map((u) => String(u ?? '').trim()).filter(Boolean)
+      : sourceUrl
+        ? [String(sourceUrl)]
+        : [];
 
     const { taskIds, tasks } = createElementTasks(req.user.id, {
       type: ElementTaskType.ImageGen,
@@ -675,17 +701,19 @@ canvasRouter.post(
       count,
       meta: {
         prompt,
-        model: model || 'gpt-image-2',
+        model,
         params,
-        sourceUrl,
+        sourceUrl: refImages[0] ?? sourceUrl,
+        images: refImages,
         width: mapped.width,
         height: mapped.height,
-        ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+        mode: refImages.length ? 'generate_from_ref' : 'generations',
+        ...(useExternal && provider ? { externalProvider: provider } : {}),
       },
     });
 
-    if (useOpenAi) {
-      for (const id of taskIds) scheduleGptImageTask(id);
+    if (useExternal) {
+      for (const id of taskIds) scheduleImageGenTask(id);
     }
 
     res.json(ok({ taskIds, tasks }));
@@ -695,7 +723,51 @@ canvasRouter.post(
 canvasRouter.post(
   '/canvas/elements/video/generate',
   authRequired,
-  elementTaskHandler(ElementTaskType.VideoGen, { allowCount: true }),
+  asyncHandler(async (req, res) => {
+    const elementId = String(req.body?.elementId ?? '').trim();
+    if (!elementId) return res.json(fail('缺少 elementId', 400));
+
+    const prompt = String(req.body?.prompt ?? '').trim();
+    const requestedModel = String(req.body?.model ?? '').trim();
+    const params =
+      req.body?.params && typeof req.body.params === 'object' && !Array.isArray(req.body.params)
+        ? req.body.params
+        : {};
+    const count = Number(req.body?.count) || 1;
+    const duration = Number(req.body?.duration ?? params?.duration) || 5;
+    const images = Array.isArray(req.body?.images)
+      ? req.body.images.map((u) => String(u ?? '').trim()).filter(Boolean)
+      : [];
+    const sourceUrl =
+      images[0] ||
+      (Array.isArray(req.body?.videos) ? req.body.videos[0] : undefined) ||
+      req.body?.url ||
+      '';
+    const canvasId = String(req.body?.canvasId ?? '').trim();
+    const { provider, useExternal, model } = resolveVideoProvider(requestedModel);
+
+    const { taskIds, tasks } = createElementTasks(req.user.id, {
+      type: ElementTaskType.VideoGen,
+      elementId,
+      count,
+      meta: {
+        prompt,
+        model,
+        params,
+        duration,
+        sourceUrl,
+        images,
+        ...(canvasId ? { canvasId } : {}),
+        ...(useExternal && provider ? { externalProvider: provider } : {}),
+      },
+    });
+
+    if (useExternal) {
+      for (const id of taskIds) scheduleVideoGenTask(id);
+    }
+
+    res.json(ok({ taskIds, tasks }));
+  }),
 );
 
 canvasRouter.post(
@@ -705,7 +777,7 @@ canvasRouter.post(
     const items = Array.isArray(req.body?.items) ? req.body.items : [];
     if (!items.length) return res.json(fail('缺少 items', 400));
 
-    const { taskIds, tasks } = createBatchEcomRecolorTasks(req.user.id, items);
+    const { taskIds, tasks } = createAndScheduleBatchRecolorTasks(req.user.id, items);
     if (!taskIds.length) return res.json(fail('items 缺少有效 elementId', 400));
 
     res.json(ok({ taskIds, tasks }));
@@ -760,7 +832,7 @@ canvasRouter.post(
 
     // 套图出图：优先 Gemini Nano Banana；显式 gpt-image* 时仍走 OpenAI
     if (payload.useExternal && Array.isArray(payload.taskIds)) {
-      for (const id of payload.taskIds) scheduleGptImageTask(id);
+      for (const id of payload.taskIds) scheduleImageGenTask(id);
     }
 
     // SOURCE: upstream data = { elements }（tasks 挂在 image.tasks，非顶层 taskIds）
@@ -852,7 +924,7 @@ canvasRouter.post(
     });
 
     if (useExternal) {
-      for (const id of taskIds) scheduleGptImageTask(id);
+      for (const id of taskIds) scheduleImageGenTask(id);
     }
 
     res.json(ok({ taskIds, tasks }));

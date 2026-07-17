@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @xyflow/react、CanvasUploadContext、CanvasNodeActions、CanvasAnnotationContext、ImageNodeToolbar、NodeConnectHandles、TextNodeEditor、CanvasToolbarIcons
+ * [INPUT]: 依赖 @xyflow/react、CanvasUploadContext、CanvasNodeActions、nodeLoadingText、ImageNodeToolbar、NodeConnectHandles、TextNodeEditor、CanvasToolbarIcons
  * [OUTPUT]: 对外提供 ImageNode、VideoNode、TextNode、GroupNode、nodeTypes
- * [POS]: canvas 节点渲染器；空态仅展示图标；选中即出「提示词」；图片顶栏有媒体才显、视频顶栏仅 Success|Cancelled（SOURCE ax）
+ * [POS]: canvas 节点渲染器；生成遮罩文案按 task type/status（SOURCE BN/cX）；含 loading-scan
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -34,6 +34,10 @@ import {
   ELEMENT_STATUS_PROCESSING,
   ELEMENT_STATUS_SUCCESS,
 } from '@/types/task';
+import {
+  resolveImageNodeLoadingText,
+  resolveVideoNodeLoadingText,
+} from '@/utils/nodeLoadingText';
 
 /** 多选时隐藏顶栏（SOURCE: ax !r） */
 function useIsMultiSelection() {
@@ -283,7 +287,8 @@ function ImageNodeBody({
 
         {(d.isGenerating || d.status === ELEMENT_STATUS_PROCESSING) && !d.isUploading && !isFailed && (
           <div className="base-node-loading nodrag nopan" aria-live="polite">
-            <div className="base-node-loading-text">生成中...</div>
+            <div className="loading-scan" aria-hidden />
+            <div className="base-node-loading-text">{resolveImageNodeLoadingText(d)}</div>
           </div>
         )}
 
@@ -393,7 +398,8 @@ function VideoNodeBody({
 
         {(d.isGenerating || d.status === ELEMENT_STATUS_PROCESSING) && !d.isUploading && (
           <div className="base-node-loading nodrag nopan" aria-live="polite">
-            <div className="base-node-loading-text">生成中...</div>
+            <div className="loading-scan" aria-hidden />
+            <div className="base-node-loading-text">{resolveVideoNodeLoadingText(d)}</div>
           </div>
         )}
 
@@ -454,6 +460,7 @@ function TextNodeBody({
 
       {isBusy && (
         <div className="base-node-loading nodrag nopan" aria-live="polite">
+          <div className="loading-scan" aria-hidden />
           <div className="base-node-loading-text">任务进行中...</div>
         </div>
       )}

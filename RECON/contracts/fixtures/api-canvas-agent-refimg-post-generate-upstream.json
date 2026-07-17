@@ -1,0 +1,256 @@
+{
+  "canvasId": "733149048030236672",
+  "sessionId": "733149049011703808",
+  "canvasName": "将模特的衣服换为白色",
+  "coverUrl": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+  "harvestedAt": "2026-07-17T02:40:00Z",
+  "phase": "post-generate-success",
+  "timeline": [
+    {
+      "t": "02:32:34Z",
+      "event": "canvas created"
+    },
+    {
+      "t": "02:32:43Z",
+      "event": "user+assistant ToolRequest (type 0/100)"
+    },
+    {
+      "t": "02:37:09Z",
+      "event": "user clicked generate → element+task+api ToolResponse(200)+ToolSummary(300) created"
+    },
+    {
+      "t": "02:37:12Z",
+      "event": "task startTime"
+    },
+    {
+      "t": "02:38:04Z",
+      "event": "task endTime status=3 cost=8"
+    },
+    {
+      "t": "02:38:09Z",
+      "event": "ToolSummary updated with success markdown; canvas coverUrls set"
+    }
+  ],
+  "recordsNewestFirst": [
+    {
+      "id": "733150201774215168",
+      "sender": "assistant",
+      "type": 300,
+      "content": "**任务执行结果：成功**\n\n已为您将模特的衣服颜色替换为纯白色，衣服的款式、褶皱和纹理细节均被保留，模特的其他部分（发型、妆容、姿势、肤色及背景）保持不变。\n\n**下一步建议：** 如果您还需要进一步调整（如改变衣服材质质感、调整白色明暗度、或对其他细节进行修改），请随时告诉我。",
+      "callId": null,
+      "groupId": "733150201619025920",
+      "request": null,
+      "toolCalls": null,
+      "data": null,
+      "tasks": [],
+      "createdAt": "2026-07-17T02:37:09Z",
+      "updatedAt": "2026-07-17T02:38:09Z",
+      "taskFailed": 0
+    },
+    {
+      "id": "733150201619025921",
+      "sender": "api",
+      "type": 200,
+      "content": "",
+      "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+      "groupId": "733150201619025920",
+      "request": {
+        "model": "nano-banana-pro"
+      },
+      "toolCalls": null,
+      "data": {
+        "images": [
+          {
+            "taskId": "733150201648386048",
+            "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+            "data": "[19 segmentation boxes]"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "id": "733150201648386048",
+          "type": 201,
+          "status": 3,
+          "cost": 8,
+          "steps": 6,
+          "currStep": 6,
+          "params": {
+            "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+            "height": 500,
+            "images": [
+              "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+            ],
+            "metadata": {
+              "aspectRatio": "auto",
+              "imageSize": "1K"
+            },
+            "model": "nano-banana-pro",
+            "name": "image_2026-07-16 19:37:09",
+            "originalHeight": 500,
+            "originalWidth": 500,
+            "prompt": "将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。",
+            "scaleX": 1,
+            "scaleY": 1,
+            "width": 500,
+            "x": 1640,
+            "y": 826.25
+          },
+          "result": {
+            "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+            "imageInfo": "[19 boxes]"
+          },
+          "startTime": "2026-07-17T02:37:12Z",
+          "endTime": "2026-07-17T02:38:04Z"
+        }
+      ],
+      "createdAt": "2026-07-17T02:37:09Z",
+      "updatedAt": "2026-07-17T02:38:03Z",
+      "taskFailed": null
+    },
+    {
+      "id": "733149049326276609",
+      "sender": "assistant",
+      "type": 100,
+      "content": "接下来我将使用您提供的模特照片作为参考，将衣服颜色替换为白色。",
+      "callId": null,
+      "groupId": "733150201619025920",
+      "request": null,
+      "toolCalls": [
+        {
+          "id": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+          "type": "function",
+          "function": {
+            "name": "gen_image",
+            "arguments": "{\"images\": [\"https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg\"], \"model\": \"nano-banana-pro\", \"prompt\": \"将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。\"}"
+          }
+        }
+      ],
+      "data": null,
+      "tasks": [],
+      "createdAt": "2026-07-17T02:32:43Z",
+      "updatedAt": "2026-07-17T02:37:09Z",
+      "taskFailed": null
+    },
+    {
+      "id": "733149049326276608",
+      "sender": "user",
+      "type": 0,
+      "content": "将模特的衣服换为白色",
+      "callId": null,
+      "groupId": "0",
+      "request": null,
+      "toolCalls": null,
+      "data": {
+        "images": [
+          {
+            "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+          }
+        ]
+      },
+      "tasks": [],
+      "createdAt": "2026-07-17T02:32:43Z",
+      "updatedAt": "2026-07-17T02:32:43Z",
+      "taskFailed": null
+    }
+  ],
+  "element": {
+    "id": "733150201619025922",
+    "type": "image",
+    "name": "image_2026-07-16 19:37:09",
+    "recordId": "733150201619025921",
+    "nodeStatus": 0,
+    "x": 1640,
+    "y": 826.25,
+    "width": 917,
+    "height": 500,
+    "originalWidth": 1000,
+    "originalHeight": 545,
+    "scaleX": 0.917,
+    "scaleY": 0.9174311926605505,
+    "tmpParams": null,
+    "data": {
+      "images": [
+        {
+          "taskId": "733150201648386048",
+          "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+          "data": "[20 segmentation boxes]"
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "id": "733150201648386048",
+        "type": 201,
+        "status": 3,
+        "cost": 8,
+        "params": {
+          "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+          "height": 500,
+          "images": [
+            "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+          ],
+          "metadata": {
+            "aspectRatio": "auto",
+            "imageSize": "1K"
+          },
+          "model": "nano-banana-pro",
+          "name": "image_2026-07-16 19:37:09",
+          "originalHeight": 500,
+          "originalWidth": 500,
+          "prompt": "将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。",
+          "scaleX": 1,
+          "scaleY": 1,
+          "width": 500,
+          "x": 1640,
+          "y": 826.25
+        },
+        "result": {
+          "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+          "imageInfoCount": 19
+        },
+        "startTime": "2026-07-17T02:37:12Z",
+        "endTime": "2026-07-17T02:38:04Z"
+      }
+    ]
+  },
+  "clientGeneratePayloadSOURCE": {
+    "endpoint": "POST /canvas/sessions/records/image/generate",
+    "body": {
+      "sessionId": "733149049011703808",
+      "toolCallRecordId": "<assistant type100 id>",
+      "items": [
+        {
+          "prompt": "将图中模特的衣服颜色改为纯白色…",
+          "model": "nano-banana-pro",
+          "metadata": null,
+          "annotations": [],
+          "images": [
+            "https://skildart-prod-.../701984840253313024.jpg"
+          ],
+          "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618"
+        }
+      ]
+    },
+    "bundle": "f1e onToolsCall → Xl.generateIMImage"
+  },
+  "keyFindings": {
+    "recordTypes": "0 user → 100 ToolRequest → 200 ToolResponse(api) → 300 ToolSummary(assistant)",
+    "taskType": 201,
+    "taskStatusSuccess": 3,
+    "serverDefaultMetadata": {
+      "aspectRatio": "auto",
+      "imageSize": "1K"
+    },
+    "resultUrlPattern": "https://cdn-prod.skildart.cn/images/0/{taskId}.png",
+    "segmentation": "19 boxes in data.images[].data + task.result.imageInfo",
+    "elementNamePattern": "image_YYYY-MM-DD HH:mm:ss",
+    "actualPixels": "1000x545",
+    "displaySize": "917x500 scale≈0.917",
+    "cost": 8,
+    "durationSec": 52,
+    "groupId": "733150201619025920 links 100/200/300",
+    "element.recordId": "points to type200 api record",
+    "canvas.coverUrls": "set to result after success"
+  }
+}

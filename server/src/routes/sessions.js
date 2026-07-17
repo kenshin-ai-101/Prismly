@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 express、envelope、auth、db、agentSessions、sessionRecords、sessionImGenerate
+ * [INPUT]: 依赖 express、envelope、auth、db、agentSessions、sessionRecords、sessionImGenerate、agentChat
  * [OUTPUT]: 对外提供 sessionsRouter（sessions CRUD + records + chat/stream SSE + IM generate/regenerate）
- * [POS]: Agent 会话域路由，对齐原站 ca + Gh + h1e + Xl
+ * [POS]: Agent 会话域路由，对齐原站 ca + Gh + h1e + Xl；LLM 嵌在同源 /api，非独立 Agent 服务
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { ok, fail, asyncHandler } from '../lib/envelope.js';
 import { authRequired } from '../lib/auth.js';
 import { getUserProjects } from '../lib/users.js';
-import { mutateDb } from '../lib/db.js';
+import { mutateDb, getDb } from '../lib/db.js';
 import {
   createSession,
   deleteSession,
@@ -30,102 +30,33 @@ import {
   regenerateImImageOnCanvas,
   regenerateImVideoOnCanvas,
 } from '../lib/sessionImGenerate.js';
+import {
+  buildMockAgentReply,
+  buildMockToolCalls,
+  isAgentLlmConfigured,
+  streamAgentLlmReply,
+  streamMockAgentReply,
+} from '../lib/agentChat.js';
 
 export const sessionsRouter = Router();
-
-function buildMockReply(content, images = []) {
-  const text = String(content ?? '').trim() || '参考图';
-  let reply = `收到您的需求：「${text}」。\n\n`;
-  if (images.length > 0) {
-    reply += `已收到 ${images.length} 张参考图。\n\n`;
-  }
-  reply +=
-    '我可以帮你规划电商主图、场景图或短视频工作流。若需要直接出图，请描述「生成一张…主图」或「生成一段…视频」。';
-  return reply;
-}
-
-function detectToolIntent(content) {
-  const text = String(content ?? '');
-  const genImage = /生成.*(图|主图|海报|banner|image)|出.*(图|主图|海报)/i.test(text);
-  const genVideo = /生成.*(视频|短片|video)|出.*视频/i.test(text);
-  return { genImage, genVideo };
-}
-
-function buildToolCalls(content, images = []) {
-  const { genImage, genVideo } = detectToolIntent(content);
-  const calls = [];
-  if (genImage) {
-    calls.push({
-      id: `call_${uuidv4().slice(0, 8)}`,
-      function: {
-        name: 'gen_image',
-        arguments: JSON.stringify({
-          prompt: String(content ?? '').trim(),
-          model: 'flux-pro',
-          images: images.filter(Boolean),
-        }),
-      },
-    });
-  }
-  if (genVideo) {
-    calls.push({
-      id: `call_${uuidv4().slice(0, 8)}`,
-      function: {
-        name: 'gen_video',
-        arguments: JSON.stringify({
-          prompt: String(content ?? '').trim(),
-          model: 'kling-v1',
-          duration: 5,
-          metadata: { genMode: 'text' },
-        }),
-      },
-    });
-  }
-  return calls;
-}
 
 function writeSseChunk(res, payload) {
   res.write(`data: ${JSON.stringify(payload)}\n\n`);
 }
 
-async function streamText(res, text) {
-  const chars = [...text];
-  for (let i = 0; i < chars.length; i += 1) {
-    writeSseChunk(res, { choices: [{ delta: { content: chars[i] } }] });
-    // eslint-disable-next-line no-await-in-loop
-    await new Promise((r) => setTimeout(r, 16));
-  }
+function beginSse(res) {
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders?.();
 }
 
-async function streamToolCalls(res, toolCalls) {
-  for (let index = 0; index < toolCalls.length; index += 1) {
-    const call = toolCalls[index];
-    writeSseChunk(res, {
-      choices: [
-        {
-          delta: {
-            tool_calls: [
-              {
-                index,
-                id: call.id,
-                function: { name: call.function.name, arguments: call.function.arguments },
-              },
-            ],
-          },
-        },
-      ],
-    });
-    // eslint-disable-next-line no-await-in-loop
-    await new Promise((r) => setTimeout(r, 120));
-  }
-}
-
-/** POST /canvas/sessions/chat/stream — OpenAI 风格 SSE mock + tool_calls */
+/** POST /canvas/sessions/chat/stream — OpenAI 风格 SSE（有 KEY 走真 LLM；否则 mock） */
 sessionsRouter.post(
   '/canvas/sessions/chat/stream',
   authRequired,
   asyncHandler(async (req, res) => {
-    const { content, images, sessionId, canvasId } = req.body ?? {};
+    const { content, images, sessionId, canvasId, annotations } = req.body ?? {};
     const sid = String(sessionId ?? '').trim();
     if (!sid) return res.json(fail('缺少 sessionId', 400));
     if (!String(content ?? '').trim() && !(Array.isArray(images) && images.length)) {
@@ -133,42 +64,86 @@ sessionsRouter.post(
     }
 
     const imageList = Array.isArray(images) ? images.filter(Boolean) : [];
-    const reply = buildMockReply(content, imageList);
-    const toolCalls = buildToolCalls(content, imageList);
+    const annotationList = Array.isArray(annotations) ? annotations : [];
     const assistantRecordId = `rec-${Date.now()}-${uuidv4().slice(0, 6)}`;
 
     mutateDb((db) => {
       ensureSession(db, req.user.id, sid, canvasId);
+      // SOURCE: upstream user record.data.images[{url}]（canvas 733149048030236672）
       appendSessionRecord(db, req.user.id, sid, {
         sender: 'user',
         type: RecordMessageType.Normal,
         content: String(content ?? '').trim() || '（附带参考图）',
+        data: imageList.length
+          ? { images: imageList.map((url) => ({ url })) }
+          : {},
+        annotations: annotationList.length ? annotationList : undefined,
       });
     });
 
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    res.setHeader('Connection', 'keep-alive');
-    res.flushHeaders?.();
+    beginSse(res);
+    // SOURCE: upstream 首包即发 assistantRecordId（早于 content）
+    writeSseChunk(res, { assistantRecordId });
 
-    await streamText(res, reply);
-    if (toolCalls.length) {
-      await streamToolCalls(res, toolCalls);
+    let replyContent = '';
+    let toolCalls = [];
+    let recordType = RecordMessageType.Normal;
+
+    try {
+      if (isAgentLlmConfigured()) {
+        const db = getDb();
+        const result = await streamAgentLlmReply(res, {
+          db,
+          userId: req.user.id,
+          sessionId: sid,
+          content,
+          images: imageList,
+          annotations: annotationList,
+        });
+        replyContent = result.content;
+        toolCalls = result.toolCalls;
+        recordType = result.recordType;
+      } else {
+        const result = await streamMockAgentReply(res, {
+          content,
+          images: imageList,
+        });
+        replyContent = result.content;
+        toolCalls = result.toolCalls;
+        recordType = toolCalls.length
+          ? RecordMessageType.ToolRequest
+          : RecordMessageType.Normal;
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Agent 请求失败';
+      writeSseChunk(res, { choices: [{ delta: { content: `\n\n（${msg}）` } }] });
+      replyContent = msg;
+      mutateDb((db) => {
+        appendSessionRecord(db, req.user.id, sid, {
+          id: assistantRecordId,
+          sender: 'assistant',
+          type: RecordMessageType.Normal,
+          content: msg,
+          assistantRecordId,
+        });
+      });
+      res.write('data: [DONE]\n\n');
+      res.end();
+      return;
     }
 
     mutateDb((db) => {
       appendSessionRecord(db, req.user.id, sid, {
         id: assistantRecordId,
         sender: 'assistant',
-        type: toolCalls.length ? RecordMessageType.ToolRequest : RecordMessageType.Normal,
-        content: reply,
+        type: recordType,
+        content: replyContent,
         toolCalls: toolCalls.length ? toolCalls : undefined,
         assistantRecordId,
         tasks: toolCalls.length ? [{ status: 3 }] : undefined,
       });
     });
 
-    writeSseChunk(res, { assistantRecordId });
     res.write('data: [DONE]\n\n');
     res.end();
   }),
@@ -184,8 +159,9 @@ sessionsRouter.post(
     if (!sid) return res.json(fail('缺少 sessionId', 400));
 
     const imageList = Array.isArray(images) ? images.filter(Boolean) : [];
-    const reply = buildMockReply(content, imageList);
-    const toolCalls = buildToolCalls(content, imageList);
+    // 非流式路径保持 mock 契约（原站主路径是 stream）
+    const reply = buildMockAgentReply(content, imageList);
+    const toolCalls = buildMockToolCalls(content, imageList);
     const assistantRecordId = `rec-${Date.now()}-${uuidv4().slice(0, 6)}`;
 
     mutateDb((db) => {
@@ -194,6 +170,9 @@ sessionsRouter.post(
         sender: 'user',
         type: RecordMessageType.Normal,
         content: String(content ?? '').trim() || '（附带参考图）',
+        data: imageList.length
+          ? { images: imageList.map((url) => ({ url })) }
+          : {},
       });
       appendSessionRecord(db, req.user.id, sid, {
         id: assistantRecordId,

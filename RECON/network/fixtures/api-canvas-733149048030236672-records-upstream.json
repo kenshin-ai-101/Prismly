@@ -1,0 +1,63 @@
+[
+  {
+    "session": {
+      "id": "733149049011703808",
+      "name": "将模特的衣服换为白色",
+      "canvasId": "733149048030236672",
+      "lock": false,
+      "createdAt": "2026-07-17T02:32:35Z",
+      "updatedAt": "2026-07-17T02:32:43Z",
+      "isDelete": 0
+    },
+    "records": [
+      {
+        "id": "733149049326276609",
+        "userId": "731062722577436672",
+        "sessionId": "733149049011703808",
+        "groupId": "0",
+        "annotations": null,
+        "content": "接下来我将使用您提供的模特照片作为参考，将衣服颜色替换为白色。",
+        "sender": "assistant",
+        "toolCalls": [
+          {
+            "id": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+            "type": "function",
+            "function": {
+              "name": "gen_image",
+              "arguments": "{\"images\": [\"https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg\"], \"model\": \"nano-banana-pro\", \"prompt\": \"将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。\"}"
+            }
+          }
+        ],
+        "type": 100,
+        "data": null,
+        "tmpData": null,
+        "createdAt": "2026-07-17T02:32:43Z",
+        "updatedAt": "2026-07-17T02:32:43Z",
+        "isDelete": 0
+      },
+      {
+        "id": "733149049326276608",
+        "userId": "731062722577436672",
+        "sessionId": "733149049011703808",
+        "groupId": "0",
+        "annotations": null,
+        "content": "将模特的衣服换为白色",
+        "sender": "user",
+        "type": 0,
+        "data": {
+          "images": [
+            {
+              "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+            }
+          ]
+        },
+        "tmpData": null,
+        "createdAt": "2026-07-17T02:32:43Z",
+        "updatedAt": "2026-07-17T02:32:43Z",
+        "isDelete": 0
+      }
+    ],
+    "envelopeCode": 200,
+    "total": 2
+  }
+]

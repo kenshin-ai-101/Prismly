@@ -160,6 +160,8 @@ export interface ChatMessage {
   error?: string;
   /** 用户消息携带的画布标注快照（SOURCE: f1e send） */
   annotations?: import('@/types/annotation').CanvasAnnotation[];
+  /** SOURCE: upstream user record.data.images[{url}] */
+  data?: { images?: Array<{ url: string }> };
 }
 
 export interface ChatSession {

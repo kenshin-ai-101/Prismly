@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 sessionsApi、elementsToFlow、taskApi、canvasPersistApi、agentRetry
  * [OUTPUT]: 对外提供 useAgentGenerate（tool_calls 执行 + record 重生成）
- * [POS]: Agent gen_image/gen_video 桥接，对齐原站 Ef + tp + reGenerateIM*
+ * [POS]: Agent gen_image/gen_video 桥接；落点后写 tasks 供节点/Dhe 文案；poll 完刷新 records
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,7 +10,7 @@ import { App } from 'antd';
 import type { Node } from '@xyflow/react';
 import type { AgentToolCall, CanvasNodeData, ChatMessage } from '@/types';
 import { TaskStatus } from '@/types/task';
-import { sessionsApi, type ImGenerateItem } from '@/services/sessionsApi';
+import { sessionsApi, type ImGenerateItem, type ImGenerateResult } from '@/services/sessionsApi';
 import { taskApi } from '@/services/taskApi';
 import { elementsToFlow, type TemplateApiElement } from '@/utils/templateFlow';
 import { canvasPersistApi } from '@/services/canvasPersistApi';
@@ -98,27 +98,32 @@ export function useAgentGenerate({
         }),
       );
 
-      await canvasPersistApi.batchUpdate({
-        canvasId,
-        elements: {
-          update: elementIds
-            .map((id) => {
-              const url = successByElement.get(id);
-              if (!url) return null;
-              const isVideo = settled.some((t) => t.elementId === id && t.type === 101);
-              return {
-                id,
-                canvasId,
-                type: (isVideo ? 'video' : 'image') as TemplateApiElement['type'],
-                status: 3,
-                data: isVideo ? { videos: [{ url }] } : { images: [{ url }] },
-              } satisfies TemplateApiElement;
-            })
-            .filter(Boolean) as TemplateApiElement[],
-        },
-      });
+      if (successByElement.size) {
+        await canvasPersistApi.batchUpdate({
+          canvasId,
+          elements: {
+            update: elementIds
+              .map((id) => {
+                const url = successByElement.get(id);
+                if (!url) return null;
+                const isVideo = settled.some((t) => t.elementId === id && t.type === 101);
+                return {
+                  id,
+                  canvasId,
+                  type: (isVideo ? 'video' : 'image') as TemplateApiElement['type'],
+                  status: 3,
+                  data: isVideo ? { videos: [{ url }] } : { images: [{ url }] },
+                } satisfies TemplateApiElement;
+              })
+              .filter(Boolean) as TemplateApiElement[],
+          },
+        });
+      }
+
+      // 任务结束后刷新 records，收起 Agent 气泡 Dhe 轮换
+      await onRecordsAppended?.();
     },
-    [canvasId, setNodes],
+    [canvasId, onRecordsAppended, setNodes],
   );
 
   const executeToolCalls = useCallback(
@@ -135,6 +140,8 @@ export function useAgentGenerate({
         let allTaskIds: string[] = [];
         let allElementIds: string[] = [];
 
+        const taskRefsByElement = new Map<string, NonNullable<ImGenerateResult['tasks']>>();
+
         if (imageItems.length) {
           const res = await sessionsApi.generateIMImage({
             sessionId,
@@ -145,6 +152,13 @@ export function useAgentGenerate({
           await applyGeneratedElements(res.elements);
           allTaskIds = [...allTaskIds, ...res.taskIds];
           allElementIds = [...allElementIds, ...res.elements.map((e) => e.id)];
+          res.elements.forEach((el, i) => {
+            const t = res.tasks?.[i];
+            if (!t) return;
+            const list = taskRefsByElement.get(el.id) ?? [];
+            list.push({ ...t, elementId: el.id });
+            taskRefsByElement.set(el.id, list);
+          });
         }
 
         if (videoItems.length) {
@@ -157,14 +171,29 @@ export function useAgentGenerate({
           await applyGeneratedElements(res.elements);
           allTaskIds = [...allTaskIds, ...res.taskIds];
           allElementIds = [...allElementIds, ...res.elements.map((e) => e.id)];
+          res.elements.forEach((el, i) => {
+            const t = res.tasks?.[i];
+            if (!t) return;
+            const list = taskRefsByElement.get(el.id) ?? [];
+            list.push({ ...t, elementId: el.id });
+            taskRefsByElement.set(el.id, list);
+          });
         }
 
         setNodes((prev) =>
-          prev.map((n) =>
-            allElementIds.includes(n.id)
-              ? { ...n, data: { ...n.data, isGenerating: true, status: 2 } }
-              : n,
-          ),
+          prev.map((n) => {
+            if (!allElementIds.includes(n.id)) return n;
+            const tasks = taskRefsByElement.get(n.id);
+            return {
+              ...n,
+              data: {
+                ...n.data,
+                isGenerating: true,
+                status: 2,
+                ...(tasks?.length ? { tasks } : {}),
+              },
+            };
+          }),
         );
 
         void pollAndPatchNodes(allTaskIds, allElementIds);

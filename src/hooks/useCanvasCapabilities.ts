@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 antd App、mockCanvasElementsApi、CanvasUploadContext、useCreditCharge、toolCreditCost、CanvasTaskSubmitResult
+ * [INPUT]: 依赖 antd App、mockCanvasElementsApi、useCreditCharge、toolCreditCost、runImageToolTask
  * [OUTPUT]: 对外提供 useCanvasCapabilities（节点 AI 工具 handler + 下载/裁剪状态）
- * [POS]: canvas 图片节点能力中枢，对齐原站 One hook；工具提交经 runImageToolTask 走 task pipeline
+ * [POS]: canvas 图片节点能力中枢（原站 One）；请求体对齐 Tre（images[] 含参考图）；积分先扣再提交
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -111,43 +111,56 @@ export function useCanvasCapabilities({
       const paid = await chargeCredits(cost, getToolConsumeLabel(payload));
       if (!paid) return { success: false, taskIds: [] as string[] };
 
-      const bodyBase = { elementId: nodeId, images: [imageUrl] };
+      // 请求体对齐原站 Tre/Xt：images[] 含产品图 + 可选参考图
       switch (payload.tool) {
         case 'productColor': {
           const d = payload.data as ProductColorPayload;
           return mockCanvasElementsApi.ecomRecolor({
-            ...bodyBase,
+            elementId: nodeId,
+            images: [imageUrl],
             targetColor: d.mode === 'color' ? d.color : d.text,
-            outputRatio: d.ratio,
+            outputRatio: d.ratio || 'auto',
             mode: d.mode,
           });
         }
         case 'backgroundReplace': {
           const d = payload.data as BackgroundReplacePayload;
+          const images =
+            d.mode === 'image' && d.imageUrl ? [imageUrl, d.imageUrl] : [imageUrl];
           return mockCanvasElementsApi.ecomBgSwap({
-            ...bodyBase,
+            elementId: nodeId,
+            images,
             mode: d.mode === 'image' ? '背景参考图' : '文本描述',
-            backgroundValue: d.mode === 'image' ? d.imageUrl : d.text,
-            outputRatio: d.ratio,
+            backgroundValue: d.mode === 'text' ? d.text : undefined,
+            outputRatio: d.ratio || '按照原图比例',
           });
         }
         case 'ecomMainImage': {
           const d = payload.data as EcomMainPayload;
-          return mockCanvasElementsApi.ecomMain({ ...bodyBase, platformName: d.platform });
+          return mockCanvasElementsApi.ecomMain({
+            elementId: nodeId,
+            images: [imageUrl],
+            platformName: d.platform,
+          });
         }
         case 'modelFit': {
           const d = payload.data as ModelFitPayload;
+          const images =
+            d.mode === 'image' && d.imageUrl ? [imageUrl, d.imageUrl] : [imageUrl];
           return mockCanvasElementsApi.ecomModelFit({
-            ...bodyBase,
+            elementId: nodeId,
+            images,
             mode: d.mode === 'image' ? '模特图' : '文本描述',
-            modelDesc: d.mode === 'image' ? d.imageUrl : d.text,
-            outputRatio: d.ratio,
+            modelDesc: d.mode === 'text' ? d.text : undefined,
+            outputRatio: d.ratio || '按照原图比例',
           });
         }
         case 'marketingPoster': {
           const d = payload.data as MarketingPosterPayload;
+          const images = d.refImageUrl ? [imageUrl, d.refImageUrl] : [imageUrl];
           return mockCanvasElementsApi.ecomMarketingPoster({
-            ...bodyBase,
+            elementId: nodeId,
+            images,
             posterStyle: d.posterStyle,
             moodKeywords: d.moodKeywords,
             refImage: d.refImageUrl,
@@ -156,7 +169,11 @@ export function useCanvasCapabilities({
         }
         case 'hdUpscale': {
           const d = payload.data as HdUpscalePayload;
-          return mockCanvasElementsApi.superResolution({ ...bodyBase, resolution: d.resolution });
+          return mockCanvasElementsApi.superResolution({
+            elementId: nodeId,
+            images: [imageUrl],
+            resolution: d.resolution,
+          });
         }
         default:
           return { taskIds: [] };

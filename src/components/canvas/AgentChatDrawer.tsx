@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 useCanvasStore、annotationStore、antd、useAssetUpload、AgentAnnotationInput
+ * [INPUT]: 依赖 useCanvasStore、annotationStore、antd、useAssetUpload、AgentAnnotationInput、MessageLoadingRotating
  * [OUTPUT]: 对外提供 AgentChatDrawer 左侧 AI 对话抽屉（SSE 流式 + tool_calls 重生成 + 标注 chip）
- * [POS]: canvas 页 Agent 面板；标注列表与输入框 `[annotation:id]` 双向同步（SOURCE: e1e/Yhe）
+ * [POS]: canvas 页 Agent 面板；生成中挂 Dhe 双行轮换（SOURCE: Dhe/Ehe/Mhe）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -32,6 +32,24 @@ import {
   AgentAnnotationInput,
   replaceAnnotationTokens,
 } from '@/components/canvas/AgentAnnotationInput';
+import {
+  MessageLoadingRotating,
+  MessageLoadingThinking,
+} from '@/components/canvas/MessageLoadingRotating';
+import { TaskStatus } from '@/types/task';
+
+/** SOURCE: ge 子集 — Dhe 展示条件 */
+const TASK_ACTIVE_STATUSES: number[] = [
+  TaskStatus.Preparing,
+  TaskStatus.InQueue,
+  TaskStatus.Initializing,
+  TaskStatus.Processing,
+];
+
+function isTaskActivelyLoading(tasks?: ChatMessage['tasks']): boolean {
+  const status = tasks?.[0]?.status;
+  return status !== undefined && TASK_ACTIVE_STATUSES.includes(status);
+}
 
 const MIN_DRAWER_WIDTH = 360;
 const MAX_DRAWER_WIDTH = 900;
@@ -46,7 +64,10 @@ interface AgentChatDrawerProps {
   fullscreen: boolean;
   /** SOURCE: e1e defaultOpen — 画布工作区默认 false，仅 pill */
   defaultOpen?: boolean;
+  /** SOURCE: workbench → canvas state.initialPrompt；入场自动 qe 发送 */
   initialPrompt?: string;
+  /** SOURCE: workbench → canvas state.initialImageUrls */
+  initialImageUrls?: string[];
   /** 参考图上传 COS 成功后同步落到画布节点 */
   onUploadedToCanvas?: (url: string, kind: 'image' | 'video', fileName: string) => void;
 }
@@ -71,19 +92,52 @@ function ChatEmptyView() {
   );
 }
 
-/** SOURCE: T() in message bubble — 把 [annotation:id] 渲成参考卡片 */
+/** 轻量 Markdown：**bold** + 空行分段（对齐 type300 成功文案，免引 react-markdown） */
+function renderSimpleMarkdown(text: string): ReactNode {
+  const paragraphs = text.split(/\n{2,}/);
+  return paragraphs.map((para, i) => {
+    const lines = para.split('\n');
+    return (
+      <p key={`p-${i}`} className="message-md-p">
+        {lines.map((line, li) => {
+          const chunks = line.split(/(\*\*[^*]+\*\*)/g);
+          const nodes = chunks.map((chunk, ci) => {
+            const bold = chunk.match(/^\*\*(.+)\*\*$/);
+            if (bold) return <strong key={`b-${ci}`}>{bold[1]}</strong>;
+            return <span key={`t-${ci}`}>{chunk}</span>;
+          });
+          return (
+            <span key={`l-${li}`}>
+              {li > 0 ? <br /> : null}
+              {nodes}
+            </span>
+          );
+        })}
+      </p>
+    );
+  });
+}
+
+/** SOURCE: T() in message bubble — 把 [annotation:id] 渲成参考卡片；assistant 走轻量 md */
 function renderMessageContent(
   content: string,
   messageAnnotations?: CanvasAnnotation[],
+  asMarkdown = false,
 ): ReactNode {
   if (!messageAnnotations?.length || !content.includes('[annotation:')) {
-    return content;
+    return asMarkdown ? renderSimpleMarkdown(content) : content;
   }
   const parts = content.split(/(\[annotation:[^\]]+\])/g);
   let n = 1;
   return parts.map((part, i) => {
     const m = part.match(/\[annotation:([^\]]+)\]/);
-    if (!m) return <span key={`t-${i}`}>{part}</span>;
+    if (!m) {
+      return asMarkdown ? (
+        <span key={`t-${i}`}>{renderSimpleMarkdown(part)}</span>
+      ) : (
+        <span key={`t-${i}`}>{part}</span>
+      );
+    }
     const ann = messageAnnotations.find((a) => a.id === m[1]);
     if (!ann) return null;
     const number = n++;
@@ -105,6 +159,7 @@ export function AgentChatDrawer({
   fullscreen,
   defaultOpen = false,
   initialPrompt,
+  initialImageUrls,
   onUploadedToCanvas,
 }: AgentChatDrawerProps) {
   const { message } = App.useApp();
@@ -123,6 +178,7 @@ export function AgentChatDrawer({
   const updateAnnotation = useAnnotationStore((s) => s.updateAnnotation);
 
   const {
+    loadingSessions,
     ensureActiveSession,
     handleSelectSession,
     handleNewSession,
@@ -144,6 +200,8 @@ export function AgentChatDrawer({
   const pillRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
+  /** SOURCE: e1e _.current — workbench 入场 prompt 只自动发送一次 */
+  const initialSentRef = useRef(false);
 
   const activeSession = sessions.find((s) => s.id === selectedSessionId);
   const sessionTitle = activeSession?.name ?? '未命名会话';
@@ -179,20 +237,6 @@ export function AgentChatDrawer({
       setSessionPanelOpen(false);
     }
   }, [fullscreen]);
-
-  useEffect(() => {
-    if (!initialPrompt?.trim()) return;
-    setOpen(true);
-    void (async () => {
-      await ensureActiveSession();
-      addMessage({
-        id: `init-${Date.now()}`,
-        sender: 'user',
-        content: initialPrompt,
-        createdAt: Date.now(),
-      });
-    })();
-  }, [initialPrompt, addMessage, ensureActiveSession]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -280,110 +324,154 @@ export function AgentChatDrawer({
     [message, onUploadedToCanvas, uploadMedia],
   );
 
+  /** SOURCE: e1e qe / f1e d — 统一发送入口（含 workbench 入场自动触发） */
+  const sendMessage = useCallback(
+    async (
+      textRaw: string,
+      imageUrls: string[],
+      annotationList: CanvasAnnotation[] = [],
+    ) => {
+      const text = textRaw.trim();
+      if (!text && imageUrls.length === 0) return;
+
+      const sessionId = await ensureActiveSession();
+      const sentImages = [...imageUrls];
+      const sentAnnotations = [...annotationList];
+      const promptForModel = replaceAnnotationTokens(text, sentAnnotations);
+
+      // SOURCE: f1e — 发送后逐条 deleteAnnotation
+      sentAnnotations.forEach((a) => deleteAnnotation(a.id));
+      highlightAnnotation(null);
+
+      addMessage({
+        id: `u-${Date.now()}`,
+        sender: 'user',
+        content: text || '（附带参考图）',
+        createdAt: Date.now(),
+        annotations: sentAnnotations.length ? sentAnnotations : undefined,
+      });
+
+      streamAbortRef.current?.abort();
+      setLoading(true);
+      const assistantId = `a-${Date.now()}`;
+      addMessage({
+        id: assistantId,
+        sender: 'assistant',
+        content: '',
+        createdAt: Date.now(),
+      });
+
+      let content = '';
+      let assistantRecordId = '';
+      const toolBuf: Record<number, { id: string; name: string; arguments: string }> = {};
+
+      streamAbortRef.current = streamAgentChat(
+        {
+          content: promptForModel,
+          sessionId,
+          canvasId,
+          images: sentImages.filter((url) => url.startsWith('http')),
+          annotations: sentAnnotations.map((a) => ({
+            id: a.id,
+            text: a.text,
+            elementId: a.elementId,
+            url: a.url,
+          })),
+        },
+        {
+          onChunk: (raw) => {
+            try {
+              const parsed = JSON.parse(raw) as {
+                assistantRecordId?: string;
+                choices?: Array<{
+                  delta?: {
+                    content?: string;
+                    tool_calls?: Array<{
+                      index?: number;
+                      id?: string;
+                      function?: { name?: string; arguments?: string };
+                    }>;
+                  };
+                }>;
+              };
+              if (parsed.assistantRecordId) assistantRecordId = parsed.assistantRecordId;
+              const delta = parsed.choices?.[0]?.delta;
+              if (!delta) return;
+              if (delta.content) {
+                content += delta.content;
+                updateMessage(assistantId, { content });
+              }
+              const chunks = delta.tool_calls;
+              if (!chunks?.length) return;
+              for (const tc of chunks) {
+                const idx = tc.index ?? 0;
+                if (!toolBuf[idx]) toolBuf[idx] = { id: tc.id ?? '', name: '', arguments: '' };
+                if (tc.function?.name) toolBuf[idx].name += tc.function.name;
+                if (tc.function?.arguments) toolBuf[idx].arguments += tc.function.arguments;
+              }
+            } catch {
+              content += raw;
+              updateMessage(assistantId, { content });
+            }
+          },
+          onDone: () => {
+            const toolCalls = Object.values(toolBuf)
+              .filter((t) => t.name)
+              .map((t) => ({
+                id: t.id,
+                function: { name: t.name, arguments: t.arguments },
+              }));
+            updateMessage(assistantId, {
+              ...(content.trim() ? {} : { content: '（无回复内容）' }),
+              toolCalls: toolCalls.length ? toolCalls : undefined,
+              assistantRecordId: assistantRecordId || assistantId,
+            });
+            setLoading(false);
+            void refreshCurrentRecords();
+          },
+          onError: (err) => {
+            updateMessage(assistantId, {
+              content: err.message || '请求处理失败，请稍后重试',
+            });
+            setLoading(false);
+            message.error(err.message || 'Agent 请求失败');
+          },
+        },
+      );
+    },
+    [
+      addMessage,
+      canvasId,
+      deleteAnnotation,
+      ensureActiveSession,
+      highlightAnnotation,
+      message,
+      refreshCurrentRecords,
+      updateMessage,
+    ],
+  );
+
   const handleSend = async () => {
     const text = input.trim();
     if (!text && images.length === 0) return;
-
-    const sessionId = await ensureActiveSession();
     const sentImages = [...images];
     const sentAnnotations = [...annotations];
-    const promptForModel = replaceAnnotationTokens(text, sentAnnotations);
     setInput('');
     setImages([]);
-    // SOURCE: f1e — 发送后逐条 deleteAnnotation
-    sentAnnotations.forEach((a) => deleteAnnotation(a.id));
-    highlightAnnotation(null);
-
-    addMessage({
-      id: `u-${Date.now()}`,
-      sender: 'user',
-      content: text || '（附带参考图）',
-      createdAt: Date.now(),
-      annotations: sentAnnotations.length ? sentAnnotations : undefined,
-    });
-
-    streamAbortRef.current?.abort();
-    setLoading(true);
-    const assistantId = `a-${Date.now()}`;
-    addMessage({
-      id: assistantId,
-      sender: 'assistant',
-      content: '',
-      createdAt: Date.now(),
-    });
-
-    let content = '';
-    let assistantRecordId = '';
-    const toolBuf: Record<number, { id: string; name: string; arguments: string }> = {};
-
-    streamAbortRef.current = streamAgentChat(
-      {
-        content: promptForModel,
-        sessionId,
-        canvasId,
-        images: sentImages.filter((url) => url.startsWith('http')),
-      },
-      {
-        onChunk: (raw) => {
-          try {
-            const parsed = JSON.parse(raw) as {
-              assistantRecordId?: string;
-              choices?: Array<{
-                delta?: {
-                  content?: string;
-                  tool_calls?: Array<{
-                    index?: number;
-                    id?: string;
-                    function?: { name?: string; arguments?: string };
-                  }>;
-                };
-              }>;
-            };
-            if (parsed.assistantRecordId) assistantRecordId = parsed.assistantRecordId;
-            const delta = parsed.choices?.[0]?.delta;
-            if (!delta) return;
-            if (delta.content) {
-              content += delta.content;
-              updateMessage(assistantId, { content });
-            }
-            const chunks = delta.tool_calls;
-            if (!chunks?.length) return;
-            for (const tc of chunks) {
-              const idx = tc.index ?? 0;
-              if (!toolBuf[idx]) toolBuf[idx] = { id: tc.id ?? '', name: '', arguments: '' };
-              if (tc.function?.name) toolBuf[idx].name += tc.function.name;
-              if (tc.function?.arguments) toolBuf[idx].arguments += tc.function.arguments;
-            }
-          } catch {
-            content += raw;
-            updateMessage(assistantId, { content });
-          }
-        },
-        onDone: () => {
-          const toolCalls = Object.values(toolBuf)
-            .filter((t) => t.name)
-            .map((t) => ({
-              id: t.id,
-              function: { name: t.name, arguments: t.arguments },
-            }));
-          updateMessage(assistantId, {
-            ...(content.trim() ? {} : { content: '（无回复内容）' }),
-            toolCalls: toolCalls.length ? toolCalls : undefined,
-            assistantRecordId: assistantRecordId || assistantId,
-          });
-          setLoading(false);
-          void refreshCurrentRecords();
-        },
-        onError: (err) => {
-          updateMessage(assistantId, {
-            content: err.message || '请求处理失败，请稍后重试',
-          });
-          setLoading(false);
-          message.error(err.message || 'Agent 请求失败');
-        },
-      },
-    );
+    await sendMessage(text, sentImages, sentAnnotations);
   };
+
+  /** SOURCE: e1e — initialPrompt/initialImageUrls 入场自动 qe(w, ut)；等会话 bootstrap 完 */
+  useEffect(() => {
+    if (loadingSessions) return;
+    const hasText = Boolean(initialPrompt?.trim());
+    const urls = initialImageUrls ?? [];
+    if (!hasText && !urls.length) return;
+    if (initialSentRef.current) return;
+    initialSentRef.current = true;
+    setOpen(true);
+    void sendMessage(initialPrompt ?? '', urls);
+  }, [loadingSessions, initialPrompt, initialImageUrls, sendMessage]);
 
   const handleRunToolCalls = async (msg: ChatMessage) => {
     if (!onExecuteToolCalls || !msg.toolCalls?.length) return;
@@ -567,15 +655,53 @@ export function AgentChatDrawer({
           {messages.length === 0 ? (
             <ChatEmptyView />
           ) : (
-            messages.map((m) => (
-              <div
-                key={m.id}
-                className={`chat-bubble ${m.sender === 'user' ? 'is-user' : 'is-assistant'}`}
-              >
-                {renderMessageContent(m.content, m.annotations)}
-                {renderMessageActions(m)}
-              </div>
-            ))
+            messages.map((m) => {
+              const showTaskLoading =
+                isTaskActivelyLoading(m.tasks) ||
+                executingToolMsgId === m.id ||
+                regeneratingMsgId === m.id;
+              const showThinking =
+                loading &&
+                m.sender === 'assistant' &&
+                !m.content.trim() &&
+                !m.toolCalls?.length &&
+                !showTaskLoading;
+              const showSummaryLoading =
+                !showTaskLoading &&
+                m.messageType === 300 &&
+                !m.content.trim();
+
+              return (
+                <div
+                  key={m.id}
+                  className={`chat-bubble ${m.sender === 'user' ? 'is-user' : 'is-assistant'}`}
+                >
+                  {m.content.trim()
+                    ? renderMessageContent(
+                        m.content,
+                        m.annotations,
+                        m.sender === 'assistant' || m.messageType === 300,
+                      )
+                    : null}
+                  {renderMessageActions(m)}
+                  {showTaskLoading ? (
+                    <div className="message-loading">
+                      <MessageLoadingRotating />
+                    </div>
+                  ) : null}
+                  {showThinking ? (
+                    <div className="message-loading">
+                      <MessageLoadingThinking kind="thinking" />
+                    </div>
+                  ) : null}
+                  {showSummaryLoading ? (
+                    <div className="message-loading">
+                      <MessageLoadingThinking kind="summary" />
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })
           )}
           <div ref={messagesEndRef} />
         </div>

@@ -83,11 +83,14 @@ const Dte = {
 - Bezier 路径 + 选中时中点删除按钮
 - `deleteElements({ edges: [{ id }] })`
 
-### 4.3 Agent 对话 f1e
+### 4.3 Agent 对话 f1e / h1e / u1e
 
-- API: `POST /canvas/sessions/chat/stream`（SSE 流式）
+- **非独立服务**：`baseURL:"/api"` + `u1e` SSE 打同源；`control.pixflux.cn` 仅 iframe 预览
+- API: `POST /canvas/sessions/chat/stream`（SSE 流式，OpenAI delta + tool_calls）
 - 非流式: `POST /canvas/sessions/chat`
-- 集成 `generateIMImage` / `generateIMVideo`
+- Tools: `gen_image` / `gen_video` → `Xl.generateIMImage` / `generateIMVideo`（用户点击执行，非流结束自动跑）
+- Workbench：`Bs.create` → `state.initialPrompt` + `initialImageUrls` → e1e 自动 `qe` 发送
+- 详见 `RECON/agent-flow.md`
 
 ### 4.4 剪贴板复制 Xne
 
@@ -131,7 +134,7 @@ const Dte = {
 | wfe 五工具 | ECOMMERCE_TOOLS 常量 |
 | kM 项目 hook | mockApi + localStorage |
 | Dte 四节点 | FlowNodes.tsx |
-| f1e SSE Agent | AgentChatPanel mock 延迟回复 |
+| f1e SSE Agent | AgentChatDrawer + agentChat.js（真 LLM / mock） |
 | Sp auth loader | 跳过，直接 /workbench |
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

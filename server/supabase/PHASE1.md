@@ -84,6 +84,6 @@ npm run dev
 
 - 业务代码仍走 `mutateDb` / `mutateUsers`（契约不变）
 - `dual`/`supabase`：`phase1Cache` 水合 → 请求内同步 mutate → `res.end` **后**异步 `flushPhase1ToSupabase`（增量脏键；登录只 upsert 新 session）
-- 后台 / boot（无 `res.end`）：`mutateDbAndFlush`（`gptImageTaskRunner`、启动拓扑卫生）
+- 后台 / boot（无 `res.end`）：`mutateDbAndFlush`（`imageTaskRunner`、启动拓扑卫生）
 - `STORE_BACKEND=supabase`：`db.json` **删除** 已迁键（Phase1–3e）+ `LEGACY_ORPHAN_DB_KEYS` 清扫
 - 拓扑 / sessions → Phase 2；3a–3e 见对应 PHASE*.md

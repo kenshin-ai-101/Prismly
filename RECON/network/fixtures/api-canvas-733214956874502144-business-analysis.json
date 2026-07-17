@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "title": "Skild Art - 全球电商商家的AI视觉增长引擎",
+    "openCanvas": "true",
+    "hasAgentHello": true,
+    "hasCloseCanvas": true,
+    "visibleTextareas": 0,
+    "rfNodes": 33,
+    "leftPanel": {
+      "w": 400,
+      "h": 793,
+      "text": "未命名会话\nHello,\n和 Agent 聊聊你的想法吧\n\n没有好创意？先和Agent聊聊\n它可以给你提供灵感哦！\n\nAgent"
+    },
+    "textHead": "服装上新主图模板 - 8 张套图\n24\n关闭画布\ngroup_2026-05-07 17:48:31\n结果\nimage_2026-05-07 16:35:21\n双击放大\n提示词\ntext_2026-05-07 16:10:26 - 副本\n\n你是一名资深的 AI 图像 prompt 工程师，专门为服装电商详情页主图组生成图像模型 prompt。 你的核心任务：将上游策划方案中的【图02】翻译为可直接喂给图像模型的英文 prompt。\n\n最终生成的图片必须满足：\n\n主产品（参考图锚定）严格保真到像素级\n\n模特（图3-5）通过参考图锚定保持一致\n\n8 张图背景色完全一致\n\n8 张图视觉调性高度统一\n\n2:3 竖版画布，1080 × 1620 px\n\n无任何文字、logo、装饰图标\n\n硬性规则\n\n参考图锚定（最高优先级）：\n\n不同图调用不同的参考图，按下表执行：\n\n**图序参考图引用：**图1 产品平铺正面图，引用正面实拍图。图2 产品平铺背面图，引用背面实拍图。图3 模特上身正面图，引用模特图和正面实拍图。图4 模特上身背面图，引用模特图和背面实拍图。图5 模特上身侧面图，引用模特图和正面实"
+  },
+  "analysis": {
+    "canvasName": "服装上新主图模板 - 8 张套图",
+    "canvasMeta": {
+      "id": "733214956874502144",
+      "userId": "731062722577436672",
+      "name": "服装上新主图模板 - 8 张套图",
+      "description": "服装独立站和跨境电商卖家的上新主图工具。模板产出 8 张图：产品平铺正面、平铺背面、模特上身正面、背面、侧面、3 张细节特写。本模板上传产品正背面实拍图 + 选定模特属性（性别、肤色、种族、年龄、身材）+ 选定背景色（默认 #F5F2EE），即可一键生成 8 张视觉调性统一的专业棚拍套图。",
+      "coverUrls": [
+        "https://cdn-prod.skildart.cn/images/0/733219474714529792.png"
+      ],
+      "coverType": 1,
+      "createdAt": "2026-07-17T06:54:28Z",
+      "updatedAt": "2026-07-17T07:12:25Z",
+      "isDelete": 0,
+      "folderId": "733214956895473664"
+    },
+    "folder": {
+      "id": "733214956895473664",
+      "userId": "731062722577436672",
+      "name": "服装上新主图模板 - 8 张套图",
+      "isDefault": false,
+      "createdAt": "2026-07-17T06:54:28Z",
+      "updatedAt": "2026-07-17T06:54:28Z"
+    },
+    "elementCount": 33,
+    "byType": {
+      "image": 11,
+      "text": 21,
+      "group": 1
+    },
+    "byNodeStatus": {
+      "0": 23,
+      "1": 2,
+      "3": 8
+    },
+    "withMediaUrl": 11,
+    "withTmpParams": 18,
+    "models": {
+      "gpt-image-2": 9,
+      "gemini-3-flash-preview": 9
+    },
+    "templateSources": {
+      "712844642567196672": 33
+    },
+    "groupNames": [
+      "group_2026-05-07 17:48:31"
+    ],
+    "imageNames": [
+      "image_2026-05-07 16:35:21",
+      "image_2026-05-07 16:40:04",
+      "image_2026-05-07 16:28:15",
+      "image_2026-05-07 16:17:17",
+      "image_2026-05-07 15:54:22",
+      "输入服装正面图",
+      "输入服装背面图",
+      "image_2026-05-07 16:40:24",
+      "image_2026-05-07 16:17:14",
+      "image_2026-05-07 16:40:01",
+      "image_2026-05-07 16:35:40"
+    ],
+    "textNames": [
+      "text_2026-05-07 16:10:26 - 副本",
+      "text_2026-05-07 16:22:27",
+      "模特风格，可根据品牌风格修改",
+      "text_2026-05-07 16:16:09",
+      "text_2026-05-07 16:16:14",
+      "text_2026-05-07 16:39:49",
+      "text_2026-05-07 15:54:11",
+      "text_2026-05-07 16:29:40",
+      "text_2026-05-07 16:07:33",
+      "text_2026-05-07 16:34:59 - 副本",
+      "text_2026-05-07 16:16:34",
+      "text_2026-05-07 16:34:59",
+      "text_2026-05-07 16:39:38",
+      "text_2026-05-07 16:34:42",
+      "text_2026-05-07 16:22:47",
+      "text_2026-05-07 16:34:59 - 副本",
+      "text_2026-05-07 16:39:46",
+      "text_2026-05-07 16:07:45",
+      "text_2026-05-07 16:28:27",
+      "背景色可根据品牌风格修改",
+      "text_2026-05-07 16:10:26"
+    ],
+    "taskIds": [
+      "733219172640755712",
+      "733217354330279936",
+      "733217353839546368",
+      "733217354087010304",
+      "733216226695843840",
+      "707545633145360384",
+      "707545661041676288",
+      "733217353969569792",
+      "733217353688551424",
+      "733217354212839424",
+      "733219474714529792"
+    ],
+    "resultUrls": [
+      "https://cdn-prod.skildart.cn/images/0/733219172640755712.png",
+      "https://cdn-prod.skildart.cn/images/0/733217354330279936.png",
+      "https://cdn-prod.skildart.cn/images/0/733217353839546368.png",
+      "https://cdn-prod.skildart.cn/images/0/733217354087010304.png",
+      "https://cdn-prod.skildart.cn/images/0/733216226695843840.png",
+      "https://cdn-prod.skildart.cn/image/0/733214957956632589.png",
+      "https://cdn-prod.skildart.cn/image/0/733214957956632591.png",
+      "https://cdn-prod.skildart.cn/images/0/733217353969569792.png",
+      "https://cdn-prod.skildart.cn/images/0/733217353688551424.png",
+      "https://cdn-prod.skildart.cn/images/0/733217354212839424.png",
+      "https://cdn-prod.skildart.cn/images/0/733219474714529792.png"
+    ],
+    "connectionCount": 47,
+    "sessionTotal": 0,
+    "stringEvidence": {
+      "gen_image": false,
+      "gen_video": false,
+      "toolCalls": false,
+      "gpt_image": true,
+      "amazon_plus": false
+    }
+  },
+  "captures": [
+    {
+      "k": "folder",
+      "status": 200,
+      "url": "https://www.skildart.cn/api/canvas/733214956874502144/folder"
+    },
+    {
+      "k": "connections",
+      "status": 200,
+      "url": "https://www.skildart.cn/api/canvas/connections?canvasId=733214956874502144"
+    },
+    {
+      "k": "info",
+      "status": 200,
+      "url": "https://www.skildart.cn/api/canvas/733214956874502144"
+    },
+    {
+      "k": "sessions",
+      "status": 200,
+      "url": "https://www.skildart.cn/api/canvas/sessions?canvasId=733214956874502144&page=1&size=50"
+    },
+    {
+      "k": "elements",
+      "status": 200,
+      "url": "https://www.skildart.cn/api/canvas/elements?canvasId=733214956874502144"
+    }
+  ],
+  "harvestedAt": "2026-07-17T07:37:08.844Z"
+}

@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-17T02:25:53.409Z",
+    "source": "upstream-live",
+    "base": "https://www.skildart.cn/api",
+    "path": "POST /canvas/sessions/chat/stream",
+    "canvasId": "733147209331249152",
+    "sessionId": "733147209998143488",
+    "assistantRecordId": "733147210350465025",
+    "bytes": 280153,
+    "eventCount": 1529
+  },
+  "reconstructed": {
+    "content": "好的！这是一个很棒的项目——为 PAW PAL 宠物品牌打造专业级产品视觉。我先同时生成两张图：\n\n- **图一**：品牌延展物单品集合拍摄效果（3:4，2K）\n- **图二**：整批物料在展台上的品牌陈列展示（3:4，2K）\n\n两图互不依赖，并行生成。",
+    "toolCalls": [
+      {
+        "id": "call_00_iSivX0K1RaLrVnzcSLgl1874",
+        "name": "gen_image",
+        "arguments": {
+          "model": "nano-banana-pro",
+          "prompt": "Product photography, flat lay style, PAW PAL brand pet product collection. Soft cream beige background with dreamy lavender purple gradient accents, creating a warm pet-friendly home atmosphere. Cute minimalist brand VI design. Products elegantly arranged: pet snack cans (lavender purple packaging with paw print icon), leash set (soft cream and lavender rope), pet bowl (glossy ceramic with paw print pattern), portable water bowl (foldable silicone in purple), toy gift box (ribbon-tied lavender box), pet wet wipes package, poop bag dispenser (sleek purple case), pet passport holder, and grooming brush (wooden handle with purple cushion). All packaging uses lavender purple and cream white as primary colors. \"PAW PAL\" in rounded sans-serif font with paw print icon decorations on each product. Clean professional brand visual atmosphere. Soft natural studio lighting, shallow depth of field, product photography style. Realistic commercial product shot. 3:4 aspect ratio, high quality 2K resolution.",
+          "metadata": {
+            "aspectRatio": "3:4",
+            "imageSize": "2K"
+          }
+        }
+      },
+      {
+        "id": "call_01_MA7FpLTLU3oFlNtDoFS04610",
+        "name": "gen_image",
+        "arguments": {
+          "model": "nano-banana-pro",
+          "prompt": "Professional brand display photography, PAW PAL pet brand complete product lineup showcase. A large rounded lavender purple display pedestal in the center, with a fluffy cream white plush carpet beneath. Soft dreamy lavender gradient diffused background. Products neatly and orderly arranged on the display stand: pet snack cans, leash set, pet bowl, toy balls, wet wipes pack, poop bag dispenser, passport holder, grooming brush, pet clothing (folded neatly), pet bed mattress (miniature display), travel bag, ID tags hanging, and nutrition paste tubes. All products in unified PAW PAL brand identity - lavender purple and cream white color scheme, rounded sans-serif \"PAW PAL\" logo with paw print icon on every item. Cute minimalist modern pet brand aesthetic. Professional brand visual merchandising atmosphere. Every product clearly visible and well-spaced, emphasizing brand consistency and product diversity. Clean composition, product photography style. Warm, inviting, premium pet lifestyle brand feel, realistic commercial photography. Studio lighting. 3:4 aspect ratio, 2K resolution.",
+          "metadata": {
+            "aspectRatio": "3:4",
+            "imageSize": "2K"
+          }
+        }
+      }
+    ],
+    "assistantRecordId": "733147210350465025"
+  },
+  "eventsSample": [
+    "{\"assistantRecordId\":\"733147210350465025\"}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":null}]}"
+  ],
+  "eventsTail": [
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"K\"}}]},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"\\\"\"}}]},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"}\"}}]},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"}\"}}]},\"finish_reason\":null}]}",
+    "{\"id\":\"360ae78e-b87d-4e5b-a4cb-d8d5148107cc\",\"object\":\"chat.completion.chunk\",\"created\":1784255116,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"completion_tokens\":1610,\"prompt_tokens\":4091,\"total_tokens\":5701}}",
+    "[DONE]"
+  ]
+}

@@ -17,7 +17,7 @@
 - **推荐模式**: 视觉复刻 + 技术拆解
 - **可高保真**: Workbench 布局、主题色、区块顺序、React Flow 节点类型、路由结构
 - **需近似**: AI 生成 API、微信登录、素材上传 OSS、团队管理
-- **不克隆**: 后端 API、支付、真实模型调用、用户认证
+- **不克隆**: 支付、微信登录生产态、原站私有 Agent system prompt / 积分风控
 
 ## 复刻模式与保真度
 
@@ -25,7 +25,7 @@
 |------|------|------|------|
 | /workbench 布局 | Agent 欢迎 + 5 电商工具 + 快速开始 + 最近项目 + 灵感广场 | ✅ 同结构 | ~85% |
 | 主题变量 | --theme-light-green #32e296 等 | ✅ 从 CSS bundle 提取 | ~95% |
-| /canvas/:id | React Flow 四节点 + Agent 流式对话 | ✅ 简化版节点流 + mock 对话 | ~60% |
+| /canvas/:id | React Flow 四节点 + Agent 流式对话 | ✅ SSE + tool_calls + Dhe 轮换文案 + 节点生成遮罩文案 | ~90% |
 | 标记工具 | 工具态「点击添加标注」→ 编号针 → Agent `[annotation:id]` chip | ✅ 对齐 bundle YA/aE/Yhe（全图 detections 兜底） | ~85% |
 | 选择工具 | Partial 框选 + 拖节点/连线 + Space 临时平移 + V 快捷键 + ⌘ 临时标注 + ⌫/Delete | ✅ 对齐 Ox+Ene（SOURCE: index-DrnHKJO4.js） | ~90% |
 | 历史记录 | Cie → `_j`：画布 folder 按日分组图片/视频历史 + 应用/收藏 | ✅ GET /canvas/:id/folder + HistoryAssetsPanel | ~90% |
@@ -102,9 +102,10 @@ npm run dev
 1. `/workbench` 需登录才能访问原站；克隆版无 auth gate
 2. source map 未暴露完整源码（仅 3KB HTML 回退）
 3. 素材库、团队、积分、支付页面未实现
-4. Canvas 内 AI 节点执行、批量换色、ecom 工具链未连接后端
+4. Canvas 九工具：UI/积分/接口已对齐；真实出图走 `imageToolGenerate.js`（Gemini 优先 / OpenAI 降级；无密钥则 mock 回显源图）。原站 prompt 未 harvest，LOCAL 按结构化参数重建。详见 `RECON/canvas-image-tools-flow.md`
 5. 套图「一键生成」：已 live harvest 原站契约（`RECON/contracts/fixtures/api-canvas-aplus-*`）并对齐 remap/`elements`/type=220；产品图上传仍建议走 COS（blob 仅演示）
 6. 节点生图：`POST /canvas/elements/image/generate` 在配置 `OPENAI_API_KEY` 后走真实 `gpt-image-2`（`server/src/lib/gptImage.js`）；套图 `set-generate` 在配置 `GEMINI_API_KEY` 后走 Nano Banana 2（`geminiImage.js` → `gemini-3.1-flash-image`），产品图须 COS 上传（禁 blob:）
+7. Agent：**不是独立后端**（见 `RECON/agent-flow.md`）。Live：PAW PAL 文生图 + 换衣参考图全链路（见 `RECON/agent-refimg-sample-flow.md`）；生成等待 UI：Dhe 双行轮换 + 节点 cX 文案；任务成功回写 type300「**任务执行结果：成功**…」（`sessionImFinalize`）；system 原文未泄
 
 ## 复刻评分（自评）
 

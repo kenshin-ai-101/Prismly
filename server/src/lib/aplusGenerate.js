@@ -1,18 +1,20 @@
 /**
  * [INPUT]: 依赖 uuid 风格 id、elementTasks mockResultUrl、TaskStatus、
- *          canvasTopology.upsertElement、gptImage.fetchImageBytes、
- *          geminiImage.isGeminiConfigured/isGeminiImageModel、gptImage.isOpenAiConfigured
- * [OUTPUT]: 对外提供 buildAPlusElementsFromSchemes、buildAPlusSellingPointsStub、extractAPlusSellingPoints、APLUS_IMAGE_TASK_TYPE
- * [POS]: 套图 set-generate 组装 elements + type=220；落桶走 upsert 禁 push 叠写；默认 Nano Banana Pro（gemini）；
- *        amazon-plus/params 视觉抽卖点仍走 OpenAI chat（与出图通道解耦）
+ *          canvasTopology.upsertElement、gptImage.fetchImageBytes、openaiClient、
+ *          providerRegistry.resolveImageProvider
+ * [OUTPUT]: 对外提供 buildAPlusElementsFromSchemes、buildAPlusSellingPointsStub、extractAPlusSellingPoints、
+ *           resolveAPlusImageProvider、APLUS_IMAGE_TASK_TYPE
+ * [POS]: 套图 set-generate 组装 elements + type=220；落桶走 upsert 禁 push 叠写；
+ *        出图通道经 providerRegistry；params 视觉抽卖点走 openaiClient vision
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import { TaskStatus } from '../routes/task.js';
 import { upsertElement } from './canvasTopology.js';
 import { mockResultUrl, ElementTaskType } from './elementTasks.js';
-import { fetchImageBytes, isOpenAiConfigured, isOpenAiImageModel } from './gptImage.js';
-import { isGeminiConfigured, isGeminiImageModel } from './geminiImage.js';
+import { fetchImageBytes } from './gptImage.js';
+import { getOpenAiVisionConfig, isOpenAiConfigured } from './openaiClient.js';
+import { resolveImageProvider } from './providerRegistry.js';
 
 /** 套图默认 UI 模型名（映射 gemini-3.1-flash-image） */
 export const APLUS_DEFAULT_MODEL = 'nano-banana 2';
@@ -95,20 +97,6 @@ export function normalizeSellingPointsText(raw) {
   return text.replace(/：/g, ':');
 }
 
-function openaiChatConfig() {
-  const apiKey = process.env.OPENAI_API_KEY?.trim() ?? '';
-  const baseUrl = (process.env.OPENAI_BASE_URL?.trim() || 'https://api.openai.com/v1').replace(
-    /\/$/,
-    '',
-  );
-  // 默认 gpt-4o-mini（多数 Project 默认开通）；可用 OPENAI_VISION_MODEL 覆盖
-  const model =
-    process.env.OPENAI_VISION_MODEL?.trim() ||
-    process.env.OPENAI_CHAT_MODEL?.trim() ||
-    'gpt-4o-mini';
-  return { apiKey, baseUrl, model };
-}
-
 async function imageUrlToDataUrl(imageUrl) {
   const { buffer, mime } = await fetchImageBytes(imageUrl);
   return `data:${mime};base64,${buffer.toString('base64')}`;
@@ -130,7 +118,7 @@ export async function extractAPlusSellingPoints({ productTitle, images }) {
     return buildAPlusSellingPointsStub({ productTitle: title });
   }
 
-  const { apiKey, baseUrl, model } = openaiChatConfig();
+  const { apiKey, baseUrl, model } = getOpenAiVisionConfig();
   const errors = [];
   const dataUrls = [];
   for (const url of urls.slice(0, 3)) {
@@ -224,30 +212,18 @@ function aspectFromSize(w, h) {
 }
 
 /**
- * 套图出图通道：有 GEMINI_API_KEY 即走 Nano Banana（忽略遗留 gpt-image-2-Aplus）；
- * 无 Gemini 时才允许显式 gpt-image* 降级 OpenAI（节点生图配置仍独立保留）
+ * 套图出图通道：按 modelName 路由（默认 nano-banana 2）；密钥只决定能否真跑
+ * @deprecated 薄封装 providerRegistry，保留导出名供 canvas 路由兼容
  */
 export function resolveAPlusImageProvider(model) {
-  const m = String(model ?? '').trim() || APLUS_DEFAULT_MODEL;
-  if (isGeminiConfigured()) {
-    return {
-      provider: 'gemini',
-      useExternal: true,
-      model: isGeminiImageModel(m) ? m : APLUS_DEFAULT_MODEL,
-    };
-  }
-  if (isOpenAiConfigured() && isOpenAiImageModel(m)) {
-    return { provider: 'openai', useExternal: true, model: m };
-  }
-  return { provider: '', useExternal: false, model: m };
+  return resolveImageProvider(model, { fallbackModel: APLUS_DEFAULT_MODEL });
 }
 
 /**
  * SOURCE: set-generate 即时响应
  * - group + image 子节点
  * - image.tasks[] type=220，初始 prompt="preparing" / status=-1
- * - 有 GEMINI_API_KEY 时 tasks 挂 externalProvider=gemini、mode=generate_from_ref
- * - 显式 gpt-image* + OPENAI_API_KEY 时仍可走 openai（保留降级）
+ * - providerRegistry 按 model 挂 externalProvider；无密钥则 mock url
  */
 export function buildAPlusElementsFromSchemes({
   db,

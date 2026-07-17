@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "harvestedAt": "2026-07-17T02:25:53.594Z",
+    "source": "upstream-live",
+    "sessionId": "733147209998143488",
+    "canvasId": "733147209331249152"
+  },
+  "envelope": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "data": [
+        {
+          "id": "733147210350465025",
+          "userId": "731062722577436672",
+          "sessionId": "733147209998143488",
+          "groupId": "0",
+          "annotations": null,
+          "content": "好的！这是一个很棒的项目——为 PAW PAL 宠物品牌打造专业级产品视觉。我先同时生成两张图：\n\n- **图一**：品牌延展物单品集合拍摄效果（3:4，2K）\n- **图二**：整批物料在展台上的品牌陈列展示（3:4，2K）\n\n两图互不依赖，并行生成。",
+          "sender": "assistant",
+          "toolCalls": [
+            {
+              "id": "call_00_iSivX0K1RaLrVnzcSLgl1874",
+              "type": "function",
+              "function": {
+                "name": "gen_image",
+                "arguments": "{\"model\": \"nano-banana-pro\", \"prompt\": \"Product photography, flat lay style, PAW PAL brand pet product collection. Soft cream beige background with dreamy lavender purple gradient accents, creating a warm pet-friendly home atmosphere. Cute minimalist brand VI design. Products elegantly arranged: pet snack cans (lavender purple packaging with paw print icon), leash set (soft cream and lavender rope), pet bowl (glossy ceramic with paw print pattern), portable water bowl (foldable silicone in purple), toy gift box (ribbon-tied lavender box), pet wet wipes package, poop bag dispenser (sleek purple case), pet passport holder, and grooming brush (wooden handle with purple cushion). All packaging uses lavender purple and cream white as primary colors. \\\"PAW PAL\\\" in rounded sans-serif font with paw print icon decorations on each product. Clean professional brand visual atmosphere. Soft natural studio lighting, shallow depth of field, product photography style. Realistic commercial product shot. 3:4 aspect ratio, high quality 2K resolution.\", \"metadata\": {\"aspectRatio\": \"3:4\", \"imageSize\": \"2K\"}}"
+              }
+            },
+            {
+              "id": "call_01_MA7FpLTLU3oFlNtDoFS04610",
+              "type": "function",
+              "function": {
+                "name": "gen_image",
+                "arguments": "{\"model\": \"nano-banana-pro\", \"prompt\": \"Professional brand display photography, PAW PAL pet brand complete product lineup showcase. A large rounded lavender purple display pedestal in the center, with a fluffy cream white plush carpet beneath. Soft dreamy lavender gradient diffused background. Products neatly and orderly arranged on the display stand: pet snack cans, leash set, pet bowl, toy balls, wet wipes pack, poop bag dispenser, passport holder, grooming brush, pet clothing (folded neatly), pet bed mattress (miniature display), travel bag, ID tags hanging, and nutrition paste tubes. All products in unified PAW PAL brand identity - lavender purple and cream white color scheme, rounded sans-serif \\\"PAW PAL\\\" logo with paw print icon on every item. Cute minimalist modern pet brand aesthetic. Professional brand visual merchandising atmosphere. Every product clearly visible and well-spaced, emphasizing brand consistency and product diversity. Clean composition, product photography style. Warm, inviting, premium pet lifestyle brand feel, realistic commercial photography. Studio lighting. 3:4 aspect ratio, 2K resolution.\", \"metadata\": {\"aspectRatio\": \"3:4\", \"imageSize\": \"2K\"}}"
+              }
+            }
+          ],
+          "type": 100,
+          "data": null,
+          "tmpData": null,
+          "createdAt": "2026-07-17T02:25:53Z",
+          "updatedAt": "2026-07-17T02:25:53Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733147210350465024",
+          "userId": "731062722577436672",
+          "sessionId": "733147209998143488",
+          "groupId": "0",
+          "annotations": null,
+          "content": "PAW PAL 品牌包装展示。海报画面充满了温馨治愈的现代宠物生活氛围。背景是柔和米白搭配梦幻紫色调，营造出宠物友好家居的感觉，可爱极简主义品牌VI设计展示，以薰衣草紫和淡奶白为主色调，'PAW PAL'采用圆润无衬线字体，带有爪印图标装饰。先生成宠物零食罐、牵引绳套装、宠物碗、便携水碗、玩具礼盒、宠物湿巾包装、拾便袋分配器、宠物护照夹、毛梳等品牌延展物的单张拍摄效果，比例为 3:4。再生成整批物料在一个画面的展示图，包含零食罐、牵引绳、宠物碗、玩具球、湿巾包、拾便袋、护照夹、毛梳、宠物衣服、床垫、旅行包、身份牌、营养膏，每个产品有秩序的陈列在一起，下方有着一个淡紫色圆角展台和毛绒地毯装饰。背景是淡紫弥散渐变，呈现统一的品牌标识与风格，专业的品牌视觉氛围，突出产品多样性与品牌一致性，背景干净，契合宠物用品品牌包装定位，实景拍摄, 2k",
+          "sender": "user",
+          "type": 0,
+          "data": {},
+          "tmpData": null,
+          "createdAt": "2026-07-17T02:25:53Z",
+          "updatedAt": "2026-07-17T02:25:53Z",
+          "isDelete": 0
+        }
+      ],
+      "total": 2,
+      "page": 1,
+      "size": 50
+    }
+  }
+}

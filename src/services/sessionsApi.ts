@@ -6,6 +6,7 @@
  */
 
 import type { AgentToolCall, ChatSession } from '@/types';
+import type { CanvasAnnotation } from '@/types/annotation';
 import type { TemplateApiElement } from '@/utils/templateFlow';
 import type { CanvasTaskSubmitResult } from '@/types/task';
 import { apiRequest } from '@/services/httpClient';
@@ -16,9 +17,14 @@ export interface SessionRecord {
   sender: 'user' | 'assistant' | 'api';
   type?: 0 | 100 | 200 | 300;
   content?: string;
+  /** SOURCE: upstream user.data.images[{url}] */
+  data?: { images?: Array<{ url: string }> };
+  annotations?: CanvasAnnotation[];
   toolCalls?: AgentToolCall[];
   assistantRecordId?: string;
-  tasks?: Array<{ id?: string; type?: number; status: number }>;
+  tasks?: Array<{ id?: string; type?: number; status: number; elementId?: string }>;
+  /** SOURCE: type300 成功=0 / 失败=1 */
+  taskFailed?: 0 | 1;
   createdAt: string;
 }
 

@@ -45,6 +45,8 @@ Supabase（`STORE_BACKEND=dual|supabase`）：Phase1–3f 业务桶 + 目录 cat
 
 `RECON/contracts/`：element JSON Schema + import/batch fixture；Phase 1 `elements/batch`；Phase 2 稀疏 batch 响应 + import `templateSource`/`feeRate`。
 
+Agent（`RECON/agent-flow.md`）：同源 `/api/canvas/sessions/*`，非独立服务；SSE `chat/stream` + `gen_image`/`gen_video` tool_calls。
+
 ## 复刻模式
 
 视觉复刻 + 技术拆解（L6 SaaS，展示层可演示，后端 mock）

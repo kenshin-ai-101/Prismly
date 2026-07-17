@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 db.mutateDb、task.js TaskStatus/createTask
+ * [INPUT]: 依赖 db.mutateDb、task.js TaskStatus/createTask、providerRegistry.MOCK_VIDEO_URL
  * [OUTPUT]: 对外提供 createElementTasks、createElementTasksInDb、createBatchEcomRecolorTasks、mockResultUrl
  * [POS]: server 画布 AI 任务工厂，对齐原站 it 类型 + db.tasks 注册；externalProvider 时预留空 url 等真实写回
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import { mutateDb } from './db.js';
 import { TaskStatus } from '../routes/task.js';
+import { MOCK_VIDEO_URL } from './providerRegistry.js';
 
 /** 对齐原站 it 任务类型（与 src/utils/elementTasks.ts 一致） */
 export const ElementTaskType = {
@@ -48,7 +49,7 @@ export function resolveImageToolTaskType(slug) {
 /** mock 成功结果 URL — 工具沿用源图，生成用 picsum / 示例视频 */
 export function mockResultUrl(taskType, sourceUrl, taskId) {
   if (taskType === ElementTaskType.VideoGen) {
-    return 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm';
+    return MOCK_VIDEO_URL;
   }
   if (taskType === ElementTaskType.TextGen) {
     return 'AI 生成文案示例：突出产品核心卖点与使用场景。';
@@ -103,6 +104,7 @@ export function createElementTasksInDb(db, userId, { type, elementId, count = 1,
       id,
       type,
       status: TaskStatus.InQueue,
+      elementId: String(elementId),
     });
   }
 

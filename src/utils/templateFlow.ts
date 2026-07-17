@@ -221,6 +221,8 @@ function apiElementToNode(
       prompt: textContent ?? (typeof tmp?.prompt === 'string' ? tmp.prompt : undefined),
       genSettings,
       nodeStatus: mapNodeStatusToUi(el.nodeStatus),
+      status: typeof el.status === 'number' ? el.status : undefined,
+      tasks: Array.isArray(el.tasks) ? el.tasks : undefined,
       width: el.width,
       height: el.height,
       originalWidth: el.originalWidth,

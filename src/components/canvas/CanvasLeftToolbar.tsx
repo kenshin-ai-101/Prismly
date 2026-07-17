@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、Library/History/Templates 面板、上传回调
+ * [INPUT]: 依赖 antd Button/Popover/Tooltip、CanvasToolbarIcons、AddNodeMenuPanel、Library/History/Templates 面板、上传回调
  * [OUTPUT]: 对外提供 CanvasLeftToolbar、useAddCanvasNode
  * [POS]: canvas 左侧工具条 Cie；「+」/素材/模板/历史 Popover 经 classNames.container 去壳（SOURCE: Ed）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -13,11 +13,8 @@ import { nodeTypes } from '@/components/canvas/FlowNodes';
 import { LibraryAssetsPanel } from '@/components/canvas/LibraryAssetsPanel';
 import { HistoryAssetsPanel } from '@/components/canvas/HistoryAssetsPanel';
 import { CanvasTemplatesPanel } from '@/components/canvas/CanvasTemplatesPanel';
+import { AddNodeMenuPanel } from '@/components/canvas/ConnectDropAddNodeMenu';
 import {
-  IconAddNodeImage,
-  IconAddNodeText,
-  IconAddNodeUpload,
-  IconAddNodeVideo,
   IconToolbarAPlus,
   IconToolbarAnnotation,
   IconToolbarAssets,
@@ -65,26 +62,14 @@ const TOOL_ITEMS: { key: CanvasTool; icon: React.ReactNode; label: string }[] = 
   { key: 'annotation', icon: <IconToolbarAnnotation className="toolbar-icon" />, label: '标记工具 (M)' },
 ];
 
-function MenuSectionTitle({ children }: { children: string }) {
-  return <div className="add-node-section-title">{children}</div>;
-}
-
-function AddNodeMenuItem({
-  icon,
-  title,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  onClick: () => void;
-}) {
-  return (
-    <button type="button" className="add-node-menu-item" onClick={onClick}>
-      <span className="add-node-menu-icon">{icon}</span>
-      <span className="add-node-menu-label">{title}</span>
-    </button>
-  );
-}
+const KIND_TO_NODE: Record<
+  'image' | 'video' | 'text',
+  { type: keyof typeof nodeTypes; label: string }
+> = {
+  image: { type: 'imageNode', label: '图片' },
+  video: { type: 'videoNode', label: '视频' },
+  text: { type: 'textNode', label: '文本' },
+};
 
 function AddNodePopover({
   onAddNode,
@@ -94,30 +79,14 @@ function AddNodePopover({
   onUpload: () => void;
 }) {
   return (
-    <div className="add-node-popover canvas-ui-base">
-      <MenuSectionTitle>添加文件</MenuSectionTitle>
-      <AddNodeMenuItem
-        icon={<IconAddNodeUpload className="toolbar-icon" />}
-        title="上传"
-        onClick={onUpload}
-      />
-      <MenuSectionTitle>添加节点</MenuSectionTitle>
-      <AddNodeMenuItem
-        icon={<IconAddNodeImage className="toolbar-icon" />}
-        title="图片"
-        onClick={() => onAddNode('imageNode', '图片')}
-      />
-      <AddNodeMenuItem
-        icon={<IconAddNodeVideo className="toolbar-icon" />}
-        title="视频"
-        onClick={() => onAddNode('videoNode', '视频')}
-      />
-      <AddNodeMenuItem
-        icon={<IconAddNodeText className="toolbar-icon" />}
-        title="文本"
-        onClick={() => onAddNode('textNode', '文本')}
-      />
-    </div>
+    <AddNodeMenuPanel
+      showUpload
+      onUpload={onUpload}
+      onAddNode={(kind) => {
+        const { type, label } = KIND_TO_NODE[kind];
+        onAddNode(type, label);
+      }}
+    />
   );
 }
 

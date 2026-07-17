@@ -1,0 +1,853 @@
+{
+  "status": 200,
+  "url": "/canvas/sessions/records?sessionId=733149049011703808",
+  "json": {
+    "code": 200,
+    "msg": "ok",
+    "data": {
+      "data": [
+        {
+          "id": "733150201774215168",
+          "userId": "731062722577436672",
+          "sessionId": "733149049011703808",
+          "groupId": "733150201619025920",
+          "annotations": null,
+          "content": "**任务执行结果：成功**\n\n已为您将模特的衣服颜色替换为纯白色，衣服的款式、褶皱和纹理细节均被保留，模特的其他部分（发型、妆容、姿势、肤色及背景）保持不变。\n\n**下一步建议：** 如果您还需要进一步调整（如改变衣服材质质感、调整白色明暗度、或对其他细节进行修改），请随时告诉我。",
+          "sender": "assistant",
+          "type": 300,
+          "taskFailed": 0,
+          "data": null,
+          "tmpData": null,
+          "createdAt": "2026-07-17T02:37:09Z",
+          "updatedAt": "2026-07-17T02:38:09Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733150201619025921",
+          "userId": "731062722577436672",
+          "sessionId": "733149049011703808",
+          "groupId": "733150201619025920",
+          "annotations": null,
+          "content": "",
+          "sender": "api",
+          "tasks": [
+            {
+              "id": "733150201648386048",
+              "userId": "731062722577436672",
+              "type": 201,
+              "tries": 0,
+              "params": {
+                "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+                "height": 500,
+                "images": [
+                  "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+                ],
+                "metadata": {
+                  "aspectRatio": "auto",
+                  "imageSize": "1K"
+                },
+                "model": "nano-banana-pro",
+                "name": "image_2026-07-16 19:37:09",
+                "originalHeight": 500,
+                "originalWidth": 500,
+                "prompt": "将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。",
+                "scaleX": 1,
+                "scaleY": 1,
+                "width": 500,
+                "x": 1640,
+                "y": 826.25
+              },
+              "context": {
+                "imageInfo": [
+                  {
+                    "box_2d": [
+                      22,
+                      381,
+                      1000,
+                      668
+                    ],
+                    "object_name": "女士 (Woman)"
+                  },
+                  {
+                    "box_2d": [
+                      22,
+                      422,
+                      329,
+                      578
+                    ],
+                    "object_name": "头发 (Hair)"
+                  },
+                  {
+                    "box_2d": [
+                      63,
+                      460,
+                      117,
+                      524
+                    ],
+                    "object_name": "额头 (Forehead)"
+                  },
+                  {
+                    "box_2d": [
+                      115,
+                      462,
+                      137,
+                      486
+                    ],
+                    "object_name": "左眉毛 (Left Eyebrow)"
+                  },
+                  {
+                    "box_2d": [
+                      108,
+                      503,
+                      126,
+                      526
+                    ],
+                    "object_name": "右眉毛 (Right Eyebrow)"
+                  },
+                  {
+                    "box_2d": [
+                      133,
+                      463,
+                      157,
+                      492
+                    ],
+                    "object_name": "左眼 (Left Eye)"
+                  },
+                  {
+                    "box_2d": [
+                      128,
+                      501,
+                      151,
+                      526
+                    ],
+                    "object_name": "右眼 (Right Eye)"
+                  },
+                  {
+                    "box_2d": [
+                      146,
+                      483,
+                      187,
+                      505
+                    ],
+                    "object_name": "鼻子 (Nose)"
+                  },
+                  {
+                    "box_2d": [
+                      182,
+                      483,
+                      210,
+                      513
+                    ],
+                    "object_name": "嘴巴 (Mouth)"
+                  },
+                  {
+                    "box_2d": [
+                      227,
+                      485,
+                      263,
+                      521
+                    ],
+                    "object_name": "下巴 (Chin)"
+                  },
+                  {
+                    "box_2d": [
+                      287,
+                      403,
+                      452,
+                      447
+                    ],
+                    "object_name": "左肩 (Left Shoulder)"
+                  },
+                  {
+                    "box_2d": [
+                      292,
+                      577,
+                      452,
+                      613
+                    ],
+                    "object_name": "右肩 (Right Shoulder)"
+                  },
+                  {
+                    "box_2d": [
+                      630,
+                      396,
+                      715,
+                      442
+                    ],
+                    "object_name": "左手 (Left Hand)"
+                  },
+                  {
+                    "box_2d": [
+                      551,
+                      536,
+                      616,
+                      584
+                    ],
+                    "object_name": "右手 (Right Hand)"
+                  },
+                  {
+                    "box_2d": [
+                      267,
+                      408,
+                      557,
+                      608
+                    ],
+                    "object_name": "白色露脐短袖 (White Crop Top)"
+                  },
+                  {
+                    "box_2d": [
+                      573,
+                      417,
+                      917,
+                      597
+                    ],
+                    "object_name": "白色骑行裤 (White Biker Shorts)"
+                  },
+                  {
+                    "box_2d": [
+                      283,
+                      377,
+                      818,
+                      444
+                    ],
+                    "object_name": "黑色挎包 (Black Shoulder Bag)"
+                  },
+                  {
+                    "box_2d": [
+                      283,
+                      418,
+                      649,
+                      444
+                    ],
+                    "object_name": "包带 (Bag Strap)"
+                  },
+                  {
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ],
+                    "object_name": "纯色背景 (Solid Background)"
+                  }
+                ],
+                "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png"
+              },
+              "result": {
+                "imageInfo": [
+                  {
+                    "box_2d": [
+                      22,
+                      381,
+                      1000,
+                      668
+                    ],
+                    "object_name": "女士 (Woman)"
+                  },
+                  {
+                    "box_2d": [
+                      22,
+                      422,
+                      329,
+                      578
+                    ],
+                    "object_name": "头发 (Hair)"
+                  },
+                  {
+                    "box_2d": [
+                      63,
+                      460,
+                      117,
+                      524
+                    ],
+                    "object_name": "额头 (Forehead)"
+                  },
+                  {
+                    "box_2d": [
+                      115,
+                      462,
+                      137,
+                      486
+                    ],
+                    "object_name": "左眉毛 (Left Eyebrow)"
+                  },
+                  {
+                    "box_2d": [
+                      108,
+                      503,
+                      126,
+                      526
+                    ],
+                    "object_name": "右眉毛 (Right Eyebrow)"
+                  },
+                  {
+                    "box_2d": [
+                      133,
+                      463,
+                      157,
+                      492
+                    ],
+                    "object_name": "左眼 (Left Eye)"
+                  },
+                  {
+                    "box_2d": [
+                      128,
+                      501,
+                      151,
+                      526
+                    ],
+                    "object_name": "右眼 (Right Eye)"
+                  },
+                  {
+                    "box_2d": [
+                      146,
+                      483,
+                      187,
+                      505
+                    ],
+                    "object_name": "鼻子 (Nose)"
+                  },
+                  {
+                    "box_2d": [
+                      182,
+                      483,
+                      210,
+                      513
+                    ],
+                    "object_name": "嘴巴 (Mouth)"
+                  },
+                  {
+                    "box_2d": [
+                      227,
+                      485,
+                      263,
+                      521
+                    ],
+                    "object_name": "下巴 (Chin)"
+                  },
+                  {
+                    "box_2d": [
+                      287,
+                      403,
+                      452,
+                      447
+                    ],
+                    "object_name": "左肩 (Left Shoulder)"
+                  },
+                  {
+                    "box_2d": [
+                      292,
+                      577,
+                      452,
+                      613
+                    ],
+                    "object_name": "右肩 (Right Shoulder)"
+                  },
+                  {
+                    "box_2d": [
+                      630,
+                      396,
+                      715,
+                      442
+                    ],
+                    "object_name": "左手 (Left Hand)"
+                  },
+                  {
+                    "box_2d": [
+                      551,
+                      536,
+                      616,
+                      584
+                    ],
+                    "object_name": "右手 (Right Hand)"
+                  },
+                  {
+                    "box_2d": [
+                      267,
+                      408,
+                      557,
+                      608
+                    ],
+                    "object_name": "白色露脐短袖 (White Crop Top)"
+                  },
+                  {
+                    "box_2d": [
+                      573,
+                      417,
+                      917,
+                      597
+                    ],
+                    "object_name": "白色骑行裤 (White Biker Shorts)"
+                  },
+                  {
+                    "box_2d": [
+                      283,
+                      377,
+                      818,
+                      444
+                    ],
+                    "object_name": "黑色挎包 (Black Shoulder Bag)"
+                  },
+                  {
+                    "box_2d": [
+                      283,
+                      418,
+                      649,
+                      444
+                    ],
+                    "object_name": "包带 (Bag Strap)"
+                  },
+                  {
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ],
+                    "object_name": "纯色背景 (Solid Background)"
+                  }
+                ],
+                "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png"
+              },
+              "aiSdkId": "733150211475640320",
+              "error": "",
+              "errorDetail": "",
+              "steps": 6,
+              "currStep": 6,
+              "cost": 8,
+              "tmpl_cost": 0,
+              "status": 3,
+              "queuePriority": 100,
+              "taskReceivedAt": "2026-07-17T02:37:09Z",
+              "expireAt": "",
+              "startTime": "2026-07-17T02:37:12Z",
+              "endTime": "2026-07-17T02:38:04Z",
+              "createdAt": "2026-07-17T02:37:09Z",
+              "updatedAt": "2026-07-17T02:38:04Z",
+              "isDelete": 0
+            }
+          ],
+          "callId": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+          "type": 200,
+          "data": {
+            "images": [
+              {
+                "taskId": "733150201648386048",
+                "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      22,
+                      381,
+                      1000,
+                      668
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      22,
+                      422,
+                      329,
+                      578
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      63,
+                      460,
+                      117,
+                      524
+                    ]
+                  },
+                  {
+                    "object_name": "左眉毛 (Left Eyebrow)",
+                    "box_2d": [
+                      115,
+                      462,
+                      137,
+                      486
+                    ]
+                  },
+                  {
+                    "object_name": "右眉毛 (Right Eyebrow)",
+                    "box_2d": [
+                      108,
+                      503,
+                      126,
+                      526
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      133,
+                      463,
+                      157,
+                      492
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      128,
+                      501,
+                      151,
+                      526
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      146,
+                      483,
+                      187,
+                      505
+                    ]
+                  },
+                  {
+                    "object_name": "嘴巴 (Mouth)",
+                    "box_2d": [
+                      182,
+                      483,
+                      210,
+                      513
+                    ]
+                  },
+                  {
+                    "object_name": "下巴 (Chin)",
+                    "box_2d": [
+                      227,
+                      485,
+                      263,
+                      521
+                    ]
+                  },
+                  {
+                    "object_name": "左肩 (Left Shoulder)",
+                    "box_2d": [
+                      287,
+                      403,
+                      452,
+                      447
+                    ]
+                  },
+                  {
+                    "object_name": "右肩 (Right Shoulder)",
+                    "box_2d": [
+                      292,
+                      577,
+                      452,
+                      613
+                    ]
+                  },
+                  {
+                    "object_name": "左手 (Left Hand)",
+                    "box_2d": [
+                      630,
+                      396,
+                      715,
+                      442
+                    ]
+                  },
+                  {
+                    "object_name": "右手 (Right Hand)",
+                    "box_2d": [
+                      551,
+                      536,
+                      616,
+                      584
+                    ]
+                  },
+                  {
+                    "object_name": "白色露脐短袖 (White Crop Top)",
+                    "box_2d": [
+                      267,
+                      408,
+                      557,
+                      608
+                    ]
+                  },
+                  {
+                    "object_name": "白色骑行裤 (White Biker Shorts)",
+                    "box_2d": [
+                      573,
+                      417,
+                      917,
+                      597
+                    ]
+                  },
+                  {
+                    "object_name": "黑色挎包 (Black Shoulder Bag)",
+                    "box_2d": [
+                      283,
+                      377,
+                      818,
+                      444
+                    ]
+                  },
+                  {
+                    "object_name": "包带 (Bag Strap)",
+                    "box_2d": [
+                      283,
+                      418,
+                      649,
+                      444
+                    ]
+                  },
+                  {
+                    "object_name": "纯色背景 (Solid Background)",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tmpData": {
+            "images": [
+              {
+                "taskId": "733150201648386048",
+                "url": "https://cdn-prod.skildart.cn/images/0/733150201648386048.png",
+                "data": [
+                  {
+                    "object_name": "女士 (Woman)",
+                    "box_2d": [
+                      22,
+                      381,
+                      1000,
+                      668
+                    ]
+                  },
+                  {
+                    "object_name": "头发 (Hair)",
+                    "box_2d": [
+                      22,
+                      422,
+                      329,
+                      578
+                    ]
+                  },
+                  {
+                    "object_name": "额头 (Forehead)",
+                    "box_2d": [
+                      63,
+                      460,
+                      117,
+                      524
+                    ]
+                  },
+                  {
+                    "object_name": "左眉毛 (Left Eyebrow)",
+                    "box_2d": [
+                      115,
+                      462,
+                      137,
+                      486
+                    ]
+                  },
+                  {
+                    "object_name": "右眉毛 (Right Eyebrow)",
+                    "box_2d": [
+                      108,
+                      503,
+                      126,
+                      526
+                    ]
+                  },
+                  {
+                    "object_name": "左眼 (Left Eye)",
+                    "box_2d": [
+                      133,
+                      463,
+                      157,
+                      492
+                    ]
+                  },
+                  {
+                    "object_name": "右眼 (Right Eye)",
+                    "box_2d": [
+                      128,
+                      501,
+                      151,
+                      526
+                    ]
+                  },
+                  {
+                    "object_name": "鼻子 (Nose)",
+                    "box_2d": [
+                      146,
+                      483,
+                      187,
+                      505
+                    ]
+                  },
+                  {
+                    "object_name": "嘴巴 (Mouth)",
+                    "box_2d": [
+                      182,
+                      483,
+                      210,
+                      513
+                    ]
+                  },
+                  {
+                    "object_name": "下巴 (Chin)",
+                    "box_2d": [
+                      227,
+                      485,
+                      263,
+                      521
+                    ]
+                  },
+                  {
+                    "object_name": "左肩 (Left Shoulder)",
+                    "box_2d": [
+                      287,
+                      403,
+                      452,
+                      447
+                    ]
+                  },
+                  {
+                    "object_name": "右肩 (Right Shoulder)",
+                    "box_2d": [
+                      292,
+                      577,
+                      452,
+                      613
+                    ]
+                  },
+                  {
+                    "object_name": "左手 (Left Hand)",
+                    "box_2d": [
+                      630,
+                      396,
+                      715,
+                      442
+                    ]
+                  },
+                  {
+                    "object_name": "右手 (Right Hand)",
+                    "box_2d": [
+                      551,
+                      536,
+                      616,
+                      584
+                    ]
+                  },
+                  {
+                    "object_name": "白色露脐短袖 (White Crop Top)",
+                    "box_2d": [
+                      267,
+                      408,
+                      557,
+                      608
+                    ]
+                  },
+                  {
+                    "object_name": "白色骑行裤 (White Biker Shorts)",
+                    "box_2d": [
+                      573,
+                      417,
+                      917,
+                      597
+                    ]
+                  },
+                  {
+                    "object_name": "黑色挎包 (Black Shoulder Bag)",
+                    "box_2d": [
+                      283,
+                      377,
+                      818,
+                      444
+                    ]
+                  },
+                  {
+                    "object_name": "包带 (Bag Strap)",
+                    "box_2d": [
+                      283,
+                      418,
+                      649,
+                      444
+                    ]
+                  },
+                  {
+                    "object_name": "纯色背景 (Solid Background)",
+                    "box_2d": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "request": {
+            "model": "nano-banana-pro"
+          },
+          "createdAt": "2026-07-17T02:37:09Z",
+          "updatedAt": "2026-07-17T02:38:03Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733149049326276609",
+          "userId": "731062722577436672",
+          "sessionId": "733149049011703808",
+          "groupId": "733150201619025920",
+          "annotations": null,
+          "content": "接下来我将使用您提供的模特照片作为参考，将衣服颜色替换为白色。",
+          "sender": "assistant",
+          "toolCalls": [
+            {
+              "id": "call_00_HiQY8OT85JqKPQ3FOSyh7618",
+              "type": "function",
+              "function": {
+                "name": "gen_image",
+                "arguments": "{\"images\": [\"https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg\"], \"model\": \"nano-banana-pro\", \"prompt\": \"将图中模特的衣服颜色改为纯白色，保持衣服的款式、褶皱、纹理和细节不变。模特的其他部分（发型、妆容、姿势、肤色、背景等）保持完全不变。仅改变衣服颜色为白色。\"}"
+              }
+            }
+          ],
+          "type": 100,
+          "data": null,
+          "tmpData": null,
+          "createdAt": "2026-07-17T02:32:43Z",
+          "updatedAt": "2026-07-17T02:37:09Z",
+          "isDelete": 0
+        },
+        {
+          "id": "733149049326276608",
+          "userId": "731062722577436672",
+          "sessionId": "733149049011703808",
+          "groupId": "0",
+          "annotations": null,
+          "content": "将模特的衣服换为白色",
+          "sender": "user",
+          "type": 0,
+          "data": {
+            "images": [
+              {
+                "url": "https://skildart-prod-1426452763.cos.accelerate.myqcloud.com/thirdporjects/baohuo/admin/common/20260422/701984840253313024.jpg"
+              }
+            ]
+          },
+          "tmpData": null,
+          "createdAt": "2026-07-17T02:32:43Z",
+          "updatedAt": "2026-07-17T02:32:43Z",
+          "isDelete": 0
+        }
+      ],
+      "total": 4,
+      "page": 1,
+      "size": 10
+    }
+  }
+}

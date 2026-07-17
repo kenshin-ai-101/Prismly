@@ -172,12 +172,18 @@ export default function WorkbenchPage() {
     }
   };
 
-  const handlePromptSend = async (prompt: string, _images: string[]) => {
+  /** SOURCE: workbench prompt_send → Bs.create + state.initialPrompt/initialImageUrls */
+  const handlePromptSend = async (prompt: string, imageUrls: string[]) => {
     setSending(true);
     try {
       const title = prompt.slice(0, 32) + (prompt.length > 32 ? '...' : '') || '新对话';
       const p = await mockApi.createProject(title);
-      navigate(`/canvas/${p.id}`, { state: { initialPrompt: prompt } });
+      navigate(`/canvas/${p.id}`, {
+        state: {
+          initialPrompt: prompt,
+          initialImageUrls: imageUrls.length > 0 ? imageUrls : undefined,
+        },
+      });
     } finally {
       setSending(false);
     }

@@ -14,6 +14,13 @@ export interface AgentChatRequest {
   sessionId: string;
   canvasId?: string;
   images?: string[];
+  /** SOURCE: f1e completions body.annotations（含 elementId） */
+  annotations?: Array<{
+    id?: string;
+    text?: string;
+    elementId?: string;
+    url?: string;
+  }>;
 }
 
 export interface AgentChatStreamHandlers {

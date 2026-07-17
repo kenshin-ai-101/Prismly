@@ -12,7 +12,7 @@ canvas-import-data.schema.json: POST /canvas/templates/import 响应 data
 canvas-batch-result.schema.json: POST /canvas/batch 稀疏响应（update→{}，create→created[]）
 canvas-elements-batch-data.schema.json: POST /canvas/elements/batch 响应 data（E2.check，Phase 1 已实现）
 schema-stats.json: generate-element-schema 统计快照
-fixtures/: harvest 样例（*-upstream.json；api-canvas-aplus-*；params-prompt-inferred.md 卖点规则面 INFERRED）
+fixtures/: harvest 样例（*-upstream.json；api-canvas-aplus-*；Agent PAW PAL + refimg sample/post-generate 换衣全链路）
 
 ## 脚本
 

@@ -2,8 +2,8 @@
  * [INPUT]: 依赖 process.env GEMINI_*、gptImage.fetchImageBytes/extractEditPrompt
  * [OUTPUT]: 对外提供 isGeminiConfigured、isGeminiImageModel、resolveGeminiImageModel、
  *           mapGeminiImageOptions、generateGeminiImageFromRefs、formatGeminiImageError
- * [POS]: server Gemini Nano Banana 图像客户端（generateContent）；套图默认 Nano Banana 2，
- *        与 gptImage 并行共存，节点 gpt-image-2 不经此模块
+ * [POS]: server Gemini Nano Banana 图像客户端（generateContent）；套图/九工具共用；
+ *        preamble 可覆盖默认 A+ 前缀；节点 gpt-image-2 不经此模块
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -156,10 +156,24 @@ function extractInlineImage(json) {
   return null;
 }
 
+const DEFAULT_APLUS_PREAMBLE = [
+  'Using the provided product reference image(s) as ground truth, create an Amazon A+ / ecommerce marketing image.',
+  'Preserve the product identity, silhouette, materials, brand marks, and colors from the reference.',
+  'Do not invent a different product.',
+  'Avoid trademarked character names in any on-image text; describe visual traits only.',
+].join(' ');
+
 /**
- * 套图 / 参考图：多模态 generateContent（产品图 inline + 文本指令）
+ * 套图 / 参考图 / 画布工具：多模态 generateContent（产品图 inline + 文本指令）
+ * @param {string} [preamble] 自定义系统前缀；传空串可跳过默认套图 preamble
  */
-export async function generateGeminiImageFromRefs({ prompt, model, params = {}, imageUrls = [] }) {
+export async function generateGeminiImageFromRefs({
+  prompt,
+  model,
+  params = {},
+  imageUrls = [],
+  preamble,
+} = {}) {
   const { apiKey, baseUrl } = geminiConfig();
   if (!apiKey) throw new Error('GEMINI_API_KEY 未配置');
 
@@ -176,13 +190,9 @@ export async function generateGeminiImageFromRefs({ prompt, model, params = {}, 
   const resolvedModel = resolveGeminiImageModel(model);
   const { aspectRatio, imageSize, width, height } = mapGeminiImageOptions(params);
 
-  const text = [
-    'Using the provided product reference image(s) as ground truth, create an Amazon A+ / ecommerce marketing image.',
-    'Preserve the product identity, silhouette, materials, brand marks, and colors from the reference.',
-    'Do not invent a different product.',
-    'Avoid trademarked character names in any on-image text; describe visual traits only.',
-    basePrompt,
-  ].join(' ');
+  const head =
+    preamble === undefined ? DEFAULT_APLUS_PREAMBLE : String(preamble ?? '').trim();
+  const text = [head, basePrompt].filter(Boolean).join(' ');
 
   // 最多 3 张参考：足够保真，控制请求体体积
   const parts = [{ text }];

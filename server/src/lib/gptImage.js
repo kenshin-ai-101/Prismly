@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 process.env OPENAI_*、node:fs/path、cos.uploadFileToCos/isCosConfigured
+ * [INPUT]: 依赖 openaiClient、node:fs/path、cos.uploadFileToCos/isCosConfigured
  * [OUTPUT]: 对外提供 isOpenAiImageModel、resolveOpenAiImageModel、mapImageGenOptions、generateGptImage、generateGptImageFromRefs、editGptImage、persistGeneratedImage、isOpenAiConfigured、fetchImageBytes、formatOpenAiImageError
- * [POS]: server OpenAI Images 客户端；套图优先 vision→generations（避 edits 空回复双计费）；LOCAL 默认 quality=low
+ * [POS]: server OpenAI Images 客户端；凭证走 openaiClient；套图/九工具共用；LOCAL quality=low
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -12,6 +12,13 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
 import { getCosConfig, isCosConfigured, uploadFileToCos } from './cos.js';
+import {
+  getOpenAiConfig,
+  getOpenAiVisionModel,
+  isOpenAiConfigured,
+} from './openaiClient.js';
+
+export { isOpenAiConfigured };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS_DIR = path.join(__dirname, '../../uploads');
@@ -101,19 +108,6 @@ export function mapImageGenOptions(params = {}) {
   height = Math.max(16, Math.round(height / 16) * 16);
 
   return { size: `${width}x${height}`, quality, width, height };
-}
-
-function openaiConfig() {
-  const apiKey = process.env.OPENAI_API_KEY?.trim() ?? '';
-  const baseUrl = (process.env.OPENAI_BASE_URL?.trim() || 'https://api.openai.com/v1').replace(
-    /\/$/,
-    '',
-  );
-  return { apiKey, baseUrl };
-}
-
-export function isOpenAiConfigured() {
-  return Boolean(openaiConfig().apiKey);
 }
 
 /** 从 A+ JSON prompt 或纯文本抽出可送给 Images API 的指令 */
@@ -288,7 +282,7 @@ async function materializeUrlResult(result) {
 
 /** POST /v1/images/generations */
 export async function generateGptImage({ prompt, model, params = {} }) {
-  const { apiKey, baseUrl } = openaiConfig();
+  const { apiKey, baseUrl } = getOpenAiConfig();
   if (!apiKey) throw new Error('OPENAI_API_KEY 未配置');
 
   const text = String(prompt ?? '').trim();
@@ -331,12 +325,26 @@ export async function generateGptImage({ prompt, model, params = {} }) {
   }
 }
 
+const DEFAULT_APLUS_PREAMBLE = [
+  'Using the provided product reference image(s) as ground truth, create an Amazon A+ / ecommerce marketing image.',
+  'Preserve the product identity, silhouette, materials, brand marks, and colors from the reference.',
+  'Do not invent a different product.',
+  'Avoid trademarked character names in any on-image text; describe visual traits only.',
+].join(' ');
+
+function composeImagePrompt(basePrompt, preamble) {
+  const head =
+    preamble === undefined ? DEFAULT_APLUS_PREAMBLE : String(preamble ?? '').trim();
+  return [head, basePrompt].filter(Boolean).join(' ');
+}
+
 /**
  * POST /v1/images/edits（multipart）— 参考图编辑 / 多图融合
  * 优先系统 curl（代理环境下比 Node FormData fetch 更稳），失败再回退 undici FormData。
+ * @param {string} [preamble] 自定义系统前缀；传空串可跳过默认套图 preamble
  */
-export async function editGptImage({ prompt, model, params = {}, imageUrls = [] }) {
-  const { apiKey, baseUrl } = openaiConfig();
+export async function editGptImage({ prompt, model, params = {}, imageUrls = [], preamble } = {}) {
+  const { apiKey, baseUrl } = getOpenAiConfig();
   if (!apiKey) throw new Error('OPENAI_API_KEY 未配置');
 
   const basePrompt = extractEditPrompt(prompt);
@@ -352,13 +360,7 @@ export async function editGptImage({ prompt, model, params = {}, imageUrls = [] 
   const resolvedModel = resolveOpenAiImageModel(model);
   const { size, quality, width, height } = mapImageGenOptions(params);
 
-  const text = [
-    'Using the provided product reference image(s) as ground truth, create an Amazon A+ / ecommerce marketing image.',
-    'Preserve the product identity, silhouette, materials, brand marks, and colors from the reference.',
-    'Do not invent a different product.',
-    'Avoid trademarked character names in any on-image text; describe visual traits only.',
-    basePrompt,
-  ].join(' ');
+  const text = composeImagePrompt(basePrompt, preamble);
 
   const prepared = [];
   const limit = Math.min(urls.length, 16);
@@ -439,10 +441,17 @@ export async function editGptImage({ prompt, model, params = {}, imageUrls = [] 
 }
 
 /**
- * 套图 / 参考图：跳过易抖的 edits，直接 vision 描述 + generations（单路径计费）
+ * 套图 / 参考图 / 画布工具：跳过易抖的 edits，直接 vision 描述 + generations（单路径计费）
+ * @param {string} [preamble] 自定义系统前缀；传空串可跳过默认套图 preamble
  */
-export async function generateGptImageFromRefs({ prompt, model, params = {}, imageUrls = [] }) {
-  const { apiKey, baseUrl } = openaiConfig();
+export async function generateGptImageFromRefs({
+  prompt,
+  model,
+  params = {},
+  imageUrls = [],
+  preamble,
+} = {}) {
+  const { apiKey, baseUrl } = getOpenAiConfig();
   if (!apiKey) throw new Error('OPENAI_API_KEY 未配置');
 
   const basePrompt = extractEditPrompt(prompt);
@@ -456,13 +465,7 @@ export async function generateGptImageFromRefs({ prompt, model, params = {}, ima
   }
 
   const resolvedModel = resolveOpenAiImageModel(model);
-  const text = [
-    'Using the provided product reference as ground truth, create an Amazon A+ / ecommerce marketing image.',
-    'Preserve the product identity, silhouette, materials, brand marks, and colors from the reference.',
-    'Do not invent a different product.',
-    'Avoid trademarked character names in any on-image text; describe visual traits only.',
-    basePrompt,
-  ].join(' ');
+  const text = composeImagePrompt(basePrompt, preamble);
 
   // 只用首图：多图输入在 edits 下极贵；generations 路径也只需外观锚点
   const { buffer, mime, fileName } = await fetchImageBytes(urls[0]);
@@ -496,10 +499,7 @@ async function generateFromReferenceFallback({
 
   const mime = first.mime || 'image/png';
   const dataUrl = `data:${mime};base64,${Buffer.from(first.buffer).toString('base64')}`;
-  const visionModel =
-    process.env.OPENAI_VISION_MODEL?.trim() ||
-    process.env.OPENAI_CHAT_MODEL?.trim() ||
-    'gpt-4o-mini';
+  const visionModel = getOpenAiVisionModel();
 
   const visionRes = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',

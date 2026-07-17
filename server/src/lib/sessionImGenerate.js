@@ -1,7 +1,8 @@
 /**
- * [INPUT]: 依赖 uuid、canvasTopology.upsertElement、elementTasks、sessionRecords、gptImageTaskRunner
+ * [INPUT]: 依赖 uuid、canvasTopology.upsertElement、elementTasks、sessionRecords、
+ *          providerRegistry、imageTaskRunner、videoTaskRunner
  * [OUTPUT]: 对外提供 generateImImageOnCanvas、generateImVideoOnCanvas、regenerateIm*OnCanvas
- * [POS]: Agent tool_calls 落画布节点 + 任务注册；落桶走 upsert 禁 push；gpt-image-* 走真实 OpenAI，其余仍 mock
+ * [POS]: Agent tool_calls 落画布；图经 registry+imageTaskRunner；视频经 resolveVideoProvider+videoTaskRunner（mock-video 契约）
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -9,8 +10,11 @@ import { v4 as uuidv4 } from 'uuid';
 import { upsertElement } from './canvasTopology.js';
 import { createElementTasksInDb, ElementTaskType } from './elementTasks.js';
 import { appendSessionRecord, getSessionRecord, RecordMessageType } from './sessionRecords.js';
+import { linkAgentImTaskRecords } from './sessionImFinalize.js';
 import { mapImageGenOptions } from './gptImage.js';
-import { scheduleGptImageTask, shouldUseOpenAiImageGen } from './gptImageTaskRunner.js';
+import { DEFAULT_VIDEO_MODEL, resolveImageProvider, resolveVideoProvider } from './providerRegistry.js';
+import { scheduleImageGenTask } from './imageTaskRunner.js';
+import { scheduleVideoGenTask } from './videoTaskRunner.js';
 
 function ensureCanvasBuckets(db, canvasId) {
   if (!db.canvasElements[canvasId]) db.canvasElements[canvasId] = [];
@@ -21,15 +25,41 @@ function nextPlacement(index) {
   return { x: 120 + index * 300, y: 120 + (index % 2) * 200 };
 }
 
+/** SOURCE: 参考图样本 — tool 无 metadata 时服务端补 {aspectRatio:"auto", imageSize:"1K"} */
+function resolveImageMetadata(metadata) {
+  if (metadata && typeof metadata === 'object' && !Array.isArray(metadata)) {
+    return {
+      ...metadata,
+      aspectRatio: metadata.aspectRatio ?? 'auto',
+      imageSize: metadata.imageSize ?? metadata.resolution ?? '1K',
+    };
+  }
+  return { aspectRatio: 'auto', imageSize: '1K' };
+}
+
+function formatElementTimestampName(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const y = date.getFullYear();
+  const m = pad(date.getMonth() + 1);
+  const d = pad(date.getDate());
+  const hh = pad(date.getHours());
+  const mm = pad(date.getMinutes());
+  const ss = pad(date.getSeconds());
+  return `image_${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+}
+
 function buildImageElement(canvasId, item, index) {
   const { x, y } = nextPlacement(index);
   const id = `el-${uuidv4().slice(0, 8)}`;
   const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+  const metadata = resolveImageMetadata(item.metadata);
+  // SOURCE: upstream name = image_YYYY-MM-DD HH:mm:ss
+  const name = formatElementTimestampName();
   return {
     id,
     canvasId,
     type: 'image',
-    name: String(item.prompt ?? 'Agent 图片').slice(0, 24) || 'Agent 图片',
+    name,
     x,
     y,
     width: 500,
@@ -37,8 +67,8 @@ function buildImageElement(canvasId, item, index) {
     status: 0,
     tmpParams: {
       prompt: item.prompt ?? '',
-      model: item.model ?? 'flux-pro',
-      ...(item.metadata && typeof item.metadata === 'object' ? item.metadata : {}),
+      model: item.model ?? 'nano-banana-pro',
+      ...metadata,
     },
     ...(images.length ? { data: { images: images.map((url) => ({ url })) } } : {}),
   };
@@ -62,7 +92,7 @@ function buildVideoElement(canvasId, item, index) {
     status: 0,
     tmpParams: {
       prompt: item.prompt ?? '',
-      model: item.model ?? 'kling-v1',
+      model: item.model ?? DEFAULT_VIDEO_MODEL,
       duration: item.duration ?? 5,
       ...(item.metadata && typeof item.metadata === 'object' ? item.metadata : {}),
     },
@@ -83,13 +113,14 @@ export function generateImImageOnCanvas(db, userId, { canvasId, sessionId, toolC
     upsertElement(db.canvasElements[canvasId], el);
     elements.push(el);
 
-    const model = String(item.model ?? 'flux-pro').trim();
-    const params =
-      item.metadata && typeof item.metadata === 'object' && !Array.isArray(item.metadata)
-        ? item.metadata
-        : {};
-    const useOpenAi = shouldUseOpenAiImageGen(model);
+    // SOURCE: upstream Agent 默认 nano-banana-pro（PAW PAL live）
+    const requestedModel = String(item.model ?? 'nano-banana-pro').trim();
+    const { provider, useExternal, model } = resolveImageProvider(requestedModel, {
+      fallbackModel: 'nano-banana-pro',
+    });
+    const params = resolveImageMetadata(item.metadata);
     const mapped = mapImageGenOptions(params);
+    const refImages = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
 
     const { taskIds, tasks } = createElementTasksInDb(db, userId, {
       type: ElementTaskType.ImageGen,
@@ -99,28 +130,59 @@ export function generateImImageOnCanvas(db, userId, { canvasId, sessionId, toolC
         prompt: item.prompt,
         model,
         params,
-        sourceUrl: item.images?.[0] ?? '',
+        canvasId,
+        // SOURCE: task.params.images 保留参考图 URL 列表
+        images: refImages,
+        sourceUrl: refImages[0] ?? '',
         callId: item.callId,
+        name: el.name,
         width: mapped.width,
         height: mapped.height,
-        ...(useOpenAi ? { externalProvider: 'openai' } : {}),
+        x: el.x,
+        y: el.y,
+        ...(useExternal && provider ? { externalProvider: provider } : {}),
       },
     });
     allTaskIds.push(...taskIds);
     allTasks.push(...tasks);
 
-    if (useOpenAi) {
-      for (const id of taskIds) scheduleGptImageTask(id);
+    if (useExternal) {
+      for (const id of taskIds) scheduleImageGenTask(id);
     }
 
-    const summary = appendSessionRecord(db, userId, sessionId, {
+    // SOURCE: sender=api type=200 ToolResponse（tasks/callId）；非 type300
+    const toolResponse = appendSessionRecord(db, userId, sessionId, {
       sender: 'api',
-      type: RecordMessageType.ToolSummary,
-      content: `正在生成图片：${item.prompt?.slice(0, 40) ?? ''}`,
+      type: RecordMessageType.ToolResponse,
+      content: '',
+      callId: item.callId,
+      request: { model },
       assistantRecordId: toolCallRecordId,
       tasks: tasks.map((t) => ({ ...t, status: 2 })),
     });
-    assistantRecords.push(summary);
+    // element.recordId → type200（upstream）
+    el.recordId = toolResponse.id;
+    upsertElement(db.canvasElements[canvasId], el);
+
+    // SOURCE: type300 初始 content 为空，任务完成后回写「任务执行结果：成功」
+    const summary = appendSessionRecord(db, userId, sessionId, {
+      sender: 'assistant',
+      type: RecordMessageType.ToolSummary,
+      content: '',
+      assistantRecordId: toolCallRecordId,
+      taskFailed: 0,
+    });
+
+    linkAgentImTaskRecords(db, taskIds, {
+      sessionId,
+      canvasId,
+      toolResponseRecordId: toolResponse.id,
+      summaryRecordId: summary.id,
+      toolCallRecordId,
+      kind: 'image',
+    });
+
+    assistantRecords.push(toolResponse, summary);
   });
 
   return { elements, taskIds: allTaskIds, tasks: allTasks, assistantRecords };
@@ -141,6 +203,14 @@ export function generateImVideoOnCanvas(db, userId, { canvasId, sessionId, toolC
 
     const refUrl =
       item.inputs?.find((i) => i?.type === 'image')?.url ?? item.image ?? item.images?.[0] ?? '';
+    const requestedModel = String(item.model ?? DEFAULT_VIDEO_MODEL).trim();
+    const { provider, useExternal, model } = resolveVideoProvider(requestedModel);
+    const duration = Number(item.duration) || 5;
+    const refImages = Array.isArray(item.images)
+      ? item.images.filter(Boolean)
+      : refUrl
+        ? [refUrl]
+        : [];
 
     const { taskIds, tasks } = createElementTasksInDb(db, userId, {
       type: ElementTaskType.VideoGen,
@@ -148,21 +218,52 @@ export function generateImVideoOnCanvas(db, userId, { canvasId, sessionId, toolC
       count: 1,
       meta: {
         prompt: item.prompt,
+        model,
+        duration,
         sourceUrl: refUrl,
+        images: refImages,
         callId: item.callId,
+        canvasId,
+        ...(item.metadata && typeof item.metadata === 'object' ? { params: item.metadata } : {}),
+        ...(useExternal && provider ? { externalProvider: provider } : {}),
       },
     });
     allTaskIds.push(...taskIds);
     allTasks.push(...tasks);
 
-    const summary = appendSessionRecord(db, userId, sessionId, {
+    if (useExternal) {
+      for (const id of taskIds) scheduleVideoGenTask(id);
+    }
+
+    const toolResponse = appendSessionRecord(db, userId, sessionId, {
       sender: 'api',
-      type: RecordMessageType.ToolSummary,
-      content: `正在生成视频：${item.prompt?.slice(0, 40) ?? ''}`,
+      type: RecordMessageType.ToolResponse,
+      content: '',
+      callId: item.callId,
       assistantRecordId: toolCallRecordId,
       tasks: tasks.map((t) => ({ ...t, status: 2 })),
     });
-    assistantRecords.push(summary);
+    el.recordId = toolResponse.id;
+    upsertElement(db.canvasElements[canvasId], el);
+
+    const summary = appendSessionRecord(db, userId, sessionId, {
+      sender: 'assistant',
+      type: RecordMessageType.ToolSummary,
+      content: '',
+      assistantRecordId: toolCallRecordId,
+      taskFailed: 0,
+    });
+
+    linkAgentImTaskRecords(db, taskIds, {
+      sessionId,
+      canvasId,
+      toolResponseRecordId: toolResponse.id,
+      summaryRecordId: summary.id,
+      toolCallRecordId,
+      kind: 'video',
+    });
+
+    assistantRecords.push(toolResponse, summary);
   });
 
   return { elements, taskIds: allTaskIds, tasks: allTasks, assistantRecords };
@@ -200,7 +301,7 @@ export function regenerateImImageOnCanvas(db, userId, body) {
 
   let items = parseToolCallItems(record, 'gen_image');
   if (!items.length && record.content) {
-    items = [{ prompt: record.content, model: 'flux-pro', images: [] }];
+    items = [{ prompt: record.content, model: 'nano-banana-pro', images: [] }];
   }
   if (!items.length) throw new Error('无法从记录解析生成参数');
 
@@ -222,7 +323,7 @@ export function regenerateImVideoOnCanvas(db, userId, body) {
 
   let items = parseToolCallItems(record, 'gen_video');
   if (!items.length && record.content) {
-    items = [{ prompt: record.content, model: 'kling-v1', duration: 5 }];
+    items = [{ prompt: record.content, model: DEFAULT_VIDEO_MODEL, duration: 5 }];
   }
   if (!items.length) throw new Error('无法从记录解析生成参数');
 

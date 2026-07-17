@@ -9,6 +9,8 @@
 export enum TaskStatus {
   Preparing = -1,
   InQueue = 0,
+  /** SOURCE: ge.Initializing — Agent Dhe 展示条件包含此态 */
+  Initializing = 1,
   Processing = 2,
   Success = 3,
   Failed = 4,
@@ -43,6 +45,7 @@ export interface ElementTaskRef {
   id?: string;
   type: number;
   status: TaskStatus;
+  elementId?: string;
   params?: Record<string, unknown>;
   error?: string;
 }

@@ -57,16 +57,23 @@ src/lib/templateGroupSnapshot.js: save/apply 从画布分组抽取 element 快�
 src/lib/userTemplates.js: 用户自建模板 CRUD；兼容损毁 []→{} 落盘；list 支持 type/statuses（SOURCE: wn.list / xie）
 src/lib/sessionRecords.js: Agent 会话 records 持久化（Gh.list/get）
 src/lib/canvasRecycle.js: 画布回收站 softDelete/list/restore/permanently
-src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；落桶 upsert；gpt-image-* 走 OpenAI
+src/lib/sessionImGenerate.js: sessions/records/image|video/generate|regenerate；图→registry+imageTaskRunner；视频→mock-video+videoTaskRunner；默认 kling-3.0
+src/lib/sessionImFinalize.js: IM 任务终态回写 type300「任务执行结果：成功/失败」Markdown + type200 data
+src/lib/agentChat.js: Agent 对话脑核；tool/SSE 对齐 PAW PAL live（nano-banana-pro + metadata.aspectRatio/imageSize）；system INFERRED
 src/lib/elementTasks.js: 画布 AI 任务工厂 createElementTasks + TextGen/APlus/APlusImage(220)
-src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert；默认 nano-banana 2→Gemini）+ amazon-plus/params 视觉抽卖点（仍 OpenAI chat）
+src/lib/providerRegistry.js: 图像/视频 modelName→provider；图按密钥分流；视频暂 mock-video（kling-3.0 默认）
+src/lib/openaiClient.js: OpenAI 凭证 + chat/vision 模型解析唯一入口（agentChat / aplus params / gptImage 共用）
+src/lib/imageToolGenerate.js: 九工具 LOCAL prompt + 经 registry 调度；默认 nano-banana 2，body.model / IMAGE_TOOL_MODEL 可覆盖
+src/lib/aplusGenerate.js: 套图 set-generate（type=220；落桶 upsert；默认 nano-banana 2→registry）+ amazon-plus/params 视觉抽卖点（openaiClient vision）
 src/routes/auth.js: /code、/user/code/login、/user/login、/user/wechat/login；durable 签发 + wx_demo 孤儿回收
 src/routes/user.js: /user/info|/update、/credit/packages|/transactions、/subscribe/* 套餐与履约（写余额+creditLedger）
-src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE + IM generate/regenerate
-src/lib/gptImage.js: OpenAI Images（节点 gpt-image-2）；LOCAL quality=low；persistGeneratedImage 供 Gemini/OpenAI 共用
-src/lib/geminiImage.js: Gemini Nano Banana generateContent；套图 generateGeminiImageFromRefs；GEMINI_IMAGE_MODEL 默认 gemini-3.1-flash-image
-src/lib/gptImageTaskRunner.js: openai/gemini 共用串行队列；generate_from_ref / edits / generations；Success 索引画布历史 folder
-src/routes/canvas.js: /canvas CRUD（列表/batch 回填封面；batch create 建 tempIdMap 并 remap 子节点 parentId）、folder/回收站/返利/模板、text/A+、ecom/set-generate→gemini + amazon-plus；image/generate→gpt-image-2
+src/routes/sessions.js: /canvas/sessions CRUD + records + chat/stream SSE（agentChat）+ IM generate/regenerate
+src/lib/gptImage.js: OpenAI Images 客户端；凭证走 openaiClient；LOCAL quality=low；persistGeneratedImage 共用
+src/lib/geminiImage.js: Gemini Nano Banana；套图/九工具 generateGeminiImageFromRefs；可定制 preamble
+src/lib/imageTaskRunner.js: 图像任务唯一异步执行器；provider 只读 registry；Success/Failed→sessionImFinalize
+src/lib/videoTaskRunner.js: 视频任务异步执行器；当前 mock-video 契约壳（短延迟 flower.webm）；禁 poll 伪造
+src/lib/gptImageTaskRunner.js: 兼容 shim → re-export imageTaskRunner（新代码勿再引用）
+src/routes/canvas.js: /canvas CRUD、folder/回收站/返利/模板、text/A+、set-generate、九工具、image/video generate（registry + runner）
 src/routes/task.js: /task/batch|cancel|:id；GET 只读；mock Success 索引历史；externalProvider 不伪造终态
 src/lib/activityStore.js: 活动详情、activitie-tasks、daily-score-claims、share-codes 领域逻辑
 src/routes/activities.js: GET /activities/:id、/activitie-tasks/*、/share-codes
